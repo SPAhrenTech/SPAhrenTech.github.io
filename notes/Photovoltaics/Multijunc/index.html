@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Multijunc");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Multi-bandgap solar cells</span></li>
+
+<p>The S-Q efficiency limit can be exceeded if multiple bandgap
+solar cells are used to convert different portions of the spectrum. One
+approach would be to split the spectrum using low-pass optical filters that
+reflect light above chosen energies, which transmitting the light below those
+energies. The reflected light is directed onto a solar cell of the appropriate
+bandgap that can efficiently convert all or most of the incident radiation. In
+this case, two or more solar cells can be assembled as independent circuits
+that separately generate power with no direct electrical connection.</p>
+
+<img class=fig src="images/image001.png" alt="split_spec.png">
+
+<p>Alternatively, the cells themselves can serve as optical filters,
+with sub-bandgap wavelengths transmitted through each cell to a subsequent
+lower bandgap cell. This design is highly compatible with heteroepitaxial growth,
+and leads naturally into series connection among adjacent cells, in which case,
+current matching becomes a consideration.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Multi-bandgap solar cells (II)</span></li>
+
+<p>The conversion with two bandgaps in tandem is depicted below as
+an energy diagram next to a BB spectrum.</p>
+
+<img class=fig src="images/image002.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Tandem J-V characteristics</span></li>
+
+<p>Consider the J-V characteristics of a two-junction tandem cell.
+The top cell has</p>
+
+<p class=eqn>\(J_{}^{\left( {\rm{A}} \right)}\left( {{V^{\left( {\rm{A}}
+\right)}}} \right) = J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} -
+J_{\rm{0}}^{\left( {\rm{A}} \right)} \cdot \left[ {{e^{{{q{V^{\left( {\rm{A}}
+\right)}}} / {kT}}}} - 1} \right]\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} = q \cdot X \cdot
+{f_s} \cdot \left[ {N_s^{\left( {\rm{A}} \right)} - N_a^{\left( {\rm{A}}
+\right)}} \right]\) and \(J_{\rm{0}}^{\left( {\rm{A}} \right)} = q \cdot
+N_a^{\left( {\rm{A}} \right)}\) </p>
+
+<p>using \(N_s^{\left( {\rm{A}} \right)} = N\left( {E_g^{\left(
+{\rm{A}} \right)},\infty ,{T_s}} \right)\) and \(N_a^{\left( {\rm{A}} \right)}
+= N\left( {E_g^{\left( {\rm{A}} \right)},\infty ,T} \right)\). The open-circuit
+voltage is</p>
+
+<p class=eqn>\({V_{{\rm{OC}}}}^{\left( {\rm{A}} \right)} \approx
+\cfrac{{kT}}{q} \cdot \ln \left[ {X \cdot {f_s} \cdot \cfrac{{N_s^{\left(
+{\rm{A}} \right)}}}{{N_a^{\left( {\rm{A}} \right)}}}} \right]\)</p>
+
+<p>Likewise, the bottom cell is described by</p>
+
+<p class=eqn>\(J_{}^{\left( {\rm{B}} \right)}\left( {{V^{\left( {\rm{B}}
+\right)}}} \right) = J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} -
+J_{\rm{0}}^{\left( {\rm{B}} \right)} \cdot \left[ {{e^{{{q{V^{\left( {\rm{B}}
+\right)}}} / {kT}}}} - 1} \right]\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} = q \cdot X \cdot
+{f_s} \cdot \left[ {N_s^{\left( {\rm{B}} \right)} - N_a^{\left( {\rm{B}}
+\right)}} \right]\) and \(J_0^{\left( {\rm{B}} \right)} = q \cdot N_a^{\left(
+{\rm{B}} \right)}\)</p>
+
+<p>But in this case, the photon fluxes are \(N_s^{\left( {\rm{B}}
+\right)} = N\left( {E_g^{\left( {\rm{B}} \right)},E_g^{\left( {\rm{A}}
+\right)},{T_s}} \right)\) and \(N_a^{\left( {\rm{B}} \right)} = N\left(
+{E_g^{\left( {\rm{B}} \right)},E_g^{\left( {\rm{A}} \right)},T} \right)\). The
+open circuit voltage is</p>
+
+<p class=eqn>\({V_{{\rm{OC}}}}^{\left( {\rm{B}} \right)} \approx
+\cfrac{{kT}}{q} \cdot \ln \left[ {X \cdot {f_s} \cdot \cfrac{{N_s^{\left(
+{\rm{B}} \right)}}}{{N_a^{\left( {\rm{B}} \right)}}}} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Multijunction strategies</span></li>
+
+<p>Several approaches to integration of three or more junctions
+within a single tandem devices [F. Dimroth &amp; S. Kurtz, MRS Bulletin, 32,
+230 (2007).]</p>
+
+<img class=fig src="images/image003.png" alt=multijunctions>
+
+<!--sec-->
+<li class=sec><span class=sec>Inverted, metamorphic three-junction</span></li>
+
+<p>The inverted, metamorphic, multijunction approach has been one of
+the most successful at increasing efficiencies over the past decade [J. F.
+Geisz et al., Appl. Phys. Lett., 91, 023502 (2007).]</p>
+
+<img class=fig src="images/image004.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Tunnel junctions (diodes)</span></li>
+
+<p>Connecting integrated solar cells into a two-terminal,
+series-connected device is not trivial. To maintain forward biasing of each
+junction, thin tunnel junctions are inserted between the base and emitter of
+adjacent cells. these are heavily doped p/n junctions having opposite polarity
+w.r.t. the constituent cells.</p>
+
+<img class=fig src="images/image005.png">
+
+<p>Heavy doping causes such extreme band bending and narrowing of
+the depletion layer that carriers can quantum mechanically transit directly
+between CB on one side of the junction to the VB on the other.</p>
+
+<img class=fig src="images/image006.png">
+
+<p>A characteristic <i>N</i>-shape of the I-V curve indicated the
+presence of a tunnel junction. During operation, these are reversed biased,
+which allows conduction by tunneling with only a small series resistance.</p>
+
+<img class=fig src="images/image007.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Two-junction tandem efficiencies (I)</span></li>
+
+<p>We can imagine a two-junction tandem being either series
+connected (having two contacts) or unconstrained (having four contacts). The
+former case presents more stringent conditions on the design for optimal
+efficiency, because the devices are interdependent both optically and
+electrically.</p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Two-junction tandem efficiencies (II)</span></li>
+
+<p>The optimal bandgaps for top and bottom cells computed under AM0
+with no concentration (\(X = 1:{\rm{ }}{f_s} = 2.1 \times {10^{ - 5}}\), \({\rm{
+}}{f_c} = 1\)) are shown below as 2-D plots, assuming both series-connected and
+unconstrained configurations.</p>
+
+<img class=fig src="images/image009.png">
+
+<p>It is somewhat surprising that the optimal efficiencies are not
+very different. Series connection requires slightly reducing the difference
+between the two bandgaps to allow current matching.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Two-junction tandem efficiencies (III)</span></li>
+
+<p>A repeat of the calculation under AM0 with maximum concentration
+(\(X = {X_{\max }} = 4.7 \times {10^4}\),\({f_s} = 1\), \({f_c} = 1\) ) is
+shown below.</p>
+
+<img class=fig src="images/image010.png"></span></li>
+
+<p>Compared to the 1-sun configuration, all bandgaps are shifted to
+lower values for maximum efficiency. Again, the maximum efficiency is
+remarkably unaffected by series connection.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Multijunction efficiencies</span></li>
+
+<p>We now aim to write the J-V characteristics of a tandem device in
+more compact form. Say we have multiple cells in series, each indicated by
+index i.</p>
+
+<p class=eqn>\(J_{}^{\left( i \right)} = J_{{\rm{photo}}}^{\left( i \right)} -
+J_0^{\left( i \right)} \cdot \left( {{e^{{{q{V^{\left( i \right)}}} / {kT}}}} -
+1} \right)\)</p>
+
+<p>We could write the photocurrent in cell i as</p>
+
+<p class=eqn>\(J_{{\rm{photo}}}^{\left( i \right)} = q \cdot X \cdot {f_s}
+\cdot \left[ {N\left( {E_g^{\left( i \right)},E_g^{\left( {i + 1}
+\right)},{T_s}} \right) - N\left( {E_g^{\left( i \right)},\infty ,T} \right)}
+\right]\)</p>
+
+<p>and the dark current as</p>
+
+<p class=eqn>\(J_0^{\left( i \right)} = q \cdot N\left( {E_g^{\left( i
+\right)},\infty ,T} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Current matching: analytical solution (I)</span></li>
+
+<p>Consider a two-junction, series-connected tandem.</p>
+
+<img class=fig src="images/image011.png" alt="tandem_series.png">
+
+<p>The J-V characteristics for each could be</p>
+
+<p class=eqn>\(J_{}^{\left( {\rm{A}} \right)}\left( {V_{}^{\left( {\rm{A}}
+\right)}} \right) = J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} - J_0^{\left(
+{\rm{A}} \right)} \cdot \left( {{e^{{{qV_{}^{\left( {\rm{A}} \right)}} /
+{n_{}^{\left( {\rm{A}} \right)}kT}}}} - 1} \right)\)</p>
+
+<p class=eqn>\(J_{}^{\left( {\rm{B}} \right)}\left( {V_{}^{\left( {\rm{B}}
+\right)}} \right) = J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} - J_0^{\left(
+{\rm{B}} \right)} \cdot \left( {{e^{{{qV_{}^{\left( {\rm{B}} \right)}} /
+{n_{}^{\left( {\rm{B}} \right)}kT}}}} - 1} \right)\)</p>
+
+<p>Alternatively, the voltages are</p>
+
+<p class=eqn>\(V_{}^{\left( {\rm{A}} \right)} = n_{}^{\left( {\rm{A}} \right)}
+\cdot \cfrac{{kT}}{q} \cdot \ln \left( {\cfrac{{J_{{\rm{photo}}}^{\left(
+{\rm{A}} \right)} - J}}{{J_{\rm{0}}^{\left( {\rm{A}} \right)}}} + 1} \right)\),
+\(V_{}^{\left( {\rm{B}} \right)} = n_{}^{\left( {\rm{B}} \right)} \cdot
+\cfrac{{kT}}{q} \cdot \ln \left( {\cfrac{{J_{{\rm{photo}}}^{\left( {\rm{B}}
+\right)} - J}}{{J_{\rm{0}}^{\left( {\rm{B}} \right)}}} + 1} \right)\)</p>
+
+<p>In series, the total voltage is</p>
+
+<p class=eqn>\(V = {V^{\left( {\rm{A}} \right)}} + {V^{\left( {\rm{A}}
+\right)}} = \cfrac{{kT}}{q} \cdot \ln \left[ {{{\left(
+{\cfrac{{J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} - J}}{{J_{\rm{0}}^{\left(
+{\rm{A}} \right)}}} + 1} \right)}^{{n^{\left( {\rm{A}} \right)}}}} \cdot
+{{\left( {\cfrac{{J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} - J}}{{J_0^{\left(
+{\rm{B}} \right)}}} + 1} \right)}^{{n^{\left( {\rm{B}} \right)}}}}} \right]\)</p>
+
+<p>If we assume \({n^{\left( {\rm{A}} \right)}} = {n^{\left(
+{\rm{B}} \right)}} = n\), we can write</p>
+
+<p class=eqn>\(V = \cfrac{{nkT}}{q} \cdot \ln \left[ {\left(
+{\cfrac{{J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} - J}}{{J_{\rm{0}}^{\left(
+{\rm{A}} \right)}}} + 1} \right) \cdot \left( {\cfrac{{J_{{\rm{photo}}}^{\left(
+{\rm{B}} \right)} - J}}{{J_{\rm{0}}^{\left( {\rm{B}} \right)}}} + 1} \right)}
+\right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Current matching: analytical solution (II)</span></li>
+
+<p>Let's define the following</p>
+
+<p class=eqn>\(J_{{\rm{net}}}^{\left( {\rm{A}} \right)} =
+J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} + J_{\rm{0}}^{\left( {\rm{A}}
+\right)}\), \(J_{{\rm{net}}}^{\left( {\rm{B}} \right)} =
+J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} + J_{\rm{0}}^{\left( {\rm{B}}
+\right)}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\left( {J_{{\rm{net}}}^{\left( {\rm{A}} \right)} - J} \right)
+\cdot \left( {J_{{\rm{net}}}^{\left( {\rm{B}} \right)} - J} \right) = J_0^{\left(
+{\rm{A}} \right)} \cdot J_0^{\left( {\rm{B}} \right)} \cdot {e^{{{qV} /
+{nkT}}}}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\({J^2} - \left( {J_{{\rm{net}}}^{\left( {\rm{A}} \right)} +
+J_{{\rm{net}}}^{\left( {\rm{B}} \right)}} \right) \cdot J +
+J_{{\rm{net}}}^{\left( {\rm{A}} \right)} \cdot J_{{\rm{net}}}^{\left( {\rm{B}}
+\right)} - J_0^{\left( {\rm{A}} \right)} \cdot J_0^{\left( {\rm{B}} \right)}
+\cdot {e^{{{qV} / {nkT}}}} = 0\)</p>
+
+<p>This is quadratic in \(J\), where</p>
+
+<p class=eqn>\(\begin{array}{l}a = 1\\b = J_{{\rm{net}}}^{\left( {\rm{A}}
+\right)} + J_{{\rm{net}}}^{\left( {\rm{B}} \right)}\\c = J_{{\rm{net}}}^{\left(
+{\rm{A}} \right)} \cdot J_{{\rm{net}}}^{\left( {\rm{B}} \right)} - J_0^{\left(
+{\rm{A}} \right)} \cdot J_0^{\left( {\rm{B}} \right)} \cdot {e^{{{qV} /
+{nkT}}}}\end{array}\)</p>
+
+<p>We can find \(J\) using</p>
+
+<p class=eqn>\(J = \cfrac{{ - b \pm \sqrt {{b^2} - 4ac} }}{{2a}}\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\(J = \cfrac{{J_{{\rm{net}}}^{\left( {\rm{A}} \right)} +
+J_{{\rm{net}}}^{\left( {\rm{B}} \right)}}}{2} \pm \sqrt {{{\left(
+{\cfrac{{J_{{\rm{net}}}^{\left( {\rm{A}} \right)} - J_{{\rm{net}}}^{\left(
+{\rm{B}} \right)}}}{2}} \right)}^2} + J_0^{\left( {\rm{A}} \right)} \cdot
+J_0^{\left( {\rm{B}} \right)} \cdot {e^{{{qV} / {nkT}}}}} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Current matching: analytical solution (III)</span></li>
+
+<p>Now we define</p>
+
+<p class=eqn>\(\bar J_{{\rm{net}}}^{} = \cfrac{{J_{{\rm{net}}}^{\left( {\rm{A}}
+\right)} + J_{{\rm{net}}}^{\left( {\rm{B}} \right)}}}{2}\) and \(\delta
+J_{{\rm{net}}}^{} = J_{{\rm{net}}}^{\left( {\rm{A}} \right)} -
+J_{{\rm{net}}}^{\left( {\rm{B}} \right)}\)</p>
+
+<p>We can write an expression for the tandem current</p>
+
+<p class=eqn>\(J\left( V \right) = \bar J_{{\rm{net}}}^{} \pm \sqrt {{{\left(
+{\cfrac{{\delta J_{{\rm{net}}}^{}}}{2}} \right)}^2} + J_0^{\left( {\rm{A}}
+\right)} \cdot J_0^{\left( {\rm{B}} \right)} \cdot {e^{{{qV} / {nkT}}}}} \)</p>
+
+<p>Under illumination, \(J_0^{\left( {\rm{A}} \right)} \ll
+J_{{\rm{photo}}}^{\left( {\rm{A}} \right)}\) and \(J_0^{\left( {\rm{B}}
+\right)} \ll J_{{\rm{photo}}}^{\left( {\rm{B}} \right)}\), so \(J_{{\rm{net}}}^{\left(
+{\rm{A}} \right)} \approx J_{{\rm{photo}}}^{\left( {\rm{A}} \right)}\) and \(J_{{\rm{net}}}^{\left(
+{\rm{B}} \right)} \approx J_{{\rm{photo}}}^{\left( {\rm{B}} \right)}\). Now we
+have</p>
+
+<p class=eqn>\(J\left( V \right) = {\bar J_{{\rm{photo}}}} - \sqrt {{{\left(
+{\cfrac{{\delta {J_{{\rm{photo}}}}}}{2}} \right)}^2} + J_0^{\left( {\rm{A}}
+\right)} \cdot J_0^{\left( {\rm{B}} \right)} \cdot {e^{{{qV} / {nkT}}}}} \)</p>
+
+<p>where</p>
+
+<p class=eqn>\({\bar J_{{\rm{photo}}}} = \cfrac{1}{2}\left(
+{J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} + J_{{\rm{photo}}}^{\left( {\rm{B}}
+\right)}} \right)\) and \(\delta J_{{\rm{photo}}}^{} = J_{{\rm{photo}}}^{\left(
+{\rm{A}} \right)} - J_{{\rm{photo}}}^{\left( {\rm{B}} \right)}\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The current-voltage characteristics of the individual
+      cells (A and B) in a two-junction, series-connected tandem solar cell are
+      given by:</li>
+    <p class=eqn> \({J^{\left( {\rm{A}} \right)}}\left(
+      {{V^{\left( {\rm{A}} \right)}}} \right) = J_{{\rm{photo}}}^{\left( {\rm{A}}
+      \right)} - J_0^{\left( {\rm{A}} \right)} \cdot \left( {{e^{{{q{V^{\left(
+      {\rm{A}} \right)}}} / {kT}}}} - 1} \right)\)</p>
+    <p class=eqn>\({J^{\left( {\rm{B}} \right)}}\left(
+      {{V^{\left( {\rm{B}} \right)}}} \right) = J_{{\rm{photo}}}^{\left( {\rm{B}}
+      \right)} - J_{\rm{0}}^{\left( {\rm{B}} \right)} \cdot \left(
+      {{e^{{{q{V^{\left( {\rm{B}} \right)}}} / {kT}}}} - 1} \right)\)</p>
+    <p class=prob1>where</p>
+    <p class=eqn>\(J_{{\rm{photo}}}^{\left( {\rm{A}} \right)} =
+      34\;{\rm{mA} / \rm{cm}}^2\), \(J_{\rm{photo}}^{\left(\rm{B} \right)} = 26\;\rm{mA} / {\rm{cm}^2}\)</p>
+    <p class=eqn>\(J_{\rm{0}}^{\left( {\rm{A}} \right)} = 9.8
+      \times {10^{- 9}}\;\rm{mA} / {\rm{cm}}^2\), \(J_{\rm{0}}^{\left(
+      {\rm{B}} \right)} = 3.6 \times {10^{- 10}}\;{\rm{mA}} /
+      {\rm{cm}}^2\)</p>
+    <ol class=prob1a>
+      <li class=prob1a>Calculate: </li>
+      <ol class=prob1ai>
+        <li class=prob1ai>\({J_{{\rm{SC}}}}\),</li>
+        <li class=prob1ai>\({V_{{\rm{OC}}}}\)</li>
+      </ol>
+    <li class=prob1a>Assume the device is operating at \(V = 1.00\;\rm{V}\):</li>
+    <ol class=prob1ai>
+      <li class=prob1ai>Find the current \(J\);</li>
+      <li class=prob1ai>Find the individual cell voltages:</li>
+
+        <p class=prob1a>A) \({V^{\left( {\rm{A}} \right)}}\),</p>
+        <p class=prob1a>B) \({V^{\left({\rm{B}} \right)}}\);</p>
+      <li class=prob1ai>iii) Find the generated power densities:</li>
+        <p class=prob1a>A) \({P^{\left( {\rm{A}} \right)}}\),</p>
+        <p class=prob1a>B) \({P^{\left({\rm{B}} \right)}}\).</p>
+    </ol>
+  </ol>
+</ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "PointGroups");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Lattices</span></li>
+
+<p>Consider the periodicity of a crystal, while ignoring the motif
+that is repeated. A lattice is described by an array of points. Any lattice
+point can be considered the origin, and can be specified by a vector:</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} = u{\bf{a}} + v{\bf{b}} + w{\bf{c}}\) </p>
+
+<p>where \({\bf{a}}\), \({\bf{b}}\), and \({\bf{c}}\) are
+crystallographic axes. The angles between them are \(\alpha \), \(\beta \), and
+\(\gamma \).</p>
+
+<p>The three axes define a parallelepiped called the unit cell. Two
+of the axes define a 2-D array, or net, of lattice points. Suppose a crystal
+contains an <i>n</i> axis. We consider the net of lattice points perpendicular
+to <i>n</i> (<a class="fig link" href="#NFoldLattice"></a>). We can place n at the origin (which is a lattice point) without
+loss of generality. An <i>n</i> axis must then pass through every lattice
+point.</p>
+
+<img class=fig src="images/image001.jpg" id="NFoldLattice" alt="NFoldLattice">
+<li class="fig caption" id_ref="NFoldLattice">The net of lattice points perpendicular to an <i>n</i> axis.</li>
+
+<p><i>Q-O</i> is a lattice vector.</p>
+
+<p><i>P-O</i> is a lattice vector.</p>
+
+<p><i>Q&apos;-P&apos;</i> must also be a lattice vector. So \(\Delta x = 2a \cdot
+\cos \left( {{{2\pi } / n}} \right) = m \cdot a\), where \(m \in \mathbb{Z}\).
+Then \(\cos \left( {{{2\pi } / n}} \right) = {m / 2}\). We must have \(\cos
+\left( {{{2\pi } / n}} \right)\) equal to half of an integer, or \(2\cos \left(
+{{{2\pi } / n}} \right)\) equal to an integer (<a class="tbl link" href="#TableLattSymm"></a>).</p>
+
+<li class="tbl caption" id_ref="TableLattSymm">Rotational symmetry of a lattice.</li>
+<table class=tbl id="TableLattSymm">
+<tr class=tbl>
+    <th>n</th>
+    <th>\(2\cos \left( {{{2\pi} /n}} \right)\)</th>
+    <th>integer?</th>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>2</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>-2</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>-1</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>0</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>5</td>
+    <td>0.618…</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>6</td>
+    <td>1</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>7</td>
+    <td>1.247…</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>8</td>
+    <td>1.414…</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>9</td>
+    <td>1.532...</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>…</td>
+    <td>…</td>
+    <td>…</td>
+ </tr>
+ <tr>
+    <td>\(\infty \)</td>
+    <td>2</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+</table>
+
+<p>An exhaustive search shows that the only rotational symmetry axes
+that satisfy this condition, thereby being compatible with crystals, have \(n =
+1{\rm{, 2, 3, 4, and 6}}\). So, even though an isolated object may have a
+symmetry axis of any order, we will only consider these particular values in
+the study of crystallography.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Groups</span></li>
+
+<p>A group <i>G</i> has four properties\(g \in G\)</p>
+
+<p>1) closure: If .\({g_i} \in G\). and \({g_j} \in G\), then \({g_i}
+\cdot {g_j} \in G\)</p>
+
+<p>2) associativity: If \({g_i} \in G\), \({g_j} \in G\), and \({g_k}
+\in G\), then \(\left( {{g_i} \cdot {g_j}} \right) \cdot {g_k} = {g_i} \cdot
+\left( {{g_j} \cdot {g_k}} \right)\) </p>
+
+<p>3) identity: There exists an element \(1 \in G\) such that for
+any , \(1 \cdot g = g \cdot 1 = g\)</p>
+
+<p>4) inversion: If \(g \in G\), then there exists an element \({g^{
+- 1}} \in G\) such that \(g \cdot {g^{ - 1}} = 1\)</p>
+
+<p>We can think of the abstract representations of a group by
+ignoring the specific physical properties of the group and only looking at the
+relationships among its elements. Groups of the same order that share all of
+the same relationships are isomorphic.</p>
+
+<p>A group of order \(n\) has \(n\) elements, including 1. Each
+element appears only once (as in a set).</p>
+
+<p>An \(n \times n\) multiplication table, or Cayley&apos;s square, shows
+the resultant of each pair of elements (<a class="tbl link" href="#TableCayley"></a>). 
+The row element is applied after (to
+the left of) the column operation.</p>
+
+<li class="tbl caption" id_ref="TableCayley">Cayley&apos;s square.</li>
+<table class=tbl id="TableCayley">
+<tr class=tbl>
+    <th style="border-right:1px solid black"></th>
+    <th>\({g_1}\)</th>
+    <th>\({g_2}\)</th>
+    <th>\( \cdots \)</th>
+    <th>\({g_n}\)</th>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\({g_1}\)</td>
+    <td>\({g_1}^2\)</td>
+    <td>\({g_1} \cdot {g_2}\)</td>
+    <td>\( \cdots \)</td>
+    <td>\({g_1} \cdot {g_n}\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\({g_2}\)</td>
+    <td>\({g_2} \cdot {g_1}\)</td>
+    <td>\({g_2}^2\)</td>
+    <td></td>
+    <td>\({g_2} \cdot {g_n}\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\( \vdots \)</td>
+    <td>\( \vdots \)</td>
+    <td></td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\({g_n}\)</td>
+    <td>\({g_n} \cdot {g_1}\)</td>
+    <td>\({g_n} \cdot {g_2}\)</td>
+    <td></td>
+    <td>\({g_n}^2\)</td>
+ </tr>
+</table>
+
+<p>Each element may only appear once in a row (or column). Assume a
+particular element appears twice in a row, so \({g_p} = {g_i} \cdot {g_j} =
+{g_i} \cdot {g_k}\). Then \({g_i}^{ - 1} \cdot {g_p} = {g_j} = {g_k}\). So two
+columns correspond to the same element and are not unique, so this is not a
+group.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Single-axis (proper) crystallographic point groups</span></li>
+
+<p>Each of the rotational symmetry axis can be associated with a
+group. These rotational symmetry groups are types of point groups. Point groups
+are those for which at least one point in space remains stationary when
+applying any of the symmetry operations that are the elements of the group. We
+are interested here only in those associated with crystals (<a class="fig link" href="#PropPointGroups"></a>):</p>
+
+<p>The rotation group 1 has order one: 1={1}. If we rotate any
+object by 360° , it is unchanged, so 1 belongs to any point group. The 1 axis
+can be placed anywhere in space, so there is not even a symbol to indicate the
+symmetry element, because there is no particular symmetry.</p>
+
+<p>The rotation group 2 has order two: 2={1,2}. The object is
+unchanged under a rotation of 180° about some axis. The position of the 2 axis
+(the symmetry element) is shown by a filled cat-eye symbol.</p>
+
+<p>The rotation group 3 has order three: 3={1,\({3^1}\),\({3^2}\)}.
+Notice that \({3^2}\) is the inverse of \({3^1}\), i.e., \({3^2} = {3^{ - 1}}\).
+These are 120° about an axis. The symmetry element is indicated by a filled
+triangle.</p>
+
+<p>The rotation group 4 has order four: 4={1,\(4\),2,\({4^3}\)}.
+Notice that we can just substitute \(2 = {4^2}\). Also \({4^3} = {4^{ - 1}}\),
+if you prefer. The symmetry axis is shown by a filled square tilted 45°.</p>
+
+<p>The last rotation group is 6, with order six: 6={1,\({6^1}\),3,2,\({3^2}\),\({6^5}\)}.</p>
+
+<img class=fig src="images/image002.png" id="PropPointGroups" alt="PropPointGroups">
+<li class="fig caption" id_ref="PropPointGroups">Single-axis proper crystallographic point groups.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Point groups with rotoinversion symmetry</span></li>
+
+<p>Coupling inversion symmetry with rotational symmetry axes may
+reveal new point groups (<a class="fig link" href="#RotoInvPointGroups"></a>). First we consider the points groups that arise from
+symmetry under the operation \(\bar n = \bar 1 \cdot n = n \cdot \bar 1\). (Here
+we use \(n\) to indicate a rotation \({R_{{{360^\circ } / n}}}\).) Note that \(\det
+\left( {\bar 1 \cdot n} \right) = \det \left( {\bar 1} \right) \cdot \det
+\left( n \right) = - 1 \cdot 1 = - 1\), so transformations are improper.</p>
+
+<img class=fig src="images/image003.png" id="RotoInvPointGroups" alt="RotoInvPointGroups">
+<li class="fig caption" id_ref="RotoInvPointGroups">Single rotoinversion-axis crystallographic point groups.</li>
+
+<p>The rotoinversion group \(\bar 1\) has order two: \(\bar 1\)={1,\(\bar
+1\)}. It has an inversion center (a center of symmetry) at O, indicated by an
+open circle.</p>
+
+<p>The rotoinversion group \(\bar 2\) has order two: \(\bar 2\)={1,
+\(\bar 2\)}. In fact, the axis does not have any special significance, but the
+plane normal to the axis is a mirror plane. It is shown by a right-angle symbol
+in the upper left corner of a diagram showing the symmetry elements. \(\bar 2\)
+does not have an inversion center.</p>
+
+<p>The rotoinversion group \(\bar 3\) has order six: \(\bar 3\)={1,\({\bar
+3^1}\),\({3^2}\),\(\bar 1\), \({3^1}\),\({\bar 3^5}\)}. Notice that \(\bar 3\) has
+both three-fold rotational symmetry and inversion symmetry. The symmetry
+element is indicated by a filled triangle with an open circle in the center.</p>
+
+<p>The rotoinversion group \(\bar 4\) has order four: \(\bar 4\)={1,\(\bar
+4\),2,\({\bar 4^3}\)}. It has a two-fold rotational symmetry axis, but it does
+not have four-fold symmetry. The symmetry axis is shown by an open square
+tilted 45° with a cat&apos;s eye in the center (indicating the corresponding 2
+axis.)</p>
+
+<p>The rotoinversion group \(\bar 6\) has order six: \(\bar 6\)={1,\({\bar
+6^1}\),3, m,\({3^2}\) ,\({\bar 6^5}\)}. It has a 3 axis, as well as a mirror
+plane. It does not have a 6 axis. The symbol is an open hexagon with a filled
+triangle in the center. The mirror plane should also be indicated.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Point groups with rotoreflection symmetry</span></li>
+
+<p>Coupling a rotational symmetry axis with a plane of reflection
+symmetry normal to the axis may reveal new point groups. We will designate
+these rotoreflection axes as \(\tilde n\) (<a class="fig link" href="#RotoRefPointGroups"></a>).</p>
+
+<p>The rotoreflection group \(\tilde 1\) has order two: \(\tilde 1\)
+={1, m}. This is the same as the group m.</p>
+
+<p>The rotoreflection group \(\tilde 2\) has order two: \(\tilde 2\)={1,
+\(\bar 1\)}. This is the same as the group \(\bar 1\).</p>
+
+<p>The rotoreflection group \(\tilde 3\) has order six: \(\tilde 3\)={1,\({\bar
+6^1}\),3, m,\({3^2}\) ,\({\bar 6^5}\)}. This is the same as the group \(\bar 6\).</p>
+
+<p>The rotoreflection group \(\tilde 4\) has order four: \(\tilde 4\)
+={1,\(\bar 4\),2,\({\bar 4^3}\)}. This is the same as the group \(\bar 4\).</p>
+
+<p>The rotoireflection group \(\tilde 6\) has order six: \(\tilde
+6\) ={1,\({\bar 3^1}\),\({3^2}\),\(\bar 1\), \({3^1}\),\({\bar 3^5}\)}. This is
+the same as the group \(\bar 3\).</p>
+
+<img class=fig src="images/image004.png" id="RotoRefPointGroups" alt="RotoRefPointGroups">
+<li class="fig caption" id_ref="RotoRefPointGroups">Single rotoreflection-axis crystallographic point groups.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Point groups with rotational symmetry axis and a normal mirror
+plane</span></li>
+
+<p>Combining a rotational symmetry axes with a mirror plane normal
+to the axis may reveal new point groups. The combination of an axis of order n
+with a normal mirror plane is written \({n / m}\) (<a class="fig link" href="#NormMirrPointGroups"></a>).</p>
+
+<img class=fig src="images/image005.png" id="NormMirrPointGroups" alt="NormMirrPointGroups">
+<li class="fig caption" id_ref="NormMirrPointGroups">Crystallographic point groups with a 
+single rotational symmetry axis having a normal mirror plane.</li>
+
+<p>Combining a 1 with an \(m\) gives a group of order two: \({1 /
+m}\) ={1, \(m\)}. This is the same as the group \(m\).</p>
+
+<p>Combining a 2 with an \(m\) gives a group of order four: \({2 /
+m}\) ={1, \(m\), 2, \(\bar 1\) }. This is a new group.</p>
+
+<p>Combining a 3 with an \(m\) gives a group of order six: \({3 /
+m}\)={1,\({\bar 3^1}\),\({3^2}\),\(\bar 1\), \({3^1}\),\({\bar 3^5}\) }. This
+is the same as the group \(\bar 6\). </p>
+
+<p>Combining a 4 with an \(m\) gives a group of order eight: \({4 /
+m}\)={1,\(4\),2,\({4^3}\),\(m\),\(\bar 4\),\(\bar 1\),\({\bar 4^3}\)}. This is a
+new group. </p>
+
+<p>Combining a 6 with an \(m\) gives a group of order twelve: \({6 /
+m}\)={1,\({6^1}\),3,2,\({3^2}\) ,\({6^5}\),\({\bar 3^1}\),\(m\),\(\bar 1\), \({\bar
+6^1}\),\({\bar 3^5}\),\({\bar 6^5}\)}. This is a new group. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Point groups with coinciding proper and improper axes</span></li>
+
+<p>Combining a proper rotational symmetry axes with the
+corresponding improper symmetry axis may reveal new point groups. The
+coincidence of a proper and improper axis is written \({n / {\bar n}}\) 
+(<a class="fig link" href="#PropImprPointGroup"></a>).</p>
+
+<img class=fig src="images/image006.png" id="PropImprPointGroups" alt="PropImprPointGroups">
+<li class="fig caption" id_ref="PropImprPointGroups">Crystallographic point groups with a single axis that 
+is both proper and improper.</li>
+
+<p>The group \({1 / {\bar 1}}\) is the same as the group \(\bar 1\).</p>
+
+<p>The group \({2 / {\bar 2}}\) is the same as the group \({2 / m}\).</p>
+
+<p>The group \({3 / {\bar 3}}\) is the same as the group \(\bar 3\).</p>
+
+<p>The group \({4 / {\bar 4}}\) is the same as the group \({4 / m}\).</p>
+
+<p>The group \({6/ {\bar 6}}\) is the same as the group \({6 / m}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotations about three axes intersecting at a common point</span></li>
+
+<p>Consider an object enclosed in a sphere centered at \(O\). Three
+axes passing through \(O\) intersect the sphere at points \(A\), \(B\), and \(C\) .
+These points define a spherical triangle on the surface (<a class="fig link" href="#ThreeInterAxes"></a>). 
+Let&apos;s refer to the
+interior angles between the each pair of the planes \(A - O - B\), \(B - O - C\),
+and \(C - O - A\) as \(\alpha \), \(\beta \), and \(\gamma \).</p>
+
+<img class=fig src="images/image007.png" id="ThreeInterAxes" alt="ThreeInterAxes">
+<li class="fig caption" id_ref="ThreeInterAxes">Two intersecting axes of rotational symmetry imply the 
+existance of a third intersecting axis of rotational symmetry.</li>
+
+<p>Pick an arbitrary point \(P\). Reflect P across \(C - O - A\) to \({P_1}\).
+Then reflect \({P_1}\) back across \(C - O - A\) to \(P\). Next reflect P
+across \(A - O - B\) to \({P_2}\) and back to \(P\). Finally, reflect \(P\)
+across \(B - O - C\) to \({P_3}\), then back to P. The combined transformation
+is identity.</p>
+
+<p class=eqn>\( \begin{align} 1 &= {m_{C - O - A}} \cdot {m_{C - O - A}} \cdot {m_{A - O - B}}\\
+&\quad {} \cdot {m_{A - O - B}} \cdot {m_{B - O - C}} \cdot {m_{B - O - C}}\end{align}\) </p>
+
+<p>Consider the sequence \({m_{C - O - A}} \cdot {m_{A - O - B}}\).
+This is a reflection across two planes at an angle \(\alpha \) to each other,
+with is equivalent to a CCW rotation by 2\(\alpha \) about the axis \(O - A\)
+(facing outward from the sphere&apos;s center.) Likewise, \({m_{A - O - B}} \cdot
+{m_{B - O - C}}\) is equivalent to a CCW rotation by 2\(\beta \) about \(O - B\)
+(again facing outwards). We can rearrange to get:</p>
+
+<p class=eqn>\({m_{C - O - A}} \cdot {m_{B - O - C}} = {\rm{R}_{O -
+A}}\left( {2\alpha } \right) \cdot {\rm{R}_{O - B}}\left( {2\beta } \right)\)</p>
+
+<p>The sequence \({m_{C - O - A}} \cdot {m_{B - O - C}}\) is
+equivalent to a CW rotation by 2\(\gamma \) about \(O - C\). So </p>
+
+<p class=eqn>\(\rm{R}_{O - C}^{ - 1}\left( {2\gamma } \right) =
+{\rm{R}_{O - A}}\left( {2\alpha } \right) \cdot {\rm{R}_{O - B}}\left(
+{2\beta } \right)\)</p>
+
+<p>If the rotations \({\rm{R}_{O - A}}\left( {2\alpha } \right)\)
+and \({\rm{R}_{O - B}}\left( {2\beta } \right)\) are symmetry operations,
+then \(\rm{R}_{O - C}^{}\left( {2\gamma } \right)\) must also be a symmetry
+operation. So an object with two, intersecting, rotational symmetry axes must
+also have a third rotational symmetry axis. This is the Silvester theorem.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Compatible, crystallographic rotational symmetry axes</span></li>
+
+<p>The interior angles of a planar triangle satisfy \(\alpha +
+\beta + \gamma = \pi \). Euler showed that the interior angles of a spherical
+triangle satisfy:</p>
+
+<p class=eqn>\(\alpha + \beta + \gamma \gt\pi \) </p>
+
+<p>So</p>
+
+<p class=eqn>\(2\alpha + 2\beta + 2\gamma \gt2\pi \)</p>
+
+<p>Assume O-A is an <i>m</i>-fold symmetry axis:</p>
+
+<p class=eqn>\(2\alpha = {{2\pi } / m}\), \(m \in {\mathbb{N}^ + }\) </p>
+
+<p>and O-B is an <i>n</i>-fold symmetry axis:</p>
+
+<p class=eqn>\(2\beta = {{2\pi } / n}\), \(n \in {\mathbb{N}^ + }\) </p>
+
+<p>Then O-C must be a <i>p</i>-fold symmetry axis:</p>
+
+<p class=eqn>\(2\gamma = {{2\pi } / p}\), \(p \in {\mathbb{N}^ + }\) </p>
+
+<p>We have</p>
+
+<p class=eqn>\(\cfrac{{2\pi }}{m} + \cfrac{{2\pi }}{n} + \cfrac{{2\pi
+}}{p}\gt2\pi \)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\cfrac{1}{m} + \cfrac{1}{n} + \cfrac{1}{p}\gt1\)</p>
+
+<p>The only rotational symmetry axes compatible with crystallographic
+points are in the set</p>
+
+<p class=eqn>\(m,n,p \in \left\{ {1,2,3,4,6} \right\}\) </p>
+
+<p>Also, rotational symmetry axes of type 1 are not consistent with
+spherical triangles, so we will not consider them here.</p>
+
+<p class=eqn>\(m,n,p \in \left\{ {2,3,4,6} \right\}\)</p>
+
+<p class=eqn>Case I. \(p = 2\) : \(\cfrac{1}{m} + \cfrac{1}{n}\gt\cfrac{1}{2}\)
+</p>
+
+<p class=eqn>A. \(n = 2\) , \(m22\) , \(\cfrac{1}{m}\gt0\) → m=2,3,4, or 6</p>
+
+<p class=eqn>222\(\checkmark\)</p>
+
+<p class=eqn>322\(\checkmark\) (written 32)</p>
+
+<p class=eqn>422\(\checkmark\)</p>
+
+<p class=eqn>622\(\checkmark\)</p>
+
+<p class=eqn>B. \(n = 3\) , \(m32\) , \(\cfrac{1}{m}\gt\cfrac{1}{6}\) → m=2,3,
+or 4</p>
+
+<p class=eqn>232 (=32)</p>
+
+<p class=eqn>332\(\checkmark\) (written 233, or 23)</p>
+
+<p class=eqn>432\(\checkmark\)</p>
+
+<p class=eqn>C. \(n = 4\) , \(m42\) , \(\cfrac{1}{m}\gt\cfrac{1}{4}\) → m=2 or
+3</p>
+
+<p class=eqn>242 (=422)</p>
+
+<p class=eqn>343 (=432)</p>
+
+<p class=eqn>D. \(n = 6\) , \(m62\) , \(\cfrac{1}{m}\gt\cfrac{1}{3}\) → m=2</p>
+
+<p class=eqn>262 (Same as 622)</p>
+
+<p class=eqn>Case II. \(p = 3\): \(\cfrac{1}{m} + \cfrac{1}{n}\gt\cfrac{2}{3}\)
+</p>
+
+<p class=eqn>A. \(n = 2\) , \(m23\) (\( = m32\) ), (already done.)</p>
+
+<p class=eqn>B. \(n = 3\) , \(m33\), \(\cfrac{1}{m}\gt\cfrac{1}{3}\) → m=2</p>
+
+<p class=eqn>233 (=332)</p>
+
+<p class=eqn>C. \(n = 4\) , \(m43\), \(\cfrac{1}{m}\gt\cfrac{5}{{12}}\) → m=2</p>
+
+<p class=eqn>243 (=432)</p>
+
+<p class=eqn>D. \(n = 6\) , \(m63\), \(\cfrac{1}{m}\gt\cfrac{1}{2}\) , \(m\lt2\)
+(Nothing).</p>
+
+<p class=eqn>Case III. \(p = 4\): \(\cfrac{1}{m} + \cfrac{1}{n}\gt\cfrac{3}{4}\)
+</p>
+
+<p class=eqn>A. \(n = 2\), \(m24\) (\( = m42\) )</p>
+
+<p class=eqn>B. \(n = 3\) , \(m34\), \(\cfrac{1}{m}\gt\cfrac{5}{{12}}\) → m=2
+(Same as 432)</p>
+
+<p class=eqn>234 (=432)</p>
+
+<p class=eqn>C. \(n = 4\) , \(m44\), \(\cfrac{1}{m}\gt\cfrac{1}{2}\) , \(m\lt2\)
+(Nothing).</p>
+
+<p class=eqn>D. \(n = 6\) , \(m64\), \(\cfrac{1}{m}\gt\cfrac{7}{{12}}\) , \(m\lt\cfrac{{12}}{7}\)
+(Nothing).</p>
+
+<p class=eqn>Case IV. \(p = 6\): \(\cfrac{1}{m} + \cfrac{1}{n}\gt\cfrac{5}{6}\)
+</p>
+
+<p class=eqn>A. \(n = 2\), \(m26\) (\( = m62\) )</p>
+
+<p class=eqn>B. \(n = 3\), \(m36\)(=\(m63\), No.)</p>
+
+<p class=eqn>C. \(n = 4\), \(m46\)(=\(m64\), No.)</p>
+
+<p class=eqn>D. \(n = 6\), \(m66\), \(\cfrac{1}{m}\gt\cfrac{2}{3}\) , \(m\lt\cfrac{3}{2}\)
+(No.)</p>
+
+<p>So, there are exactly six possible combinations of coexisting
+proper rotational symmetry axes: 222, 32, 422, 622, 23, and 432.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Stereographic projection construction</span></li>
+
+<p>The symmetry elements of objects with multiple, intersecting axes
+or planes are best displayed using a stereographic projection, showing the
+projections of these elements onto a plane normal to the N-S axis of a sphere
+of radius R. The view of elements in the northern hemisphere is from the south
+pole, whereas elements in the southern hemisphere are viewed from the north
+pole (<a class="fig link" href="#SterProjConst"></a>).</p>
+
+<img class=fig src="images/image008.png" id="SterProjConst" alt="SterProjConst">
+<li class="fig caption" id_ref="SterProjConst">Construction to determine the radius of a point 
+<i>P</i> in a stereographic projection.</li>
+
+
+<p>A point P on the sphere surface at an angle \(\theta \) from the
+north pole is projected onto a point P&apos; in the equatorial plane at a radius p.
+The interior angle of the isosceles triangle OPS is found by</p>
+
+<p class=eqn>\( \begin{align} \pi &= 2\alpha + \left( {\cfrac{\pi }{2} - \theta } \right) +
+   \cfrac{\pi }{2} = 2\alpha + \pi - \theta \\
+   & \to \alpha = {\theta / 2} \end{align} \)</p>
+
+<p>Observing that \(\tan \alpha = {\rho / R}\) , the projected
+radius is \(\rho = R \cdot \tan \left( {{\theta / 2}} \right)\) </p>
+
+<p>Most often the stereographic projection is shown with the north
+pole at the center, called a polar net (<a class="fig link" href="#PolarNet"></a>).</p>
+
+<img class=fig src="images/image010.jpg" id="PolarNet" alt="PolarNet">
+<li class="fig caption" id_ref="PolarNet">Polar net.</li>
+
+<p>The projection onto a plane parallel to the N-S axis is called a
+Wulff net (<a class="fig link" href="#WulffNet"></a>).</p>
+
+<img class=fig src="images/image011.jpg" id="WulffNet" alt="WulffNet">
+<li class="fig caption" id_ref="WulffNet">Wulff net.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Identifying the type of proper transformation</span></li>
+
+<p>The type of transformation that a particular matrix represents is
+not always obvious by inspection. Here we discuss procedures to identify the
+type of transformation. Consider the rotation</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{\cos \left( {{{2\pi
+} / n}} \right)}&amp;{ - \sin \left( {{{2\pi } / n}} \right)}&amp;0\\{\sin
+\left( {{{2\pi } / n}} \right)}&amp;{\cos \left( {{{2\pi } / n}}
+\right)}&amp;0\\0&amp;0&amp;1\end{array}} \right)\)</p>
+
+<p>It is easily ascertained that \(\det \left( \rm{M} \right) =
+1\), so the transformation is isometric and proper; it must be a rotation.
+Another useful quantity is the trace of a matrix, which is the sum of the
+diagonal elements</p>
+
+<p class=eqn>\(\rm{Tr}\left( \rm{M} \right) = \sum\nolimits_i {{M_{ii}}}
+\) </p>
+
+<p>The trace of this rotation matrix is \(\rm{Tr}\left( \rm{M}
+\right) = 2\cos \left( {{{2\pi } / n}} \right) + 1\). In this context, we only
+need to consider those rotational symmetry axes compatible with crystals:</p>
+
+<li class="tbl caption" id_ref="TblIdentProper">Identifying proper transformations.</li>
+<table class=tbl id="TblIdentProper">
+<tr class=tbl>
+    <th>\(n\)</th>
+    <th>\(\rm{det}\left(\rm{M} \right)\)</th>
+    <th>\(\rm{Tr}\left(\rm{M} \right)\)</th>
+</tr>
+<tr>
+    <td>1</td>
+    <td>1</td>
+    <td>3</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>1</td>
+    <td>-1</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>1</td>
+    <td>0</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>1</td>
+    <td>1</td>
+ </tr>
+ <tr>
+    <td>6</td>
+    <td>1</td>
+    <td>2</td>
+</tr>
+</table>
+
+<p>Each order of rotational symmetry axis has a unique trace, so we
+can identify the order from the trace. In fact, both the determinant and the
+trace are invariant under basis transformations, which can be expressed as \(\rm{M'}
+= {\rm{T}^{ - 1}} \cdot \rm{M} \cdot \rm{T}\), where \(T\) is the
+transformation matrix. So, the table above can be used to determine whether a
+particular matrix represents a rotation and the order of the rotation,
+regardless of the orientation of the rotation axis.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Identifying the type of improper transformation</span></li>
+
+<p>For an improper transformation, the general form of the matrix is</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{ - \cos \left(
+{{{2\pi } / n}} \right)}&amp;{\sin \left( {{{2\pi } / n}} \right)}&amp;0\\{ -
+\sin \left( {{{2\pi } / n}} \right)}&amp;{ - \cos \left( {{{2\pi } / n}}
+\right)}&amp;0\\0&amp;0&amp;{ - 1}\end{array}} \right)\)</p>
+
+<p>The trace of this matrix is \(\rm{Tr}\left( M \right) = -
+2\cos \left( {{{2\pi } / n}} \right) - 1\). We have:</p>
+
+<li class="tbl caption" id_ref="TblIdentImproper">Identifying improper transformations.</li>
+<table class=tbl id="TblIdentImproper">
+<tr class=tbl>
+    <th>\(n\)</th>
+    <th>\(\bar n\)</th>
+    <th>\(\rm{det}\left(\rm{M} \right)\)</th>
+    <th>\(\rm{Tr}\left(\rm{M} \right)\)</th>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>\(\bar 1\)</td>
+    <td>-1</td>
+    <td>-3</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>\(\bar 2\)(=<i>m</i>)</td>
+    <td>-1</td>
+    <td>1</td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>\(\bar 3\)</td>
+    <td>-1</td>
+    <td>0</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>\(\bar 4\)</td>
+    <td>-1</td>
+    <td>-1</td>
+ </tr>
+ <tr>
+    <td>6</td>
+    <td>\(\bar 6\)</td>
+    <td>-1</td>
+    <td>-2</td>
+</tr>
+</table>
+
+<!--sec-->
+<li class=sec><span class=sec>Identifying a transformation and its symmetry element</span></li>
+
+<p>Given a transformation matrix \(M\), we wish to identify the type
+of transformation, as well as the symmetry element.</p>
+
+<p>1) Take the determinant to establish whether the transformation
+is proper or improper:</p>
+
+<p class=eqn>\(\det \left( \rm{M} \right) = \left\{ \begin{array}{l} + 1,
+&amp; {\rm{proper}}\\ - 1, &amp; {\rm{improper}}\end{array} \right.\)</p>
+
+<p>2) Take the trace to determine the order of the associated
+rotation axis.</p>
+
+<p>3) Define a matrix \(\rm{M'}\) associated with the proper
+component of the transformation</p>
+
+<p class=eqn>\(\rm{M'} = \left\{ \begin{array}{l}\rm{M}, &amp;
+\rm{M}{\rm{ proper}}\\ - \rm{M}, &amp; \rm{M}{\rm{
+improper}}\end{array} \right.\)</p>
+
+<p>4) Find the line (assuming \(\rm{M'} \ne \rm{I}\))
+satisfying</p>
+
+<p class=eqn>\(\rm{M'} \cdot \left( {\begin{array}{*{20}{c}}x\\y\\z\end{array}}
+\right) = \left( {\begin{array}{*{20}{c}}x\\y\\z\end{array}} \right)\)</p>
+
+<p>The solutions of the above will consist of two homogeneous linear
+equations, each describing a plane through the origin. The intersection of the
+planes specifies the line associated with the symmetry element. We wish to find
+a direction associated with the line, usually specified by a vector 
+\(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \) oriented in either direction parallel to the line, which may be
+normalized to form a unit vector \({\bf{\hat s}}\) . One approach is to
+evaluate \(\rm{M'} - \rm{I}\), which satisfies \(\left( {\rm{M' - I}}
+\right) \cdot \mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} =
+\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+0} \). The rows of \(\rm{M'} - \rm{I}\) contain the components of at
+least two, and up to three, vectors perpendicular to \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \). The cross product of any two of these vectors will give \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \).</p>
+
+<p>5) Find the order of the transformation. If \(n = 2\),the order
+is 1. Otherwise, having found \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \), take one of the vectors perpendicular to \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \); let&apos;s call this vector \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over t} \). Evaluate the result of the transformation \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over t'} = \rm{M'} \cdot
+\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+t} \). Next, take \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \cdot \left( {\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over t} \times
+\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+t'} } \right)\). If \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \cdot \left(
+{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+t} \times
+\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+t'} } \right)\gt0\), then \(M' = R_{{\bf{\hat s}},{{360^\circ } / n}}^1\). If \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over s} \cdot \left(
+{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+t} \times \mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over t'} } \right)\lt0\), then \(\rm{M'} = \rm{R}_{{\bf{\hat
+s}},{{360^\circ } / n}}^{n - 1} = \rm{R}_{{\bf{\hat s}},{{360^\circ } /
+n}}^{ - 1}\).</p>
+
+<p>6) If \(M\) is proper, then \(\rm{M} = \rm{R}_{{\bf{\hat
+s}},{{360^\circ } / n}}^{ \mp 1}\). If \(\rm{M}\) is improper, then \(\rm{M}
+= - \rm{R}_{{\bf{\hat s}},{{360^\circ } / n}}^{ \mp 1}\). Note, of course,
+that \( - \rm{R}_{{\bf{\hat s}},180^\circ }^{} = {m_{{\bf{\hat s}}}}\)
+(i.e., a mirror plane.)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Perpendicular, intersecting 2 axes</span></li>
+
+<p>We found the point groups containing multiple rotational symmetry
+axes, but not the relative orientations of these axes. Given the matrices \({M_1}\)
+and \({M_2}\) representing two of these rotations, a third can be found by
+their product</p>
+
+<p class=eqn>\({\rm{M}_2} \cdot {\rm{M}_1} = {\rm{M}_3}\)</p>
+
+<p>Consider an object which has rotational symmetry</p>
+
+<p class=eqn>\({2_x} = \left( {\begin{array}{*{20}{c}}1&amp;0&amp;0\\0&amp;{ -
+1}&amp;0\\0&amp;0&amp;{ - 1}\end{array}} \right)\) and \({2_y} = \left( {\begin{array}{*{20}{c}}{
+- 1}&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;{ - 1}\end{array}} \right)\)</p>
+
+<p>The object also has the symmetry</p>
+
+<p class=eqn>\({2_y} \cdot {2_x} = \left( {\begin{array}{*{20}{c}}{ -
+1}&amp;0&amp;0\\0&amp;{ - 1}&amp;0\\0&amp;0&amp;1\end{array}} \right) = {2_z}\)</p>
+
+<p>So, perpendicular, intersecting 2 axes imply the existence of a
+third, perpendicular, intersecting 2 axis.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotational crystallographic point groups</span></li>
+
+<p>We can depict using stereographic projections all of the point groups generated by 
+allowing only proper symmetry axes 
+(<a class="fig link" href="#Rot3DPointGroups"></a>):</p>
+
+<img class=fig src="images/image012.jpg" id="Rot3DPointGroups" alt="Rot3DPointGroups">
+<li class="fig caption" id_ref="Rot3DPointGroups">Point groups generated by allowing only axes of proper 
+rotational symmetry.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Point groups with improper axes</span></li>
+
+<p>Two isometric transformation matrices imply the existence of a
+third</p>
+
+<p class=eqn>\({\rm{M}_1} \cdot {\rm{M}_2} = {\rm{M}_3}\)</p>
+
+<p>The determinant of a product of matrices is the product of their
+determinant. So if \({\rm{M}_1} \cdot {\rm{M}_2} = {\rm{M}_3}\), then</p>
+
+<p class=eqn>\(\det \left( {{\rm{M}_1}} \right) \cdot \det \left(
+{{\rm{M}_2}} \right) = \det \left( {{\rm{M}_3}} \right)\)</p>
+
+<p>The determinant of an isometric transformation matrix is \( \pm
+1\). So, if the one of the three matrices represents an improper
+transformation, one of the other two must also be improper. With P representing
+proper, and I improper, the possible combinations are PPP, PII, IPI, and IIP.
+We will take each of our rotational point groups having only proper axes and
+change some of the axes to improper, or both proper/improper, to generate new
+point groups.</p>
+
+<p>I. 222→\(2\bar 2\bar 2\) =2mm\(\checkmark\)</p>
+
+<p>We use the fact that \(\bar 2\)=m.</p>
+
+<p>The point group 222 has order 4: 222={1,\({2_x}\),\({2_y}\) ,\({2_z}\) } (<a class="fig link" href="#222PointGroups"></a>)</p>
+
+<p>The point group 2mm also has order 4: 2mm={1,\({m_x}\),\({m_y}\),\({2_z}\)}</p>
+
+<img class=fig src="images/image013.png" id="222PointGroups" alt="222PointGroups">
+<li class="fig caption" id_ref="222PointGroups">Two groups are generated by considering a 2 axis with 
+orthogonal binary axes.</li>
+
+<p>II. 32=322→\(\left\{ \begin{array}{l}3\bar 2\bar 2 = 3{\rm{mm =
+3m}}\surd \\\bar 32\bar 2 = \bar 32{\rm{m}} = \bar 3{\rm{m}}\surd \end{array}
+\right.\)</p>
+
+<p>The point group 32 has order 6: 
+32={1,\({3_z}\),\({3_z}^2\),\({2_{{0^0}}}\),\({2_{{{120}^0}}}\),\({2_{{{240}^0}}}\)} 
+(<a class="fig link" href="#322PointGroups"></a>).</p>
+
+<p>The point group 3m has order 6: 3m={1,\({3_z}\),\({3_z}^2\),\({{\rm{m}}_{{0^0}}}\),\({{\rm{m}}_{{{120}^0}}}\),\({{\rm{m}}_{{{240}^0}}}\)}.
+</p>
+
+<img class=fig src="images/image014.png" id="322PointGroups" alt="322PointGroups">
+<li class="fig caption" id_ref="322PointGroups">Two groups of order six are generated by considering a 3 axis with 
+orthogonal binary axes.</li>
+
+<p>The point group \(\bar 3{\rm{m}}\) has order 12: \(\bar
+3{\rm{m}}\)={1,\({3_z}\),\({3_z}^2\),\({2_{{0^0}}}\),\({2_{{{120}^0}}}\),\({2_{{{240}^0}}}\),\({{\rm{m}}_{{0^0}}}\),
+    \({{\rm{m}}_{{{120}^0}}}\),\({{\rm{m}}_{{{240}^0}}}\),\({\bar
+3_z}^1\),\(\bar 1\), \({\bar 3_z}^5\)} (<a class="fig link" href="#Bar3mPointGroup"></a>).</p>
+
+<img class=fig src="images/image015.png" id="Bar3mPointGroup" alt="Bar3mPointGroup">
+<li class="fig caption" id_ref="Bar3mPointGroup">One additional group of order 12 can be generated 
+from a \(\bar 3\) axis with orthogonal binary axes.</li>
+
+<p>III. 422→\(\left\{ \begin{array}{l}4\bar 2\bar 2 =
+4{\rm{mm}}\surd \\\bar 42\bar 2 = \bar 42{\rm{m}}\surd \end{array} \right.\)</p>
+
+<p>The point group 422 has order 8: 422={1,\({4_z}\),\({2_z}\),\({4_z}^3\),\({2_x}\),\({2_y}\),\({2_{[110]}}\),\({2_{[\bar
+110]}}\)} (<a class="fig link" href="#422PointGroups"></a>).</p>
+
+<p>The point group 4mm has order 8: 4mm={1,\({4_z}\),\({2_z}\),\({4_z}^3\),\({{\rm{m}}_x}\),\({{\rm{m}}_y}\),
+\({{\rm{m}}_{[110]}}\),\({{\rm{m}}_{[\bar 110]}}\)}.</p>
+
+<img class=fig src="images/image016.png" id="422PointGroups" alt="422PointGroups">
+<li class="fig caption" id_ref="422PointGroups">Two groups generated by considering a 4 axis with 
+orthogonal binary axes.</li>
+
+<p>The point group \(\bar 42{\rm{m}}\) has order 8: \(\bar
+42{\rm{m}}\)={1,\({\bar 4_z}\),\({2_z}\),\({\bar 4_z}^3\),\({{\rm{2}}_x}\),\({{\rm{2}}_y}\),\({{\rm{m}}_{[110]}}\),\({{\rm{m}}_{[\bar
+110]}}\)} (<a class="fig link" href="#42mPointGroup"></a>).</p>
+
+<img class=fig src="images/image017.png" id="42mPointGroup" alt="42mPointGroup">
+<li class="fig caption" id_ref="42mPointGroup">Point group \(\bar 42{\rm{m}}\).</li>
+
+<p>IV. 622→\(\left\{ \begin{array}{l}6\bar 2\bar 2 = 6{\rm{mm}}\surd
+\\\bar 62\bar 2 = \bar 62{\rm{m}}\surd \end{array} \right.\)</p>
+
+<p>The point group 622 has order 12 (<a class="fig link" href="#622PointGroups"></a>).</p>
+
+<p>The point group 6mm has order 12.</p>
+
+<img class=fig src="images/image018.png" id="622PointGroups" alt="622PointGroups">
+<li class="fig caption" id_ref="622PointGroups">Two groups generated by considering a 6 axis with 
+orthogonal binary axes.</li>
+
+<p>The point group \(\bar 62{\rm{m}}\) has order 12 (<a class="fig link" href="#62mPointGroup"></a>).</p>
+
+<img class=fig src="images/image019.png" id="62mPointGroup" alt="62mPointGroup">
+<li class="fig caption" id_ref="62mPointGroup">Point group \(\bar 62{\rm{m}}\).</li>
+
+<p>V. 23=233→\(\left\{ \begin{array}{l}2\bar 3\bar 3 =
+\cfrac{2}{{\rm{m}}}{\rm{33 = m\bar 3}}\surd \\\bar 23\bar 3 = \left(
+{{\rm{m\bar 3}}} \right)\end{array} \right.\)</p>
+
+<p>IV. 432→\(\left\{ \begin{array}{l}4\bar 3\bar 2 = {\rm{m\bar
+3m}}\surd \\\bar 43\bar 2 = \bar 43{\rm{m}}\surd \\\bar 4\bar 32 = \left(
+{{\rm{m\bar 3m}}} \right)\end{array} \right.\)</p>
+
+<p>Below are stereographic projections of the crystallographic point
+groups with improper axes (<a class="fig link" href="#ImpropPGs"></a>):</p>
+
+<img class=fig src="images/image020.png" id="ImpropPGs" alt="ImpropPGs">
+<li class="fig caption" id_ref="PropImpropPGs">Point groups having improper axes.</li>
+
+<p>A few point groups arise if we make the multiple symmetry axes both
+proper and improper.</p>
+
+<p>I. 222→\(\cfrac{2}{{\bar 2}}\cfrac{2}{{\bar 2}}\cfrac{2}{{\bar
+2}} = \cfrac{2}{{\rm{m}}}\cfrac{2}{{\rm{m}}}\cfrac{2}{{\rm{m}}} =
+{\rm{mmm}}\surd \) (<a class="fig link" href="#mmmPG"></a>)</p>
+
+<p>The point group mmm has order 8: mmm={1,\({m_x}\),\({m_y}\), \({m_z}\),
+\({2_x}\),\({2_y}\) ,\({2_z}\), \(\bar 1\)}</p>
+
+<img class=fig src="images/image021.png" id="mmmPG" alt="mmmPG">
+<li class="fig caption" id_ref="mmmPG">Point group mmm.</li>
+
+<p>II. 322→\(\cfrac{3}{{{\rm{\bar 3}}}}\cfrac{2}{{\bar
+2}}\cfrac{2}{{\bar 2}} = {\rm{\bar 3}}\cfrac{2}{{\rm{m}}}\cfrac{2}{{\rm{m}}}\left(
+{ = {\rm{\bar 3m}}} \right)\)</p>
+
+<p>III. 422→\(\cfrac{4}{{\bar 4}}\cfrac{2}{{\bar 2}}\cfrac{2}{{\bar
+2}} = \cfrac{4}{{\rm{m}}}\cfrac{2}{{\rm{m}}}\cfrac{2}{{\rm{m}}} =
+{\rm{4/mmm}}\surd \) (<a class="fig link" href="#4bmmmPG"></a>)</p>
+
+<p>The point group 4/mmm has order 16.</p>
+
+<img class=fig src="images/image022.png" id="4bmmmPG" alt="4bmmmPG">
+<li class="fig caption" id_ref="4bmmmPG">Point group 4/mmm.</li>
+
+<p>VI. 622→\(\cfrac{6}{{\bar 6}}\cfrac{2}{{\bar 2}}\cfrac{2}{{\bar
+2}} = \cfrac{6}{{\rm{m}}}\cfrac{2}{{\rm{m}}}\cfrac{2}{{\rm{m}}} =
+{\rm{6/mmm}}\surd \) </p>
+
+<p>The point group 6/mmm has order 24 (<a class="fig link" href="#6bmmmPG"></a>).</p>
+
+<img class=fig src="images/image023.png" id="6bmmmPG" alt="6bmmmPG">
+<li class="fig caption" id_ref="6bmmmPG">Point group 6/mmm.</li>
+
+<p>V. 23=233→\(\cfrac{2}{{\bar 2}}\cfrac{3}{{\bar 3}}\cfrac{3}{{\bar
+3}} = \cfrac{2}{{\rm{m}}}\bar 3\bar 3\left( { = {\rm{m}}\bar 3} \right)\) </p>
+
+<p>VI. 432→\(\cfrac{4}{{\bar 4}}\cfrac{3}{{\bar 3}}\cfrac{2}{{\bar
+2}} = \cfrac{4}{{\rm{m}}}\bar 3\cfrac{2}{{\rm{m}}}\left( { = {\rm{m}}\bar
+3{\rm{m}}} \right)\)</p>
+
+<p>These additional point groups having simultaneous proper/improper
+axes are shown below (<a class="fig link" href="#PropImpropPG"></a>):</p>
+
+<img class=fig src="images/image024.png" id="PropImpropPG" alt="PropImpropPG">
+<li class="fig caption" id_ref="PropImpropPG">Point groups having a symmetry axis that is both proper 
+and improper.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Three platonic solids and relation to a cube</span></li>
+
+<p>There are three regular polyhedra that can be inscribed within a
+cube (<a class="fig link" href="#PlatonicSolids"></a>):</p>
+
+<img class=fig src="images/image025.png" id="PlatonicSolids" alt="PlatonicSolids">
+<li class="fig caption" id_ref="PlatonicSolids">Three regular polyhedra can be inscribed within a cube.</li>
+
+<p>Let&apos;s find the point-group symmetry of each of these.</p>
+
+<!--subsec-->
+<p class=subsec>Symmetry of a tetrahedron</p>
+
+<p>The tetrahedra belongs to the point group \(\bar 43m\) (<a class="fig link" href="#Tetrahedron"></a>).</p>
+
+<img class=fig src="images/image026.png" id="Tetrahedron" alt="Tetrahedron">
+<li class="fig caption" id_ref="Tetrahedron">Symmetry of a regular tetrahedron.</li>
+
+<!--subsec-->
+<p class=subsec>Symmetry of an octahedron</p>
+
+<p>The octahedron can be classified as \(m\bar 3m\) (<a class="fig link" href="#Octahedron"></a>).</p>
+
+<img class=fig src="images/image027.png" id="Octahedron" alt="Octahedron">
+<li class="fig caption" id_ref="Octahedron">Symmetry of a regular octahedron.</li>
+
+<!--subsec-->
+<p class=subsec>Symmetry of a cube</p>
+
+<p>Somewhat surprisingly, the cube itself is also \(m\bar 3m\) (<a class="fig link" href="#Cube"></a>). We
+have simply turned vertices into faces and vice versa.</p>
+
+<img class=fig src="images/image028.png" id="Cube" alt="Cube">
+<li class="fig caption" id_ref="Cube">Symmetry of a cube.</li>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>For each diagrams below (<a class="fig link" href="#PGProb"></a>):</li>
+    <ol class=prob1ai>
+        <li class=prob1ai>List the set of all symmetry elements;</li>
+        <li class=prob1ai>Identify the point group designation.</li>
+        <li class=prob1ai>Carefully draw a diagram that includes all symmetry elements,</li>
+    </ol>
+    <img class=fig src="images/image029.png" id="PGProb" alt="PGProb">
+   <li class="fig caption" id_ref="PGProb">Determine the point groups of the distributions above.</li>
+
+    <li class=prob1>Find equivalent specifications for the combined
+        operations below using only a single operation. All operations are around a
+        common axis, unless specified otherwise.</li>
+    <ol class=prob1a>
+        <li class=prob1a>\({2^2}\)</li>
+        <li class=prob1a>\({6^3}\), c) \({\bar 3^4}\)</li>
+        <li class=prob1a>\({\bar 4^2}\) e) \({2_y} \cdot {2_x}\)</li>
+        <li class=prob1a>\({m_z} \cdot {m_x}\)</li>
+        <li class=prob1a>\(2 \cdot 6 \cdot 3\) h)\({3_{\left[ {111} \right]}} \cdot
+            {2_{\left[ {011} \right]}}\)</li>
+        <li class=prob1a>\({\bar 4_{\left[ {100} \right]}} \cdot {3_{\left[ {111} \right]}} \cdot
+        {m_{\left[ {110} \right]}}\)</li>
+    </ol>
+</ol>
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

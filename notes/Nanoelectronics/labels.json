@@ -1,0 +1,13 @@
+{
+    "series": "",
+    "edition": "Nanoelectronics",
+    "copyright": "© 2024 SPAhrenTech.com",
+    "chapters": {
+        "Nanocapacitor": "Nanocapacitor",
+        "Multielectron": "Multielectron System",
+        "H2ion_molecule": "Hydrogen Molecular Ion",
+        "CNTs": "Carbon Nanotubes",
+        "ElectronConc": "Electron Concentration",
+        "LevelBroadening": "Level Broadening"
+    }
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "LevelBroadening");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Level Broadening</span></li>
+
+<p>Assume we have solved the time-independent Schrödinger equation
+for some system. </p>
+
+<p class=eqn>\(\hat H{\phi _\alpha }\left( {\bf{r}} \right) = \varepsilon
+_\alpha ^{} \cdot {\phi _\alpha }\left( {\bf{r}} \right)\)</p>
+
+<p>where \({\varepsilon _\alpha }\) are the energy eigenvalues and \({\phi
+_\alpha }\left( {\bf{r}} \right)\) are the eigenfunctions. We can express the
+SE in matrix form in a basis in which the hamiltonian is a diagonal matrix</p>
+
+<p class=eqn>\(\left[ {H'} \right] = \left(
+{\begin{array}{l}{{\varepsilon _1}}&0&0\\0&{{\varepsilon
+_2}}&0\\0&0& \ddots \end{array}} \right)\)</p>
+
+<p>The SE in matrix form is</p>
+
+<p class=eqn>\(\left[ {H'} \right]\left\{ {{{\phi '}_\alpha }} \right\} =
+{\varepsilon _\alpha } \cdot \left\{ {{{\phi '}_\alpha }} \right\}\)</p>
+
+<p>In this basis, the wavevectors \(\left\{ {{{\phi '}_\alpha }}
+\right\}\) are column vectors simply containing 0 in every row, except row \(\alpha
+\), which contains 1, i.e., \({\left\{ {{{\phi '}_\alpha }} \right\}_i} =
+{\delta _{i\alpha }}\). The DOS is</p>
+
+<p class=eqn>\(D\left( E \right) = \sum\nolimits_\alpha {\delta \left( {E -
+\varepsilon _\alpha ^{}} \right)} \)</p>
+
+<p>We may want to know how much of each state resides at a
+particular position r. This is the local DOS</p>
+
+<p class=eqn>\(D\left( {{\bf{r}};E} \right) = \sum\nolimits_\alpha {{{\left|
+{{\phi _\alpha }\left( {\bf{r}} \right)} \right|}^2}\delta \left( {E -
+\varepsilon _\alpha ^{}} \right)} \)</p>
+
+<p>The local DOS can be related to the spectral function, which can
+be written in the eigenstate basis as</p>
+
+<p class=eqn>\(A\left( {{\bf{r}},{\bf{r'}};E} \right) = 2\pi
+\sum\nolimits_\alpha {{\phi _\alpha }\left( {\bf{r}} \right) \cdot \delta
+\left( {E - \varepsilon _\alpha ^{}} \right) \cdot {\phi _\alpha }^*\left(
+{{\bf{r'}}} \right)} \)</p>
+
+<p>Clearly</p>
+
+<p class=eqn>\(D\left( {{\bf{r}};E} \right) = \cfrac{1}{{2\pi }}A\left(
+{{\bf{r}},{\bf{r}};E} \right)\)</p>
+
+<p>Consider a matrix containing a collection of all eigenstates in
+their direct-space representation</p>
+
+<p class=eqn>\(\left[ V \right] = \left( {\begin{array}{*{20}{c}}{\left\{ {{\phi
+_1}} \right\}}&{\left\{ {{\phi _2}} \right\}}& \cdots \end{array}}
+\right)\)</p>
+
+<p>We can interpret each \(\left\{ {{\phi _\alpha }} \right\}\) as a
+column vector containing the components of \({\phi _\alpha }\left( {\bf{r}}
+\right) \cdot {d^{{3 / 2}}}r\) at every position, i.e., \({\left[ V
+\right]_{i\alpha }} = {\left\{ {{\phi _\alpha }} \right\}_i} = {\phi _\alpha
+}\left( {{{\bf{r}}_i}} \right) \cdot {d^{{3 / 2}}}{r_i}\). </p>
+
+<p>This allows us to relate the two representations using </p>
+
+<p class=eqn>\(\left\{ {{\phi _\alpha }} \right\} = \left[ V \right]\left\{
+{{{\phi '}_\alpha }} \right\}\)</p>
+
+<p>We know that the \({\phi _\alpha }\left( {\bf{r}} \right)\) are orthonormal.
+Notice that </p>
+
+<p class=eqn>\({\left\{ {{\phi _\alpha }} \right\}^\dagger }\left\{ {{\phi _\beta
+}} \right\} = \sum\nolimits_i {{{\left[ {{\phi _\alpha }\left( {{{\bf{r}}_i}}
+\right)} \right]}^*} \cdot {\phi _\beta }\left( {{{\bf{r}}_i}} \right) \cdot
+{d^3}{r_i}} \to \int_{\bf{r}} {{{\left[ {{\phi _\alpha }\left( {\bf{r}}
+\right)} \right]}^*} \cdot {\phi _\beta }\left( {\bf{r}} \right) \cdot {d^3}r}
+= {\delta _{\alpha \beta }}\)</p>
+
+<p>In other words, \({\left( {{{\left[ V \right]}^\dagger }\left[ V
+\right]} \right)_{\alpha \beta }} = {\delta _{\alpha \beta }}\), so \({\left[ V
+\right]^\dagger }\left[ V \right] = \left[ I \right]\), where \({\left[ V
+\right]^\dagger } = {\left( {{{\left[ V \right]}^T}} \right)^*}\). This indicates
+that \(\left[ V \right]\) is unitary, i.e., that \({\left[ V \right]^\dagger } =
+{\left[ V \right]^{ - 1}}\). So \(\left[ V \right]{\left[ V \right]^\dagger } =
+\left[ I \right]\). This is \({\left( {\left[ V \right]{{\left[ V \right]}^\dagger
+}} \right)_{ij}} = {\delta _{ij}}\). This represents</p>
+
+<p class=eqn>\(\sum\nolimits_\alpha {{{\left[ {{\phi _\alpha }\left(
+{{{\bf{r}}_i}} \right)} \right]}^*} \cdot {\phi _\alpha }\left( {{{\bf{r}}_j}}
+\right) \cdot {d^{{3 / 2}}}{r_i}} \cdot {d^{{3 / 2}}}{r_j} = {\delta _{ij}}\)</p>
+
+<p>In particular, notice that </p>
+
+<p class=eqn>\(\sum\nolimits_\alpha {{{\left| {{\phi _\alpha }\left( {\bf{r}}
+\right)} \right|}^2} \cdot {d^3}r} = 1\)</p>
+
+<p>In other words, each point in space is equally represented by
+some combination of wave functions. We cannot claim that the wave functions are
+equally populated, however, only that they are available. This is called the <i>sum
+rule</i>. Take, for example, a 1-D particle in a box, with potential energy \(U\left(
+x \right) = 0\) in the range \(0\lt x\lt L\) and \(U\left( x \right) \to \infty \)
+elsewhere. The energy eigenfunctions in this region are</p>
+
+<p class=eqn>\({\phi _\alpha }\left( x \right) = \sqrt {\cfrac{2}{L}} \cdot
+\sin \left( {\cfrac{{\alpha \pi x}}{L}} \right)\)</p>
+
+<p>At some position in the box, find the sum</p>
+
+<p class=eqn>\(\sum\nolimits_{\alpha = 1}^\infty {{{\left| {{\phi _\alpha
+}\left( x \right)} \right|}^2} \cdot dx} = \cfrac{{2 \cdot dx}}{L} \cdot
+\sum\nolimits_{\alpha = 1}^\infty {{{\sin }^2}\left( {\cfrac{{\alpha \pi
+x}}{L}} \right)} \)</p>
+
+<p>Divide the box into \(N\) points, with \(dx = {L / N}\) and use \({\sin
+^2}\left( u \right) = {{\left[ {1 - \cos \left( {2u} \right)} \right]} / 2}\).
+The discrete lattice can accommodate \(N\) orthogonal states.</p>
+
+<p class=eqn>\(\sum\nolimits_{\alpha = 1}^\infty {{{\left| {{\phi _\alpha
+}\left( x \right)} \right|}^2} \cdot dx} = 1 - \cfrac{1}{N} \cdot
+\sum\nolimits_{\alpha = 1}^N {\cos \left( {\cfrac{{2\alpha \pi x}}{L}}
+\right)} \)</p>
+
+<p>We are assured \( - 1\lt\cos \left( {{{2\alpha \pi x} / L}}
+\right)\lt 1\) in the range \(0\lt x\lt L\), so </p>
+
+<p class=eqn>\(\left| {\sum\nolimits_{\alpha = 1}^N {\cos \left( {{{2\alpha
+\pi x} / L}} \right)} } \right|\lt N\)</p>
+
+<p>Taking the limit \(N \to \infty \), we have \(\sum\nolimits_{\alpha
+= 1}^\infty {{{\left| {{\phi _\alpha }\left( x \right)} \right|}^2} \cdot dx}
+\to 1\).</p>
+
+<p>Notice that</p>
+
+<p class=eqn>\(\int_E {dE \cdot D\left( {{\bf{r}};E} \right) \cdot {d^3}r} =
+\int_E {dE \cdot \sum\nolimits_\alpha {{{\left| {{\phi _\alpha }\left(
+{\bf{r}} \right)} \right|}^2} \cdot \delta \left( {E - \varepsilon _\alpha ^{}}
+\right)} } \cdot {d^3}r = \sum\nolimits_\alpha {{{\left| {{\phi _\alpha
+}\left( {\bf{r}} \right)} \right|}^2} \cdot {d^3}r} = 1\)</p>
+
+<p>Recall that, if \(\left[ {H'} \right]\left\{ {{{\phi '}_\alpha }}
+\right\} = {\varepsilon _\alpha } \cdot \left\{ {{{\phi '}_\alpha }} \right\}\),
+then \(\left[ {H'} \right]{\left[ V \right]^\dagger }\left\{ {{\phi _\alpha }}
+\right\} = {\varepsilon _\alpha } \cdot {\left[ V \right]^\dagger }\left\{ {{\phi
+_\alpha }} \right\}\), so \(\left[ V \right]\left[ {H'} \right]{\left[ V
+\right]^\dagger }\left\{ {{\phi _\alpha }} \right\} = {\varepsilon _\alpha } \cdot
+\left\{ {{\phi _\alpha }} \right\}\). Apparently, \(\left[ H \right] = \left[ V
+\right]\left[ {H'} \right]{\left[ V \right]^\dagger }\). In fact, any matrix
+operator in the unprimed basis transforms to its equivalent in the primed
+representation in the same way. We can write</p>
+
+<p class=eqn>\({\left[ {A\left( E \right)} \right]_{ij}} = 2\pi
+\sum\nolimits_\alpha {{{\left\{ {{\phi _\alpha }} \right\}}_i} \cdot \delta
+\left( {E - \varepsilon _\alpha ^{}} \right) \cdot {{\left( {{{\left\{ {{\phi
+_\alpha }} \right\}}^\dagger }} \right)}_j}} \)</p>
+
+<p>The transformed version is \(\left[ {A'\left( E \right)} \right]
+= {\left[ V \right]^\dagger }\left[ {A\left( E \right)} \right]\left[ V \right]\)</p>
+
+<p class=eqn>\(\begin{array}{c}{\left[ {A'\left( E \right)} \right]_{\alpha
+\beta }} = 2\pi \cdot \sum\nolimits_{ij} {{{\left( {{\phi _\alpha }\left(
+{{{\bf{r}}_i}} \right)} \right)}^*} \cdot \left( {\sum\nolimits_\gamma {{\phi
+_\gamma }\left( {{{\bf{r}}_i}} \right) \cdot \delta \left( {E - {\varepsilon
+_\gamma }} \right) \cdot {{\left( {{\phi _\gamma }\left( {{{\bf{r}}_j}}
+\right)} \right)}^*}} } \right) \cdot {\phi _\beta }\left( {{{\bf{r}}_j}}
+\right) \cdot {d^{{3 / 2}}}{r_i} \cdot {d^{{3 / 2}}}{r_j}} \\ = 2\pi \cdot
+\delta \left( {E - {\varepsilon _\alpha }} \right) \cdot {\delta _{\alpha \beta
+}}\end{array}\)</p>
+
+<p>The corresponding matrix is</p>
+
+<p class=eqn>\(\left[ {A'\left( E \right)} \right] = 2\pi \cdot \delta \left(
+{E \cdot \left[ I \right] - \left[ H \right]} \right)\)</p>
+
+<p>In this energy eigenstate basis, the matrix looks like</p>
+
+<p class=eqn>\(\left[ {A'\left( E \right)} \right] = 2\pi \cdot \left(
+{\begin{array}{*{20}{c}}{\delta \left( {E - {\varepsilon _1}}
+\right)}&0&0\\0&{\delta \left( {E - {\varepsilon _2}}
+\right)}&0\\0&0& \ddots \end{array}} \right)\)</p>
+
+<p>We can write any of the diagonal elements as</p>
+
+<p class=eqn>\({\left[ {A'\left( E \right)} \right]_{\alpha \alpha }} = 2\pi
+\cdot \delta \left( {E - {\varepsilon _\alpha }} \right) = \begin{array}{*{20}{c}}{\lim
+}\\{\eta \to 0}\end{array}\left( {\cfrac{{2\eta }}{{{{\left( {E - {\varepsilon
+_\alpha }} \right)}^2} + {\eta ^2}}}} \right)\)</p>
+
+<p>For this to hold, the expression must satisfy the sampling
+property of the delta function. More simply stated, it must be infinite when
+the argument is zero, and normalizable. The first is clear by inspection, since
+the the ratio becomes \({2 / \eta }\) when \(E = {\varepsilon _\alpha }\). Now
+let's check the normalization. Define \(x = {{\left( {E - {\varepsilon _\alpha
+}} \right)} / \eta }\)</p>
+
+<p class=eqn>\(\int_{E = - \infty }^\infty {dE \cdot \cfrac{{2\eta
+}}{{{{\left( {E - {\varepsilon _\alpha }} \right)}^2} + {\eta ^2}}}} = 2 \cdot
+\int_{x = - \infty }^x {\cfrac{{dx}}{{{x^2} + {1^2}}}} \)</p>
+
+<p>Now define \(x = \tan \theta \), so \(dx = \left( {1 + {{\tan
+}^2}\theta } \right) \cdot d\theta \). This gives</p>
+
+<p class=eqn>\(2 \cdot \int_{\theta = - {\pi / 2}}^{{\pi / 2}} {d\theta }
+= 2\pi \)</p>
+
+<p>as required. Now observe that we can split the ratio into a sum
+of two ratios</p>
+
+<p class=eqn>\(\cfrac{{2\eta }}{{{{\left( {E - {\varepsilon _\alpha }}
+\right)}^2} + {\eta ^2}}} = \cfrac{i}{{\left( {E - {\varepsilon _\alpha }} \right)
++ i\eta }} - \cfrac{i}{{\left( {E - {\varepsilon _\alpha }} \right) - i\eta }}\)</p>
+
+<p class=eqn>So </p>
+
+<p class=eqn>\(2\pi \cdot \delta \left( {E - {\varepsilon _\alpha }} \right) =
+\begin{array}{*{20}{c}}{\lim }\\{\eta \to 0}\end{array}\left[ {i\left(
+{{{\left( {\left( {E - {\varepsilon _\alpha }} \right) + i\eta } \right)}^{ -
+1}} - {{\left( {\left( {E - {\varepsilon _\alpha }} \right) - i\eta }
+\right)}^{ - 1}}} \right)} \right]\)</p>
+
+<p>We can now write the spectral function in matrix form as</p>
+
+<p class=eqn>\(\left[ {A'\left( E \right)} \right] =
+\begin{array}{*{20}{c}}{\lim }\\{\eta \to 0}\end{array}\left[ {i\left(
+{{{\left( {\left( {E + i\eta } \right)\left[ I \right] - \left[ {H'} \right]}
+\right)}^{ - 1}} - {{\left( {\left( {E - i\eta } \right)\left[ I \right] -
+\left[ {H'} \right]} \right)}^{ - 1}}} \right)} \right]\)</p>
+
+<p>These two terms are only distinguished by the sign of \(\eta \), and
+there are Hermitian adjoints of each other. So we pick \(\eta \gt0\), i.e., \(\eta
+\to {0^ + }\). The same form holds in any other basis, by applying the
+appropriate unitary transformation of the hamiltonian matrix. The two terms are
+then called the retarded and advanced Green's functions.</p>
+
+<p class=eqn>\(\left[ {G\left( E \right)} \right] =
+\begin{array}{*{20}{c}}{\lim }\\{\eta \to {0^ + }}\end{array}{\left( {\left(
+{E + i\eta } \right)\left[ I \right] - \left[ H \right]} \right)^{ - 1}}\) //retarded</p>
+
+<p class=eqn>\({\left[ {G\left( E \right)} \right]^\dagger } =
+\begin{array}{*{20}{c}}{\lim }\\{\eta \to {0^ + }}\end{array}{\left( {\left(
+{E - i\eta } \right)\left[ I \right] - \left[ H \right]} \right)^{ - 1}}\) //advanced</p>
+
+<p>So</p>
+
+<p class=eqn>\(\left[ {A\left( E \right)} \right] = i\left( {\left[ {G\left( E
+\right)} \right] - {{\left[ {G\left( E \right)} \right]}^\dagger }} \right)\)</p>
+
+<p>We often are primarily interested in the retarded Green's
+function, which is usually just called the Green's function. From \(\left[
+{G\left( E \right)} \right]\), we can easily find \({\left[ {G\left( E \right)}
+\right]^\dagger }\). We may choose to write the quantity \(\lim \left( {\eta \to
+{0^ + }} \right)\) as just \({0^ + }\). Say we have some system with
+hamiltonian \(\left[ {\bar H} \right]\). The Green's function is</p>
+
+<p class=eqn>\(\left[ {\bar G\left( E \right)} \right] = {\left( {\left( {E +
+i{0^ + }} \right)\left[ {\bar I} \right] - \left[ {\bar H} \right]} \right)^{ -
+1}}\)</p>
+
+<p>We would like to extract the Green's function representing just
+part of the system (i.e., the channel). We somehow know that the isolated
+channel has hamiltonian \(\left[ H \right]\); the rest of the system, called
+the reservoir, has hamiltonian \(\left[ {{H_R}} \right]\). These two subsytems
+are coupled through some matrix \(\left[ \tau \right]\). Write</p>
+
+<p class=eqn>\(\left[ {\bar H} \right] = \left( {\begin{array}{*{20}{c}}{\left[
+H \right]}&{\left[ \tau \right]}\\{{{\left[ \tau \right]}^\dagger
+}}&{\left[ {{H_R}} \right]}\end{array}} \right)\)</p>
+
+<p>The Green's function for the whole system is</p>
+
+<p class=eqn>\(\left[ {\bar G\left( E \right)} \right] = {\left(
+{\begin{array}{*{20}{c}}{\left( {E + i{0^ + }} \right)\left[ I \right] - \left[
+H \right]}&{ - \left[ \tau \right]}\\{ - {{\left[ \tau \right]}^\dagger
+}}&{\left( {E + i{0^ + }} \right)\left[ {{I_R}} \right] - \left[ {{H_R}}
+\right]}\end{array}} \right)^{ - 1}} = \left( {\begin{array}{*{20}{c}}{\left[
+{G\left( E \right)} \right]}&{\left[ {g\left( E \right)}
+\right]}\\{{{\left[ {g\left( E \right)} \right]}^\dagger }}&{\left[
+{{{G'}_R}\left( E \right)} \right]}\end{array}} \right)\)</p>
+
+<p>The terms \(\left[ {{{G'}_R}\left( E \right)} \right]\) and \(\left[
+{g\left( E \right)} \right]\) are not of immediate interest. Our focus is \(\left[
+{G\left( E \right)} \right]\) for the channel. We can also say that the Green's
+function of the isolated reservoir is</p>
+
+<p class=eqn>\(\left[ {{G_R}\left( E \right)} \right] = {\left( {\left( {E +
+i{0^ + }} \right)\left[ {{I_R}} \right] - \left[ {{H_R}} \right]} \right)^{ -
+1}}\)</p>
+
+<p>Say we want to know some quadrant of the inverse of a matrix. We
+can say</p>
+
+<p class=eqn>\({\left( {\begin{array}{*{20}{c}}{\left[ A \right]}&{\left[ B
+\right]}\\{\left[ C \right]}&{\left[ D \right]}\end{array}} \right)^{ - 1}}
+= \left( {\begin{array}{*{20}{c}}{\left[ a \right]}&{\left[ b
+\right]}\\{\left[ c \right]}&{\left[ d \right]}\end{array}} \right)\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{\left[ A \right]}&{\left[ B
+\right]}\\{\left[ C \right]}&{\left[ D \right]}\end{array}} \right) \cdot
+\left( {\begin{array}{*{20}{c}}{\left[ a \right]}&{\left[ b
+\right]}\\{\left[ c \right]}&{\left[ d \right]}\end{array}} \right) =
+\left( {\begin{array}{*{20}{c}}{\left[ I \right]}&{\left[ 0 \right]}\\{\left[
+0 \right]}&{\left[ I \right]}\end{array}} \right)\)</p>
+
+<p>A little matrix algebra shows that \(\left[ a \right] = {\left(
+{\left[ A \right] - \left[ B \right]{{\left[ D \right]}^{ - 1}}\left[ C
+\right]} \right)^{ - 1}}\). So</p>
+
+<p class=eqn>\(\left[ {G\left( E \right)} \right] = {\left( {\left( {E + i{0^ +
+}} \right)\left[ I \right] - \left[ H \right] - \left[ \tau \right]\left[
+{{G_R}\left( E \right)} \right]{{\left[ \tau \right]}^\dagger }} \right)^{ - 1}}\)</p>
+
+<p>The Green's function describing the channel coupled to the
+reservoir looks like the form we would expect for the isloated channel, but
+with a correction, called the self-energy.</p>
+
+<p class=eqn>\(\left[ {\Sigma \left( E \right)} \right] = \left[ \tau
+\right]\left[ {{G_R}\left( E \right)} \right]{\left[ \tau \right]^\dagger }\)</p>
+
+<p>which incorporates the effects of exchange with the reservoir. Finally</p>
+
+<p class=eqn>\(\left[ {G\left( E \right)} \right] = {\left( {\left( {E + i{0^ +
+}} \right)\left[ I \right] - \left[ H \right] - \left[ {\Sigma \left( E
+\right)} \right]} \right)^{ - 1}}\)</p>
+
+<p>Now let's simplify considerably by assuming our channel supports
+a single level, with only one energy eigenvalue \(\varepsilon \), and that self
+energy is neither a matrix, nor energy dependent. Instead it is just a complex
+number \(\Sigma = {\Sigma _r} + i{\Sigma _i}\). So the channel Green's
+function is</p>
+
+<p class=eqn>\(G\left( E \right) = \cfrac{1}{{\left( {E + i{0^ + }} \right) -
+\varepsilon - \left( {{\Sigma _r} + i{\Sigma _i}} \right)}} =
+\cfrac{1}{{\left( {E - \varepsilon '} \right) + i{\gamma / 2}}}\)</p>
+
+<p>where we have defined \(\varepsilon ' - \varepsilon - {\Sigma
+_r}\) and \(\gamma = - 2{\Sigma _i}\), and used the fact that \(\left|
+{{\Sigma _i}} \right| \gg {0^ + }\). Now let's find the spectral function of
+the channel</p>
+
+<p class=eqn>\(\begin{array}{c}A\left( E \right) = i\left( {G\left( E \right) -
+{G^\dagger }\left( E \right)} \right)\\ = i\left( {\cfrac{1}{{\left( {E -
+\varepsilon '} \right) + i{\gamma / 2}}} - \cfrac{1}{{\left( {E - \varepsilon
+'} \right) - i{\gamma / 2}}}} \right)\\A\left( E \right) = \cfrac{\gamma
+}{{{{\left( {E - \varepsilon '} \right)}^2} + {{\left( {{\gamma / 2}}
+\right)}^2}}}\end{array}\)</p>
+
+<p>From this, we can find the local DOS using \(D\left( E \right) =
+{{A\left( E \right)} / {2\pi }}\)</p>
+
+<p class=eqn>\(D\left( E \right) = \cfrac{{{\gamma / {2\pi }}}}{{{{\left( {E -
+\varepsilon '} \right)}^2} + {{\left( {{\gamma / 2}} \right)}^2}}} =
+\cfrac{2}{{\pi \gamma }} \cdot \cfrac{1}{{{{\left( {\cfrac{{E - \varepsilon
+'}}{{{\gamma / 2}}}} \right)}^2} + 1}}\)</p>
+
+<p>The channel level has been shifted in energy and broadened, with a
+FWHM of \(\gamma \). Let's verify the number of states in the channel.</p>
+
+<p class=eqn>\(\int_{E = - \infty }^\infty {dE \cdot D\left( E \right)} =
+\cfrac{{{\gamma / {2\pi }}}}{{{{\left( {E - \varepsilon '} \right)}^2} +
+{{\left( {{\gamma / 2}} \right)}^2}}} = \cfrac{2}{{\pi \gamma }} \cdot \int_{E
+= - \infty }^\infty {\cfrac{{dE}}{{{{\left( {\cfrac{{E - \varepsilon
+'}}{{{\gamma / 2}}}} \right)}^2} + 1}}} \)</p>
+
+<p>Define \(x = {{\left( {E - \varepsilon '} \right)} / {\left(
+{{\gamma / 2}} \right)}}\) </p>
+
+<p class=eqn>\(\cfrac{2}{{\pi \gamma }} \cdot \cfrac{\gamma }{2} \cdot \int_{x
+= - \infty }^\infty {\cfrac{{dx}}{{{x^2} + 1}}} = 1\)</p>
+
+<p>as expected.</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

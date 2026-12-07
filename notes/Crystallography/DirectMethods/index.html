@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "DirectMethods");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Electron density squared</span></li>
+
+<p>We can write the electron density of a crystal as a Fourier series:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}}
+\right) = \cfrac{1}{v}\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {\rm{e}^{
+- 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>Can we say anything about the function \(g\left( {\bf{r}} \right) = {\rho ^2}\left( {\bf{r}}
+\right)\)?</p>
+
+<p class=eqn>\(g\left( {\bf{r}}
+\right) = \cfrac{1}{{{v^2}}}\sum\nolimits_{\rm{H,H'}} {{F_\rm{H}} \cdot
+{F_{\rm{H'}}} \cdot {\rm{e}^{ - 2\pi i\left( {{\bf{r}}_\rm{H}^* +
+{\bf{r}}_{\rm{H'}}^*} \right) \cdot {\bf{r}}}}} \)</p>
+
+<p>Define \(H'' = H + H'\),
+which gives \({\bf{r}}_{\rm{H''}}^* =
+{\bf{r}}_\rm{H}^* + {\bf{r}}_{\rm{H'}}^*\). Then \(H' = H'' - H\).</p>
+
+<p>Its Fourier transform is</p>
+
+<p class=eqn>\(\begin{array}{c}g\left(
+{\bf{r}} \right) = \cfrac{1}{{{v^2}}}\sum\nolimits_{\rm{H,H''}}
+{{F_\rm{H}} \cdot {F_{\rm{H'' - H}}} \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_{\rm{H''}}^*
+\cdot {\bf{r}}}}} \\ = \cfrac{1}{v}\sum\nolimits_{\rm{H''}} {\left(
+{\cfrac{1}{v}\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {F_{\rm{H'' -
+H}}}} } \right) \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_{\rm{H''}}^* \cdot
+{\bf{r}}}}} \\ = \cfrac{1}{v}\sum\nolimits_\rm{H} {\left(
+{\cfrac{1}{v}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}} \cdot {F_{\rm{H -
+H'}}}} } \right) \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot
+{\bf{r}}}}} \\g\left( {\bf{r}} \right) = \cfrac{1}{v}\sum\nolimits_\rm{H}
+{{G_\rm{H}} \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot
+{\bf{r}}}}} \end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({G_\rm{H}} =
+\cfrac{1}{v}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}} \cdot {F_{\rm{H -
+H'}}}} \)</p>
+
+<p>We have shown that \({\rho
+^2}\left( {\bf{r}} \right)\) can be represented as a Fourier series with
+the same periodicity as \(\rho \left( {\bf{r}}
+\right)\), and that its Fourier components can be related to those of \(\rho \left( {\bf{r}} \right)\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Properties of electron density squared</span></li>
+
+<p>Let&apos;s assume that atomic electronics form a spherically
+symmetric, gaussian distribution around the nucleus. We can write the electron
+density for a single atom centered at the origin as</p>
+
+<p class=eqn>\({\rho _j}\left( r
+\right) = {Z_j} \cdot {f_{{\sigma _j}}}\left( r \right)\)</p>
+
+<p>where \({Z_j}\) is
+the atomic number and the gaussian distribution is</p>
+
+<p class=eqn>\({f_\sigma }\left( r
+\right) = \cfrac{1}{{{\sigma ^3}{{\left( {2\pi } \right)}^{{3 / 2}}}}} \cdot \exp
+\left[ { - \cfrac{1}{2}{{\left( {\cfrac{r}{\sigma }} \right)}^2}} \right]\)</p>
+
+<p>which is normalized in 3-D.</p>
+
+<p class=eqn>\({\rho _m}\left(
+{\bf{r}} \right) = \sum\nolimits_j {{\rho _j}\left( {\left| {{\bf{r}} -
+{{\bf{r}}_j}} \right|} \right)} = \sum\nolimits_j {{Z_j} \cdot {f_{{\sigma
+_j}}}\left( {\left| {{\bf{r}} - {{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<p>The square of the electron density is then</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) = \sum\nolimits_{j,j'} {{Z_j} \cdot {Z_{j'}} \cdot {f_{{\sigma
+_j}}}\left( {\left| {{\bf{r}} - {{\bf{r}}_j}} \right|} \right)} \cdot
+{f_{{\sigma _{j'}}}}\left( {\left| {{\bf{r}} - {{\bf{r}}_{j'}}} \right|}
+\right)\)</p>
+
+<p>Assuming the atoms are well separated, so that the overlap
+of the gaussians is negligible, the only contributions occur when \(j' = j\). So</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) \approx \sum\nolimits_j {{Z_j}^2 \cdot f_{{\sigma _j}}^2\left(
+{\left| {{\bf{r}} - {{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<p>This is equivalent to writing</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) \approx \sum\nolimits_j {\rho _j^2\left( {\left| {{\bf{r}} -
+{{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<img class=fig src="images/image001.png" alt="rho_2.png">
+
+<p>We note that</p>
+
+<p class=eqn>\(f_\sigma ^2\left( r
+\right) = \cfrac{1}{{{\sigma ^3}{{\left( {2\pi } \right)}^{{3 / 2}}}}} \cdot
+f_{{\sigma / {\sqrt 2 }}}^{}\left( r \right)\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) \approx \sum\nolimits_j {\cfrac{{{Z_j}^2}}{{{\sigma
+_j}^3{{\left( {2\pi } \right)}^{{3 / 2}}}}} \cdot f_{{{{\sigma _j}} / {\sqrt 2
+}}}^2\left( {\left| {{\bf{r}} - {{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<p>Now we assume that the atoms are all identical, so \({Z_j} = Z\) and \({\sigma _j} = \sigma \). Then</p>
+
+<p class=eqn>\({\rho _m}\left(
+{\bf{r}} \right) = Z \cdot \sum\nolimits_j {{f_\sigma }\left( {\left| {{\bf{r}}
+- {{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) \approx \cfrac{{{Z^{}}}}{{{\sigma ^3}{{\left( {2\pi }
+\right)}^{{3 / 2}}}}} \cdot \left[ {Z \cdot \sum\nolimits_j {f_{{\sigma /
+{\sqrt 2 }}}^{}\left( {\left| {{\bf{r}} - {{\bf{r}}_j}} \right|} \right)} }
+\right]\)</p>
+
+<p>Notice that, except for the different gaussian widths, the
+two functions are proportional:</p>
+
+<p class=eqn>\(\rho _m^2\left(
+{\bf{r}} \right) \approx \cfrac{{{Z^{}}}}{{{\sigma ^3}{{\left( {2\pi }
+\right)}^{{3 / 2}}}}} \cdot {\rho _m}\left( {\bf{r}} \right)\)</p>
+
+<p>We conclude that, for crystals with atoms spanning only a
+small range of atomic numbers, and which are well-separated, it is valid to
+approximate</p>
+
+<p class=eqn>\({\rho ^2}\left(
+{\bf{r}} \right) \propto \rho \left( {\bf{r}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Sayre&apos;s equation</span></li>
+
+<p>We know the electron density can be written as a Fourier
+series:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}}
+\right) = \cfrac{1}{v}\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {\rm{e}^{
+- 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>The structure factors are</p>
+
+<p class=eqn>\({F_\rm{H}} =
+F\left( {{\bf{r}}_\rm{H}^*} \right) = \sum\nolimits_j {{f_j}\left(
+{r_\rm{H}^*} \right) \cdot {\rm{e}^{2\pi i{\bf{r}}_\rm{H}^* \cdot
+{{\bf{r}}_j}}}} \)</p>
+
+<p>where</p>
+
+<p class=eqn>\({f_j}\left( {r_{}^*}
+\right) = T\left[ {{\rho _j}\left( r \right)} \right]\)</p>
+
+<p>Likewise,</p>
+
+<p class=eqn>\({\rho ^2}\left(
+{\bf{r}} \right) = \cfrac{1}{v}\sum\nolimits_\rm{H} {{G_\rm{H}} \cdot
+{\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>With our assumption of well-spaced atoms, the Fourier
+components are</p>
+
+<p class=eqn>\({G_\rm{H}} =
+G\left( {{\bf{r}}_\rm{H}^*} \right) = \sum\nolimits_j {{g_j}\left(
+{r_\rm{H}^*} \right) \cdot {\rm{e}^{2\pi i{\bf{r}}_\rm{H}^* \cdot
+{{\bf{r}}_j}}}} \)</p>
+
+<p>where </p>
+
+<p class=eqn>\({g_j}\left( {r_{}^*}
+\right) = T\left[ {\rho _j^2\left( r \right)} \right]\)</p>
+
+<p>If all atoms are identical, \({f_j}\left(
+{r_\rm{H}^*} \right) = f\left( {r_\rm{H}^*} \right) = {f_\rm{H}}\),
+and \({g_j}\left( {r_\rm{H}^*} \right) =
+g\left( {r_\rm{H}^*} \right) = {g_\rm{H}}\). So</p>
+
+<p class=eqn>\({F_\rm{H}} =
+{f_\rm{H}} \cdot \sum\nolimits_j {{\rm{e}^{2\pi i{\bf{r}}_\rm{H}^*
+\cdot {{\bf{r}}_j}}}} \)</p>
+
+<p class=eqn>\({G_\rm{H}} =
+{g_\rm{H}} \cdot \sum\nolimits_j {{\rm{e}^{2\pi i{\bf{r}}_\rm{H}^*
+\cdot {{\bf{r}}_j}}}} \)</p>
+
+<p>We observe that \({{{F_\rm{H}}}
+/ {{f_\rm{H}}}} = {{{G_\rm{H}}} / {{g_\rm{H}}}}\). Defining \({\theta _\rm{H}} = {{{f_\rm{H}}} /
+{{g_\rm{H}}}}\), we have \({F_\rm{H}}
+= {\theta _\rm{H}}{G_\rm{H}}\), so </p>
+
+<p class=eqn>\({F_\rm{H}} =
+\cfrac{{{\theta _\rm{H}}}}{v}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}}
+\cdot {F_{\rm{H - H'}}}} \)</p>
+
+<p>This is useful for crystals that match our assumptions of
+having atoms with (nearly) identical atomic numbers, which are well-spaced
+(minimal overlap).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Example: identical, delta-function atoms</span></li>
+
+<p>In the limit \(\sigma \to
+0\), the gaussians describing the atom shapes become delta functions:</p>
+
+<p class=eqn>\({\rho _m}\left(
+{\bf{r}} \right) = Z\sum\nolimits_j {{\delta _j}\left( {\left| {{\bf{r}} -
+{{\bf{r}}_j}} \right|} \right)} \)</p>
+
+<p>Recall that the structure factors are components of the
+Fourier transform of the electron density.</p>
+
+<p class=eqn>\({F_m}\left(
+{{{\bf{r}}^*}} \right) = T\left[ {{\rho _m}\left( {\bf{r}} \right)} \right]\)</p>
+
+<p>We designate those components by the Miller indices for the
+reciprocal lattice vectors. In this case:</p>
+
+<p class=eqn>\(\begin{array}{c}{F_\rm{H}}
+= F\left( {{\bf{r}}_H^*} \right) = \int_{\bf{r}}^{} {{d^3}r \cdot {\rho _m}\left(
+{\bf{r}} \right)} \cdot \exp \left( {2\pi i{\bf{r}}_\rm{H}^* \cdot
+{\bf{r}}} \right)\\ = Z \cdot \sum\nolimits_j {\exp \left( {2\pi
+i{\bf{r}}_\rm{H}^* \cdot {{\bf{r}}_j}} \right)} \end{array}\)</p>
+
+<p>We can use these to find the Fourier components of the
+electron density squared:</p>
+
+<p class=eqn>\(\begin{array}{c}{G_\rm{H}}
+= \cfrac{1}{v}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}} \cdot {F_{\rm{H -
+H'}}}} = \cfrac{{{Z^2}}}{v} \cdot \sum\nolimits_{\rm{H'}}
+{\sum\nolimits_{j,j'} {\exp \left( {2\pi i{\bf{r}}_{\rm{H'}}^* \cdot
+{{\bf{r}}_j}} \right) \cdot \exp \left( {2\pi i{\bf{r}}_{\rm{H - H'}}^*
+\cdot {{\bf{r}}_{j'}}} \right)} } \\ = \cfrac{{{Z^2}}}{v} \cdot
+\sum\nolimits_{\rm{H'}} {\sum\nolimits_{j,j'} {\exp \left( {2\pi
+i{\bf{r}}_{\rm{H'}}^* \cdot {{\bf{r}}_j}} \right) \cdot \exp \left[ {2\pi
+i\left( {{\bf{r}}_\rm{H}^* - {\bf{r}}_{\rm{H'}}^*} \right) \cdot
+{{\bf{r}}_{j'}}} \right]} } \\{G_\rm{H}} = \cfrac{{{Z^2}}}{v} \cdot
+\sum\nolimits_{j,j'} {\exp \left( {2\pi i{\bf{r}}_\rm{H}^* \cdot
+{{\bf{r}}_{j'}}} \right) \cdot \sum\nolimits_{\rm{H'}} {\exp \left[ {2\pi i{\bf{r}}_{\rm{H'}}^*
+\cdot \left( {{{\bf{r}}_j} - {{\bf{r}}_{j'}}} \right)} \right]} } \end{array}\)</p>
+
+<p>We will define a discrete function representing the sum over
+H. Because there are an infinite number of RLVs, the sum vanishes if \({{\bf{r}}_j} - {{\bf{r}}_{j'}} \ne {\bf{0}}\),
+and diverges if \({{\bf{r}}_j} -
+{{\bf{r}}_{j'}} = {\bf{0}}\).</p>
+
+<p class=eqn>\({M_{j,j'}}
+\buildrel\textstyle.\over= \sum\nolimits_{\rm{H'}} {\exp \left[ {2\pi
+i{\bf{r}}_{\rm{H'}}^* \cdot \left( {{{\bf{r}}_j} - {{\bf{r}}_{j'}}} \right)}
+\right]} = \left\{ \begin{array}{l}\infty , &  j = j'\\0, &  j \ne
+j'\end{array} \right.\) </p>
+
+<p>We are only interested in the non-zero Fourier coefficients,
+so we just need the divergent value:</p>
+
+<p class=eqn>\(M
+\buildrel\textstyle.\over= {M_{0,0}}\)</p>
+
+<p>Now the Fourier components of \({\rho ^2}\) are</p>
+
+<p class=eqn>\(\begin{array}{c}{G_\rm{H}}
+= \cfrac{{{Z^2} \cdot M}}{v} \cdot \sum\nolimits_j {\exp \left( {2\pi
+i{\bf{r}}_\rm{H}^* \cdot {{\bf{r}}_j}} \right)} = \cfrac{{Z \cdot M}}{v}
+\cdot \left[ {Z \cdot \sum\nolimits_j {\exp \left( {2\pi i{\bf{r}}_\rm{H}^*
+\cdot {{\bf{r}}_j}} \right)} } \right]\\{G_\rm{H}} = \cfrac{{Z \cdot M}}{v}
+\cdot {F_\rm{H}}\end{array}\)</p>
+
+<p>Using the relation between \({F_\rm{H}}\)
+and \({G_\rm{H}}\) :</p>
+
+<p class=eqn>\(\cfrac{{Z \cdot M}}{v}
+\cdot {F_\rm{H}} = \cfrac{1}{v}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}}
+\cdot {F_{\rm{H - H'}}}} \)</p>
+
+<p>So we can write Sayre&apos;s equation for this case:</p>
+
+<p class=eqn>\({F_\rm{H}} =
+\cfrac{1}{{Z \cdot M}}\sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}} \cdot
+{F_{\rm{H - H'}}}} \)</p>
+
+<p>The division by M is a little puzzling, because this is
+infinite. Unlike a real crystal, the structure factors for this delta-function
+crystal do not show an overall decrease with scattering vector, and there are
+infinitely many of them contributing to the sum. We are essentially taking an
+average over the terms in the sum.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Using Sayre&apos;s equation</span></li>
+
+<p>Let&apos;s simplify Sayre&apos;s equation</p>
+
+<p class=eqn>\({F_\rm{H}} = k
+\cdot \sum\nolimits_{\rm{H'}} {{F_{\rm{H'}}} \cdot {F_{\rm{H - H'}}}}
+\)</p>
+
+<p>If we multiply by \({F_{\rm{
+- H}}} = F_\rm{H}^*\), we have</p>
+
+<p class=eqn>\({\left|
+{{F_\rm{H}}} \right|^2} = k \cdot \sum\nolimits_{\rm{H'}} {{F_{\rm{ -
+H}}} \cdot {F_{\rm{H'}}} \cdot {F_{\rm{H - H'}}}} \)</p>
+
+<p>This quantity is real and non-negative. Using Friedel&apos;s law,
+we can write</p>
+
+<p class=eqn>\({\left|
+{{F_\rm{H}}} \right|^2} = k \cdot \sum\nolimits_{\rm{H'}} {\left|
+{{F_\rm{H}}} \right| \cdot \left| {{F_{\rm{H'}}}} \right| \cdot \left|
+{{F_{\rm{H - H'}}}} \right| \cdot \exp \left[ {i\left( { - {\phi _\rm{H}}
++ {\phi _{\rm{H'}}} + {\phi _{\rm{H - H'}}}} \right)} \right]} \)</p>
+
+<p>If \({F_\rm{H}}\)
+is a strong reflection, and we find two other strong reflections \({F_{\rm{H'}}}\) and \({F_{\rm{H - H'}}}\), they may dominate
+the sum, so we can ignore all of the other terms. In this case, we know that </p>
+
+<p class=eqn>\( - {\phi _\rm{H}} +
+{\phi _{\rm{H'}}} + {\phi _{\rm{H - H'}}} \approx 0\)</p>
+
+<p>So we can estimate the phase of \({F_\rm{H}}\) using</p>
+
+<p class=eqn>\({\phi _\rm{H}}
+\approx {\phi _{\rm{H'}}} + {\phi _{\rm{H - H'}}}\)</p>
+
+<p>Let&apos;s consider a centrosymmetric crystal. We always put the
+inversion center at the origin, so the structure factors are real. We know that
+\({\phi _\rm{H}} = 0,\pi \), where \({F_\rm{H}} = \left| {{F_\rm{H}}} \right|
+\cdot {\rm{e}^{i{\phi _\rm{H}}}}\). Alternatively, we can refer to
+the sign as \({S_\rm{H}} = \pm 1\),
+so \({F_\rm{H}} = {S_\rm{H}} \cdot \left|
+{{F_\rm{H}}} \right|\). Then we have </p>
+
+<p class=eqn>\({S_\rm{H}} \approx
+{S_{\rm{H'}}} \cdot {S_{\rm{H - H'}}}\)</p>
+
+<p>This leaves four possible combinations, instead of the eight
+we would have otherwise:</p>
+
+<p class=eqn>\(\left( + \right) =
+\left( + \right) \cdot \left( + \right)\)</p>
+
+<p class=eqn>\(\left( + \right) =
+\left( - \right) \cdot \left( - \right)\)</p>
+
+<p class=eqn>\(\left( - \right) =
+\left( + \right) \cdot \left( - \right)\)</p>
+
+<p class=eqn>\(\left( - \right) = \left(
+- \right) \cdot \left( + \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Unitary structure factors</span></li>
+
+<p>We often write the structure factors as</p>
+
+<p class=eqn>\({F_\rm{H}} =
+\sum\nolimits_j {{f_j} \cdot {\rm{e}^{2\pi i{\bf{r}}_\rm{H}^* \cdot
+{{\bf{r}}_j}}}} \)</p>
+
+<p>This ignores the fact that the atomic form factors \({f_j}\) depend on scattering vector \(r_\rm{H}^*\). Strictly speaking, this
+only holds for point-like (delta-function) atoms, but is a fair approximation
+for real atoms within a narrow range of \(r_\rm{H}^*\).
+<i>Unitary</i> structure factors are defined as</p>
+
+<p class=eqn>\({E_\rm{H}} =
+\cfrac{{{F_\rm{H}}}}{\sigma } = \sum\nolimits_j {{v_j} \cdot
+{\rm{e}^{2\pi i{\bf{r}}_\rm{H}^* \cdot {{\bf{r}}_j}}}} \)</p>
+
+<p>where division is by the sum of form factors \(\sigma = \sum\nolimits_j {{f_j}} \), which
+is equal to \({F_0}\) for point-like
+atoms, so \({E_0} = 1\). Consider the
+quantity</p>
+
+<p class=eqn>\({E_\rm{H}} +
+{E_{\rm{ - H}}} = \sum\nolimits_j {{v_j} \cdot \left( {{\rm{e}^{2\pi
+i\rm{\bar H} \cdot {\rm{X}_j}}} + {\rm{e}^{ - 2\pi i\rm{\bar H}
+\cdot {\rm{X}_j}}}} \right)} = 2\sum\nolimits_j {{v_j} \cdot \cos \left(
+{2\pi \rm{\bar H} \cdot {\rm{X}_j}} \right)} \)</p>
+
+<p>Each term can be factored as follows:</p>
+
+<p class=eqn>\({E_\rm{H}} +
+{E_{\rm{ - H}}} = 2\sum\nolimits_j {\sqrt {{v_j}} \cdot \left[ {\sqrt
+{{v_j}} \cdot \cos \left( {2\pi \rm{\bar H} \cdot {\rm{X}_j}} \right)}
+\right]} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Cauchy-Schwarz inequality</span></li>
+
+<p>Now consider two vectors in some abstract Hilbert space: </p>
+
+<p class=eqn>\({\bf{a}} =
+\sum\nolimits_j {{a_j}{{{\bf{\hat e}}}_j}} \) and \({\bf{b}} = \sum\nolimits_j {{b_j}{{{\bf{\hat
+e}}}_j}} \)</p>
+
+<p>The inner product is the analog of the dot product in this
+space:</p>
+
+<p class=eqn>\({\bf{a}} \cdot
+{\bf{b}} = \sum\nolimits_j {{a_j} \cdot {b_j}} = a \cdot b \cdot \cos \theta \)</p>
+
+<p>The inner product of each vector with itself gives the
+vector&apos;s Euclidean norm (length) squared:</p>
+
+<p class=eqn>\({\bf{a}} \cdot
+{\bf{a}} = {a^2} = \sum\nolimits_j {a_j^2} \) and \({\bf{b}} \cdot {\bf{b}} = {b^2} = \sum\nolimits_j
+{b_j^2} \)</p>
+
+<p>Since \({\left( {{\bf{a}}
+\cdot {\bf{b}}} \right)^2} = {a^2} \cdot {b^2} \cdot {\cos ^2}\theta \),
+we have</p>
+
+<p class=eqn>\({\left(
+{\sum\nolimits_j {{a_j} \cdot {b_j}} } \right)^2} = \left( {\sum\nolimits_j
+{a_j^2} } \right) \cdot \left( {\sum\nolimits_j {b_j^2} } \right) \cdot {\cos
+^2}\theta \)</p>
+
+<p>The angle \(\theta \)
+in this abstract space is hard to visualize, but we know \(0 \le {\cos ^2}\theta \le 1\), so</p>
+
+<p class=eqn>\({\left(
+{\sum\nolimits_j {{a_j} \cdot {b_j}} } \right)^2} \le \left( {\sum\nolimits_j
+{a_j^2} } \right) \cdot \left( {\sum\nolimits_j {b_j^2} } \right)\)</p>
+
+<p>which is called the Cauchy-Schwarz inequality.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Harker-Kasper inequality</span></li>
+
+<p>Let&apos;s identify \({a_j} =
+2\sqrt {{v_j}} \) and \({b_j} = \sqrt
+{{v_j}} \cdot \cos \left( {2\pi \rm{\bar H}{\rm{X}_j}} \right)\).
+Then</p>
+
+<p class=eqn>\(\begin{array}{c}{\left|
+{{E_\rm{H}} + {E_{\rm{ - H}}}} \right|^2} \le \left[ {\sum\nolimits_j
+{{{\left( {2\sqrt {{v_j}} } \right)}^2}} } \right] \cdot \left\{
+{\sum\nolimits_{j'} {{{\left[ {\sqrt {{v_{j'}}} \cdot \cos \left( {2\pi
+\rm{\bar H} \cdot {\rm{X}_{j'}}} \right)} \right]}^2}} } \right\}\\ \le 4
+\cdot \left( {\sum\nolimits_j {{v_j}} } \right) \cdot \left[
+{\sum\nolimits_{j'} {{v_{j'}} \cdot {{\cos }^2}\left( {2\pi \rm{\bar H} \cdot
+{\rm{X}_{j'}}} \right)} } \right]\\ \le 4 \cdot \sum\nolimits_j {{v_j} \cdot
+\left\{ {\cfrac{1}{2}\left[ {1 + \cos \left( {4\pi \rm{\bar H} \cdot
+{\rm{X}_j}} \right)} \right]} \right\}} \\ \le 2 \cdot \left\{ {\left(
+{\sum\nolimits_j {{v_j}} } \right) + \sum\nolimits_{j'} {{v_{j'}} \cdot \cos
+\left( {4\pi \rm{\bar H} \cdot {\rm{X}_{j'}}} \right)} }
+\right\}\\{\left| {{E_\rm{H}} + {E_{\rm{ - H}}}} \right|^2} \le 2 \cdot
+\left[ {1 + \sum\nolimits_j {{v_j} \cdot \cos \left( {4\pi \rm{\bar H} \cdot
+{\rm{X}_j}} \right)} } \right]\end{array}\)</p>
+
+<p>For point-like atoms, the last term is related to \({E_{\rm{2H}}}\)</p>
+
+<p class=eqn>\({E_{\rm{2H}}} =
+\sum\nolimits_j {{v_j} \cdot {\rm{e}^{2\pi i\left( {2\rm{\bar H}} \right)
+\cdot {\rm{X}_j}}}} = \sum\nolimits_j {{v_j} \cdot {\rm{e}^{4\pi
+i\rm{\bar H} \cdot {\rm{X}_j}}}} \)</p>
+
+<p>We can then write the inequality as</p>
+
+<p class=eqn>\({\left| {{E_\rm{H}}
++ {E_{\rm{ - H}}}} \right|^2} \le 2 + {E_{\rm{2H}}} + {E_{\rm{ -
+2H}}}\)</p>
+
+<p>or</p>
+
+<p class=eqn>\({E_{\rm{2H}}} +
+{E_{\rm{ - 2H}}} \ge {\left| {{E_\rm{H}} + {E_{\rm{ - H}}}} \right|^2}
+- 2\)</p>
+
+<p>Using \({E_\rm{H}} =
+\left| {{E_\rm{H}}} \right| \cdot {\rm{e}^{i{\phi _\rm{H}}}}\),
+we have</p>
+
+<p class=eqn>\({E_\rm{H}} +
+{E_{\rm{ - H}}} = 2\left| {{E_\rm{H}}} \right| \cdot \cos {\phi
+_\rm{H}}\) and \({E_{\rm{2H}}} +
+{E_{\rm{ - 2H}}} = 2\left| {{E_{\rm{2H}}}} \right| \cdot \cos {\phi
+_{\rm{2H}}}\)</p>
+
+<p>so</p>
+
+<p class=eqn>\(\left|
+{{E_{\rm{2H}}}} \right| \cdot \cos {\phi _{\rm{2H}}} \ge 2{\left|
+{{E_\rm{H}}} \right|^2} \cdot {\cos ^2}{\phi _\rm{H}} - 1\)</p>
+
+<p>It is easiest to consider centrosymmetric crystals at this
+point. Because \({E_\rm{H}}\) is
+real, and \({E_{\rm{ - H}}} = E_\rm{H}^*\),
+we know \({E_{\rm{ - H}}} = E_\rm{H}^{}\).
+So </p>
+
+<p class=eqn>\({E_{\rm{2H}}} \ge
+2E_\rm{H}^2 - 1\)</p>
+
+<p>Instead of phases, we only have to consider signs, i.e., \({E_{\rm{2H}}} = {S_{2\rm{H}}} \cdot \left|
+{{E_{\rm{2H}}}} \right|\), where \({S_{2\rm{H}}}
+= \pm 1\). Now</p>
+
+<p class=eqn>\({S_{2\rm{H}}} \cdot
+\left| {{E_{\rm{2H}}}} \right| \ge 2E_\rm{H}^2 - 1\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Karle-Hauptman inequalities</span></li>
+
+<p>Recall that</p>
+
+<p class=eqn>\({F_\rm{H}} =
+F\left( {{\bf{r}}_\rm{H}^*} \right) = T\left[ {{\rho _m}\left( {\bf{r}}
+\right)} \right] = \int_{\bf{r}}^{} {{\rho _m}\left( {\bf{r}} \right) \cdot
+{\rm{e}^{ - 2\pi i{\bf{r}}_H^* \cdot {\bf{r}}}} \cdot {d^3}r} \)</p>
+
+<p>Using \({\rm{\bar A}^*}
+\cdot \left( {\rm{H} - \rm{H'}} \right) = {\rm{\bar A}^*} \cdot
+\rm{H} - {\rm{\bar A}^*} \cdot \rm{H'} = {\bf{r}}_\rm{H}^* -
+{\bf{r}}_{\rm{H'}}^*\), we can write</p>
+
+<p class=eqn>\({F_{\rm{H - H'}}} =
+\int_{\bf{r}}^{} {{\rho _m}\left( {\bf{r}} \right) \cdot {\rm{e}^{ - 2\pi
+i\left( {{\bf{r}}_\rm{H}^* - {\bf{r}}_{\rm{H'}}^*} \right) \cdot
+{\bf{r}}}} \cdot {d^3}r} \)</p>
+
+<p>Now let&apos;s define the quantity</p>
+
+<p class=eqn>\(\begin{array}{c}S =
+\int_{\bf{r}}^{} {{\rho _m}\left( {\bf{r}} \right) \cdot {{\left| {X\left( {\bf{r}}
+\right)} \right|}^2} \cdot {d^3}r} \ge 0\\ = \int_{\bf{r}}^{} {{\rho _m}\left(
+{\bf{r}} \right) \cdot {X^*}\left( {\bf{r}} \right) \cdot X\left( {\bf{r}}
+\right) \cdot {d^3}r} \\ = \int_{\bf{r}}^{} {{\rho _m}\left( {\bf{r}} \right)
+\cdot \left( {\sum\nolimits_{\rm{H'}} {X_{\rm{H'}}^* \cdot
+{\rm{e}^{2\pi i{\bf{r}}_{\rm{H'}}^* \cdot {\bf{r}}}}} } \right) \cdot
+\left( {\sum\nolimits_\rm{H} {X_\rm{H}^{} \cdot {\rm{e}^{ - 2\pi
+i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} } \right) \cdot {d^3}r} \\ =
+\sum\nolimits_{\rm{H},\rm{H'}} {X_{\rm{H'}}^* \cdot X_\rm{H}^{}}
+\int_{\bf{r}}^{} {{\rho _m}\left( {\bf{r}} \right) \cdot {\rm{e}^{ - 2\pi
+i\left( {{\bf{r}}_\rm{H}^* - {\bf{r}}_{\rm{H'}}^*} \right) \cdot
+{\bf{r}}}} \cdot {d^3}r} \\S = \sum\nolimits_{\rm{H},\rm{H'}}
+{{X^*}_\rm{H} \cdot {X_{\rm{H'}}}} \cdot {F_{\rm{H - H'}}} =
+\rm{\bar X} \cdot \rm{F} \cdot \rm{X}\end{array}\) </p>
+
+<p>We have noted that the above quantity is non-negative,
+because it involves integral of the product of the electron density (which is
+non-negative) with the magnitude of a second periodic function that is also
+non-negative. We can, in principle, evaluate this quantity using infinite
+matrices:</p>
+
+<p class=eqn>\(S = \left(
+{\begin{array}{*{20}{c}}{X_{{\rm{H}_1}}^*}& {X_{{\rm{H}_2}}^*}& 
+\ldots \end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{F_{{\rm{H}_1} -
+{\rm{H}_1}}}}& {{F_{{\rm{H}_2} - {\rm{H}_1}}}}&  \cdots
+\\{{F_{{\rm{H}_1} - {\rm{H}_2}}}}& {{F_{{\rm{H}_2} -
+{\rm{H}_2}}}}& {}\\ \vdots & {}&  \ddots \end{array}} \right) \cdot
+\left( {\begin{array}{*{20}{c}}{X_{{\rm{H}_1}}^{}}\\{X_{{\rm{H}_2}}^{}}\\
+\vdots \end{array}} \right) \ge 0\)</p>
+
+<p>However, Karle and Hauptman argued that the product is only
+assured to be non-negative if \(\det \left(
+\rm{F} \right) \ge 0\). Thus, we know that the structure factors of
+any crystal will satisfy this condition: </p>
+
+<p class=eqn>\(\left|
+{\begin{array}{*{20}{c}}{{F_0}}& {F_{{\rm{H}_1} - {\rm{H}_2}}^*}& 
+\cdots \\{{F_{{\rm{H}_1} - {\rm{H}_2}}}}& {{F_0}}& {}\\ \vdots
+& {}&  \ddots \end{array}} \right| \ge 0\)</p>
+
+<p>using that fact that \(F_{ -
+\rm{H}}^{} = F_\rm{H}^*\). We often only include only a subset of
+strong reflections in \(\rm{F}\) ,
+and interpret the above inequality to represent a probable situation, that is \(\det \left( \rm{F} \right)\) is <i>probably</i>
+not negative.</p>
+
+<p>We can easily write a form of <i>F</i> using unitary
+structure factors without affecting the inequality. If the crystal is centrosymmetric,
+then \(E_\rm{H}^{} = E_\rm{H}^* = E_{ -
+\rm{H}}^{}\), so the matrix is symmetric. For example:</p>
+
+<p class=eqn>\(\left|
+{\begin{array}{*{20}{c}}1& {E_{{\rm{H}_1}}^{}}& {{E_{{\rm{H}_2}}}}\\{{E_{{\rm{H}_1}}}}& 1& {{E_{{\rm{H}_1}
+- {\rm{H}_2}}}}\\{{E_{{\rm{H}_2}}}}& {{E_{{\rm{H}_1} -
+{\rm{H}_2}}}}& 1\end{array}} \right| \ge 0\)</p>
+
+<p><u>Example 1: </u>We include only 0 and one strong
+reflection \(\rm{H}\).</p>
+
+<p class=eqn>\(\left|
+{\begin{array}{*{20}{c}}1& {E_\rm{H}^{}}\\{E_\rm{H}^{}}& 1\end{array}}
+\right| \ge 0\)</p>
+
+<p>implies \(1 - E_\rm{H}^2
+\ge 0\), so \(E_\rm{H}^2 \le 1\),
+and \( - 1 \le E_\rm{H}^{} \le 1\),
+which is not too surprising.</p>
+
+<p><u>Example 2: </u>We include only 0 and strong reflections \(\rm{H}\) and \(\rm{2H}\).</p>
+
+<p class=eqn>\(\left|
+{\begin{array}{*{20}{c}}1& {E_\rm{H}^{}}& {{E_{\rm{2H}}}}\\{{E_\rm{H}}}& 1& {{E_\rm{H}}}\\{{E_{\rm{2H}}}}& {{E_\rm{H}}}& 1\end{array}}
+\right| \ge 0\)</p>
+
+<p>A few lines of algebra (and the fact that \({E_{2\rm{H}}} \le 1\)) show that</p>
+
+<p class=eqn>\({E_{\rm{2H}}} \ge
+2E_\rm{H}^2 - 1\)</p>
+
+<p>which is the Harker-Kasper inequality.</p>
+
+<p><u>Example 3: </u>We include only 0 and strong reflections \(\rm{H}\) and \(\rm{H'}\).</p>
+
+<p class=eqn>\(\left|
+{\begin{array}{*{20}{c}}1& {E_\rm{H}^{}}& {{E_{\rm{H'}}}}\\{{E_\rm{H}}}& 1& {{E_{\rm{H'}
+- \rm{H}}}}\\{{E_{\rm{H'}}}}& {{E_{\rm{H'} -
+\rm{H}}}}& 1\end{array}} \right| \ge 0\)</p>
+
+<p>The algebra in this case shows that </p>
+
+<p class=eqn>\({E_\rm{H}} \cdot
+{E_{\rm{H'}}} \cdot {E_{\rm{H' - H}}} \ge \cfrac{1}{2}\left(
+{E_\rm{H}^2 + E_{\rm{H'}}^2 + E_{\rm{H' - H}}^2 - 1} \right)\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The measurement of diffracted intensities reveals
+        the moduli of the structure factors, but not the signs. For a particular
+        monatomic, 1-D crystal, the structure factors \({F_h}\) are related by:</li>
+    <p class=eqn>\(6{S_h}\left| {{F_h}} \right| = \sum\nolimits_{h'
+        = 0}^5 {{S_{h'}}{S_{h - h'}}\left| {{F_{h'}}{F_{h - h'}}} \right|} \)</p>
+    <p class=prob1>where \({S_h} = \pm 1\). This gives the five equations below:</p>
+    <p class=eqn>\(\begin{array}{l}
+        {\text{i)}}\;&6{S_1} = 8{S_1} + {S_1}{S_2} + 2{S_2}{S_3} + 2{S_3}{S_4} + {S_4}{S_5}\\
+        {\text{ii)}}\;&6{S_2} = 8{S_2} + 1 + 2{S_1}{S_3} + {S_2}{S_4} + 2{S_3}{S_5}\\
+        {\text{iii)}}\;&12{S_3} = 16{S_3} + 2{S_1}{S_2} + {S_1}{S_4} + {S_2}{S_5}\\
+        {\text{iv)}}\;&6{S_4} = 8{S_4} + 4{S_1}{S_3} + 1 + {S_1}{S_5}\\
+        {\text{v)}}\;&6{S_5} = 8{S_5} + 2{S_1}{S_4} + 4{S_2}{S_3}
+    \end{array}\)</p>
+    <p class=prob1>If we know \({S_1} = + 1\), determine the remaining signs \({S_2}\)
+        through \({S_5}\) that satisfy these
+        equations.</p>
+    <li class=prob1>The magnitudes of the normalized structure
+        factors \({E_h}\) for the first 21
+        Fourier components from a centrosymmetric, 1-D crystal with five point-like
+        atoms are listed below:</li>
+<table class=tbl id="TableStrucFac">
+<tr class=tbl>
+    <th>\(h\)</th>
+    <th style="border-right:1px solid black">\(\left| {{E_h}}\right|\)</th>
+    <th>\(h\)</th>
+    <th>\(\left| {{E_h}}\right|\)</th>
+</tr>
+    <td>0</td>
+    <td style="border-right:1px solid black">1.0000</td>
+    <td></td>
+    <td></td>
+</tr>
+<tr>
+    <td>1</td>
+    <td style="border-right:1px solid black">0.5011</td>
+    <td>11</td>
+    <td>0.2932</td>
+</tr>
+<tr>
+    <td>2</td>
+    <td style="border-right:1px solid black">0.6469</td>
+    <td>12</td>
+    <td>0.2253</td>
+</tr>
+<tr>
+    <td>3</td>
+    <td style="border-right:1px solid black">0.0550</td>
+    <td>13</td>
+    <td>0.8701</td>
+</tr>
+<tr>
+    <td>4</td>
+    <td style="border-right:1px solid black">0.1197</td>
+    <td>14</td>
+    <td>0.5380</td>
+</tr>
+<tr>
+    <td>5</td>
+    <td style="border-right:1px solid black">0.3453</td>
+    <td>15</td>
+    <td>0.8155</td>
+</tr>
+<tr>
+    <td>6</td>
+    <td style="border-right:1px solid black">0.1560</td>
+    <td>16</td>
+    <td>0.1717</td>
+</tr>
+<tr>
+    <td>7</td>
+    <td style="border-right:1px solid black">0.0504</td>
+    <td>17</td>
+    <td>0.3254</td>
+</tr>
+<tr>
+    <td>8</td>
+    <td style="border-right:1px solid black">0.5167</td>
+    <td>18</td>
+    <td>0.2094</td>
+</tr>
+<tr>
+    <td>9</td>
+    <td style="border-right:1px solid black">0.1491</td>
+
+    <td>19</td>
+    <td>0.2242</td>
+</tr>
+<tr>
+    <td>10</td>
+    <td style="border-right:1px solid black">0.4000</td>
+    <td>20</td>
+    <td>0.0000</td>
+</tr>
+</table>
+    <ol class=prob1a>
+        <li class=prob1a>At least two \({E_h}\)
+            values can be proven to be positive. Find which ones they are. (Hint: Some
+            may have \(h\gt20\).)</li>
+        <li class=prob1a>Additional data show that \({S_{13}} = + 1\). Determine the value of \({S_{15}}\).</li>
+        <li class=prob1a>Further experiments confirm that \({S_1} = - 1\). Determine the value of \({S_{14}}\).</li>
+    </ol>
+</ol>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

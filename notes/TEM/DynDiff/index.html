@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "DynDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Total wave function</li>
+<p>We often assume the wave function above the sample is
+described by a plane wave that represents the incident beam:</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}\right) = {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>Below the sample, the total, transmitted wave function is a
+collection of diffracted beams, including \(\mathit0\),
+which are each plane waves with different amplitudes and traveling in different
+directions (<a class="fig link" href="#DiffBeamsFoil"></a>):</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \sum\nolimits_{\bf{g}} {{\Psi _{\bf{g}}}{{\rm{e}}^{2\pi
+i{{\bf{k}}_{\bf{g}}} \cdot {\bf{r}}}}} \)</p>
+
+<p>using the abbreviation \({{\bf{k}}_{\bf{g}}} ={\bf{k}} + {\bf{g}} + {{\bf{s}}_{\bf{g}}}\)</p>
+
+<img class=fig id="DiffBeamsFoil" src="images/image001.jpg" alt=DiffractedBeams>
+<li class="fig caption" id_ref="DiffBeamsFoil">Diffracted beams below a thin crystalline foil.</li>
+
+<p>If we know the crystal structure and orientation, we also know the \({{\bf{k}}_{\bf{g}}}\). But we
+need a procedure to find the beam amplitudes \({\Psi_{\bf{g}}}\). Once we know those, the intensities of the diffraction
+spots will be</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left|{{\Psi _{\bf{g}}}} \right|^2}\)</p>
+
+<li class=sec><span class=sec>More relativity</span></li>
+<p>Starting with a relation from Ch. 1 for a relativistic electron:</p>
+
+<p class=eqn>\(\sqrt {{{\left( {pc}
+\right)}^2} + {{\left( {{m_0}{c^2}} \right)}^2}} = m{c^2}\)</p>
+
+<p>where \(m{c^2} = E + {m_0}{c^2}\). In a crystal, we
+need to include the potential energy \(e\Phi
+\left( {\bf{r}} \right)\) from the crystal potential. This causes the
+momentum to vary with position.</p>
+
+<p class=eqn>\(\sqrt {{{\left[
+{p\left( {\bf{r}} \right)c} \right]}^2} + {{\left( {{m_0}{c^2}} \right)}^2}} =
+m{c^2} + e\Phi \left( {\bf{r}} \right)\)</p>
+
+<p>I have chosen to stick with the previously defined
+expression for \(m\) above, even though,
+strictly speaking, it includes the spatially varying potential energy term,
+too. Although the value \(m{c^2}\) is on
+the order of tens or hundreds of KeV, \(e\Phi
+\left( {\bf{r}} \right)\) is on the order of a few tens of eV, at most.
+So,</p>
+
+<p class=eqn>\(m{c^2} \gg \left|
+{e\Phi \left( {\bf{r}} \right)} \right|\)</p>
+
+<p>This allows us to approximate</p>
+
+<p class=eqn>\({\left[ {m{c^2} +
+e\Phi \left( {\bf{r}} \right)} \right]^2} \approx {\left( {m{c^2}} \right)^2} +
+2\left( {m{c^2}} \right) \cdot e\Phi \left( {\bf{r}} \right)\)</p>
+
+<p>Now,</p>
+
+<p class=eqn>\({\left[ {p\left(
+{\bf{r}} \right)c} \right]^2} + {\left( {{m_0}{c^2}} \right)^2} \approx {\left(
+{m{c^2}} \right)^2} + 2\left( {m{c^2}} \right) \cdot e\Phi \left( {\bf{r}}
+\right)\)</p>
+
+<p>We had defined the following energy before</p>
+
+<p class=eqn>\({E_{nr}} = \left(
+{\cfrac{{m + {m_0}}}{{2m}}} \right) \cdot E\)</p>
+
+<p>This was selected to write the wavelength in
+non-relativistic form, while still including relativistic effects: </p>
+
+<p class=eqn>\(\lambda =
+\cfrac{h}{{\sqrt {2m{E_{nr}}} }}\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\cfrac{{p{{\left( {\bf{r}}
+\right)}^2}}}{{2m}} - e\Phi \left( {\bf{r}} \right) = {E_{nr}}\)</p>
+
+<li class=sec><span class=sec>Wave equation</span></li>
+<p>Quantum mechanics uses operators that are often linked to
+measurable quantities. The one for energy is the Hamiltonian:</p>
+
+<p class=eqn>\(\hat H =
+\cfrac{{{{{\bf{\hat p}}}^2}}}{{2m}} - e\Phi \left( {\bf{r}} \right) = -
+\cfrac{{{\hbar ^2}}}{{2m}}{\nabla ^2} - e\Phi \left( {\bf{r}} \right)\)</p>
+
+<p>Now we can write the time-independent Schrodinger equation:</p>
+
+<p class=eqn>\(\left[ { -
+\cfrac{{{\hbar ^2}}}{{2m}}{\nabla ^2} - e\Phi \left( {\bf{r}} \right)}
+\right]\psi \left( {\bf{r}} \right) = {E_{nr}} \cdot \psi \left( {\bf{r}}
+\right)\)</p>
+
+<p>This can be a written as something that is more obviously
+wave equation, if we rearrange things a bit. First, let&apos;s define a “structure
+function”</p>
+
+<p class=eqn>\(U\left( {\bf{r}}
+\right) = \cfrac{{2me}}{{{h^2}}}\Phi \left( {\bf{r}} \right)\)</p>
+
+<p>We already know the electron&apos;s wave number is \(k = {{\sqrt {2m{E_{nr}}} }/ h}\),
+so</p>
+
+<p class=eqn>\(\left[ {{\nabla ^2} +
+4{\pi ^2}\left( {{k^2} + U\left( {\bf{r}} \right)} \right)} \right]\psi \left(
+{\bf{r}} \right) = 0\)</p>
+
+<li class=sec><span class=sec>Bloch-wave solutions</span></li>
+<p>The crystal potential is periodic, so the structure function
+is, too: \(U\left( {{\bf{r}} + {{\bf{r}}_{uvw}}}
+\right) = U\left( {\bf{r}} \right)\). This means we can write it as a
+Fourier series:</p>
+
+<p class=eqn>\(U\left( {\bf{r}}
+\right) = \sum\nolimits_{\bf{g}} {{U_{\bf{g}}}{\rm{e}^{2\pi i{\bf{g}} \cdot
+{\bf{r}}}}} \)</p>
+
+<p>The Fourier coefficients are just</p>
+
+<p class=eqn>\({U_{\bf{g}}} =
+\cfrac{{2me}}{{{h^2}}}{\Phi _{\bf{g}}}\)</p>
+
+<p>Putting this into the wave equation:</p>
+
+<p class=eqn>\(\left[ {{\nabla ^2} +
+4{\pi ^2}\left( {{k^2} + \sum\nolimits_{\bf{g}} {{U_{\bf{g}}}{{\rm{e}}^{2\pi
+i{\bf{g}} \cdot {\bf{r}}}}} } \right)} \right]\psi \left( {\bf{r}} \right) = 0\)</p>
+
+<p>Bloch considered solutions of the form:</p>
+
+<p class=eqn>\({\psi ^{\left( j
+\right)}}\left( {\bf{r}} \right) = {u^{\left( j \right)}}\left( {\bf{r}}
+\right) \cdot {{\rm{e}}^{2\pi i{{\bf{k}}^{\left( j \right)}} \cdot {\bf{r}}}}\)</p>
+
+<p>where the \({u^{\left( j
+\right)}}\) are also periodic:</p>
+
+<p class=eqn>\({u^{\left( j
+\right)}}\left( {\bf{r}} \right) = \sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j
+\right)}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \)</p>
+
+<p>Given a suitable set of wave vectors \({{\bf{k}}^{\left( j \right)}}\), we can
+always find some coefficients \(C_{\bf{g}}^{\left(
+j \right)}\) that are solutions to the wave equation. We call these
+solutions Bloch waves:</p>
+
+<p class=eqn>\({\psi ^{\left( j
+\right)}}\left( {\bf{r}} \right) = \sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j
+\right)}{{\rm{e}}^{2\pi i\left[ {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}}
+\right] \cdot {\bf{r}}}}} \)</p>
+
+<li class=sec><span class=sec>Structure function</span></li>
+<p>The Fourier coefficients of the structure function are
+related to the structure factors \({F_{\bf{g}}}\)
+that we defined before. We can start be relating the \({U_{\bf{g}}}\) to the Fourier transform of
+the unit-cell potential times the Fourier components of the crystal function.</p>
+
+<p class=eqn>\({U_{\bf{g}}} =
+\cfrac{{2me}}{{{h^2}}} \cdot \phi \left( {\bf{g}} \right) \cdot {X_{\bf{g}}}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\phi \left( {\bf{g}}
+\right) = \sum\limits_{m{\rm{ atoms}}} {{\phi ^{\left( m \right)}}\left( g
+\right){{\rm{e}}^{ - 2\pi i{\bf{g}} \cdot {{\bf{d}}^{\left( m \right)}}}}} \)</p>
+
+<p>Recall that</p>
+
+<p class=eqn>\({f^{\left( m
+\right)}}\left( {\bf{g}} \right) \equiv \cfrac{{2\pi
+me}}{{{h^2}}}\int_{\bf{r}}^{} {{\phi ^{\left( m \right)}}\left( {\bf{r}}
+\right){e^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \cdot {d^3}r\)</p>
+
+<p>so</p>
+
+<p class=eqn>\({f^{\left( m
+\right)}}\left( g \right) = \cfrac{{2\pi me}}{{{h^2}}}{\phi ^{\left( m
+\right)}}\left( g \right)\)</p>
+
+<p>which showed up in the structure factors:</p>
+
+<p class=eqn>\({F_{\bf{g}}} =
+\sum\limits_{m{\rm{ atoms}}} {{f^{\left( m \right)}}\left( g \right){{\rm{e}}^{
+- 2\pi i{\bf{g}} \cdot {{\bf{d}}^{\left( m \right)}}}}} \)</p>
+
+<p>Putting in the appropriate factors:</p>
+
+<p class=eqn>\({F_{\bf{g}}} =
+\cfrac{{2\pi me}}{{{h^2}}}\phi \left( {\bf{g}} \right)\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\({U_{\bf{g}}} =
+\cfrac{{{F_{\bf{g}}} \cdot {X_{\bf{g}}}}}{\pi }\)</p>
+
+<p>We had shown that </p>
+
+<p class=eqn>\({X_{\bf{g}}} = \left\{
+\begin{array}{l}\cfrac{1}{v}, &amp; {\bf{g}} = {\rm{an RLV}}\\0, &amp; {\bf{g}}
+= {\rm{otherwise}}\end{array} \right.\)</p>
+
+<p>In other words, the Fourier coefficients of the structure
+function are just the structure factors divided by the unit-cell volume, with a
+\(\pi \) thrown in for good measure.</p>
+
+<li class=sec><span class=sec>Properties of Bloch waves (I)</span></li>
+<p>The Bloch waves should really be viewed as quantum states. For
+our given set of wave vectors \({{\bf{k}}^{\left(
+j \right)}}\), we have a collection of coefficients \(C_{{{\bf{g}}_1}}^{\left( j \right)}\), 
+\(C_{{{\bf{g}}_2}}^{\left( j \right)}\) , etc.
+There is an underlying matrix problem here, where a column vector containing
+the coefficients describes the quantum state. Dirac&apos;s “bra-ket” notation is a
+useful way to represent the state (as well as the matrix):</p>
+
+<p class=eqn>\(\left| {{\psi ^{\left(
+j \right)}}} \right\rangle = \left( {\begin{array}{*{20}{c}}{C_0^{\left( j
+\right)}}\\\begin{array}{c}C_{{{\bf{g}}_1}}^{\left( j
+\right)}\\C_{{{\bf{g}}_2}}^{\left( j
+\right)}\\\begin{array}{*{20}{c}}.\\.\\.\end{array}\end{array}\end{array}}
+\right)\), \(\left\langle {{\psi
+^{\left( j \right)}}} \right| = \left\{ {\begin{array}{*{20}{c}}{{{\left[
+{C_0^{\left( j \right)}} \right]}^*}}&{{{\left[ {C_{{{\bf{g}}_1}}^{\left( j
+\right)}} \right]}^*}}&{{{\left[ {C_{{{\bf{g}}_2}}^{\left( j \right)}}
+\right]}^*}}&{\begin{array}{*{20}{c}}.&.&.\end{array}}\end{array}}
+\right\}\)</p>
+
+<p>Quantum states are associated with prob1abilities, and we
+usually want them to be normalized:</p>
+
+<p class=eqn>\(1 = \left\langle
+{{\psi ^{\left( j \right)}}} \right.\left| {{\psi ^{\left( j \right)}}}
+\right\rangle = \sum\limits_{\bf{g}} {{{\left| {C_{\bf{g}}^{\left( j \right)}}
+\right|}^2}} \)</p>
+
+<p>Because the Bloch states are all solutions of the same
+linear differential equation, they are orthogonal:</p>
+
+<p class=eqn>\(0 = \left\langle
+{{\psi ^{\left( j \right)}}} \right.\left| {{\psi ^{\left( {j'} \right)}}}
+\right\rangle ;{\rm{ }}j \ne j'\)</p>
+
+<li class=sec><span class=sec>Properties of Bloch waves (II)</span></li>
+<p>The Bloch waves form an orthonormal set, so we can collect them into a matrix:</p>
+
+<p class=eqn>\(V = \left(
+{\begin{array}{*{20}{c}}{C_{{{\bf{g}}_1}}^{\left( 1
+\right)}}&amp;{C_{{{\bf{g}}_1}}^{\left( 2 \right)}}&amp; \cdots
+\\{C_{{{\bf{g}}_2}}^{\left( 1 \right)}}&amp;{C_{{\bf{g}}2}^{\left( 2
+\right)}}&amp;{}\\ \vdots &amp;{}&amp; \ddots \end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\left| {{\psi ^{\left( 1 \right)}}} \right\rangle
+}&amp;{\left| {{\psi ^{\left( 2 \right)}}} \right\rangle }&amp; \ldots
+\end{array}} \right)\)</p>
+
+<p>The so-called Hermitian adjoint is:</p>
+
+<p class=eqn>\({V^\dagger } = \left(
+{\begin{array}{*{20}{c}}{\left\langle {{\psi ^{\left( 1 \right)}}}
+\right|}\\{\left\langle {{\psi ^{\left( 2 \right)}}} \right|}\\ \vdots
+\end{array}} \right)\)</p>
+
+<p>These satisfy, \({V^\dagger }V = I\) and \({\left( {{V^T}} \right)^\dagger
+}{V^T} = I\). By the way, what are the transposes?:</p>
+
+<p class=eqn>\({V^T} = \left(
+{\begin{array}{*{20}{c}}{C_{{{\bf{g}}_1}}^{\left( 1
+\right)}}&amp;{C_{{{\bf{g}}_2}}^{\left( 1 \right)}}&amp; \cdots
+\\{C_{{{\bf{g}}_1}}^{\left( 2 \right)}}&amp;{C_{{\bf{g}}2}^{\left( 2
+\right)}}&amp;{}\\ \vdots &amp;{}&amp; \ddots \end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\left|
+{{\psi _{{g_1}}}} \right\rangle }&amp;{\left| {{\psi _{{g_2}}}} \right\rangle
+}&amp; \cdots \end{array}} \right)\), and
+\({\left( {{V^T}} \right)^\dagger } = \left(
+{\begin{array}{*{20}{c}}{\left\langle {{\psi _{{{\bf{g}}_1}}}} \right|}\\{\left\langle
+{{\psi _{{\bf{g}}2}}} \right|}\\ \vdots \end{array}} \right)\)</p>
+
+<p>Apparently, the sets of \({\bf{g}}\)
+components of the Bloch waves also form an orthonormal set</p>
+
+<p class=eqn>
+\(\left\langle {{\psi {}_{\bf{g}}}} \mathrel{\left | {\vphantom {{\psi {}_{\bf{g}}} {\psi {}_{\bf{g}}}}}\right.}
+ {{\psi {}_{\bf{g}}}} \right\rangle  = \sum\nolimits_j {{{\left| {C_{\bf{g}}^{\left( j \right)}} \right|}^2} = 1} \)
+</p>
+
+<p class=eqn>
+\(\left\langle {{\psi {}_{{\bf{g'}}}}}
+ \mathrel{\left | {\vphantom {{\psi {}_{{\bf{g'}}}} {\psi {}_{\bf{g}}}}}\right.}
+ {{\psi {}_{\bf{g}}}} \right\rangle  = \sum\nolimits_j {{{\left[ {C_{{\bf{g'}}}^{\left( j \right)}} \right]}^*} \cdot C_{\bf{g}}^{\left( j \right)} = 0{\rm{,  }}\left( {{\bf{g'}} \ne {\bf{g}}} \right)} \)
+</p>
+
+<p>This is nice for when we want to think about actual
+diffracted beams, rather \({\bf{\hat n}} = -
+{\bf{\hat z}}\)than abstract Bloch waves.</p>
+
+<li class=sec><span class=sec>Total wave function</span></li>
+
+<p>Which of these many Bloch waves give our wave function in
+the crystal? Well, in general, the total wave function in the crystal is a
+linear combination of Bloch waves:</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \sum\nolimits_j {{\varepsilon ^{\left( j \right)}}{\psi ^{\left( j
+\right)}}\left( {\bf{r}} \right)} \)</p>
+
+<p>where the coefficients \({\varepsilon
+^{\left( j \right)}}\) are called the “excitation amplitudes” of the
+Bloch waves. To find them, we need to know something about our incident beam,
+particularly at the top (entrance) surface of the TEM foil. Once we have done
+that, we can write the total wave function as a set of diffracted beams:</p>
+
+<p class=eqn>\(\begin{array}{c}\psi
+\left( {\bf{r}} \right) = \sum\nolimits_j {{\varepsilon ^{\left( j
+\right)}}\sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi
+i\left[ {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}}} }
+\\ = \sum\nolimits_{\bf{g}} {\sum\nolimits_j {{\varepsilon ^{\left( j
+\right)}}C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i\left[ {{\gamma ^{\left(
+j \right)}} - {{\bf{s}}_{\bf{g}}}} \right] \cdot {\bf{r}}}}{{\rm{e}}^{2\pi
+i\left( {{\bf{k}} + {\bf{g}} + {{\bf{s}}_{\bf{g}}}} \right) \cdot {\bf{r}}}}} }
+\\\psi \left( {\bf{r}} \right) = \sum\nolimits_{\bf{g}} {{\Psi _{\bf{g}}}\left(
+{\bf{r}} \right){{\rm{e}}^{2\pi i{{\bf{k}}_{\bf{g}}} \cdot {\bf{r}}}}}
+\end{array}\)</p>
+
+<p>Notice that we have introduced a new vector \({\gamma ^{\left( j \right)}} \equiv
+{{\bf{k}}^{\left( j \right)}} - {\bf{k}}\). We ended up with diffracted
+beams that vary in amplitude as functions of position in the crystal. (We had
+previously only considered the amplitudes outside of the crystal, where we
+expect them to be constant.) In the crystal they are</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+{\bf{r}} \right) \equiv \sum\nolimits_j {{\varepsilon ^{\left( j
+\right)}}C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i\left[ {{\gamma ^{\left(
+j \right)}} - {{\bf{s}}_{\bf{g}}}} \right] \cdot {\bf{r}}}}} \)</p>
+
+<li class=sec><span class=sec>Boundary condition(s) (I)</span></li>
+<p>For various fundamental reasons related to the interpretation
+of the wave function, at the foil entrance surface, we must have:</p>
+
+<p class=eqn>i) \(\psi \left(
+{\bf{r}} \right){\rm{ continuous}}\) and </p>
+
+<p class=eqn>ii) \({\bf{\hat n}}
+\cdot \nabla \psi \left( {\bf{r}} \right){\rm{ continuous}}\)</p>
+
+<p>We can pick the foil entrance surface to be the plane \(z = 0\), with its normal direction as . It
+is usually adequate to assume that wave function above the sample is a plane
+wave, i.e. the incident beam:</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>This is suitable for analyzing the transmitted wave, by
+ignoring any backscattered waves, but it limits us to satisfying condition i)
+only. Then we have:</p>
+
+<p class=eqn>\({\left. {{\rm{e}^{2\pi
+i{\bf{k}} \cdot {\bf{r}}}}} \right|_{z = 0}} = {\left. {\sum\nolimits_j
+{{\varepsilon ^{\left( j \right)}}\left\{ {\sum\nolimits_{\bf{g}}
+{C_{\bf{g}}^{\left( j \right)}{\rm{e}^{2\pi i\left[ {{{\bf{k}}^{\left( j \right)}} +
+{\bf{g}}} \right] \cdot {\bf{r}}}}} } \right\}} } \right|_{z = 0}}\)</p>
+
+<p>Canceling the common factor:</p>
+
+<p class=eqn>\(1 = {\left.
+{\sum\nolimits_j {{\varepsilon ^{\left( j \right)}}\left\{
+{\sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j \right)}{\rm{e}^{2\pi i\left[ {{\gamma
+^{\left( j \right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}}} } \right\}} }
+\right|_{z = 0}}\)</p>
+
+<li class=sec><span class=sec>Boundary condition(s) (II)</span></li>
+<p>Notice that</p>
+
+<p class=eqn>\(\begin{array}{l}1 =
+{\left. {\sum\nolimits_j {{\varepsilon ^{\left( j \right)}}C_{\bf{0}}^{\left( j
+\right)}{e^{2\pi i{\gamma ^{\left( j \right)}} \cdot {\bf{r}}}}} } \right|_{z =
+0}}\\0 = {\left. {\sum\nolimits_j {{\varepsilon ^{\left( j \right)}}\left\{
+{\sum\nolimits_{{\bf{g}} \ne {\bf{0}}} {C_{\bf{g}}^{\left( j \right)}{e^{2\pi
+i\left[ {{\gamma ^{\left( j \right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}}} }
+\right\}} } \right|_{z = 0}}\end{array}\)</p>
+
+<p>Apparently, </p>
+
+<p class=eqn>\({\left. {{\rm{e}^{2\pi
+i{\gamma ^{\left( j \right)}} \cdot {\bf{r}}}}} \right|_{z = 0}} = 1\)</p>
+
+<p>We must have</p>
+
+<p class=eqn>\({\left. {{\gamma
+^{\left( j \right)}} \cdot {\bf{r}}} \right|_{z = 0}} = 0\)</p>
+
+<p>From this we can conclude that \({\gamma ^{\left( j \right)}} = - {\gamma ^{\left(
+j \right)}}{\bf{\hat n}}\). </p>
+
+<p class=eqn>\(\begin{array}{l}1 =
+\sum\nolimits_j {{\varepsilon ^{\left( j \right)}}C_{\bf{0}}^{\left( j
+\right)}} \\0 = \sum\nolimits_{{\bf{g}} \ne {\bf{0}}} {{{\left. {{e^{2\pi
+i{\bf{g}} \cdot {\bf{r}}}}} \right|}_{z = 0}}\left[ {\sum\nolimits_j
+{{\varepsilon ^{\left( j \right)}}C_{\bf{g}}^{\left( j \right)}} } \right]}
+\end{array}\) </p>
+
+<p>Based on the orthonormality of the Bloch waves, we have
+found the excitation amplitudes:</p>
+
+<p class=eqn>\({\varepsilon ^{\left(
+j \right)}} = {\left[ {C_{\bf{0}}^{\left( j \right)}} \right]^*}\)</p>
+
+<p class=section>Diffracted beam amplitudes</p>
+
+<p>Let&apos;s put everything we have together. The total wave
+function in the crystal can be written two ways (<a class="fig link" href="#DiffBeamsBlochWaves"></a>):</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \sum\nolimits_j {{\varepsilon ^{\left( j \right)}}{\psi ^{\left( j
+\right)}}\left( {\bf{r}} \right)} = \sum\limits_{\bf{g}} {{\Psi
+_{\bf{g}}}\left( {\bf{r}} \right){\rm{e}^{2\pi i\left( {{\bf{k + g +
+}}{{\bf{s}}_{\bf{g}}}} \right) \cdot {\bf{r}}}}} \)</p>
+
+<p>Notice that the excitation amplitudes of the Bloch waves are
+constants, whereas the amplitudes of the diffracted beams are not:</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+{\bf{r}} \right) = \sum\limits_j {{\varepsilon ^{\left( j
+\right)}}C_{\bf{g}}^{\left( j \right)}{\rm{e}^{2\pi i\left[ {{{\bf{k}}^{\left( j
+\right)}} - {\bf{k}} - {{\bf{s}}_{\bf{g}}}} \right] \cdot {\bf{r}}}}} =
+\sum\limits_j {{\varepsilon ^{\left( j \right)}}C_{\bf{g}}^{\left( j
+\right)}{\rm{e}^{2\pi i\left[ {{\gamma ^{\left( j \right)}} - {{\bf{s}}_{\bf{g}}}}
+\right] \cdot {\bf{r}}}}} \)</p>
+
+<p>Based on reasoning discussed before, a common choice for the
+excitation-error vector is \({{\bf{s}}_{\bf{g}}}
+= - {s_g}{\bf{\hat n}}\). Now we just have a 1-D problem:</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+{\bf{r}} \right) \to {\Psi _{\bf{g}}}\left( z \right) = \sum\limits_j
+{{\varepsilon ^{\left( j \right)}}C_{\bf{g}}^{\left( j \right)}{\rm{e}^{2\pi
+i\left[ {{\gamma ^{\left( j \right)}} - {s_{\bf{g}}}} \right] \cdot z}}} \)</p>
+
+<p>The nice thing is that the \({\gamma
+^{\left( j \right)}}\) (which we don&apos;t have a name for, yet) and the
+excitation error \({{\bf{s}}_{\bf{g}}}\)
+are just reciprocal-space lengths measured along <i>z</i>. Now:</p>
+
+<p class=eqn>\({\gamma ^{\left( j
+\right)}} \cdot {\bf{r}} = {\gamma ^{\left( j \right)}} \cdot z\) and \({{\bf{s}}_{\bf{g}}} \cdot {\bf{r}} = {s_g} \cdot z\)</p>
+
+<img class=fig id="DiffBeamsBlochWaves" src="images/image002.jpg" alt="DiffBeamsBlochWaves">
+<li class="fig caption" id_ref="DiffBeamsBlochWaves">Diffracted beams and Bloch waves.</li>
+
+<li class=sec><span class=sec>Solving for the Bloch-wave coefficients</span></li>
+<p>Our particular Bloch waves are solutions of:</p>
+
+<p class=eqn>\(\left[ {{\nabla ^2} +
+4{\pi ^2}\left( {{K^2} + \sum\nolimits_{{\bf{g}} \ne 0}
+{{U_{\bf{g}}}{\rm{e}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} } \right)}
+\right]\psi \left( {\bf{r}} \right) = 0\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({K^2}
+\buildrel\textstyle.\over= {k^2} + {U_{\bf{0}}}\;\left( { \approx {k^2}}
+\right)\)</p>
+
+<p>Let&apos;s break this down term-by-term. The first term is:</p>
+
+<p class=eqn>\({\nabla ^2}{\psi
+^{\left( j \right)}}\left( {\bf{r}} \right) = - 4{\pi
+^2}\sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j \right)}{{\left(
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right)}^2}{\rm{e}^{2\pi i\left[
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}}} \)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\sum\limits_{\bf{g}}
+{\left\{ {\left[ {{k^2} - {{\left( {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}}
+\right)}^2}} \right] + \sum\nolimits_{{\bf{h}} \ne 0}
+{{U_{\bf{h}}}{\rm{e}^{2\pi i{\bf{h}} \cdot {\bf{r}}}}} }
+\right\}C_{\bf{g}}^{\left( j \right)}{\rm{e}^{2\pi i\left(
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right) \cdot {\bf{r}}}}} = 0\)</p>
+
+<li class=sec><span class=sec>Rearranging the sums</span></li>
+
+<p>The trick to solving for Bloch waves is to group terms that
+have the same phase factors. We can break the expression into two terms:</p>
+
+<p class=eqn>\(\sum\limits_{\bf{g}}
+{\left\{ {\left[ {{k^2} - {{\left( {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}}
+\right)}^2}} \right]C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} \right\} + \sum\limits_{{\bf{g'}}} {\left\{
+{C_{{\bf{g'}}}^{\left( j \right)}\sum\limits_{{\bf{h}} \ne 0}
+{{U_{\bf{h}}}{{\rm{e}}^{2\pi i\left( {{\bf{h}} + {\bf{g'}}} \right) \cdot
+{\bf{r}}}}} } \right\}} } = 0\)</p>
+
+<p>then judiciously reindex:</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{h'}}
+= {\bf{h}} + {\bf{g'}}\\{\bf{h = h' - g'}}\\{\bf{h = 0}} \to {\bf{h' =
+g'}}\end{array}\)</p>
+
+<p>So we can write the structure function part as</p>
+
+<p class=eqn>\(\sum\limits_{{\bf{h}}
+\ne {\bf{0}}} {{U_{\bf{h}}}{{\rm{e}}^{2\pi i\left( {{\bf{h}} + {\bf{g'}}}
+\right) \cdot {\bf{r}}}}} = \sum\limits_{{\bf{h'}} \ne {\bf{g}}}
+{{U_{{\bf{h'}} - {\bf{g'}}}}{{\rm{e}}^{2\pi i{\bf{h'}} \cdot {\bf{r}}}}} \)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\sum\limits_{\bf{g}}
+{\left\{ {\left[ {{k^2} - {{\left( {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}}
+\right)}^2}} \right]C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} \right\} + \sum\limits_{{\bf{g'}}} {\left\{
+{C_{{\bf{g'}}}^{\left( j \right)}\sum\limits_{{\bf{h}} \ne {\bf{g'}}}
+{{U_{{\bf{h}} - {\bf{g'}}}}{{\rm{e}}^{2\pi i{\bf{h}} \cdot {\bf{r}}}}} }
+\right\}} } = 0\)</p>
+
+<p>At this point we can identify terms with the same exponents:</p>
+
+<p class=eqn>\(\left[ {{k^2} -
+{{\left( {{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right)}^2}}
+\right]C_{\bf{g}}^{\left( j \right)} + \sum\limits_{{\bf{h}} \ne {\bf{g}}}
+{{U_{{\bf{g - h}}}}C_{\bf{h}}^{\left( j \right)}} = 0\)</p>
+
+<p>At this point we are dealing only with the coefficients \(C_{\bf{g}}^{\left( j \right)}\) and the wave
+vectors \({{\bf{k}}^{\left( j \right)}}\).
+</p>
+
+<li class=sec><span class=sec>Rewriting the sum</span></li>
+
+<p>Let&apos;s try to simplify some more. First, using \({{\bf{k}}^{\left( j \right)}} = {\bf{k}} + {\gamma
+^{\left( j \right)}}\):</p>
+
+<p class=eqn>\({\left(
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right)^2} = {\left[ {\left(
+{{\bf{k}} + {\bf{g}}} \right) + {\gamma ^{\left( j \right)}}} \right]^2} =
+{\left( {{\bf{k}} + {\bf{g}}} \right)^2} + 2\left( {{\bf{k}} + {\bf{g}}}
+\right) \cdot {\gamma ^{\left( j \right)}} + {\gamma ^{\left( j \right)}}^2\)</p>
+
+<p>Next, using \(k = \left|
+{{\bf{k + g + }}{{\bf{s}}_{\bf{g}}}} \right|\)</p>
+
+<p class=eqn>\({k^2} = {\left(
+{{\bf{k}} + {\bf{g}} + {{\bf{s}}_{\bf{g}}}} \right)^2} = {\left( {{\bf{k}} +
+{\bf{g}}} \right)^2} + 2\left( {{\bf{k}} + {\bf{g}}} \right) \cdot
+{{\bf{s}}_{\bf{g}}} - {s_{\bf{g}}}^2\)</p>
+
+<p>We need to take the difference:</p>
+
+<p class=eqn>\({\left(
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right)^2} - {k^2} = 2\left( {{\bf{k}}
++ {\bf{g}}} \right) \cdot \left( {{\gamma ^{\left( j \right)}} -
+{{\bf{s}}_{\bf{g}}}} \right) + {\gamma ^{\left( j \right)}}^2 + {s_{\bf{g}}}^2\)</p>
+
+<p>So we now have</p>
+
+<p class=eqn>\(\left[ {2\left(
+{{\bf{k}} + {\bf{g}}} \right) \cdot \left( {{\gamma ^{\left( j \right)}} -
+{{\bf{s}}_{\bf{g}}}} \right) + {\gamma ^{\left( j \right)}}^2 + {s_{\bf{g}}}^2}
+\right]C_{\bf{g}}^{\left( j \right)} = \sum\limits_{{\bf{h}} \ne {\bf{g}}}
+{{U_{{\bf{g - h}}}}C_{\bf{h}}^{\left( j \right)}} \)</p>
+
+<li class=sec><span class=sec>High-energy approximation</span></li>
+<p>Some of these quantities are much bigger than others. In
+particular, \({\gamma ^{\left( j \right)}}^2\)
+and \({s_{\bf{g}}}^2\) are tiny. Also,
+we assumed <b>g</b> was perpendicular to \({\bf{\hat
+n}}\), so</p>
+
+<p class=eqn>\({\left(
+{{{\bf{k}}^{\left( j \right)}} + {\bf{g}}} \right)^2} - {k^2} \approx 2{\bf{k}}
+\cdot \left( {{\gamma ^{\left( j \right)}} - {{\bf{s}}_{\bf{g}}}} \right)\)</p>
+
+<p>If the incident beam is tilted, we need to consider \({\bf{k}} \cdot {\bf{\hat n}} = k \cdot \cos \phi \)
+(<a class="fig link" href="#HighEnergyApprox"></a>). Then</p>
+
+<p class=eqn>\(2{\bf{k}} \cdot \left(
+{{\gamma ^{\left( j \right)}} - {{\bf{s}}_{\bf{g}}}} \right) = 2k \cdot \cos
+\phi \cdot \left( {{\gamma ^{\left( j \right)}} - {s_{\bf{g}}}} \right)\)</p>
+
+<p>For now, let&apos;s just say \(\phi
+= 0\). We have</p>
+
+<p class=eqn>\(2k \cdot \left(
+{{\gamma ^{\left( j \right)}} - {s_{\bf{g}}}} \right)C_{\bf{g}}^{\left( j
+\right)} = \sum\limits_{{\bf{h}} \ne {\bf{g}}} {{U_{{\bf{g -
+h}}}}C_{\bf{h}}^{\left( j \right)}} \)</p>
+
+<img class=fig id="HighEnergyApprox" src="images/image003.jpg" alt="HighEnergyApprox">
+<li class="fig caption" id_ref="HighEnergyApprox">High-energy approximation.</li>
+
+<li class=sec><span class=sec>Extinction distance</span></li>
+<p>We can rearrange the preceding equation to give</p>
+
+<p class=eqn>\({s_{\bf{g}}}C_{\bf{g}}^{\left(
+j \right)} + \sum\limits_{{\bf{h}} \ne {\bf{g}}} {\left( {\cfrac{1}{{2{\xi
+_{{\bf{g - h}}}}}}} \right)C_{\bf{h}}^{\left( j \right)}} = {\gamma ^{\left( j
+\right)}}C_{\bf{g}}^{\left( j \right)}\)</p>
+
+<p>Here we have used the “extinction distance”:</p>
+
+<p class=eqn>\({\xi _{{\bf{g}} -
+{\bf{h}}}} = \cfrac{k}{{{U_{{\bf{g - h}}}}}} = \cfrac{{\pi v}}{{\lambda
+{F_{{\bf{g - h}}}}}}\)</p>
+
+<p>This quantity has units of length (check for yourself). We
+will later see that it can be thought of as the characteristic length over which
+diffraction into a particular channel occurs. In dynamical theory, we need to know
+its value associating any two beams, such as \(g\) and \(h\) (with RLVs \({\bf{g}}\) and 
+\({\bf{h}}\), respectively). But we are often
+mainly interested in how one of the beams couples to the direct beam (\(\mathit0\)),
+when we would need to know:</p>
+
+<p class=eqn>\({\xi _{\bf{g}}} =
+\cfrac{{\pi v}}{{\lambda {F_{\bf{g}}}}}\)</p>
+
+<li class=sec><span class=sec>Eigenvalue problem</span></li>
+<p>Can we make this more complicated? Well, another way to
+write the above expression is in matrix form</p>
+
+<p class=eqn>\(\rm{\tilde A}\left|
+{{\psi ^{\left( j \right)}}} \right\rangle = {\gamma ^{\left( j
+\right)}}\left| {{\psi ^{\left( j \right)}}} \right\rangle \)</p>
+
+<p>If we think of \(\rm{\tilde
+A}\) as an operator, this has the form of an eigenvalue problem. \(\rm{\tilde A}\) can be expressed in
+matrix notation as:</p>
+
+<p class=eqn>\(\tilde A = \left( {\begin{array}{*{20}{c}}{{s_0}}&amp;{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_1}}}}}}&.&{\cfrac{1}{{2{\xi _{{{\bf{g}}_{n -
+1}}}}}}}\\{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_1}}}}}}&{{s_{{{\bf{g}}_1}}}}&.&{\cfrac{1}{{2{\xi
+_{{\bf{g}}{}_{n - 1} - {{\bf{g}}_1}}}}}}\\.&.&.&.\\{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_{n - 1}}}}}}}&amp;{\cfrac{1}{{2{\xi _{{\bf{g}}{}_1 - {{\bf{g}}_{n -
+1}}}}}}}&.&{{s_{{{\bf{g}}_{n - 1}}}}}\end{array}} \right)\)</p>
+
+<p>The eigenvalue problem generates a system of equations that
+can be solved for the eigenvalues \({\gamma
+^{\left( j \right)}}\) and the coefficients \(C_{\bf{g}}^{\left( j \right)}\). Notice that
+the number of Bloch waves involved is the same as the number of diffracted
+beams. So if we want to include many diffracted beams, we will need many Bloch
+waves. This is usually best done on a computer. The process of solving an
+eigenvalue problem in matrix form is sometimes called diagonalization, and most
+data analysis programs (e.g., Matlab, Igor) have those routines built in.</p>
+
+<li class=sec><span class=sec>Two-beam condition</span></li>
+<p>There are a few simple cases that we actually solve by hand,
+though, such as when only the direct beam (\(\mathit0\)) and one diffracted beam (<i>g</i>)
+are involved. This “two-beam” condition is important when the diffracted beam
+is strongly excited (its planes are near the Bragg condition), which allows us
+to ignore other, weaker beams. With only \(\mathit0\) and \(g\) included, the total
+wave function in the crystal is:</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \left[ {{\Psi _0}\left( z \right) + {\Psi _{\bf{g}}}\left( z \right)
+\cdot {{\rm{e}}^{2\pi i\left( {{\bf{g + s}}} \right) \cdot {\bf{r}}}}} \right]
+\cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>In the Bloch-wave basis, this is</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = {\varepsilon ^{\left( 1 \right)}}{\psi ^{\left( 1 \right)}}\left(
+{\bf{r}} \right) + {\varepsilon ^{\left( 2 \right)}}{\psi ^{\left( 2
+\right)}}\left( {\bf{r}} \right)\)</p>
+
+<p>The two Bloch waves can be written out:</p>
+
+<p class=eqn>\(\begin{array}{l}{\psi
+^{\left( 1 \right)}}\left( {\bf{r}} \right) = C_0^{\left( 1
+\right)}{{\rm{e}}^{2\pi i{{\bf{k}}^{\left( 1 \right)}} \cdot {\bf{r}}}} +
+C_{\bf{g}}^{\left( 1 \right)}{{\rm{e}}^{2\pi i\left[ {{{\bf{k}}^{\left( 1
+\right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}} = \left( {C_0^{\left( 1 \right)}
++ C_g^{\left( 1 \right)}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right){{\rm{e}}^{2\pi
+i{\gamma ^{\left( 1 \right)}}z}}{{\rm{e}}^{2\pi i{\bf{k}} \cdot
+{\bf{r}}}}\\{\psi ^{\left( 2 \right)}}\left( {\bf{r}} \right) = C_0^{\left( 2
+\right)}{{\rm{e}}^{2\pi i{{\bf{k}}^{\left( 2 \right)}} \cdot {\bf{r}}}} +
+C_{\bf{g}}^{\left( 1 \right)}{{\rm{e}}^{2\pi i\left[ {{{\bf{k}}^{\left( 2
+\right)}} + {\bf{g}}} \right] \cdot {\bf{r}}}} = \left( {C_0^{\left( 2 \right)}
++ C_g^{\left( 2 \right)}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}}
+\right){{\rm{e}}^{2\pi i{\gamma ^{\left( 2 \right)}}z}}{{\rm{e}}^{2\pi
+i{\bf{k}} \cdot {\bf{r}}}}\end{array}\)</p>
+
+<p>Since our illumination is a plane wave, the excitation
+amplitudes are</p>
+
+<p class=eqn>\({\varepsilon ^{\left(
+1 \right)}} = {\left[ {C_0^{\left( 1 \right)}} \right]^*}\), \({\varepsilon ^{\left( 2 \right)}} = {\left[
+{C_0^{\left( 2 \right)}} \right]^*}\)</p>
+
+<p>It is somewhat simpler if the structure factor is real:</p>
+
+<p class=eqn>\({F_{ - {\bf{g}}}} =
+{\left( {{F_{\bf{g}}}} \right)^*} = {F_{\bf{g}}}\)</p>
+
+<p>Then \({U_{\bf{g}}} = {U_{ -
+{\bf{g}}}}\), so we abbreviate \({\xi
+_{\bf{g}}} = {\xi _{ - {\bf{g}}}} = \xi \). There is only one non-zero
+excitation error, so \({s_{\bf{g}}} = s\).
+Now the matrix is:</p>
+
+<p class=eqn>\(\rm{\tilde A} =
+\left( {\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2\xi }}}\\{\cfrac{1}{{2\xi
+}}}&amp;s\end{array}} \right)\)</p>
+
+<p>We have to solve for </p>
+
+<p class=eqn>\(\left| {{\psi ^{\left(
+1 \right)}}} \right\rangle = \left( {\begin{array}{*{20}{c}}{C_0^{\left( 1
+\right)}}\\{C_g^{\left( 1 \right)}}\end{array}} \right)\) and \(\left| {{\psi ^{\left( 2 \right)}}} \right\rangle
+= \left( {\begin{array}{*{20}{c}}{C_0^{\left( 2 \right)}}\\{C_g^{\left( 2
+\right)}}\end{array}} \right)\)</p>
+
+<li class=sec><span class=sec>Solving the two-beam condition</span></li>
+<p>This all amounts to a 2 &times; 2 eigenvalue problem:</p>
+
+<p class=eqn>\(\left(
+{\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2\xi }}}\\{\cfrac{1}{{2\xi }}}&amp;s\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{{C_0}}\\{{C_g}}\end{array}} \right) =
+\gamma \cdot \left( {\begin{array}{*{20}{c}}{{C_0}}\\{{C_g}}\end{array}} \right)\)</p>
+
+<p>The usual way to solve this is by subtracting the right side
+from the left side:</p>
+
+<p class=eqn>\(\left( {\tilde A -
+\gamma \tilde 1} \right) \cdot \left( {\begin{array}{*{20}{c}}{{C_0}}\\{{C_g}}\end{array}}
+\right) = 0 \cdot \left( {\begin{array}{*{20}{c}}{{C_0}}\\{{C_g}}\end{array}}
+\right)\)</p>
+
+<p>The solutions must satisfy</p>
+
+<p class=eqn>\(\det \left(
+{\begin{array}{*{20}{c}}{ - \gamma }&amp;{\cfrac{1}{{2\xi }}}\\{\cfrac{1}{{2\xi
+}}}&amp;{s - \gamma }\end{array}} \right) = 0\)</p>
+
+<p>This gives a quadratic expression:</p>
+
+<p class=eqn>\({\gamma ^2} - s\gamma
+- {\left( {\cfrac{1}{{2\xi }}} \right)^2} = 0\)</p>
+
+<p>The two solutions have different eigenvalues:</p>
+
+<p class=eqn>\({\gamma ^{\left( {1,2}
+\right)}} = \cfrac{{s \pm \sqrt {{s^2} + \cfrac{1}{{{\xi ^2}}}} }}{2}\)</p>
+
+<p>There is a pair of coefficients for each of the two states:</p>
+
+<p class=eqn>\(\left(
+{\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2\xi }}}\\{\cfrac{1}{{2\xi
+}}}&amp;s\end{array}} \right)\left( {\begin{array}{*{20}{c}}{C_0^{\left( {1,2}
+\right)}}\\{C_g^{\left( {1,2} \right)}}\end{array}} \right) = {\gamma ^{\left(
+{1,2} \right)}}\left( {\begin{array}{*{20}{c}}{C_0^{\left( {1,2}
+\right)}}\\{C_g^{\left( {1,2} \right)}}\end{array}} \right)\)</p>
+
+<li class=sec><span class=sec>Special case, strong beam</span></li>
+<p>Let&apos;s just consider the strong-beam case first, that is \(s = 0\). Now:</p>
+
+<p class=eqn>\({\gamma ^{\left( 1
+\right)}} = \cfrac{1}{{2\xi }}\) and \({\gamma
+^{\left( 2 \right)}} = - \cfrac{1}{{2\xi }}\)</p>
+
+<p>Then we find the coefficients for the two cases:</p>
+
+<p class=eqn>\(\left(
+{\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2\xi }}}\\{\cfrac{1}{{2\xi
+}}}&amp;0\end{array}} \right)\left( {\begin{array}{*{20}{c}}{C_0^{\left( {1,2}
+\right)}}\\{C_{\bf{g}}^{\left( {1,2} \right)}}\end{array}} \right) = \pm
+\cfrac{1}{{2\xi }}\left( {\begin{array}{*{20}{c}}{C_0^{\left( {1,2}
+\right)}}\\{C_{\bf{g}}^{\left( {1,2} \right)}}\end{array}} \right),\;\left|
+{{\psi ^{\left( {1,2} \right)}}} \right\rangle = \cfrac{1}{{\sqrt 2 }}\left(
+{\begin{array}{*{20}{c}}1\\{ \pm 1}\end{array}} \right)\)</p>
+
+<p>Finally, we identify the \({\varepsilon
+^{\left( j \right)}}\) values:</p>
+
+<p class=eqn>\({\varepsilon ^{\left(
+1 \right)}} = \cfrac{1}{{\sqrt 2 }}\) and \({\varepsilon ^{\left( 2 \right)}} = \cfrac{1}{{\sqrt
+2 }}\)</p>
+
+<li class=sec><span class=sec>The strong, two-beam solution</span></li>
+<p>We now have</p>
+
+<p class=eqn>
+\({\psi ^{\left( 1
+\right)}}\left( {\bf{r}} \right) = \left( {\cfrac{1}{{\sqrt 2 }} +
+\cfrac{1}{{\sqrt 2 }}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right) \cdot {{\rm{e}}^{{{\pi
+iz} \mathord{\left/ {\vphantom {{\pi iz} \xi }} \right.
+} \xi }}} \cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot
+{\bf{r}}}}\) and </p>
+<p class=eqn></p>
+\({\psi ^{\left( 2
+\right)}}\left( {\bf{r}} \right) = \left( {\cfrac{1}{{\sqrt 2 }} -
+\cfrac{1}{{\sqrt 2 }}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right){{\rm{e}}^{{{
+- \pi iz} \mathord{\left/ {\vphantom {{ - \pi iz} \xi }} \right.
+} \xi }}} \cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot
+{\bf{r}}}}\)</p>
+
+<p>The total wave function in this case is:</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \cfrac{1}{{\sqrt 2 }}{\psi ^{\left( 1 \right)}}\left( {\bf{r}} \right)
++ \cfrac{1}{{\sqrt 2 }}{\psi ^{\left( 2 \right)}}\left( {\bf{r}} \right)\)</p>
+
+<p>A little reorganization gives:</p>
+
+<p class=eqn>
+\(\psi \left( {\bf{r}} \right) = \left[ {\cos \left( {{{\pi z} \mathord{\left/
+{\vphantom {{\pi z} \xi }} \right.} \xi }} \right)
++ i\sin \left( {{{\pi z} \mathord{\left/
+{\vphantom {{\pi z} \xi }} \right.}
+\xi }} \right){{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right]{{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)
+</p>
+
+<p>We can identify the beam amplitudes:</p>
+
+<p class=eqn>\({\Psi _0}\left( z
+\right) = \cos \left( {{{\pi z} \mathord{\left/ {\vphantom {{\pi z} \xi }}
+\right. } \xi }} \right)\) and \({\Psi _{\bf{g}}}\left( z \right) = i\sin \left(
+{{{\pi z} \mathord{\left/ {\vphantom {{\pi z} \xi }} \right.
+} \xi }} \right)\)</p>
+
+<p>Notice that \({\Psi_{\bf{g}}}\) has a \(90^\circ \)
+phase shift. The intensities are</p>
+
+<p class=eqn>\({\left| {{\Psi
+_0}\left( z \right)} \right|^2} = {\cos ^2}\left( {{{\pi z} \mathord{\left/
+{\vphantom {{\pi z} \xi }} \right.} \xi }} \right)\)
+and</p>
+
+<p class=eqn>\({\left| {{\Psi
+_{\bf{g}}}\left( z \right)} \right|^2} = {\sin ^2}\left( {{{\pi z}
+\mathord{\left/ {\vphantom {{\pi z} \xi }} \right.}
+\xi }} \right)\)</p>
+
+<p>We see that the intensity oscillates with thickness between \(\mathit0\)
+and \(g\) with a period of \(\xi \) (<a class="fig link" href="#IntStrongTwoBeam"></a>).</p>
+
+<img class=fig id="IntStrongTwoBeam" src="images/image004.jpg" alt="IntStrongTwoBeam">
+<li class="fig caption" id_ref="IntStrongTwoBeam">Intensity oscillations in the strong, two-beam case.</li>
+
+<li class=sec><span class=sec>The general two-beam solution</span></li>
+<p>We might as well dive in and figure out the general two-beam
+case. The amplitudes are related by</p>
+
+<p class=eqn>\(\cfrac{1}{{2\xi
+}}C_{\bf{g}}^{\left( {1,2} \right)} = {\gamma ^{\left( {1,2}
+\right)}}C_{\bf{0}}^{\left( {1,2} \right)}\) and \(\cfrac{1}{{2\xi }}C_{\bf{0}}^{\left( {1,2} \right)}
++ sC_{\bf{g}}^{\left( {1,2} \right)} = {\gamma ^{\left( {1,2}
+\right)}}C_{\bf{g}}^{\left( {1,2} \right)}\)</p>
+
+<p>If we define \(w \equiv s\xi\), these give:</p>
+
+<p class=eqn>\(2\xi {\gamma ^{\left(
+{1,2} \right)}} = w \pm \sqrt {{w^2} + 1} \)</p>
+
+<p>Now we have the eigenvalues:</p>
+
+<p class=eqn>\(2{\gamma ^{\left(
+{1,2} \right)}} = s \pm \sqrt {{s^2} + \cfrac{1}{{{\xi ^2}}}} \)</p>
+
+<p>It is useful to normalize the Bloch waves:</p>
+
+<p class=eqn>\({\left( {C_0^{\left(
+{1,2} \right)}} \right)^2} + {\left( {C_{\bf{g}}^{\left( {1,2} \right)}}
+\right)^2} = 1\)</p>
+
+<p>This allows use to solve for the individual coefficients:</p>
+
+<p class=eqn>\({\left( {C_0^{\left({1,2} \right)}} \right)^2} = \cfrac{1}{{1 + {{\left( {w \pm \sqrt {{w^2} + 1} }
+\right)}^2}}}\)</p>
+
+<p>Next define \(\cot \beta\buildrel\textstyle.\over= w\). We then have</p>
+
+<p class=eqn>\({\left( {C_0^{\left(
+{1,2} \right)}} \right)^2} = \cfrac{{{{\sin }^2}\beta }}{{2 \mp 2\cos \beta }}\)</p>
+
+<p>These can be written</p>
+
+<p class=eqn>
+\({\left( {C_0^{\left( 1 \right)}} \right)^2} = {\sin ^2}\left( {{\beta  \mathord{\left/
+ {\vphantom {\beta  2}} \right.} 2}} \right)\) and
+\({\left( {C_0^{\left( 2 \right)}} \right)^2} = {\cos ^2}\left( {{\beta  \mathord{\left/
+ {\vphantom {\beta  2}} \right.} 2}} \right)\)
+</p>
+
+<p>The phases are arbitrary. We can pick</p>
+
+<p class=eqn>\(C_0^{\left( 1 \right)}
+= \sin \left( {{\beta \mathord{\left/ {\vphantom {\beta 2}} \right.
+} 2}} \right)\) and \(C_0^{\left( 2 \right)} = \cos \left( {{\beta
+\mathord{\left/ {\vphantom {\beta 2}} \right. } 2}}
+\right)\)</p>
+
+<li class=sec><span class=sec>Finding the Bloch waves</span></li>
+<p>The coefficients satisfy</p>
+
+<p class=eqn>\(C_{\bf{g}}^{\left( {1,2}\right)} = 
+2\xi {\gamma ^{\left( {1,2} \right)}}C_{\bf{0}}^{\left( {1,2}\right)}\)</p>
+
+<p>We can write the factor in front as</p>
+
+<p class=eqn>\(2\xi {\gamma ^{\left({1,2} \right)}} = \cfrac{{\cos \left( \beta \right) \pm 1}}{{\sin \left( \beta
+\right)}}\)</p>
+
+<p>So</p>
+
+<p class=eqn>
+\(\left| {{\psi ^{\left( 1 \right)}}} \right\rangle  = \left( {\begin{array}{*{20}{c}}{C_{\bf{0}}^{\left( 1 \right)}}\\{C_{\bf{g}}^{\left( 1 \right)}}\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\sin \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right)}\\{\cos \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right)}\end{array}} \right)\) and
+
+\(\left| {{\psi ^{\left( 2 \right)}}} \right\rangle  = \left( {\begin{array}{*{20}{c}}{C_{\bf{0}}^{\left( 2 \right)}}\\{C_{\bf{g}}^{\left( 2 \right)}}\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\cos \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right)}\\{ - \sin \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right)}\end{array}} \right)\)
+</p>
+
+<p>The Bloch waves look like</p>
+
+<p class=eqn>
+\({\psi ^{\left( 1 \right)}}\left( {\bf{r}} \right) = \left[ {\sin \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right) + \cos \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right) \cdot {{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right] \cdot {{\rm{e}}^{\pi i\left( {s + {s_{eff}}} \right)z}} \cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)
+\({\psi ^{\left( 2 \right)}}\left( {\bf{r}} \right) = \left[ {\cos \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right) - \sin \left( {{\beta  \mathord{\left/
+{\vphantom {\beta  2}} \right.} 2}} \right) \cdot {{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right] \cdot {{\rm{e}}^{\pi i\left( {s - {s_{eff}}} \right)z}} \cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)
+</p>
+
+<p>where we have defined an “effective” excitation error:</p>
+
+<p class=eqn>\({s_{{\rm{eff}}}}
+\equiv \sqrt {{s^2} + \left( {\cfrac{1}{{{\xi ^2}}}} \right)} \)</p>
+
+<p>In terms of Bloch waves, the general two-beam solution is</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}} \right)
+= \sin \left( {{\beta \mathord{\left/ {\vphantom {\beta 2}} \right.
+} 2}} \right) \cdot {\psi ^{\left( 1 \right)}}\left(
+{\bf{r}} \right) + \cos \left( {{\beta \mathord{\left/ {\vphantom {\beta 2}}
+\right.} 2}} \right) \cdot {\psi ^{\left( 2
+\right)}}\left( {\bf{r}} \right)\)</p>
+
+<li class=sec><span class=sec>Two-beam result</span></li>
+<p>I would like to know the amplitudes of \(\mathit0\) and \(g\)
+in the general case. We can assume \({s_{{\rm{eff}}}}
+\ge 0\). Now the eigenvalues can be written</p>
+
+<p class=eqn>\({\gamma ^{\left( {1,2}
+\right)}} \equiv \cfrac{{s \pm {s_{{\rm{eff}}}}}}{2}\)</p>
+
+<p>In terms of diffracted beams, the total wave function is</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = \left[ {{\Psi _0}\left( z \right) + {\Psi _{\bf{g}}}\left( z \right)
+\cdot {{\rm{e}}^{2\pi i\left( {{\bf{g + s}}} \right) \cdot {\bf{r}}}}} \right]
+\cdot {{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>So now we can find the direct- and diffracted-beam
+amplitudes:</p>
+
+<p class=eqn>\(\begin{array}{c}{\Psi
+_{\bf{0}}}\left( z \right) = \left[ {{{\sin }^2}\left( {{\beta \mathord{\left/
+{\vphantom {\beta 2}} \right.} 2}}
+\right)\cdot {{\rm{e}}^{\pi i{s_{_{{\rm{eff}}}}}z}} + {{\cos }^2}\left( {{\beta
+\mathord{\left/ {\vphantom {\beta 2}} \right.} 2}}
+\right)\cdot {{\rm{e}}^{ - \pi i{s_{{\rm{eff}}}}z}}} \right]\cdot {{\rm{e}}^{\pi isz}} =
+\left[ {\cos \left( {\pi {s_{{\rm{eff}}}}z} \right) - i\cos \left( \beta
+\right)\cdot \sin \left( {\pi {s_{{\rm{eff}}}}z} \right)} \right]\cdot {{\rm{e}}^{\pi
+isz}}\\{\Psi _{\bf{g}}}\left( z \right) = \cfrac{1}{2}\sin \beta \cdot \left(
+{\cdot {{\rm{e}}^{\pi i{s_{{\rm{eff}}}}z}} - {{\rm{e}}^{ - \pi i{s_{{\rm{eff}}}}z}}}
+\right) \cdot {{\rm{e}}^{ - 2\pi isz}} \cdot {{\rm{e}}^{\pi isz}} = i\sin
+\left( \beta \right)\cdot \sin \left( {\pi {s_{{\rm{eff}}}}z} \right)\cdot {{\rm{e}}^{ -
+\pi isz}}\end{array}\)</p>
+
+<p>We are mostly done with the angle \(\beta \) at this point. Using</p>
+
+<p class=eqn>\(w = s\xi = \cot\left( \beta \right)\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\sin \left( \beta
+\right) = \cfrac{1}{{\sqrt {1 + {{\cot }^2}\left( \beta \right)} }} =
+\cfrac{1}{{\sqrt {1 + {w^2}} }} = \cfrac{1}{{{s_{{\rm{eff}}}}\xi }}\) and</p>
+
+<p class=eqn>\(\) \(\cos \left( \beta \right) = \cfrac{1}{{\sqrt {1 +
+{{\tan }^2}\left( \beta \right)} }} = \cfrac{w}{{\sqrt {1 + {w^2}} }} =
+\cfrac{s}{{{s_{{\rm{eff}}}}}}\)</p>
+
+<p>Finally,</p>
+
+<p class=eqn>
+\({\Psi _{\bf{0}}}\left( z \right) = \left[ {\cos \left( {\pi {s_{{\rm{eff}}}}z} \right)
+ - i\left( {\cfrac{s}{{{s_{{\rm{eff}}}}}}} \right)\sin \left( {\pi {s_{{\rm{eff}}}}z} \right)} \right]\cdot {{\rm{e}}^{\pi isz}}\)
+</p>
+
+<p class=eqn>
+\({\Psi _{\bf{g}}}\left( z \right) = \cfrac{{i\sin \left( {\pi {s_{{\rm{eff}}}}z} \right)}}
+{{{s_{{\rm{eff}}}}\xi }} \cdot {{\rm{e}}^{ - \pi isz}}\)
+</p>
+
+<li class=sec><span class=sec>Two-beam intensity</span></li>
+<p>It is often only the intensity of the diffracted beam that
+we need:</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left|
+{{\psi _{\bf{g}}}} \right|^2} = {\left[ {\cfrac{{\sin \left( {\pi
+{s_{{\rm{eff}}}}z} \right)}}{{{s_{{\rm{eff}}}}\xi }}} \right]^2}\)</p>
+
+<p>The quantity \({s_{{\rm{eff}}}}\)
+turns out to be a useful parameter here. We get the strong-beam result back
+when \(s = 0\) (the Bragg condition). As
+the sample is tilted away from the Bragg condition, the intensity goes down
+overall and the period of oscillation in thickness gets shorter (<a class="fig link" href="#IntGenTwoBeam"></a>).</p>
+
+<img class=fig id="IntGenTwoBeam" src="images/image005.jpg" alt="IntGenTwoBeam">
+<li class="fig caption" id_ref="IntGenTwoBeam">Intensity oscillations in the general, two-beam case.</li>
+
+<li class=sec><span class=sec>Howie-Whelan equations</span></li>
+
+<p>It is possible to get rid of any reference to Bloch waves
+altogether by finding a system of equations that relates the various
+diffracted-beam amplitudes. Start with</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+z \right) = \sum\limits_j {{\varepsilon ^{\left( j \right)}}C_{\bf{g}}^{\left(
+j \right)}{e^{2\pi i\left[ {{\gamma ^{\left( j \right)}} - {s_{\bf{g}}}}
+\right]z}}} \) </p>
+
+<p>Then take the derivative</p>
+
+<p class=eqn>\(\cfrac{{d{\Psi
+_{\bf{g}}}}}{{dz}} = \sum\limits_j {\left\{ {2\pi i\left[ {{\gamma ^{\left( j
+\right)}} - {s_{\bf{g}}}} \right]} \right\}{\varepsilon ^{\left( j
+\right)}}C_{\bf{g}}^{\left( j \right)}{e^{2\pi i\left[ {{\gamma ^{\left( j
+\right)}} - {s_{\bf{g}}}} \right]z}}} \)</p>
+
+<p>The Bloch waves satisfied:</p>
+
+<p class=eqn>\(\left( {{\gamma
+^{\left( j \right)}} - {s_{\bf{g}}}} \right)C_{\bf{g}}^{\left( j \right)} =
+\sum\limits_{{\bf{h}} \ne {\bf{g}}} {\left( {\cfrac{1}{{2{\xi _{{\bf{g -
+h}}}}}}} \right)C_{\bf{h}}^{\left( j \right)}} \)</p>
+
+<p>We can substitute the corresponding term in the derivative sum:</p>
+
+<p class=eqn>\(\cfrac{{d{\Psi
+_{\bf{g}}}}}{{dz}} = \sum\limits_{{\bf{h}} \ne {\bf{g}}} {\left( {\cfrac{{\pi
+i}}{{{\xi _{{\bf{g - h}}}}}}} \right)\left[ {\sum\limits_j {{\varepsilon
+^{\left( j \right)}}C_{\bf{h}}^{\left( j \right)}{{\rm{e}}^{2\pi i\left(
+{{\gamma ^{\left( j \right)}} - {s_{\bf{h}}}} \right) \cdot z}}} } \right]}
+\cdot {{\rm{e}}^{2\pi i\left( {{s_{\bf{h}}} - {s_{\bf{g}}}} \right)z}}\)</p>
+
+<p>We already know the quantity in square brackets, so
+substitute:</p>
+
+<p class=eqn>\(\cfrac{{d{\Psi_{\bf{g}}}}}{{dz}} = \sum\limits_{{\bf{h}} \ne {\bf{g}}} {\left( {\cfrac{{\pi
+i}}{{{\xi _{{\bf{g - h}}}}}}} \right){\Psi _{\bf{h}}}{{\rm{e}}^{2\pi i\left(
+{{s_{\bf{h}}} - {s_{\bf{g}}}} \right)z}}} \)</p>
+
+<p>This system is called the Howie-Whelan
+equations. They allow determination of diffracted-beam amplitudes without any
+reference to Bloch waves.</p>
+
+</ol>
+
+<p sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+  <li class=prob1>A reflection \(g\) has extinction distance \(\xi = 78{\rm{\;nm}}\) and 
+    excitation error \(s = 0.0083{\rm{\;nm}}^{- 1}\). Assuming a two-beam condition, 
+    find the thickness \(T\) (in nm) for the first
+    maximum in the diffracted intensity for \(g\).</li>
+</ol>
+
+</ol><!--"tbl.caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

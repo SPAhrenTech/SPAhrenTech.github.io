@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "KinDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Two-beam intensity</span></li>
+
+<p>Remember the effective excitation error for beam \(g\)?</p>
+
+<p class=eqn>\({s_\rm{eff}} = \sqrt {{s^2} + \cfrac{1}{{{\xi ^2}}}} \)</p>
+
+<p>The general two-beam result for <i>g</i> was:</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left( T \right) =
+i\cfrac{{{\rm{sin}}\left( {\pi {s_\rm{eff}}T} \right)}}{{{s_\rm{eff}}\xi
+}}{{\rm{e}}^{ - \pi isT}}\) </p>
+
+<p>Next we find the intensity for the <i>g</i> beam:</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left| {{\psi _{\bf{g}}}\left( T \right)}
+\right|^2} = \cfrac{{{\rm{si}}{{\rm{n}}^2}\left( {\pi {s_\rm{eff}}T}
+\right)}}{{{{\left( {{s_\rm{eff}}\xi } \right)}^2}}} =
+\cfrac{{{\rm{si}}{{\rm{n}}^2}\left[ {\pi \cdot \left( {{T / \xi }} \right)
+\cdot \sqrt {1 + {w^2}} } \right]}}{{1 + {w^2}}}\) </p>
+
+<p>where \(w = s\xi \).</p>
+
+<!--subsec-->
+<p class=subsec>Alternative form</p>
+
+<p>Been there, done that, you say. Well, an alternative form is</p>
+
+<p class=eqn>\({\psi _{\bf{g}}}\left( T \right) = i\left( {\cfrac{{\pi
+T}}{\xi }} \right){\rm{sinc}}\left( {\pi {s_\rm{eff}}T} \right){{\rm{e}}^{ - \pi
+isT}}\)</p>
+
+<p>Now the two-beam intensity is</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left( {\cfrac{{\pi T}}{\xi }}
+\right)^2}{\rm{sin}}{{\rm{c}}^2}\left( {\pi {s_\rm{eff}}T} \right) = {\left(
+{\cfrac{{\pi T}}{\xi }} \right)^2}{\rm{sin}}{{\rm{c}}^2}\left( {\cfrac{{\pi
+\sqrt {1 + {w^2}} T}}{\xi }} \right)\)</p>
+
+<!--subsection-->
+<p class=subsec>Variation with thickness/excitation error</p>
+
+<p>We should expect to see oscillations in intensity with both
+thickness and excitation error. We could plot \({I_{\bf{g}}}\) vs. \({T / \xi
+}\) at carefully selected values of \(w\) (<a class="fig link" href="#KinThickExcErr"></a>). Or, we could plot \({I_{\bf{g}}}\)
+vs. \(w\) for nice values of \({T / \xi }\):</p>
+
+<img class=fig id="KinThickExcErr" src="images/image001.png" alt="KinThickExcErr">
+<li class="fig caption" id_ref="KinThickExcErr">Diffracted intensity vs. thickness and excitation error.</li>
+
+<p>In the first case, the oscillation is sinusoidal, but the
+amplitude and period decrease as we move away from the Bragg condition. In the
+second case, we see the sinc-squared function, with the period of oscillation
+in \(w\) getting shorter as the sample gets thicker. These intensity variations
+are called “pendellosung” oscillations. The show up in X-ray diffraction, too,
+from very thin films.</p>
+
+<!--subsection-->
+<p class=subsec>Kinematical approximation</p>
+
+<p>A simpler picture starts to emerge if we are away from the
+Bragg condition, in which case \({w^2} \gg 1\). Let&apos;s assume the diffraction is
+so weak that the direct-beam intensity is undiminished from its incident value,
+so \({\Psi _{\bf{0}}} = 1\). This is called the “kinematical” approximation. Starting
+with the good old Howie-Whelan equations, we can say:</p>
+
+<p class=eqn>\(\cfrac{{d{\Psi _{\bf{g}}}}}{{dz}} \approx \left(
+{\cfrac{{\pi i}}{{{\xi _{\bf{g}}}}}} \right) \cdot \left( 1 \right) \cdot
+{{\rm{e}}^{ - 2\pi i{s_{\bf{g}}}z}}\)</p>
+
+<p>To find \({\Psi _{\bf{g}}}\), we can integrate over the foil
+thickness T: </p>
+
+<p class=eqn>\({\Psi _{\bf{g}}} = \left( {\cfrac{{\pi i}}{\xi }} \right)
+\cdot \int\limits_{z = 0}^T {{{\rm{e}}^{ - 2\pi isz}}dz} = \left(
+{\cfrac{{{{\rm{e}}^{\pi isT}} - {{\rm{e}}^{ - \pi isT}}}}{{2s\xi }}} \right)
+\cdot {{\rm{e}}^{ - \pi isT}} = i\left( {\cfrac{{\pi T}}{\xi }}
+\right){\rm{sinc}}\left( {\pi sT} \right){{\rm{e}}^{ - \pi isT}}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\({I_{\bf{g}}} \approx {\left( {\cfrac{{\pi T}}{\xi }}
+\right)^2} \cdot {\rm{sin}}{{\rm{c}}^2}\left( {\cfrac{{\pi wT}}{\xi }} \right)\)</p>
+
+<p>Basically, we have assumed \(\left| w \right| \gg 1\),
+meaning that \({s_\rm{eff}} \approx \left| s \right|\) and \(\left| s \right| \gg
+{1 / \xi }\). </p>
+
+<!--subsection-->
+<p class=subsec>Interpretation</p>
+
+<p>Let&apos;s take another look at the integral we just did. Forgetting
+the factor in front, we can say:</p>
+
+<p class=eqn>\(\int\limits_{z = 0}^T {{{\rm{e}}^{ - 2\pi isz}}dz} =
+\int\limits_{z = 0}^T {\left( 1 \right) \cdot {{\rm{e}}^{ - 2\pi isz}}dz} =
+\Im \left\{ {L\left( z \right)} \right\}\)</p>
+
+<p>The integral is a Fourier transform over the square envelope,
+or “shape” function</p>
+
+<p class=eqn>\(L\left( z \right) = \left\{ \begin{array}{l}1, & 0 \le
+z \le T\\0, & {\rm{otherwise}}\end{array} \right.\)</p>
+
+<p>This function basically tells us where to evaluate the
+crystal potential. It describes the shape of a thin foil. Its Fourier transform
+(in terms of \(s\)) is:</p>
+
+<p class=eqn>\(L\left( s \right) = T \cdot {\rm{sinc}}\left( {\pi sT}
+\right) \cdot {{\rm{e}}^{ - \pi isT}}\)</p>
+
+<p>So, here is another way to write the diffracted amplitude:</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}} = \cfrac{{i\pi }}{\xi } \cdot L\left( s
+\right) = \cfrac{{i\lambda \cdot {F_{\bf{g}}}}}{v} \cdot L\left( s \right)\)</p>
+
+<p>The diffracted amplitude is distributed in reciprocal space
+as a function of \(s\) about the reciprocal-lattice point <i>g</i>. The
+distribution is just the Fourier transform of the envelope function describing
+the shape of our specimen. This is a general result for small crystals (i.e.,
+nanomaterials), not just thin foils. The diffracted intensity is proportional
+the FT squared of the shape function of the specimen.</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left( {\cfrac{\lambda }{v}}
+\right)^2}{\left| {{F_{\bf{g}}}} \right|^2} \cdot {\left| {L\left( s \right)}
+\right|^2}\)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Dynamical vs. kinematical</span></li>
+
+<p>Let&apos;s see how far we are off using this approximation 
+(<a class="fig link" href="#KinDyn"></a>). Near
+the Bragg condition, kinematical theory only works for very thin (small
+samples), but as we move farther from \(s = 0\), the approximation gets better.</p>
+
+<img class=fig id="KinDyn" src="images/image002.png" alt="KinDyn">
+<li class="fig caption" id_ref="KinDyn">Diffracted intensity: dynamical vs. kinemetical.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Limitations of kinematical theory</span></li>
+
+<p>Kinematic theory breaks down when we are near the Bragg
+condition and the sample is thicker. Say we are at \(s = 0\). Kinematic theory
+says, in this case</p>
+
+<p class=eqn>\({I_{\bf{g}}}\left( {s = 0} \right) = {\left( {\cfrac{{\pi
+T}}{\xi }} \right)^2}\)</p>
+
+<p>But the intensity has an upper limit of \({I_{\bf{g}}} = 1\)
+(the same as our incident beam) (<a class="fig link" href="#KinLimit"></a>). 
+So we definitely don&apos;t want to use kinematic
+theory if \(T\gt{\xi / \pi }\). It works best to describe the intensity when:
+1) the sample is thin and 2) we are far from the Bragg condition.</p>
+
+<img class=fig id="KinLimit" src="images/image003.png" alt="KinLimit">
+<li class="fig caption" id_ref="KinLimit">Kinemetical theory fails for thick specimens.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Relrods</span></li>
+
+<p>There is a geometric interpretation of this. Imagine that,
+for a small crystal, each reciprocal-lattice point is now distributed into a
+halo around the point we would associate with an infinite crystal 
+(<a class="fig link" href="#RelrodExcErr"></a>). For a think
+foil, this is a rod extending normal to the foil direction, called a “relrod”.
+Actually, the rod oscillates in strength around the point where \(s = 0\). But
+the rod moves with the crystal; it doesn&apos;t really matter what direction the
+beam comes from. So kinematical theory lets us think of diffraction
+geometrically.</p>
+
+<img class=fig id="RelrodExcErr" src="images/image004.jpg" alt="RelrodExcErr">
+<li class="fig caption" id_ref="RelrodExcErr">Relrods provide a geometric interpretation of kinematical 
+diffraction from thin crystals.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Diffraction from thin crystals</span></li>
+
+<p>It doesn&apos;t matter which reciprocal-lattice point we were
+talking about before. The intensity scales overall as \({\left| {{F_{\bf{g}}}}
+\right|^2}\), but the geometric factor \({\left| {L\left( s \right)}
+\right|^2}\) is the same for all reciprocal lattice points. Thus, we can
+imagine a relrod attached to <i>every</i> reciprocal lattice point in our thin
+crystal (<a class="fig link" href="#RelRodEwald"></a>). 
+The intensity of each diffraction spot depends on where its relrod
+intersects the Ewald sphere. Now we know why so many spots appear in a
+selected-area diffraction pattern from a thin foil. We don&apos;t have to be right
+at the Bragg condition for any particular reflection to show up, because the
+reciprocal-lattice points are all stretched out in the thin direction.</p>
+
+<img class=fig id="RelRodEwald" src="images/image005.jpg" alt="RelRodEwald">
+<li class="fig caption" id_ref="RelRodEwald">Each reciprocal-lattice point is extended into a relrod.</li>
+
+<!--subsection-->
+<p class=subsec>Shape function: circle</p>
+
+<p>Since we think the FT of the shape function determines the
+distribution of intensity in reciprocal space, we can calculate a few 2-D
+examples. Say we have a circle that is uniformly filled (<a class="fig link" href="#UnifCirc"></a>). 
+Let&apos;s find its FFT:</p>
+
+<img class=fig id="UnifCirc" src="images/image006.png" alt="UnifCirc">
+<li class="fig caption" id_ref="UnifCirc">A uniform circle and its FFT.</li>
+
+<p>Now within the image the circle is the shape function for a
+square lattice of points (<a class="fig link" href="#CrystCirc"></a>).</p>
+
+<img class=fig id="CrystCirc" src="images/image007.png" alt="CrystCirc">
+<li class="fig caption" id_ref="CrystCirc">A circle of a lattice points and its FFT.</li>
+
+<p>The lattice gives rise to an array of reciprocal-lattice
+spots. The intensity around each spot is spread out by the shape function of
+the circle. </p>
+
+<!--subsection-->
+<p class=subsec>Shape function: thin foil</p>
+
+<p>Here is another example. Say we have a thin slab of material
+that is uniformly filled (<a class="fig link" href="#UnifFoil"></a>). 
+Its FFT gives a central spot with a streak in the
+thin direction.</p>
+
+<img class=fig id="UnifFoil" src="images/image008.png" alt="UnifFoil">
+<li class="fig caption" id_ref="UnifFoil">A uniform slab (thin foil) and its FFT.</li>
+
+<p>Now if we use that slab to be the shape function of a
+lattice of points (<a class="fig link" href="#CrystFoil"></a>), 
+we see streaks about every reciprocal-lattice point
+extending in the thin direction.</p>
+
+<img class=fig id="CrystFoil" src="images/image009.png" alt="CrystFoil">
+<li class="fig caption" id_ref="CrystFoil">A slab of lattice points and its FFT.</li>
+
+<!--subsection-->
+<p class=subsec>Shape function: wedge</p>
+
+<p>This example is not so simple. In TEM, we often have a thin
+foil of non-uniform thickness. Let&apos;s assume a uniform slope 
+(<a class="fig link" href="#UnifWedge"></a>). The FFT gives one
+streak perpendicular to the top surface and another perpendicular to the bottom
+surface.</p>
+
+<img class=fig id="UnifWedge" src="images/image010.png" alt="UnifWedge">
+<li class="fig caption" id_ref="UnifWedge">A filled wedge and its FFT.</li>
+
+<p>If the wedge-shaped object contains a lattice (<a class="fig link" href="#WedgeCryst"></a>), 
+we expect a
+pair of streaks for each of the lattice points.</p>
+
+<img class=fig id="WedgeCryst" src="images/image011.png" alt="WedgeCryst">
+<li class="fig caption" id_ref="WedgeCryst">A wedge of lattice points and its FFT.</li>
+
+<p>We are pushing the limits of kinematical theory here a
+little bit. A full dynamical treatment, with the beam passing down through the
+two wedge interfaces, reveals that the two streaks do not actually cross.
+Instead, they veer away from each other (<a class="fig link" href="#DynWedgeCalc"></a>). 
+Even at the Bragg condition, then, we
+actually expect a diffraction spot from a wedge-shaped foil to split into two
+closely spaced spots. Assuming a two-beam condition for reflection <i>g</i>,
+the splitting in reciprocal space about the original location of <i>g</i> is
+given by \({{\sin \phi } / \xi }\), where \(\phi \) is the wedge angle and \(\xi
+\) is the extinction distance. The splitting is most pronounced for stronger
+reflections, which have small \(\xi \), and large dynamical effects.</p>
+
+<img class=fig id="DynWedgeCalc" src="images/image012.png" alt="DynWedgeCalc">
+<li class="fig caption" id_ref="DynWedgeCalc">Full two-beam dynamical calculation of the extent about a reciprocal-lattice 
+point of diffraction from a wedge-shaped foil.</li>
+
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>
+

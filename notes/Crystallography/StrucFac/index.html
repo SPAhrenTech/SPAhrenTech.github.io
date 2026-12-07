@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addStructTables("../tables.json");
+            await addChapLabels("../labels.json", "StrucFac");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Coherent scattering</span></li>
+
+<p>We can understand diffraction from materials by considering a
+parallel incident wave that is scattered coherently through an angle designated
+as \(2\theta \) from some point \(O'\) in the specimen, which is offset by a
+vector \({\bf{r}}\) from the origin O. In the diagram below, the length of the
+path through O is longer than that of the path through \(\rm{O'}\) by \(\Delta
+\ell = \left| {\rm{A - O}} \right| + \left| {\rm{O - B}} \right| =
+\left( {{\bf{\hat s'}} - {\bf{\hat s}}} \right) \cdot {\bf{r}}\). The phase
+difference for the two paths is then \(\delta = 2\pi \cdot \left( {{{\Delta
+\ell } / \lambda }} \right)\), where \(\lambda \) is the wavelength. So</p>
+
+<p class=eqn>\(\delta = 2\pi \cdot \left( {\cfrac{{{\bf{\hat s'}} - {\bf{\hat
+s}}}}{\lambda }} \right) \cdot {\bf{r}}\)</p>
+
+<img class=fig src="images/image001.png">
+
+<p>The vector \({{\bf{r}}^*} = {{\left( {{\bf{\hat s'}} - {\bf{\hat
+s}}} \right)} / \lambda }\), with dimensions of inverse length, is a
+reciprocal-space vector called the scattering vector. It is related to the
+momentum change of the X-ray photon (or electron) by \(\Delta {\bf{p}} =
+h{{\bf{r}}^*}\), where \(h\) is Planck&apos;s constant. The length of \({\bf{\hat
+s'}} - {\bf{\hat s}}\) is</p>
+
+<p class=eqn>\(\left| {{\bf{\hat s'}} - {\bf{\hat s}}} \right| = \sqrt {1 + 1 -
+2\cos \left( {2\theta } \right)} = \sqrt {4\left[ {{\textstyle{1 \over
+2}}\left( {1 - 2\cos \left( {2\theta } \right)} \right)} \right]} = 2\sin
+\theta \)</p>
+
+<p>So \(\left| {{{\bf{r}}^*}} \right| = {{2\sin \theta } / \lambda}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering amplitude</span></li>
+
+<p>Each scattering center in a specimen has a different scattering
+amplitude that depends on the type of scatterer at that point. The contribution
+of the scatterer at point <i>j</i> to the total scattering amplitude includes
+the scattering strength at an angle \(2\theta \), which depends on the internal
+structure of the scattering center, and the phase difference for the path of
+the ray through that point, i.e.,</p>
+
+<p class=eqn>\({A_j}\left( \theta \right) \cdot \exp \left( {2\pi
+i{{\bf{r}}^*} \cdot {{\bf{r}}_j}} \right)\) </p>
+
+<p>The scattering amplitude \({A_j}\left( \theta \right)\) is
+written as a function of \(\theta \), rather than \(2\theta \), for reasons
+that will become clear later. If we have <i>N</i> discrete point scatters, the
+total scattering amplitude is</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*}} \right) = \sum\nolimits_{j = 1}^N
+{{A_j}\left( \theta \right) \cdot \exp \left( {2\pi i{{\bf{r}}^*} \cdot
+{{\bf{r}}_j}} \right)} \)</p>
+
+<p>More realistically, the scattering centers are distributed
+continuously within the specimen, so we integrate over the volume</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*}} \right) = \int_V^{} {\rho \left( {\bf{r}}
+\right) \cdot \exp \left( {2\pi i{{\bf{r}}^*} \cdot {\bf{r}}} \right) \cdot
+{d^3}r} = \Im \left[ {\rho \left( {\bf{r}} \right)} \right]\)</p>
+
+<p>where \(\rho \left( {\bf{r}} \right)\) represents the
+concentration of scattering strength at point \({\bf{r}}\) and the volume
+integral corresponds to a 3-D Fourier transform. In diffraction experiments, it
+is the intensity that is measured</p>
+
+<p class=eqn>\(I\left( {{{\bf{r}}^*}} \right) \propto {\left| {F\left(
+{{{\bf{r}}^*}} \right)} \right|^2}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Atomic scattering amplitude</span></li>
+
+<p>We saw that the scattered X-ray intensity from a charged particle
+varies as the inverse mass squared of the particle. Thus, X-ray scattering from
+materials results almost entirely from the constituent electrons, rather than protons.
+The probability density for an electron in orbital \(j\) in atom \(k\) is</p>
+
+<p class=eqn>\(\rho _j^{\left( k \right)}\left( {\bf{r}} \right) = {\left|
+{\psi _j^{\left( k \right)}\left( {\bf{r}} \right)} \right|^2}\)</p>
+
+<p>where \(\psi _j^{\left( k \right)}\left( {\bf{r}} \right)\) is
+the wave function. For a neutral atom, we can add together \(Z\) (the atomic
+number) such electron concentrations to find the total concentration</p>
+
+<p class=eqn>\({\rho ^{\left( k \right)}}\left( {\bf{r}} \right) =
+\sum\nolimits_{j = 1}^Z {\rho _j^{\left( k \right)}\left( {\bf{r}} \right)} \)</p>
+
+<p>Filled electron shells are spherically symmetric, and it is
+generally assumed that the entire electron density for the atom also has
+spherical symmetry, in which case we can center the atom at the origin and
+write \({\rho ^{\left( k \right)}}\left( {\bf{r}} \right) \to {\rho ^{\left( k
+\right)}}\left( r \right)\). The atomic scattering amplitude, also called the <i>atomic
+form factor</i>, is </p>
+
+<p class=eqn>\({f^{\left( k \right)}}\left( {{r^*}} \right) = \Im \left[ {{\rho
+^{\left( k \right)}}\left( r \right)} \right] = \int_V^{} {{\rho ^{\left( k
+\right)}}\left( r \right) \cdot \exp \left( {2\pi i{r^*}r} \right) \cdot
+{d^3}r} \)</p>
+
+<p>Using the spherical symmetry</p>
+
+<p class=eqn>\({f^{\left( k \right)}}\left( {{r^*}} \right) = \int_V^{} {4\pi
+{r^{2 \cdot }} \cdot \cfrac{{\sin \left( {2\pi {r^*}r} \right)}}{{2\pi
+{r^*}r}}{\rho ^{\left( k \right)}}\left( r \right) \cdot dr} \)</p>
+
+<p>As an aside, it may be noticed that this is equivalent to</p>
+
+<p class=eqn>\({f^{\left( k \right)}}\left( {{r^*}} \right) = \int_V^{}
+{\cfrac{{\sin \left( {2\pi {r^*}r} \right)}}{{2\pi {r^*}r}}{U^{\left( k
+\right)}}\left( r \right) \cdot dr} \)</p>
+
+<p>where \({U^{\left( k \right)}}\left( r \right) = 4\pi {r^{2 \cdot
+}} \cdot {\rho ^{\left( k \right)}}\left( r \right)\) is the radial
+distribution function. Notice that we expect \({f^{\left( k \right)}}\left( 0
+\right) = Z\), that is, the atomic scattering amplitude for X rays in the
+forward direction is equal to the atomic number.</p>
+
+<p>In real materials, there is likely to be some reorganization of
+the outer, valence electrons involved in bonding, in which case we could write</p>
+
+<p class=eqn>\({f^{\left( k \right)}}\left( {{r^*}} \right) =
+f_{{\rm{core}}}^{\left( k \right)}\left( {{r^*}} \right) +
+f_{{\rm{valence}}}^{\left( k \right)}\left( {{r^*}} \right)\)</p>
+
+<p>again assuming spherical symmetry. The valence term will mainly
+contribute to low-angle scattering, and is likely to be significantly smaller
+than the core term for atoms with relatively large \(Z\). Thus, in practice, it
+is typical to assume the atoms are neutral and spherically symmetric.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Unit-cell scattering amplitude</span></li>
+
+<p>The electron concentration within a unit cell of a crystal is
+typically computed by assuming a collection of atoms, with electron
+concentrations \({\rho ^{\left( k \right)}}\left( {\bf{r}} \right)\), located
+at positions \({{\bf{d}}^{\left( k \right)}}\)</p>
+
+<p class=eqn>\({\rho _m}\left( {\bf{r}} \right) = \sum\nolimits_k^{} {\rho
+_{}^{\left( k \right)}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}}}
+\right)} \)</p>
+
+<p>The scattering amplitude from the unit cell is</p>
+
+<p class=eqn>\(\begin{array}{c}{F_m}\left( {{{\bf{r}}^*}} \right) = \Im \left[
+{{\rho _m}\left( {\bf{r}} \right)} \right] = \sum\nolimits_k^{} {\Im \left[
+{\rho _{}^{\left( k \right)}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}}}
+\right)} \right]} \\ = \sum\nolimits_k {} \int_V^{} {\rho _{}^{\left( k
+\right)}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}}} \right) \cdot \exp
+\left( {2\pi i{{\bf{r}}^*} \cdot {\bf{r}}} \right) \cdot {d^3}r} \end{array}\)</p>
+
+<p>Defining \({{\bf{r'}}^{\left( k \right)}} = {\bf{r}} -
+{{\bf{d}}^{\left( k \right)}}\), we can center each integral on the origin </p>
+
+<p class=eqn>\(\begin{array}{c}{F_m}\left( {{{\bf{r}}^*}} \right) = \Im \left[
+{{\rho _m}\left( {\bf{r}} \right)} \right] = \sum\nolimits_k^{} {\Im \left[
+{\rho _{}^{\left( k \right)}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}}}
+\right)} \right]} \\ = \sum\nolimits_k {\int_{{{{\bf{r'}}}^{\left( k
+\right)}}}^{} {\rho _{}^{\left( k \right)}\left( {{{{\bf{r'}}}^{\left( k
+\right)}}} \right) \cdot \exp \left[ {2\pi i{{\bf{r}}^*} \cdot \left( {{{{\bf{r'}}}^{\left(
+k \right)}} + {{\bf{d}}^{\left( k \right)}}} \right)} \right] \cdot
+{d^3}{{r'}^{\left( k \right)}}} } \\ = \sum\nolimits_k {\Im \left[ {\rho
+_{}^{\left( k \right)}\left( {{{{\bf{r'}}}^{\left( k \right)}}} \right)}
+\right]} \exp \left( {2\pi i{{\bf{r}}^*} \cdot {{\bf{d}}^{\left( k \right)}}}
+\right)\\{F_m}\left( {{{\bf{r}}^*}} \right) = \sum\nolimits_k {f_{}^{\left( k
+\right)}\left( {{r^*}} \right)} \cdot \exp \left( {2\pi i{{\bf{r}}^*} \cdot
+{{\bf{d}}^{\left( k \right)}}} \right)\end{array}\)</p>
+
+<p>where we have used the spherical symmetry of the atoms in the
+last step.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Structure factors</span></li>
+
+<p>The X-ray scattering amplitude for a crystal is proportional to
+the Fourier transform of the total electron density.</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*}} \right) = \Im \left[ {\rho \left(
+{\bf{r}} \right)} \right]\) </p>
+
+<p>The total electron density can evaluated by sum over unit cells.</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim
+}\\{N \to \infty }\end{array}\sum\nolimits_{n = 1}^N {{\rho _m}\left( {{\bf{r}}
+- {\bf{r}}_n^{}} \right)} \) </p>
+
+<p>where <i>n</i> indicates a lattice point and \({{\bf{r}}_n} =
+{u_n}{\bf{a}} + {v_n}{\bf{b}} + {w_n}{\bf{c}}\), with \(\left(
+{{u_n},{v_n},{w_n}} \right) \in {\mathbb{Z}^3}\). Another way to evaluate this
+uses the convolution</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = {\rho _m}\left( {\bf{r}}
+\right)*X\left( {\bf{r}} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(X\left( {\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim }\\{N
+\to \infty }\end{array}\sum\nolimits_{n = 1}^N {\delta \left( {{\bf{r}} -
+{\bf{r}}_n^{}} \right)} \)</p>
+
+<p>is called the lattice sum. From the convolution theorem</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*}} \right) = \Im \left[ {{\rho _m}\left(
+{\bf{r}} \right)} \right] \cdot \Im \left[ {X\left( {\bf{r}} \right)} \right]\)</p>
+
+<p>Recall that we have already determined</p>
+
+<p class=eqn>\({F_m}\left( {{{\bf{r}}^*}} \right) = \sum\nolimits_k
+{f_{}^{\left( k \right)}\left( {{r^*}} \right)} \cdot {\rm{e}^{2\pi
+i{{\bf{r}}^*} \cdot {{\bf{d}}^{\left( k \right)}}}}\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\begin{array}{c}\Im \left[ {X\left( {\bf{r}} \right)} \right] =
+\begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\sum\nolimits_{n = 1}^N {\int_{{\bf{r}} \in V}^{} {\delta \left(
+{{\bf{r}} - {\bf{r}}_n^{}} \right) \cdot {\rm{e}^{2\pi i{{\bf{r}}^*} \cdot
+{\bf{r}}}}} } \\ = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\sum\nolimits_{n = 1}^N {{\rm{e}^{2\pi i{{\bf{r}}^*} \cdot
+{\bf{r}}_n^{}}}} = X\left( {{{\bf{r}}^*}} \right)\end{array}\)</p>
+
+<p>Writing \({{\bf{r}}^*} = {\left( {{\rm{A}^T}} \right)^*} \cdot
+{X^*}\) , where \({\rm{X}^*}\rm{ = }{\left(
+{\begin{array}{*{20}{c}}{{x^*}}& {{y^*}}& {{z^*}}\end{array}} \right)^T}\),
+we have \({{\bf{r}}^*} \cdot {{\bf{r}}_n} = {x^*}{u_n} + {y^*}{v_n} +
+{z^*}{w_n}\).</p>
+
+<p>For reciprocal-lattice vectors \({\bf{r}}_\rm{H}^* = {\left(
+{{\rm{A}^\rm{*}}} \right)^T} \cdot \rm{H}\), where \(\rm{H} =
+{\left( {\begin{array}{*{20}{c}}h& k& \ell \end{array}} \right)^T}\), we
+have \({\bf{r}}_\rm{H}^* \cdot {{\bf{r}}_n} = h{u_n} + k{v_n} + \ell {w_n}\).
+The sum becomes </p>
+
+<p class=eqn>\(\sum\nolimits_{n = 1}^N {{\rm{e}^{2\pi i{\bf{r}}_\rm{H}^*
+\cdot {\bf{r}}_n^{}}}} = \sum\nolimits_{n = 1}^N {\left( 1 \right)} = N\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\sum\nolimits_{n = 1}^N {{\rm{e}^{2\pi i{{\bf{r}}^*} \cdot
+{\bf{r}}_n^{}}}} = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\sum\nolimits_\rm{H} {\left\{ \begin{array}{l}N, & 
+{{\bf{r}}^*} = {\bf{r}}_\rm{H}^*\\0, &  {\rm{otherwise}}\end{array}
+\right.} \)</p>
+
+<p>We can write</p>
+
+<p class=eqn>\(\begin{array}{c}\Delta \left( {{\bf{r}}_{}^* -
+{\bf{r}}_\rm{H}^*} \right) = \begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\int_{{\bf{r}} \in V}^{} {{d^3}r \cdot \left( 1 \right) \cdot
+{\rm{e}^{2\pi i\left( {{{\bf{r}}^*} - {\bf{r}}_\rm{H}^*} \right) \cdot
+{\bf{r}}}}} \\ = \begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\left\{ \begin{array}{l}V, &  {{\bf{r}}^*} =
+{\bf{r}}_\rm{H}^*\\0, &  {\rm{otherwise}}\end{array} \right.\\\Delta
+\left( {{\bf{r}}_{}^* - {\bf{r}}_\rm{H}^*} \right) = v \cdot
+\begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left\{
+\begin{array}{l}N, &  {{\bf{r}}^*} = {\bf{r}}_\rm{H}^*\\0, & 
+{\rm{otherwise}}\end{array} \right.\end{array}\) </p>
+
+<p>using \(V = Nv\), where \(v\) is the unit-cell volume. Now we
+have</p>
+
+<p class=eqn>\(X\left( {{{\bf{r}}^*}} \right) = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {\Delta \left( {{\bf{r}}_{}^* - {\bf{r}}_\rm{H}^*}
+\right)} \)</p>
+
+<p>We can abbreviate \({F_\rm{H}} = {F_m}\left(
+{{\bf{r}}_\rm{H}^*} \right)\) — the <i>structure factors</i> — to write</p>
+
+<p class=eqn>\(F\left( {{\bf{r}}_{}^*} \right) = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot \Delta \left( {{\bf{r}}_{}^* -
+{\bf{r}}_\rm{H}^*} \right)} \)</p>
+
+<p>To summarize, the structure factors are</p>
+
+<p class=eqn>\({F_\rm{H}} = \sum\nolimits_k {f_{}^{\left( k \right)}\left(
+{r_\rm{H}^*} \right)} \cdot {\rm{e}^{2\pi i{\bf{r}}_\rm{H}^* \cdot
+{{\bf{d}}^{\left( k \right)}}}}\)</p>
+
+<p>Writing the atomic coordinates as \({{\bf{d}}^{\left( k \right)}}
+= \overline {\rm{A}} \cdot {\rm{X}^{\left( k \right)}}\), and noting that
+</p>
+
+<p class=eqn>\(\begin{array}{l}
+	{\bf{r}}_\rm{H}^* \cdot {{\bf{d}}^{\left( k\right)}}
+	&= {\left( {\overline {{\rm{A}^\rm{*}}} \cdot \rm{H}}
+		\right)^T} \cdot \left( {\overline{\rm{A}} \cdot {\rm{X}^{\left( k\right)}}} \right) \\
+	&= {\rm{H}}^T \cdot \left( {{\rm{A}^*} \cdot\\
+		\overline{\rm{A}} } \right) \cdot {\rm{X}^{\left( k \right)}}\\
+	&={\rm{H}}^T \cdot \left( {{{\overline{\rm{A}} }^{ - 1}} \cdot
+		\overline{\rm{A}}} \right) \cdot {\rm{X}^{\left( k \right)}}\\
+	&={\rm{H}}^T \cdot {\rm{X}^{\left( k \right)}} \\
+	&= \left({\begin{array}{l}h& k& \ell \end{array}} \right) \cdot {\left(
+		{\begin{array}{l}{{x^{\left( k \right)}}}& {{y^{\left( k
+		\right)}}}& {{z^{\left( k \right)}}}\end{array}} \right)^T}\\{\bf{r}}_\rm{H}^*
+		\cdot {{\bf{d}}^{\left( k \right)}}
+	&= h{x^{\left( k \right)}} + k{y^{\left( k
+		\right)}} + \ell {z^{\left( k \right)}}\end{array}\)</p>
+
+<p>(I will indicate interchangeably the matrix transpose by either
+the usual \(T\) superscript, or an overline, as used in the text, for the
+remainder of these notes.)</p>
+
+<p>Now that we know \(F\left( {{\bf{r}}_{}^*} \right)\), we can find
+the Fourier series for \(\rho \left( {\bf{r}} \right)\):</p>
+
+<p class=eqn>\(\begin{array}{l}
+\rho \left( {\bf{r}} \right)
+	&= {\Im ^{-1}}\left[ {F\left( {{\bf{r}}_{}^*} \right)} \right]\\
+	&= \cfrac{1}{v} \cdot\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot \left[
+	{\begin{array}{l}{\lim }\\{{V^*} \to \infty}\end{array}\int_{{{\bf{r}}^*} \in {V^*}} {{d^3}{r^*}} \cdot \Delta \left(
+	{{\bf{r}}_{}^* - {\bf{r}}_\rm{H}^*} \right) \cdot {\rm{e}^{ - 2\pi
+	i{{\bf{r}}^*} \cdot {\bf{r}}}}} \right]} \\
+\rho \left( {\bf{r}} \right)
+	&=\cfrac{1}{v} \cdot \sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {\rm{e}^{ -
+	2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}}
+\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Laue equations</span></li>
+
+<p>Laue considered scattering from rows of atoms. The contribution
+to the scattering amplitude from each atom contains the phase factor \(\exp
+\left( {2\pi i{{\bf{r}}^*} \cdot {{\bf{r}}_j}} \right)\), where \({{\bf{r}}_j}\)
+specifies the atom&apos;s location. If the atoms are aligned along the lattice
+direction \({\bf{a}}\), then \({{\bf{r}}_j} = {u_j} \cdot {\bf{a}}\), where \({u_j}
+\in \mathbb{Z}\). By definition, \({{\bf{r}}^*} = {{\left( {{\bf{\hat s'}} -
+{\bf{s}}} \right)} / \lambda }\), so \({{\bf{r}}^*} \cdot {{\bf{r}}_j} = {u_j}
+\cdot {{\left( {{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{a}}} / \lambda }\).
+Constructive interference will occur when \({{\bf{r}}^*} \cdot {{\bf{r}}_j}\)
+is an integer for each \({u_j}\), so we need \({{\left( {{\bf{\hat s'}} -
+{\bf{s}}} \right) \cdot {\bf{a}}} / \lambda }\) to equal an integer. We will
+call this integer \(h\) and write \(\left( {{\bf{\hat s'}} - {\bf{s}}} \right)
+\cdot {\bf{a}} = h\lambda \). For a given incident beam direction \({\bf{s}}\),
+each value of \(h\)specifies a cone of scattered intensity in directions \({\bf{s'}}\)satisfying
+\({\bf{\hat s'}} \cdot {\bf{a}} = {\bf{s}} \cdot {\bf{a}} + h\lambda \).</p>
+
+<img class=fig src="images/image002.png">
+
+<p>In a 3-D crystal, we expect atoms to also be aligned along
+lattice directions \({\bf{b}}\) and \({\bf{c}}\). Altogether, we have three
+Laue equations. </p>
+
+<p class=eqn>\(\left( {{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{a}} =
+h\lambda \), \(\left( {{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{b}} =
+k\lambda \), \(\left( {{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{c}} = \ell
+\lambda \)</p>
+
+<p>The simultaneous solutions to any two of these specify a line,
+whereas all three specify a point.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bragg&apos;s law from the Laue equations</span></li>
+
+<p>Let&apos;s write an arbitrary scattering vector in terms of the
+reciprocal-lattice basis vectors as</p>
+
+<p class=eqn>\({{\bf{r}}^*} = h'{{\bf{a}}^*} + k'{{\bf{b}}^*} + \ell
+'{{\bf{c}}^*}\) </p>
+
+<p>Using the fact that \({\rm{A}^*} = {\rm{\bar A}^{ - 1}}\) ,
+where \(\rm{\bar A} = \left(
+{\begin{array}{*{20}{c}}{\bf{a}}& {\bf{b}}& {\bf{c}}\end{array}} \right)\)
+and \(\overline {{\rm{A}^*}} = \left( {\begin{array}{*{20}{c}}{{{\bf{a}}^*}}& {{{\bf{b}}^*}}& {{{\bf{c}}^*}}\end{array}}
+\right)\), we can write \(h' = {{\bf{r}}^*} \cdot {\bf{a}}\), \(k' =
+{{\bf{r}}^*} \cdot {\bf{b}}\), and \(\ell ' = {{\bf{r}}^*} \cdot {\bf{b}}\), so
+</p>
+
+<p class=eqn>\({{\bf{r}}^*} = \left( {{{\bf{r}}^*} \cdot {\bf{a}}}
+\right){{\bf{a}}^*} + \left( {{{\bf{r}}^*} \cdot {\bf{b}}} \right){{\bf{b}}^*}
++ \left( {{{\bf{r}}^*} \cdot {\bf{c}}} \right){{\bf{c}}^*}\)</p>
+
+<p>Now let&apos;s examine the vector \({{\bf{r}}^*} = {{\left( {{\bf{\hat
+s'}} - {\bf{\hat s}}} \right)} / \lambda }\). We can write</p>
+
+<p class=eqn>\({{\bf{r}}^*} = {{\left\{ {\left[ {\left( {{\bf{\hat s'}} -
+{\bf{s}}} \right) \cdot {\bf{a}}} \right]{{\bf{a}}^*} + \left[ {\left(
+{{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{b}}} \right]{{\bf{b}}^*} +
+\left[ {\left( {{\bf{\hat s'}} - {\bf{s}}} \right) \cdot {\bf{c}}}
+\right]{{\bf{c}}^*}} \right\}} / \lambda }\)</p>
+
+<p>Using the Laue equations</p>
+
+<p class=eqn>\({{\bf{r}}^*} = h{{\bf{a}}^*} + k{{\bf{b}}^*} + \ell
+{{\bf{c}}^*}\)</p>
+
+<p>We recognize the last factor as the reciprocal-lattice vector \({\bf{r}}_\rm{H}^*
+= h{{\bf{a}}^*} + k{{\bf{b}}^*} + \ell {{\bf{c}}^*}\), so the Laue equations
+are satisfied when \({\bf{\hat s'}} - {\bf{s}} = \lambda \cdot
+{\bf{r}}_\rm{H}^*\). We now know that diffraction peaks from 3-D crystals
+occur when \({\bf{r}}_{}^* = {{\left( {{\bf{\hat s'}} - {\bf{s}}} \right)} /
+\lambda } = {\bf{r}}_\rm{H}^*\), that is, when the scattering vector is a
+reciprocal-lattice vector. The length of a reciprocal-lattice vector is the
+inverse of the spacing of the corresponding planes, i.e., \(\left|
+{{\bf{r}}_\rm{H}^*} \right| = {1 / d}\), and we know that \(\left|
+{{{\bf{r}}^*}} \right| = {{2\sin \theta } / \lambda }\), so \(2d\sin \theta =
+\lambda \), which is Bragg&apos;s law.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Symmetry and structure factors</span></li>
+
+<p>We can write the electron density as either</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {\rm{e}^{ - 2\pi
+i{{\bf{r}}_\rm{H}} \cdot {\bf{r}}}}} \)</p>
+
+<p>or</p>
+
+<p class=eqn>\(\rho \left( X \right) = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {{F_\rm{H}} \cdot {\rm{e}^{ - 2\pi i\overline
+\rm{H} \cdot \rm{X}}}} \)</p>
+
+<p>After performing a transformation \(\left( {\rm{R,T}} \right)\),
+we have </p>
+
+<p class=eqn>\(\begin{array}{c}\rho \left( {\rm{R} \cdot \rm{X} +
+\rm{T}} \right) = \cfrac{1}{v} \cdot \sum\nolimits_\rm{H} {{F_\rm{H}}
+\cdot {\rm{e}^{ - 2\pi i\overline \rm{H} \cdot \left( {\rm{R} \cdot
+\rm{X} + \rm{T}} \right)}}} \\ = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {\left( {{F_\rm{H}} \cdot {\rm{e}^{ - 2\pi
+i\overline \rm{H} \cdot \rm{T}}}} \right) \cdot {\rm{e}^{ - 2\pi
+i\left( {\overline \rm{H} \cdot \rm{R}} \right) \cdot \rm{X}}}}
+\\\rho \left( {\rm{R} \cdot \rm{X} + \rm{T}} \right) = \cfrac{1}{v}
+\cdot \sum\nolimits_\rm{H} {\left( {{F_\rm{H}} \cdot {\rm{e}^{ - 2\pi
+i\overline \rm{H} \cdot \rm{T}}}} \right) \cdot {\rm{e}^{ - 2\pi
+i\overline {\overline {\rm{R} \cdot } \rm{H}} \cdot \rm{X}}}}
+\end{array}\)</p>
+
+<p>Now we define \(\rm{H'} = \rm{\bar R} \cdot \rm{H}\). So
+\(\rm{H} = {\rm{\bar R}^{ - 1}} \cdot \rm{H'} = \rm{R} \cdot
+\rm{H'}\), since <i>R</i> is unitary. Now\(\rm{\bar H} = \overline
+{\rm{R} \cdot \rm{H'}} \). Substituting \(\rm{H'} \to \rm{H}\):</p>
+
+<p class=eqn>\(\rho \left( {\rm{R} \cdot \rm{X} + \rm{T}} \right) =
+\cfrac{1}{v} \cdot \sum\nolimits_\rm{H} {\left( {{F_{\rm{R} \cdot
+\rm{H}}} \cdot {\rm{e}^{ - 2\pi i\overline {\rm{R} \cdot \rm{H}}
+\cdot \rm{T}}}} \right) \cdot {\rm{e}^{ - 2\pi i\overline \rm{H}
+\cdot \rm{X}}}} \)</p>
+
+<p>We are interested in symmetry transformations, so \(\rho \left(
+{\rm{R} \cdot \rm{X} + \rm{T}} \right) = \rho \left( \rm{X}
+\right)\). Thus</p>
+
+<p class=eqn>\({F_\rm{H}} = {F_{\rm{R} \cdot \rm{H}}} \cdot
+{\rm{e}^{ - 2\pi i\overline {\rm{R} \cdot \rm{H}} \cdot \rm{T}}}\)</p>
+
+<p>Now define \(\rm{H'} = \rm{R} \cdot \rm{H}\). So \(\rm{H}
+= \rm{\bar R} \cdot \rm{H'}\). Again substituting \(\rm{H'} \to
+\rm{H}\):</p>
+
+<p class=eqn>\({F_{\rm{\bar R} \cdot \rm{H}}} = {F_\rm{H}} \cdot
+{\rm{e}^{ - 2\pi i\rm{\bar H} \cdot \rm{\bar T}}}\)</p>
+
+<p>This equation is very useful for relating the structure factors
+of symmetry-equivalent reflections. We know two things just by inspection: 1)
+the magnitudes of \({F_\rm{H}}\) and \({F_{\rm{\bar R} \cdot \rm{H}}}\)
+must be equal</p>
+
+<p class=eqn>\(\left| {{F_{\rm{\bar R} \cdot \rm{H}}}} \right| = \left|
+{{F_\rm{H}}} \right|\)</p>
+
+<p>and 2) the phases of \({F_\rm{H}}\) and \({F_{\rm{\bar R}
+\cdot \rm{H}}}\) are related by</p>
+
+<p class=eqn>\({\phi _{\rm{\bar R} \cdot \rm{H}}} = {\phi _\rm{H}} -
+2\pi \rm{\bar H} \cdot \rm{T}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Systematic absences</span></li>
+
+<p>Consider some symmetry transformation \(\left( {\rm{R,T}}
+\right)\) under which \(\rm{\bar R} \cdot \rm{H} = \rm{H}\)for a
+particular reflection \(\rm{H}\). Then</p>
+
+<p class=eqn>\({F_\rm{H}} = {F_\rm{H}} \cdot {\rm{e}^{ - 2\pi
+i\overline \rm{H} \cdot \rm{T}}}\)</p>
+
+<p>So either</p>
+
+<p class=eqn>i) \(2\pi \rm{\bar H} \cdot \rm{T} = 2\pi n\), where \(n \in
+\mathbb{Z}\), or</p>
+
+<p class=eqn>ii) \(\left| {{F_\rm{H}}} \right| = 0\)</p>
+
+<p>In other words, if \(\rm{H} \cdot \rm{T} \ne n\), then the
+reflection is absent. For a particular crystal with the symmetry (R,T), we can
+say that all reflections satisfying \(\rm{\bar R} \cdot \rm{H} =
+\rm{H}\) with \(\rm{\bar H} \cdot \rm{T} \ne n\) are <i>systematically
+absent</i>.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Periodic absences</span></li>
+
+<p>Centered lattices have at least one built-in symmetry
+transformation (R,T), where R=I and T indicates the centered position. For
+example, a C-centered lattice has \(T = {\textstyle{1 \over 2}}\left(
+{{\rm{X}_a} + {\rm{X}_b}} \right)\), i.e.,</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} + {{\left(
+{{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\) </p>
+
+<p>Because R=I, all reflections satisfy \(\rm{\bar R} \cdot
+\rm{H} = \rm{H}\). Now, </p>
+
+<p class=eqn>\(\rm{\bar H} \cdot \rm{T} = \left(
+{\begin{array}{*{20}{c}}h& k& \ell \end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{1 / 2}}\\{{1 / 2}}\\0\end{array}} \right) = \cfrac{{h
++ k}}{2}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({F_{hk\ell }} = {F_{hk\ell }} \cdot {\rm{e}^{\pi i\left( {h +
+k} \right)}}\)</p>
+
+<p>If \(h + k = {\rm{odd}}\), then \({F_{hk\ell }} = 0\). We
+conclude that reflections with \(h + k\) odd are absent.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Unambiguous space-group determination</span></li>
+
+<p>Certain space groups can be identified unambiguously from their
+diffraction pattern symmetries. Consider group \({{P{2_1}} / c}\):</p>
+
+<img class=fig src="images/image003.png">
+
+<p>We have the following symmetry elements.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot
+\left( {{\bf{r}} - {{\bf{c}} / 4}} \right) + {{\bf{c}} / 4} + {{\bf{b}} / 2}}
+\right]\) //\({2_{1b}}\) @\({{\bf{c}} / 4}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot
+\left( {{\bf{r}} - {{\bf{b}} / 4}} \right) + {{\bf{b}} / 4} + {{\bf{c}} / 2}}
+\right]\) //\({c_b}\) @\({{\bf{b}} / 4}\) </p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( { - {\bf{r}}}
+\right)\) //\(\bar 1\) @\({\bf{0}}\) </p>
+
+<p>In order to write these in matrix forms, let&apos;s first convert 2
+and 3 to their general forms</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot {\bf{r}}
++ {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right]\) and</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot {\bf{r}}
++ {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right]\)</p>
+
+<p>The matrices are</p>
+
+<p class=eqn>1: \(\rm{R} = \rm{I}\), \(\rm{T} = 0\)</p>
+
+<p class=eqn>2: \(\rm{R} = {2_b}\), \(\rm{T} = {{\left( {{\rm{X}_b} +
+{\rm{X}_c}} \right)} / 2}\) </p>
+
+<p class=eqn>3: \(\rm{R} = {m_b}\), \(\rm{T} = {{\left( {{\rm{X}_b} +
+{\rm{X}_c}} \right)} / 2}\)</p>
+
+<p class=eqn>4: \(\rm{R} = - \rm{I}\), \(\rm{T} = 0\)</p>
+
+<p>Systematic absences may occur for reflections satisfying \(\rm{\bar
+R} \cdot \rm{H} = \rm{H}\). Consider 2:</p>
+
+<p class=eqn>\({2_b} \cdot \left( {\begin{array}{*{20}{c}}h\\k\\\ell
+\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{ - h}\\k\\{ - \ell
+}\end{array}} \right) = \left( {\begin{array}{*{20}{c}}h\\k\\\ell \end{array}}
+\right)\)→\(h = \ell = 0\) </p>
+
+<p>Reflections of the type \(\left( {0k0} \right)\) will be absent
+if \(\rm{\bar H} \cdot \rm{T} \ne n\).</p>
+
+<p class=eqn>\(\rm{\bar H} \cdot \rm{T} = \left(
+{\begin{array}{*{20}{c}}0& k& 0\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}0\\{{1 / 2}}\\{{1 / 2}}\end{array}} \right) = \cfrac{k}{2}\)</p>
+
+<p>We have </p>
+
+<p class=eqn>\({F_{0k0}} = {F_{0k0}} \cdot {\rm{e}^{ - \pi ik}} = \left\{
+\begin{array}{l}{F_{0k0}}, &  &  k{\rm{ even}}\\ - {F_{0k0}}, & 
+&  k{\rm{ odd}}\end{array} \right.\)</p>
+
+<p>Therefore, reflections \(\left( {0k0} \right)\) with \(k\) odd
+are absent. Now consider 3:</p>
+
+<p class=eqn>\({m_b} \cdot \left( {\begin{array}{*{20}{c}}h\\k\\\ell
+\end{array}} \right) = \left( {\begin{array}{*{20}{c}}h\\{ - k}\\\ell
+\end{array}} \right) = \left( {\begin{array}{*{20}{c}}h\\k\\\ell \end{array}}
+\right)\)→\(k = 0\) </p>
+
+<p>Reflections of the type \(\left( {h0\ell } \right)\) will be
+absent if \(\rm{\bar H} \cdot \rm{T} \ne n\).</p>
+
+<p class=eqn>\(\rm{\bar H} \cdot \rm{T} = \left(
+{\begin{array}{*{20}{c}}h& 0& \ell \end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}0\\{{1 / 2}}\\{{1 / 2}}\end{array}} \right) =
+\cfrac{\ell }{2}\)</p>
+
+<p>We have </p>
+
+<p class=eqn>\({F_{h0\ell }} = {F_{h0\ell }} \cdot {\rm{e}^{ - \pi i\ell }}
+= \left\{ \begin{array}{l}{F_{h0\ell }}, &  &  \ell {\rm{ even}}\\ -
+{F_{h0\ell }}, &  &  \ell {\rm{ odd}}\end{array} \right.\)</p>
+
+<p>Therefore, reflections \(\left( {h0\ell } \right)\) with \(\ell \)
+odd are also absent.</p>
+
+<p>As for all monoclinic crystals, the entire collection of
+diffraction spots will have \({2 / m}\) symmetry. Viewed along the \({\bf{c}}\)
+axis, the ZOLZ contains a rectangular net of diffraction spots. In particular,
+along the row of spots \(\left( {0k0} \right)\), those with \(k\) odd are
+absent. Viewed along the \({\bf{a}}\) axis, the same \(\left( {0k0} \right)\)
+spots are absent, as well as spots \(\left( {00\ell } \right)\) with \(\ell \)
+odd.</p>
+
+<img class=fig src="images/image004.png">
+
+<p>&nbsp;</p>
+
+<p>Viewed along the \({\bf{b}}\) (unique) axis, the spots are
+arranged in an oblique net, with the absence of alternating rows \(\left(
+{h0\ell } \right)\) having \(\ell \) odd. Of course, the absence of these rows
+is not evident without the additional observations of parallel rows \(\left(
+{hk\ell } \right)\), with \(k \ne 0\).</p>
+
+<img class=fig src="images/image005.png">
+
+<p>We also observe that there are no periodic absences in these
+diffraction patterns, indicated that the lattice is primitive. Comparison with
+the arrangements of diffraction spots from all other monoclinic space groups
+shows that these observations are only consistent with \({{P{2_1}} / c}\). The
+space group has been determined unequivocally.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Friedel&apos;s law</span></li>
+
+<p>We expect \(\rho \left( \rm{X} \right)\) from any actual
+crystal to be a real number. Mathematically, this is \({\rho ^*}\left( {\bf{r}}
+\right) = \rho \left( {\bf{r}} \right)\). So</p>
+
+<p class=eqn>\({\rho ^*}\left( {\bf{r}} \right) = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {{F_\rm{H}}^* \cdot {\rm{e}^{ + 2\pi
+i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} = \cfrac{1}{v} \cdot
+\sum\nolimits_\rm{H} {{F_{\rm{ - H}}}^* \cdot {\rm{e}^{ - 2\pi
+i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>where the sum variable is altered to retain the negative sign in
+the exponent. From the Fourier series for \(\rho \left( {\bf{r}} \right)\), we
+can conclude \({F_{\rm{ - H}}}^* = {F_\rm{H}}\) , or \({F_{\rm{ - H}}}
+= {F_\rm{H}}^*\).</p>
+
+<p>Let us write \({F_\rm{H}} = \left| {{F_\rm{H}}} \right|
+\cdot {\rm{e}^{i{\phi _\rm{H}}}}\) and \({F_{\rm{ - H}}} = \left|
+{{F_{\rm{ - H}}}} \right| \cdot {\rm{e}^{i{\phi _{\rm{ - H}}}}}\). Now
+we can see that \({F_\rm{H}}^* = \left| {{F_\rm{H}}} \right| \cdot
+{\rm{e}^{ - i{\phi _\rm{H}}}} = \left| {{F_{\rm{ - H}}}} \right| \cdot
+{\rm{e}^{i{\phi _{\rm{ - H}}}}}\), so \(\left| {{F_{\rm{ - H}}}}
+\right| = \left| {{F_\rm{H}}} \right|\) and \({\phi _{\rm{ - H}}} = -
+{\phi _\rm{H}}\). The scattered intensity \({I_\rm{H}} \propto {\left|
+{{F_\rm{H}}} \right|^2}\) and \({I_{ - \rm{H}}} \propto {\left|
+{{F_{\rm{ - H}}}} \right|^2}\), so \({I_\rm{H}} = {I_{\rm{ - H}}}\).
+We can describe this result, called Friedel&apos;s law, by the statement that the
+collection of diffracted intensities has a center of symmetry. Thus, the
+arrangement of diffracted intensities has a center of symmetry. The overall
+symmetry of the diffracted intensity for a particular space group corresponds
+to that of the point group from which the space group was derived with the
+addition of an inversion center at the origin. This results in ten distinct Laue
+classes.</p>
+
+<img class=fig src="images/image006.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Restricted phase reflections</span></li>
+
+<p>Consider some symmetry transformation (R,T) under which \(\rm{\bar
+RH} = - \rm{H}\)for a particular reflection H. Then</p>
+
+<p class=eqn>\({\phi _{\rm{\bar R} \cdot \rm{H}}} = {\phi _{\rm{ -
+H}}} = - {\phi _\rm{H}} = {\phi _\rm{H}} - 2\pi \rm{\bar H} \cdot
+\rm{T}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({\phi _{\rm{R} \cdot \rm{H}}} = {\phi _{\rm{ - H}}} =
+2{\phi _\rm{H}} = 2\pi \rm{\bar H} \cdot \rm{T} + 2\pi n\), where \(n
+\in \mathbb{Z}\) </p>
+
+<p>observing that we can always add integer multiples of 2\(\pi \)
+to a phase. So the phase for this reflection must satisfy</p>
+
+<p class=eqn>\({\phi _\rm{H}} = \pi \rm{\bar H} \cdot \rm{T} + \pi n\)</p>
+
+<p>If there is no T associated with this symmetry operation (it is
+an inversion, rotation, or reflection for which the symmetry element intersects
+the origin), then \(\rm{\bar H} \cdot \rm{T} = 0\) and \({\phi
+_\rm{H}} = \pi n\). In other words, \({F_\rm{H}}\) is real, i.e., \({F_\rm{H}}
+= \pm \left| {{F_\rm{H}}} \right|\). Regardless, the reflections satisfying
+\(\rm{\bar R} \cdot \rm{H} = - \rm{H}\) have <i>restricted phase</i>.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Structure invariants</span></li>
+
+<p>It is useful to identify quantities that remain unchanged under a
+shift (translation) in coordinates. Such quantities are called structure
+invariants. For example, the placement of a symmetry element at a particular
+location, especially the origin, often leads to a simplification in the forms
+of a particular subset of structure factors. Structure-invariant quantities
+that were determined in the original coordinates can be retained in the shifted
+coordinates to facilitate analysis.</p>
+
+<p>Take \(\rho '\left( {\bf{r}} \right) = \rho \left( {{\bf{r}} -
+{{\bf{r}}_0}} \right)\). The X-ray scattering amplitude is the Fourier
+transform:</p>
+
+<p class=eqn>\(F'\left( {{{\bf{r}}^*}} \right) = \Im \left[ {\rho '\left(
+{\bf{r}} \right)} \right] = \int_V^{} {\rho \left( {{\bf{r}} - {{\bf{r}}_0}}
+\right) \cdot \exp \left( {2\pi i{{\bf{r}}^*} \cdot {\bf{r}}} \right) \cdot
+{d^3}r} \)</p>
+
+<p>Defining \({\bf{r'}} = {\bf{r}} - {{\bf{r}}_0}\).</p>
+
+<p class=eqn>\(\begin{array}{c}F'\left( {{{\bf{r}}^*}} \right) = \int_V^{}
+{\rho \left( {{\bf{r'}}} \right) \cdot \exp \left[ {2\pi i{{\bf{r}}^*} \cdot
+\left( {{\bf{r'}} + {{\bf{r}}_0}} \right)} \right] \cdot {d^3}r'} \\ = \left[
+{\int_V^{} {\rho \left( {{\bf{r'}}} \right) \cdot \exp \left( {2\pi
+i{{\bf{r}}^*} \cdot {\bf{r'}}} \right) \cdot {d^3}r'} } \right] \cdot \exp
+\left( {2\pi i{{\bf{r}}^*} \cdot {{\bf{r}}_0}} \right)\\F'\left( {{{\bf{r}}^*}}
+\right) = F\left( {{{\bf{r}}^*}} \right) \cdot {\rm{e}^{2\pi i{{\bf{r}}^*}
+\cdot {{\bf{r}}_0}}}\end{array}\)</p>
+
+<p>So the only effect of the translation is a shift in phase of the
+scattering amplitude. For illustration, consider a material composed of atoms
+with form factors \({f^{\left( k \right)}}\) at locations \({{\bf{d}}^{\left( k
+\right)}}\)within the unit cell. The structure factors are</p>
+
+<p class=eqn>\({F_\rm{H}} = \sum\nolimits_k {f_{}^{\left( k \right)}} \cdot
+\exp \left( {2\pi i{\bf{r}}_\rm{H}^* \cdot {{\bf{d}}^{\left( k \right)}}}
+\right) = \left| {{F_\rm{H}}} \right| \cdot {\rm{e}^{i{\phi
+_\rm{H}}}}\) </p>
+
+<p>If we shift the origin form \({\bf{0}}\) to \({{\bf{r}}_0}\), the
+structure factors become </p>
+
+<p class=eqn>\({F'_\rm{H}} = \sum\nolimits_k {f_{}^{\left( k \right)}}
+\cdot \exp \left[ {2\pi i{\bf{r}}_\rm{H}^* \cdot \left( {{{\bf{d}}^{\left( k
+\right)}} - {{\bf{r}}_0}} \right)} \right] = {F_\rm{H}} \cdot {\rm{e}^{ -
+2\pi i{\bf{r}}_\rm{H}^* \cdot {{\bf{r}}_0}}}\)</p>
+
+<p>Whereas the phase has changed, we can conclude that the
+magnitudes of the structure factors are independent of the placement of the
+origin, that is \(\left| {{{F'}_\rm{H}}} \right| = \left| {{F_\rm{H}}}
+\right|\), so \(\left| {{F_\rm{H}}} \right|\) is a <i>structure invariant</i>.</p>
+
+<p>The product of a collection of structure factors can be written</p>
+
+<p class=eqn>\({F_{{\rm{H}_1}}} \cdot {F_{{\rm{H}_2}}} \cdots \cdot
+{F_{{\rm{H}_m}}} = \left| {{F_{{\rm{H}_1}}}} \right| \cdot \left|
+{{F_{{\rm{H}_2}}}} \right| \cdots \cdot \left| {{F_{{\rm{H}_m}}}}
+\right| \cdot \exp \left[ {i\left( {{\phi _{{\rm{H}_1}}} + {\phi
+_{{\rm{H}_2}}} + \cdots \cdot + {\phi _{{\rm{H}_m}}}} \right)}
+\right]\)</p>
+
+<p>If we shift the origin to \({{\bf{r}}_0}\), the product of structure
+factors in the new coordinates is</p>
+
+<p class=eqn>\({F'_{{\rm{H}_1}}} \cdot {F'_{{\rm{H}_2}}} \cdots \cdot
+{F'_{{\rm{H}_m}}} = {F_{{\rm{H}_1}}} \cdot {F_{{\rm{H}_2}}} \cdots
+\cdot {F_{{\rm{H}_m}}} \cdot \exp \left[ { - 2\pi i\left(
+{{\bf{r}}_{{\rm{H}_1}}^* + {\bf{r}}_{{\rm{H}_2}}^* + \cdots \cdot +
+{\bf{r}}_{{\rm{H}_m}}^*} \right) \cdot {{\bf{r}}_0}} \right]\)</p>
+
+<p>If \({\bf{r}}_{{\rm{H}_1}}^* + {\bf{r}}_{{\rm{H}_2}}^* +
+\cdots \cdot + {\bf{r}}_{{\rm{H}_m}}^* = {\bf{0}}\) (which occurs when \({\rm{H}_1}
++ {\rm{H}_2} + \cdots {\rm{H}_m} = 0\)), then </p>
+
+<p class=eqn>\({F'_{{\rm{H}_1}}} \cdot {F'_{{\rm{H}_2}}} \cdots \cdot
+{F'_{{\rm{H}_m}}} = {F_{{\rm{H}_1}}} \cdot {F_{{\rm{H}_2}}} \cdots
+\cdot {F_{{\rm{H}_m}}}\)</p>
+
+<p>The product \({F_{{\rm{H}_1}}} \cdot {F_{{\rm{H}_2}}}
+\cdots \cdot {F_{{\rm{H}_m}}}\) is a structure invariant. We can write it
+as \({F_{{\rm{H}_1}}} \cdot {F_{{\rm{H}_2}}} \cdots \cdot {F_{\rm{ -
+}{\rm{H}_1}\rm{ - }{\rm{H}_2} - \cdots }}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Structure semi-invariants</span></li>
+
+<p>The symmetry of a crystal can allows identifying quantities that
+are invariant under particular coordinate shifts. Given a crystal with a
+symmetry relationship (R,T), such that \(\rho \left( \rm{X} \right) = \rho
+\left( {\rm{RX + T}} \right)\), we know that the structure factor of a
+reflection \(\rm{\bar RH}\) is related to that of the reflection \(\rm{H}\)
+by \({F_{\rm{\bar RH}}} = {F_\rm{H}} \cdot \rm{exp}\left( { - 2\pi
+i\rm{\bar H} \cdot \rm{T}} \right)\). This indicates that phase are related
+by\({\phi _{\rm{\bar RH}}} = {\phi _\rm{H}} - 2\pi \rm{\bar H} \cdot
+\rm{T}\). The negative of this, \( - {\phi _{\rm{\bar RH}}} = - {\phi
+_\rm{H}} + 2\pi \rm{\bar H} \cdot \rm{T}\), is the phase of the
+reflection \(\rm{ - \bar RH}\), so \({\phi _\rm{H}} + {\phi _{\rm{ -
+\bar RH}}} = 2\pi \rm{\bar H} \cdot \rm{T}\). Consider a third reflection
+\(\rm{\bar RH - H} = \left( {\rm{\bar R - I}} \right)\rm{H}\). The
+triple product \({F_{\left( {\rm{\bar R - I}}
+\right)\rm{H}}}{F_\rm{H}}{F_{\rm{ - \bar RH}}}\) is structure
+invariant, with phase \(\psi = {\phi _{\left( {\rm{\bar R - I}} \right)\rm{H}}}
++ {\phi _\rm{H}} + {\phi _{\rm{ - \bar RH}}}\). Substituting \(\psi =
+{\phi _{\left( {\rm{\bar R - I}} \right)\rm{H}}} + 2\pi \rm{\bar H}
+\cdot \rm{T}\). Therefore, the phase</p>
+
+<p class=eqn>\({\phi _{\left( {\rm{\bar R - I}} \right)\rm{H}}} = \psi -
+2\pi \rm{\bar H} \cdot \rm{T}\)</p>
+
+<p>Under a coordinate shift by \({\Delta _\rm{X}}\), the
+translation \(\rm{T}\) becomes \(\rm{T' = T - }{\Delta _\rm{X}}\). If \(\rm{\bar
+H} \cdot \rm{T' = \bar H} \cdot \rm{T} - n\) (where \(n \in Z\)), then \(\rm{\bar
+H} \cdot {\Delta _\rm{X}}\rm{ = }n\), leaving \({\phi _{\left(
+{\rm{\bar R - I}} \right)\rm{H}}}\) is unchanged. The quantity \({\phi
+_{\left( {\rm{\bar R - I}} \right)\rm{H}}}\) is a <i>structure
+semi-invariant</i>.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>For each of the following space groups, determine:</li>
+	<ol class=prob1ai>
+  		<li class=prob1ai>The point group from which the space group is derived;</li>
+  		<li class=prob1ai>The Laue class.</li>
+		<ol class=prob1ai>
+  		<ol class=prob1a>
+			<li class=prob1a>\(P{2_1}\)</li>
+			<li class=prob1a>\(P23\)</li>
+			<li class=prob1a>\(Iba2\)</li>
+			<li class=prob1a>\(P{4_1}\)</li>
+			<li class=prob1a>\(P{3_2}21\)</li>
+			<li class=prob1a>\(P{6_5}22\)</li>
+			<li class=prob1a>\(F432\)</li>
+  		</ol>
+ 	</ol>
+  	<li class=prob1>Structure factors \({F_\rm{H}}\) may be subject to
+  		amplitude and phase restrictions</li>
+  		<ol class=prob1a>
+			<li class=prob1a>State Friedel&apos;s Law, in terms of the structure factors \({F_\rm{H}}
+				= \left| {{F_\rm{H}}} \right| \cdot {{\rm{e}}^{i{\phi _\rm{H}}}}\) and
+				intensities \({I_\rm{H}}\).</li>
+			<li class=prob1a>Show that the presence of a glide plane \({n_b}\) restricts
+				the phases of certain reflections \(\rm{H}\). Which reflections have
+				restricted phase?</li>
+			<li class=prob1a>Show that the presence of a glide plane \({n_b}\)
+				indicates the systematic absence of certain reflections. Which reflections
+				are absent?</li>
+  		</ol>
+ 	<li class=prob1>For a particular crystal, a structure-factor triplet is
+  		found to be:</li>
+  		<p class=eqn>\({F_h}{F_k}{F_{ - h - k}} = \left( {37.1} \right){\rm{e}^{ -
+  			i\left( {0.83} \right)\pi }}\)</p>
+  	<p class=prob1>Another triplet is found to be:</p>
+  	<p class=eqn>\({F_k}{F_j}{F_{ - h - k - j}} = \left( {95.2} \right){\rm{e}^{
+  		+ i\left( {0.83} \right)\pi }}\)</p>
+  	<p class=prob1>After changing coordinates, one structure factor is determined
+  		to be:</p>
+  	<p class=eqn>\({F'_{h + k}} = \left( {4.9} \right){\rm{e}^{ + i\left(
+  		{0.16} \right)\pi }}\)</p>
+  	<p class=prob1>In these coordinates, we also find that:</p>
+  	<p class=eqn>\({F'_j}{F'_{ - h - k - j}} = \left( {27.0} \right){\rm{e}^{
+  		- i\left( {0.78} \right)\pi }}\)</p>
+  	<p class=prob1>Determine the value of \({F_h}\) in the original coordinates.</p>
+</ol>
+</ol>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

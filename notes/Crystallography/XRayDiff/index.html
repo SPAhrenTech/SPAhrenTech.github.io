@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "XRayDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray diffraction geometry</span></li>
+
+<p>A simple X-ray diffraction (XRD) experiment might be set up as
+shown below. We need a parallel X-ray source, which is usually an X-ray tube in
+a fixed position with optics to both collimate the beam and filter out only a
+narrow range of X-ray wavelengths. The X-ray beam diffracts off a sample, and
+the diffracted intensity is measured with a detector on the end of an arm that
+can rotate about the sample. The plane of diffraction contains the incident
+(wavevector \({\bf{k}}\)) and diffracted (wavevector \({\bf{k'}}\)) X-ray
+beams. We must be able to rotate the sample so that the RLV of is interest is
+in the diffraction plane. </p>
+
+<img class=fig src="images/image001.jpg" alt=XRD>
+
+<p>Often, we want to examine the diffraction from planes parallel to
+the substrate, i.e., having their g vectors oriented along the substrate
+normal. In that case, as we scan through some range of \(2\theta \) with the
+detector, we must be simultaneously changing the sample orientation w.r.t. the
+incident beam to maintain \({\bf{k'}} - {\bf{k}} = {\bf{g}}\). </p>
+
+<p>It is certainly possible to rotate the source, instead of the
+sample, but the source has high-voltage cables and water lines, whereas the
+sample is often small, so a fixed source is more common.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Setting &Omega;</span></li>
+
+<p>The motor that rotates the sample about an axis normal to the
+diffraction plane is called \(\omega \) (or \(\Omega \)). </p>
+
+<img class=fig src="images/image002.jpg" alt="set_Omega">
+
+<p>It has an especially important role for films. We usually mount
+the substrate so that its plane is parallel to the beam axis and normal to the
+diffraction plane when \(\omega = 0\). Then, if want to scan along the normal
+to the substrate plane, we set</p>
+
+<p class=eqn>\(\omega = \cfrac{1}{2}\left( {2\theta } \right) = \theta \)</p>
+
+<p>In this case, \(\omega \) and \(\theta \) are basically synonymous.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray diffraction patterns from nanoparticles</span></li>
+
+<p>Powder diffraction is a way to analyze a material by grinding it
+up into many small particles that are randomly oriented. But we may refer to
+the diffraction pattern from an collection of nanoparticles, or even a
+polycrystalline material, as a powder pattern. Powder patterns are simple to
+analyze, because there is no dependence on specimen orientation; every
+orientation is represented in the data. So standard patterns are recorded for
+comparison to any arbitrary test sample. An example of a powder pattern from
+PbTe nanoparticles is shown below.</p>
+
+<img class=fig src="images/image003.jpg" alt="XRD_PbTe">
+
+<p>There are a few things to notice. The most important is the
+positions of the peaks. We can identify their Miller indices once we have found
+the correct standard (vertical lines) for comparison. But some attention should
+be given to the relative peak heights. It is very uncommon to be able to
+quantitatively explain the absolute peak heights, but the relative heights
+should be a fairly close match. This is especially true for real powders, when
+the particle size is larger than a few microns. When comparing nanoparticles to
+a powder standard ( as in the example above) we should allow some differences
+due to the particular particle shapes.</p>
+
+<p>Another feature we should notice above is the peak widths. This
+sample contained very small particles, only a few nm in diameter, which causes
+a very broad peaks, more than 1-2° in \(2\theta \). For a large-grained
+powder, the peaks may be quite narrow. In that case, the peak widths are mainly
+determined by the XRD instrument, rather than the sample.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Powder-diffraction standards</span></li>
+
+<p>The most common database of powder diffraction standards is
+managed by the Joint Committee on powder Diffraction Standards (JCPDS), which
+is associated with the International Union of Crystallography. Each particular
+standard is saved in a powder diffraction file (PDF). These standard files are
+interchangeably called JCPDS files or PDFs. A portion of an example is shown
+below:</p>
+
+<img class=fig src="images/image004.jpg" alt=JCPDS.JPG>
+
+<p>The file is assigned a unique number, contains a name for the
+material, and some information about how the data was acquired. Then there is
+information about the physical properties, including the crystallographic space
+group and unit-cell dimensions. There are then some comments about the origins
+of the specimen. Last is a listing of the peak positions and/or <i>d</i>
+spacings, relative intensities (in %), and Miller indices.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Two conventions for scattering vector</span></li>
+
+<p>In the discussion of electron diffraction, the lengths of
+reciprocal-space vectors were always the inverse of a corresponding distance,
+such as a wavelength or d-spacing. In XRD, it is more common to include a
+factor of \(2\pi \) when defining wavevector. The difference is whether the \(2\pi
+\) is written explicitly in the exponent of a complex exponential, or whether
+it is included in the wavenumber.</p>
+
+<img class=fig src="images/image005.png">
+
+<p>The point is simply that I may slip between the two conventions
+inadvertently. Please bear with me.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Integrated intensity factors for powder</span></li>
+
+<p>There is more than one way to express the intensity of a
+diffraction peak. The number of counts per unit area per unit time is the <i>absolute</i>
+intensity. What we actually measure is the total number over some finite area
+of detector per unit time. The total number per unit time integrated over the
+full range of the peak in \(2\pi \) is called the <i>integrated</i> intensity.
+The integrated intensity in powder diffraction is proportional to a number of
+factors that we will list later. </p>
+
+<img class=fig src="images/image006.png">
+
+<p>The peak can have various shapes. Assuming all of the peak shapes
+are the same (with just different parameters) we could express the integrated
+intensity as:</p>
+
+<p class=eqn>\({I_{{\mathop{\rm int}} }} \propto {I_{\max }} \cdot \Delta
+\left( {2\theta } \right)\)</p>
+
+<p>where \(\Delta \left( {2\theta } \right)\) is the width in \(2\theta
+\). </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Peak fitting</span></li>
+
+<p>One way to extract parameters such as maximum intensity \({I_{\max
+}}\) and width \(\Delta \left( {2\theta } \right)\) is by least-squares curve
+fitting. This requires an expected curve shape the depends on a few parameters,
+which can be varied until the squared difference between the data and fit
+function at each point is minimized. In practice, each data point is usually
+weighted by its uncertainty.</p>
+
+<p>It is sometimes preferable to plot the data as a function of \(q\),
+instead of \(2\theta \). The centroid is \({q_0}\) and the width is \(\Delta q\).
+Some common functions to use are listed below:</p>
+
+<p class=eqn>\(f_{\left\{ {{q_0},\Delta q} \right\}}^{Gaussian}\left( q \right)
+= \exp \left\{ { - \ln \left( 2 \right){{\left[ {\cfrac{{q - {q_0}}}{{\left(
+{{{\Delta q} / 2}} \right)}}} \right]}^2}} \right\}\), //gaussian</p>
+
+<p class=eqn>\(f_{\left\{ {{q_0},\Delta q} \right\}}^{Lorentzian}\left( q
+\right) = \cfrac{1}{{1 + {{\left[ {\cfrac{{q - {q_0}}}{{\left( {{{\Delta q} /
+2}} \right)}}} \right]}^2}}}\), //lorentzian</p>
+
+<p class=eqn>\(f_{\left\{ {{q_0},\Delta q,m} \right\}}^{Pearson - 7}\left( q
+\right) = \cfrac{1}{{{{\left[ {1 + \left( {{2^{1/m}} - 1} \right) \cdot
+{{\left[ {\cfrac{{q - {q_0}}}{{\left( {{{\Delta q} / 2}} \right)}}}
+\right]}^2}} \right]}^m}}}\), //pearson-7</p>
+
+<p>We have arranged these in each case so that the width parameter \(\Delta
+q\) precisely the full width at half maximum (FWHM) of the peak, which is a
+standard metric. Note that the peaks are all normalized for maximum value of
+unity, but the the integrated intensities are not generally the same.</p>
+
+<img class=fig src="images/image007.png">
+
+<p>The gaussian shape is used throughout statistics and physics. It
+is often called a normal distribution, and represents the probability
+distribution when a quantity has a definite mean.</p>
+
+<p>The lorentzian shape is unusual because it has no mean or
+standard deviation. Nonetheless, it does have a well-defined centroid (which
+corresponds to the median) and a FWHM.</p>
+
+<p>The pearson-7 shape is a purely mathematical construct that makes
+it easy to vary between gaussian and lorentzian shapes. Notice the extra
+parameter, m. If m=1, we get the lorentzian shape. If \(m \to \infty \), we get
+the gaussian shape. There is no such correspondence for \(m\lt1\), but we don't
+always care if the peak assume any particular, theoretical shape, especially if
+all we need to know is the peak position.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Normalization</span></li>
+
+<p>In these forms, these peaks are normalized w.r.t. \({I_{\max }}\),
+not integrated intensity. But the areas under the curves are not all the same. </p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Another important lineshape</span></li>
+
+<p>The voigt function is defined as the convolution of a gaussian
+and a lorentzian centered at the same point \({q_0}\), i.e.:</p>
+
+<p class=eqn>\(f_{\left\{ {{q_0},\Delta q} \right\}}^{Voigt}\left( q \right) =
+f_{\left\{ {{q_0},\Delta {q_1}} \right\}}^{Gaussian}\left( q \right) *
+f_{\left\{ {{q_0},\Delta {q_2}} \right\}}^{Lorentzian}\left( q \right)\)\(\Delta
+{q_1}\)</p>
+
+<p>It turns out that, since the gaussian and lorentzian are
+normalized, the voigt will be, too. The centroid \({q_0}\) doesn't change, but,
+because of the lorentzian component, the voigt has no well-defined mean or
+standard deviation. There is no simple expression for the FWHM \(\Delta q\) as
+a functions of \(\Delta {q_1}\) and \(\Delta {q_2}\), but we know \(\Delta q\)
+will be larger than both and \(\Delta {q_2}\). </p>
+
+<p>Sometime people use a pseudovoigt function, which is taken as a
+linear combination of a gaussian and a lorentzian, i.e.:</p>
+
+<p class=eqn>\(f_{\left\{ {{q_0},\Delta q} \right\}}^{Pseudovoigt}\left( q
+\right) = \left( {1 - \eta } \right) \cdot f_{\left\{ {{q_0},\Delta {q_1}}
+\right\}}^{Gaussian}\left( q \right) + \eta \cdot f_{\left\{ {{q_0},\Delta
+{q_2}} \right\}}^{Lorentzian}\left( q \right)\)</p>
+
+<p>This is definitely easier to analyze, though the physical basis
+is shaky. We know the centroid remains \({q_0}\), and if \(\Delta {q_1} =
+\Delta {q_2} = \Delta q\), the FWHM will remain \(\Delta q\). But the
+pseudovoigt really only approximates a voigt for certain combinations of \(\Delta
+{q_1}\), \(\Delta {q_2}\), and \(\eta \).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray sources</span></li>
+
+<p>We know that ionization results in characteristic X-ray emission,
+while acceleration of electrons results in bremsstrahlung X rays. When we
+expose a target to an electron beam, both contributions will be present in the
+spectrum. There are two K&alpha; lines and
+one K&beta; line. For X-rays sources, we
+usually want to use the intensity of the K lines.</p>
+
+<img class=fig src="images/image009.png" alt="XRay_Source.png">
+
+<img class=fig src="images/image010.jpg" alt="XRay_Trans">
+
+<p>The most common type of X-ray source in laboratories is an X-ray
+tube. Inside the tube is a stationary metal target (usually Cu). When the
+source is on, the target is exposed to a beam of electrons from a filament,
+usually with around 40 KV accelerating potential. There are windows in the tube
+from which the X ray beam escapes and is directed onto a specimen.</p>
+
+<img class=fig src="images/image011.png" alt=XRayDiffractometer.png>
+
+<p>The scattered electron intensity is measured by a detector.
+Usually, there is a monochromator somewhere between the source and detector to
+remove most of the continuous bremsstrahlung spectrum, as well as the K&beta;. But it is also possible to use a thin
+metal filter, such as Ni, which has an X-ray absorption spectrum that blocks
+the K&beta; and other unwanted X-ray
+energies. It is difficult to filter out the\(K{\alpha _2}\), so it is often
+present in the resulting diffraction patterns.</p>
+
+<p>The diffraction plane can be horizontal or vertical (or something
+else), but there needs to be freedom to move the specimen and detector w.r.t
+the incident beam. There are a variety of ways to do that.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Common X-ray sources</span></li>
+
+<p>By far, the most common X-ray target used is Cu, with the
+alignment set so that the radiation used is Cu-K&alpha; (<a class="tbl link" href="#TableCuTarget"></a>),
+but Mo- K&alpha; (<a class="tbl link" href="#TableMoTarget"></a>) is not too uncommon.</p>
+
+<li class="tbl caption" id_ref="TableCuTarget">Cu target.</li>
+<table class=tbl id="TableCuTarget">
+<tr class=tbl>
+    <th>label</th>
+    <th>transition</th>
+    <th>\(E{\rm{ (KeV)}}\)</th>
+    <th>\(\lambda {\rm{ (nm)}}\)</th>
+    <th>relative intensity</th>
+</tr>
+<tr>
+    <td>\(K{\alpha _1}\)</td>
+    <td>\(2{p_{{3 / 2}}} \to 1s\)</td>
+    <td>8.048</td>
+    <td>0.15405</td>
+    <td>2.0</td>
+</tr>
+<tr>
+    <td>\(K{\alpha _2}\)</td>
+    <td>\(2{p_{{1 / 2}}} \to 1s\)</td>
+    <td>8.028</td>
+    <td>0.15443</td>
+    <td>1.0</td>
+ </tr>
+ <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>\({\lambda _{{\rm{mean}}}}{\rm{ (nm)}}\)</td>
+    <td>0.1542</td>
+ </tr>
+</table>
+
+<li class="tbl caption" id_ref="TableMoTarget">Mo target.</li>
+<table class=tbl id="TableMoTarget">
+<tr class=tbl>
+    <th>label</th>
+    <th>transition</th>
+    <th>\(E{\rm{ (KeV)}}\)</th>
+    <th>\(\lambda {\rm{ (nm)}}\)</th>
+    <th>relative intensity</th>
+</tr>
+<tr>
+    <td>\(K{\alpha _1}\)</td>
+    <td>\(2{p_{{3 / 2}}} \to 1s\)</td>
+    <td>17.481</td>
+    <td>0.07093</td>
+    <td>2.0</td>
+</tr>
+<tr>
+    <td>\(K{\alpha _2}\)</td>
+    <td>\(2{p_{{1 / 2}}} \to 1s\)</td>
+    <td>17.376</td>
+    <td>0.07135</td>
+    <td>1.0<</td>
+</tr>
+<tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>\({\lambda _{{\rm{mean}}}}{\rm{ (nm)}}\)</td>
+    <td>0.07107</td>
+ </tr>
+</table>
+
+<p>The relative intensities of \(K{\alpha
+_1}\) and \(K{\alpha _2}\) are fixed at 2:1 by the multiplicities of the
+initial states involved. Because they are so close in wavelength, it is common
+to take a weighted sum as a reasonable estimation of the wavelength, when both
+are present.</p>
+
+<p>Recall that, as photons, the energy-wavelength relationship is
+given by:</p>
+
+<p class=eqn>\(E = \cfrac{{1240{\rm{ eV}} \cdot {\rm{nm}}}}{\lambda } =
+\cfrac{{1.24{\rm{ KeV}} \cdot {\rm{nm}}}}{\lambda }\)</p>
+
+<p>There are other targets available too, such as Co and Ag.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>K&alpha; peak doublets</span></li>
+
+<p>Using \(K\alpha \) radiation, it is unusual to completely filter
+out the \(K{\alpha _2}\), so one is left with a doublet of closely spaced
+peaks. These are evident at high scattering angles. If there is no filtering of
+the \(K{\alpha _2}\), we know that the relative intensity is precisely \({{{I_{K\alpha
+1}}} / {{I_{K\alpha 2}}}} \approx 2.0\). These two peaks in \(2\theta \) can be
+thought of as one peak in \(q\) that correspond to a single lattice spacing.
+The \(\theta \) values are related by</p>
+
+<p class=eqn>\(q = \cfrac{{2\pi }}{d} = \cfrac{{4\pi \sin {\theta
+_1}}}{{{\lambda _1}}} = \cfrac{{4\pi \sin {\theta _2}}}{{{\lambda _2}}}\)</p>
+
+<p>So the two peaks should not be fit independently, as the relative
+positions and relative intensities are fixed.</p>
+
+<img class=fig src="images/image012.jpg" alt="Peak_doublet">
+
+<!--sec-->
+<li class=sec><span class=sec>Fitting the K&alpha; doublet</span></li>
+
+<p>I would recommend fitting the peaks with something of the form</p>
+
+<p class=eqn>\(I\left( {2\theta } \right) = {A_1} \cdot {f_{\left\{
+{{q_0},\Delta q,...} \right\}}}\left( {\cfrac{{2\sin \theta }}{{{\lambda _1}}}}
+\right) + {A_2} \cdot {f_{\left\{ {{q_0},\Delta q,...} \right\}}}\left(
+{\cfrac{{2\sin \theta }}{{{\lambda _2}}}} \right) + {b_0} + {b_1} \cdot \left(
+{2\theta } \right) + {b_2} \cdot {\left( {2\theta } \right)^2}\) </p>
+
+<p>Essentially, the argument of the fitting functions is \(q =
+{{2\sin \theta } / \lambda }\), where a different wavelength is used for each
+peak. But the centroids and FWHMs in \(q\) are the same, and amplitudes are
+fixed at \(2:1\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray scattering by charges</span></li>
+
+<p>An electric charge in an electric field experiences a force</p>
+
+<p class=eqn>\({\bf{F}} = q{\bf{E}}\)</p>
+
+<p>A mass subjected to a force accelerates</p>
+
+<p class=eqn>\({\bf{a}} = {{\bf{F}} / m}\)</p>
+
+<p>We know a stationary electric charge has an electric field around
+it. There is an additional component to the electric field when the charge is
+accelerating. This is what gives rise to bremsstrahlung. If a charge at the
+origin is at rest, but has acceleration \({\bf{a}}\), the additional electric
+field at position \({\bf{r}}\)is</p>
+
+<p class=eqn>\({\bf{E'}} = \cfrac{q}{{{c^2}{r^3}}} \cdot \left[ {{\bf{r}}
+\times \left( {{\bf{r}} \times {\bf{a}}} \right)} \right]\)</p>
+
+<p>When X rays scatter off of electric charges in materials, the
+electrons accelerate due to the sinusoidal electric field of of the incident
+electromagnetic wave. Because of this oscillatory motion, the electrons then
+reradiate at the same frequency as the incident field, such that the strength
+of the electric field varies as in the above equation. This is all we need to
+know to predict the variation in scattered intensity with respect to the
+incident X-ray beam direction. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray scattering from one electron</span></li>
+
+<p>Imagine an X-ray beam parallel to the x-axis and an electron (\(q
+= - e\)) located at the origin. </p>
+
+<img class=fig src="images/image013.png">
+
+<p>Electromagnetic radiation (light) consists of transverse waves,
+so the electric field of the incident beam can have a y component \({E_y}\) and
+a z component \({E_z}\). Let's find the electric field components of the
+scattered wave at an observation point in the x-y plane at an angle \(2\theta \)
+w.r.t. the x-axis. Applying the preceding double cross product, we find that
+the resulting components of the scattered wave are</p>
+
+<p class=eqn>\({E'_y} = \cfrac{{{{\rm{e}}^2}{E_y}}}{{m{c^2}r}}\cos \left( {2\theta }
+\right)\) and \({E'_z} = \cfrac{{{{\rm{e}}^2}{E_z}}}{{m{c^2}r}}\)</p>
+
+<p>There is no coupling between y and z components; they are
+completely independent. Only \({E'_y}\) has a dependence on scattering angle.
+Notice that \({E'_y}\) vanishes at \(2\theta = 90^\circ \), so any scattered X
+rays at right angles from the incident beam are completely polarized.</p>
+
+<p>The X-ray intensity is proportional to the magnitude squared of
+the electric field. For the incident and scattered beams</p>
+
+<p class=eqn>\(I \propto {\left| E \right|^2}\) and \(I' \propto {\left| {E'}
+\right|^2}\)</p>
+
+<p>If we don't distinguish polarization, the total magnitude squared
+of the electric field is the sum of y and z components</p>
+
+<p class=eqn>\({\left| E \right|^2} = {\left| {{E_y}} \right|^2} + {\left|
+{{E_z}} \right|^2}\)</p>
+
+<p class=eqn>\({\left| {E'} \right|^2} = {\left| {{{E'}_y}} \right|^2} +
+{\left| {{{E'}_z}} \right|^2} = \cfrac{{{{\rm{e}}^4}}}{{{{\left( {m{c^2}}
+\right)}^2}{r^2}}}\left( {{{\left| {{E_y}} \right|}^2}{{\cos }^2}\left(
+{2\theta } \right) + {{\left| {{E_z}} \right|}^2}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Polarization factor</span></li>
+
+<p>When we are measuring intensities, we are really only concerned
+with the time-averaged electric fields, not the sinusoidal part, i.e.</p>
+
+<p class=eqn>\(\left\langle {{{\left| E \right|}^2}} \right\rangle =
+\left\langle {{{\left| {{E_y}} \right|}^2}} \right\rangle + \left\langle
+{{{\left| {{E_z}} \right|}^2}} \right\rangle \)</p>
+
+<p>If the incident beam is unpolarized, then</p>
+
+<p class=eqn>\(\left\langle {{{\left| {{E_y}} \right|}^2}} \right\rangle =
+\left\langle {{{\left| {{E_z}} \right|}^2}} \right\rangle =
+\cfrac{1}{2}\left\langle {{{\left| E \right|}^2}} \right\rangle \)</p>
+
+<p>We can see that</p>
+
+<p class=eqn>\(\left\langle {{{\left| {E'} \right|}^2}} \right\rangle =
+\cfrac{{{{\rm{e}}^4}}}{{{{\left( {m{c^2}} \right)}^2}{r^2}}}\left[ {{{\cos }^2}\left(
+{2\theta } \right) + 1} \right]\left\langle {{{\left| E \right|}^2}}
+\right\rangle \)</p>
+
+<p>We will just say</p>
+
+<p class=eqn>\(I' = \cfrac{{{{\rm{e}}^4}}}{{{{\left( {m{c^2}} \right)}^2}{r^2}}}\left(
+{\cfrac{{{{\cos }^2}\left( {2\theta } \right) + 1}}{2}} \right) \cdot I\)</p>
+
+<p>The term in square brackets is the polarization factor that gives
+the variation in scattered X-ray intensity with scattering angle when the
+incident beam is unpolarized. (If the beam is polarized the separate y and z
+factors will need to be mixed appropriately. Most X-ray tube sources are not
+polarized, but some sources, such as an X-ray synchrotron source, may have
+varying degrees of polarization.)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction geometry</span></li>
+
+<p>We need to define coordinates to specify the sample orientation
+whether or not it is at the Bragg condition. We use \(\omega \) as the
+mechanical angle that rotates the sample. The mechanical angle that controls
+the detector position is \(2\theta \). The angle \(\theta \) is really an
+abstraction that is half of \(2\theta \). It is sufficient to assume the \({\bf{g}}\)
+of interest is already in the diffraction plane (containing \({\bf{k}}\) and \({\bf{k'}}\)).
+(For single crystals, this may involve other mechanical angles, which we will
+discuss later. The emphasis here is powders.) In the context of powder
+diffraction, we almost always assume \({\bf{g}} \bot {\bf{k}}\) when \(\omega
+= 0\).</p>
+
+<img class=fig src="images/image014.jpg" alt="XRD_geom">
+
+<!--sec-->
+<li class=sec><span class=sec>Excitation error in XRD</span></li>
+
+<p>Recall the excitation error, a measure of deviation from the
+Bragg condition. Its length is the distance from a reciprocal-lattice point to
+the Ewald sphere.</p>
+
+<p class=eqn>\({\bf{s}} = {\bf{k'}} - {\bf{k}} - {\bf{g}}\)</p>
+
+<p>Let us specify these vectors using the established coordinate system</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{k}} = k{\bf{\hat x}}\\{\bf{k'}} = k \cdot
+\left[ {\cos \left( {2\theta } \right){\bf{\hat x}} + \sin \left( {2\theta }
+\right){\bf{\hat y}}} \right]\\{\bf{g}} = g \cdot \left( { - \sin \omega
+{\bf{\hat x}} + \cos \omega {\bf{\hat y}}} \right)\end{array}\)</p>
+
+<p>Recall that \(2\theta \) is the detector angle and \(\omega \) is
+the sample rotation in the diffraction plane.</p>
+
+<p>We need to know the difference</p>
+
+<p class=eqn>\(\begin{array}{c}{\bf{k'}} - {\bf{k}} = k\left\{ {\left[ {\cos
+\left( {2\theta } \right) - 1} \right]{\bf{\hat x}} + \sin \left( {2\theta }
+\right){\bf{\hat y}}} \right\}\\ = 2k\sin \theta \cdot \left( { - \sin \theta
+\cdot {\bf{\hat x}} + \cos \theta \cdot {\bf{\hat y}}} \right)\end{array}\)</p>
+
+<p>Now we pick coordinates that move with sample:</p>
+
+<p class=eqn>\(\begin{array}{c}{\bf{\hat x'}} = - \sin \omega {\bf{\hat x}} +
+\cos \omega {\bf{\hat y}}\\{\bf{\hat y'}} = - \cos \omega {\bf{\hat x}} - \sin
+\omega {\bf{\hat y}}\end{array}\) and \(\begin{array}{c}{\bf{\hat x}} = - \sin
+\omega {\bf{\hat x'}} - \cos \omega {\bf{\hat y'}}\\{\bf{\hat y}} = \cos \omega
+{\bf{\hat x'}} - \sin \omega {\bf{\hat y'}}\end{array}\)</p>
+
+<p>In the new coordinates</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{k'}} - {\bf{k}} = 2k\sin \left( \theta
+\right) \cdot \left[ {\cos \left( {\theta - \omega } \right){\bf{x'}} + \sin
+\left( {\theta - \omega } \right){\bf{\hat y'}}} \right]\\{\bf{g}} =
+g{\bf{x'}}\end{array}\)</p>
+
+<p>In the sample coordinates, the excitation error is</p>
+
+<p class=eqn>\({\bf{s}} = 2k\sin \left( \theta \right) \cdot \left[
+{\cos \left( {\omega - \theta } \right){\bf{\hat x'}} - \sin \left( {\omega -
+\theta } \right){\bf{\hat y'}}} \right] - g{\bf{\hat x'}}\)</p>
+
+<p>In the sample coordinates, \({\bf{s}}\) depends on the angle \({\omega
+_{{\rm{rel}}}} = \omega - \theta \) </p>
+
+<p class=eqn>\({\bf{s}} = 2k\sin \theta \cdot \left( {\cos {\omega
+_{{\rm{rel}}}} \cdot {\bf{\hat x'}} - \sin {\omega _{{\rm{rel}}}} \cdot
+{\bf{\hat y'}}} \right) - g{\bf{\hat x'}}\)</p>
+
+<p>For a radial scan, \({\omega _{{\rm{rel}}}} = 0\), so</p>
+
+<p class=eqn>\({\bf{s}} = \left( {2k\sin \theta - g} \right) \cdot {\bf{\hat
+x'}}\)</p>
+
+<p>Notice that, if \(s = 0\), then</p>
+
+<p class=eqn>\(\sin \theta = \cfrac{g}{{2k}}\)</p>
+
+<p>In other words, \(\theta = {\theta _B}\) at the Bragg
+condition, as expected.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Geometric factor</span></li>
+
+<p>We saw that the reciprocal lattice points of a small crystal are
+broadened in reciprocal space. We can imagine integrating the scattering
+strength over the peak in reciprocal space, where the relevant coordinates are
+those of the excitation error vector \({\bf{s}}\) in the diffraction plane:</p>
+
+<p class=eqn>\(I_{{\mathop{\rm int}} }^{\left( s \right)} \propto
+\int\limits_{{s_x},{s_y}} {S\left( {{s_x},{s_y}} \right) \cdot d{s_x} \cdot
+d{s_y}} \)</p>
+
+<p>But, experimentally, we integrate over an angular range:</p>
+
+<p class=eqn>\(I_{{\mathop{\rm int}} }^{\left( \theta \right)} \propto
+\int\limits_{{\omega _{rel}},\theta }^{} {S\left( {{s_x},{s_y}} \right) \cdot
+d{\omega _{{\rm{rel}}}} \cdot d\theta } \)</p>
+
+<p>The integral over \({\omega _{{\rm{rel}}}}\) occurs when a powder
+is used. The integral over \(\theta \) occurs when we are integrating over a
+range of \(2\theta \). We could write the scattering strength at some vector \({\bf{s}}\)
+as</p>
+
+<p class=eqn>\(S\left( {{s_x},{s_y}} \right) = \int\limits_{{{s'}_x},{{s'}_y}}^{}
+{S\left( {{s_x} - {{s'}_x},{s_y} - {{s'}_y}} \right) \cdot \Delta \left(
+{{{s'}_x}} \right) \cdot \Delta \left( {{{s'}_y}} \right) \cdot d{{s'}_x} \cdot
+d{{s'}_y}} \)</p>
+
+<p>The integrated intensity is then</p>
+
+<p class=eqn>\(I_{{\mathop{\rm int}} }^{\left( \theta \right)} \propto
+\int\limits_{{{s'}_x},{{s'}_y}}^{} {\left[ {\int\limits_{{\omega _{rel}},\theta
+} {S\left( {{s_x} - {{s'}_x},{s_y} - {{s'}_y}} \right) \cdot d{\omega _{rel}}
+\cdot d\theta } } \right] \cdot \Delta \left( {{{s'}_x}} \right) \cdot \Delta \left(
+{{{s'}_y}} \right) \cdot d{{s'}_x} \cdot d{{s'}_y}} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Lorentz-polarization factor</span></li>
+
+<p>For a powder pattern, using unpolarized X rays, a variety of
+intensity contributions related to the scattering geometry should be
+considered. These are often combined into a single term, called the
+Lorentz-polarization factor</p>
+
+<p class=eqn>\(L\left( {{\theta _B}} \right) = \cos \left( {{\theta _B}}
+\right) \cdot \cfrac{1}{{\sin \left( {2{\theta _B}} \right)}} \cdot
+\cfrac{1}{{\sin \left( {2{\theta _B}} \right)}} \cdot \left[ {1 + {{\cos
+}^2}\left( {2{\theta _B}} \right)} \right] = \cfrac{{1 + {{\cos }^2}\left(
+{2{\theta _B}} \right)}}{{\sin \left( {{\theta _B}} \right) \cdot \sin \left(
+{2{\theta _B}} \right)}}\) </p>
+
+<p>All of the diffracted intensities will be weighted by this
+factor. But there are other factors, too. There is a multiplicity factor \(m\)
+for powders, because symmetry equivalent planes will superpose in the
+diffracted intensity. This is the number of equivalent permutations of Miller
+indices that correspond to a particular reflection. For example, a cubic
+crystal has 8 types of {111} planes and 12 types of {220} planes. Since the
+orientation of a powder is completely random, any of these permutations can
+contribute to a particular peak. Powder X-ray diffraction is almost completely
+kinematical diffraction, so the intensities vary as structure-factor squared.
+We also saw this in electron diffraction, we just evaluate it a little
+differently for X rays, compared to electrons.</p>
+
+<p class=eqn>\(I \propto m \cdot {\left| F \right|^2} \cdot L\left( {{\theta
+_B}} \right) \cdot M\left( {{\theta _B},T} \right)\)</p>
+
+<p>We also have included the Lorentz-polarization factor and the
+Debye-Waller, or thermal, factors\(M\left( {{\theta _B},T} \right)\), which
+accounts for the damping of scattering power for large-angle reflections due to
+crystal vibrations.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering from a small crystal</span></li>
+
+<p>Assume our specimen is a small crystal with a rectangular
+parallelepiped shape, made of \({N_1}\), \({N_2}\), and \({N_3}\)cubic unit
+cells parallel to basis vectors \({{\bf{a}}_1}\), \({{\bf{a}}_2}\), and \({{\bf{a}}_3}\),
+respectively. </p>
+
+<img class=fig src="images/image015.jpg" alt="small_crystal">
+
+<p>If the scattering amplitude from each unit cell is <i>F</i>, the
+total scattering amplitude with incident and scattered wave vectors \({\bf{k}}\)
+and \({\bf{k'}}\) is</p>
+
+<p class=eqn>\(E \propto F\sum\limits_{{n_1} = 0}^{{N_1} - 1} {{{\rm{e}}^{2\pi
+i{n_1}\left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_1}}}} \cdot
+\sum\limits_{{n_2} = 0}^{{N_2} - 1} {{{\rm{e}}^{2\pi i{n_2}\left( {{\bf{k' -
+k}}} \right) \cdot {{\bf{a}}_2}}}} \cdot \sum\limits_{{n_3} = 0}^{{N_3} - 1}
+{{{\rm{e}}^{2\pi i{n_3}\left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_3}}}} \)</p>
+
+<p>There is a trick credited to Gauss for performing these sums:</p>
+
+<p class=eqn>\(\begin{array}{c}S = \sum\limits_{n = 0}^{N - 1} {{x^n}} = 1 +
+{x^1} + {x^2} + ... + {x^{N - 1}}\\xS = \sum\limits_{n = 0}^{N - 1} {{x^{n +
+1}}} = {x^1} + {x^2} + ... + {x^N}\\S = \cfrac{{1 - {x^N}}}{{1 -
+x}}\end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({\left| {\cfrac{{1 - {{\rm{e}}^{2\pi iN\left( {{\bf{k' - k}}}
+\right) \cdot {\bf{a}}}}}}{{1 - {{\rm{e}}^{2\pi i\left( {{\bf{k' - k}}} \right)
+\cdot {\bf{a}}}}}}} \right|^2} = {\left\{ {\cfrac{{\sin \left[ {\pi N\left(
+{{\bf{k' - k}}} \right) \cdot {\bf{a}}} \right]}}{{\sin \left[ {\pi \left(
+{{\bf{k' - k}}} \right) \cdot {\bf{a}}} \right]}}} \right\}^2}\)</p>
+
+<p>Now the combined intensity is</p>
+
+<p class=eqn>\(I \propto {\left| F \right|^2}{\left\{ {\cfrac{{\sin \left[ {\pi
+{N_1}\left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_1}} \right]}}{{\sin \left[
+{\pi \left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_1}} \right]}}} \right\}^2}
+\cdot {\left\{ {\cfrac{{\sin \left[ {\pi {N_2}\left( {{\bf{k' - k}}} \right)
+\cdot {{\bf{a}}_2}} \right]}}{{\sin \left[ {\pi \left( {{\bf{k' - k}}} \right)
+\cdot {{\bf{a}}_2}} \right]}}} \right\}^2} \cdot {\left\{ {\cfrac{{\sin \left[
+{\pi {N_3}\left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_3}} \right]}}{{\sin
+\left[ {\pi \left( {{\bf{k' - k}}} \right) \cdot {{\bf{a}}_3}} \right]}}}
+\right\}^2}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Small crystal↔thin foil</span></li>
+
+<p>This is reminiscent of the kinematical theory of electron diffraction applied
+to a thin foil. In that case</p>
+
+<p class=eqn>\({I_{\bf{g}}} = \cfrac{{{{\left( {\pi T} \right)}^2}}}{{{{\left|
+\xi \right|}^2}}} \cdot {\rm{sin}}{{\rm{c}}^2}\left( {\pi sT} \right) =
+{\left( {\cfrac{{\lambda T}}{v}} \right)^2} \cdot {\left| F
+\right|^2}{\rm{sin}}{{\rm{c}}^2}\left( {\pi sT} \right)\)</p>
+
+<p>where the second form is written in terms of structure factor,
+instead of extinction distance. Consider the formulation in the preceding
+section, assuming there is only one small axis that we are interested in. We
+know that \({\bf{g}} \cdot {\bf{a}} = n \in \mathbb{Z}\), Writing \({\bf{k' = k
++ g + s}}\), we know that </p>
+
+<p class=eqn>\(\left( {{\bf{k' - k}}} \right) \cdot {\bf{a}} = \left( {{\bf{g +
+s}}} \right) \cdot {\bf{a}} = n + {\bf{s}} \cdot {\bf{a}}\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(I \propto {\left| F \right|^2}{\left[ {\cfrac{{\sin \left( {\pi
+N{\bf{s}} \cdot {\bf{a}}} \right)}}{{\sin \left( {\pi {\bf{s}} \cdot {\bf{a}}}
+\right)}}} \right]^2}\)</p>
+
+<p>If we are not too far from the Bragg condition, then \(\sin
+\left( {\pi {\bf{s}} \cdot {\bf{a}}} \right) \approx \pi {\bf{s}} \cdot
+{\bf{a}}\). Now</p>
+
+<p class=eqn>\(I \propto {\left| F \right|^2}{\left[ {\cfrac{{\sin \left( {\pi
+N{\bf{s}} \cdot {\bf{a}}} \right)}}{{\sin \left( {\pi {\bf{s}} \cdot {\bf{a}}}
+\right)}}} \right]^2} = {N^2}{\left| F
+\right|^2}{\rm{sin}}{{\rm{c}}^{\rm{2}}}\left( {\pi N{\bf{s}} \cdot {\bf{a}}}
+\right)\)</p>
+
+<p>This has the same form as the TEM result, other than some
+constant factors, and substituting \(T = Na\). Instead of \({T^2}\), we now
+have \({N^2}\).</p>
+
+<p>If we are near the Bragg condition (small \(s\)), a reasonable
+approximation is</p>
+
+<p class=eqn>\({\rm{sinc}}^2\left( {\pi N{\bf{s}} \cdot {\bf{a}}} \right)
+\approx {{\rm{e}}^{ - \pi {{\left( {N{\bf{s}} \cdot {\bf{a}}} \right)}^2}}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Particle-size broadening</span></li>
+
+<p>We have not considered the peak width carefully yet. It can be very
+broad for small nanoparticles, because the distribution of diffraction
+intensity in reciprocal-space is related to the Fourier transform of the
+particle shape.</p>
+
+<p>Let's say the scattering vector is \({\bf{q}} = \bf{k'} -
+\bf{k} = \bf{g} + \bf{s}\), where \(\bf{s}\) is the excitation error and \({\bf{g}}\)
+is an RLV. For a radial scan, we can say \({\bf{s}}	\parallel {\bf{g}} \parallel {\bf{a}}\). Note
+that this is completely different from TEM, where we assumed \({\bf{s}} \perp
+{\bf{g}}\). Write \(q = {{2\sin \theta } / \lambda }\), so</p>
+
+<p class=eqn>\(\cfrac{{dq}}{{d\theta }} = \cfrac{{2\cos \theta }}{\lambda }\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(s = \Delta q = \cfrac{{2 \cdot \Delta \theta \cdot \cos \theta
+}}{\lambda }\)</p>
+
+<p>The intensity is a gaussian w.r.t. </p>
+
+<p class=eqn>\({\bf{s}} \cdot {\bf{a}} = s \cdot a = \cfrac{{\Delta \left(
+{2\theta } \right) \cdot \cos \theta }}{\lambda } \cdot a\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(I' = {I_{\max }} \cdot {{\rm{e}}^{ - \pi {{\left\{ {N \cdot \left[
+{\cfrac{{\Delta \left( {2\theta } \right) \cdot \cos \theta }}{\lambda }}
+\right] \cdot a} \right\}}^2}}}\)</p>
+
+<p>Now, let's say our particle size is \(L = Na\). Then the FWHM is</p>
+
+<p class=eqn>\(\cfrac{1}{2}{I_{\max }} = {I_{\max }} \cdot {{\rm{e}}^{ - \pi {{\left[
+{{{L \cdot \left( { \pm \Delta \theta } \right) \cdot \cos \theta } / \lambda
+}} \right]}^2}}}\)</p>
+
+<p>From this, we can estimate the width of the peak in \(2\theta \):</p>
+
+<p class=eqn>\(\Delta \left( {2\theta } \right) = 2 \cdot \left( {\Delta \theta
+} \right) = \cfrac{{2\sqrt {\cfrac{{\ln 2}}{\pi }} \cdot \lambda }}{{L \cdot
+\cos \theta }} = \cfrac{{\left( {0.94} \right)\lambda }}{{L \cdot \cos \theta
+}}\) </p>
+
+<p>Sometimes, this is just written </p>
+
+<p class=eqn>\(\Delta \left( {2\theta } \right) = \cfrac{{K \cdot \lambda }}{{L
+\cdot \cos \theta }}\)</p>
+
+<p class=MsoNormal>where \(K \approx 1\). This is called the Scherrer equation.
+</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Temperature factor</span></li>
+
+<p>If we include thermal motion about the equilibrium positions, a
+displacement must be included for the position of each atom</p>
+
+<p class=eqn>\({\rho _m}\left( {\bf{r}} \right) = \sum\nolimits_k^{} {{\rho
+^{\left( k \right)}}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}} - \delta
+_{}^{\left( k \right)}} \right)} \)</p>
+
+<p>But the displacement is a small, random correction, which has no
+correlations among unit cells separated by more than a few lattice vectors. The
+entire charge density for the crystal is then</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim
+}\\{N \to \infty }\end{array}\sum\nolimits_{n = 1}^N {\sum\nolimits_k^{} {{\rho
+^{\left( k \right)}}\left( {{\bf{r}} - {{\bf{d}}^{\left( k \right)}} - \delta
+_n^{\left( k \right)}} \right)} } \)</p>
+
+<p>Note that we lack of ideal, long-range periodicity prevents the
+direct use of the lattice sum. We can compute the total scattering amplitude
+using</p>
+
+<p class=eqn>\(\begin{array}{l}
+F\left( {{{\bf{r}}^*}} \right) 
+    &= \Im \left[{\rho \left( {\bf{r}} \right)} \right] \\
+    &= \begin{array}{l}{\lim }\\{N \to\infty }\end{array}\sum\nolimits_{n = 1}^N {\sum\nolimits_k^{} {\Im \left[
+        {{\rho ^{\left( k \right)}}\left( {{\bf{r}} - {{\bf{r}}_n} - {{\bf{d}}^{\left(
+    k \right)}} - \delta _n^{\left( k \right)}} \right)} \right]} } \\
+F\left( {{{\bf{r}}^*}} \right)
+    &=\begin{array}{l}{\lim }\\{N \to \infty }\end{array}\sum\nolimits_{n =
+        1}^N {\sum\nolimits_k^{} {{f^{\left( k \right)}}\left( {{r^*}} \right) \cdot
+        {{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot \left( {{{\bf{r}}_n} + {{\bf{d}}^{\left( k
+        \right)}} + \delta _n^{\left( k \right)}} \right)}}} } \end{array}\) </p>
+
+<p>Let&apos;s write this simply as</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*}} \right) = \sum\nolimits_k^{} {{f^{\left(
+k \right)}} \cdot {{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot {{\bf{d}}^{\left( k \right)}}}}
+\cdot \sum\nolimits_n^{} {{{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot {{\bf{r}}_n}}} \cdot
+{{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot \delta _n^{\left( k \right)}}}} } \)</p>
+
+<p>with the understanding that \({f^{\left( k \right)}} = {f^{\left(
+k \right)}}\left( {{r^*}} \right)\) and we are interested in the limit of an
+infinite lattice. The \(\delta _n^{\left( k \right)}\) are not static values,
+but, rather, fluctuate randomly about \({\bf{0}}\). A diffraction experiment
+samples the time-average of \(F\left( {{{\bf{r}}^*}} \right)\) on a temporal
+scale much longer than the thermal motion. </p>
+
+<p class=eqn>\(\left\langle {F\left( {{{\bf{r}}^*}} \right)} \right\rangle =
+\left\langle {\sum\nolimits_k^{} {{f^{\left( k \right)}} \cdot {{\rm{e}}^{2\pi
+i{{\bf{r}}^*} \cdot {{\bf{d}}^{\left( k \right)}}}} \cdot \sum\nolimits_n^{}
+{{{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot {{\bf{r}}_n}}} \cdot {{\rm{e}}^{2\pi i{{\bf{r}}^*} \cdot
+\delta _n^{\left( k \right)}}}} } } \right\rangle \)</p>
+
+<p>We define the quantities</p>
+
+<p class=eqn>\({a^{\left( k \right)}} = {f^{\left( k \right)}} \cdot {{\rm{e}}^{2\pi
+i{{\bf{r}}^*} \cdot {{\bf{d}}^{\left( k \right)}}}}\), \({\phi _n} = 2\pi
+{{\bf{r}}^*} \cdot {{\bf{r}}_n}\), and \(\theta _n^{\left( k \right)} = 2\pi
+{{\bf{r}}^*} \cdot \delta _n^{\left( k \right)}\)</p>
+
+<p>to obtain</p>
+
+<p class=eqn>\(\left\langle {F\left( {{{\bf{r}}^*}} \right)} \right\rangle =
+\left\langle {\sum\nolimits_k^{} {{a^{\left( k \right)}} \cdot
+\sum\nolimits_n^{} {{{\rm{e}}^{i{\phi _n}}} \cdot {{\rm{e}}^{i\theta _n^{\left( k \right)}}}}
+} } \right\rangle \)</p>
+
+<p>Time averages can be represented as integrals over normalized
+probability distributions \({P^{\left( k \right)}}\left( {\theta _n^{\left( k
+\right)}} \right)\), i.e.,</p>
+
+<p class=eqn>\(\begin{array}{l}
+\left\langle {F\left( {{{\bf{r}}^*}} \right)}\right\rangle
+    &= \int_{\theta _1^{\left( 1 \right)}}^{} {d\theta _1^{\left( 1
+        \right)} \cdot P_{}^{\left( 1 \right)}\left( {\theta _1^{\left( 1 \right)}}
+        \right)} \cdot \int_{\theta _2^{\left( 1 \right)}}^{} {d\theta _2^{\left( 1
+        \right)} \cdot P_{}^{\left( 1 \right)}\left( {\theta _2^{\left( 1 \right)}}
+        \right) \ldots } \\
+    &\cdot \int_{\theta _1^{\left( 2 \right)}}^{} {d\theta
+        _1^{\left( 2 \right)} \cdot P_{}^{\left( 2 \right)}\left( {\theta _1^{\left( 2
+        \right)}} \right)} \cdot \int_{\theta _2^{\left( 2 \right)}}^{} {d\theta
+        _2^{\left( 2 \right)} \cdot P_{}^{\left( 2 \right)}\left( {\theta _2^{\left( 2
+        \right)}} \right) \ldots } \\
+    &\left\{ {{\rm{e}}^{i{\phi _1}}} \cdot \left[
+        {{a^{\left( 1 \right)}}{{\rm{e}}^{i\theta _1^{\left( 1 \right)}}} + {a^{\left( 2
+        \right)}}{{\rm{e}}^{i\theta _1^{\left( 2 \right)}}} + \ldots } \right]
+        +{{\rm{e}}^{i{\phi _2}}} \cdot \left[ {{a^{\left( 1 \right)}}{{\rm{e}}^{i\theta _2^{\left( 1
+        \right)}}} + {a^{\left( 2 \right)}}{{\rm{e}}^{i\theta _2^{\left( 2 \right)}}} +
+        \ldots } \right] + \ldots \right\}
+\end{array}\)</p>
+
+<p>Applying the integrals to only the appropriate terms results in</p>
+
+<p class=eqn>\(\begin{array}{l}
+\left\langle {F\left( {{{\bf{r}}^*}} \right)}\right\rangle
+    &= \sum\nolimits_k {{a^{\left( k \right)}}} \cdot
+    \sum\nolimits_n {{{\rm{e}}^{i{\phi _n}}} \cdot \int_{\theta _n^{\left( k \right)}}^{}
+    {d\theta _n^{\left( k \right)} \cdot P_{}^{\left( k \right)}\left( {\theta
+    _n^{\left( k \right)}} \right) \cdot {{\rm{e}}^{i\theta _n^{\left( k \right)}}}} } \\
+    &= \sum\nolimits_k^{} {{a^{\left( k \right)}} \cdot \sum\nolimits_n {{{\rm{e}}^{i{\phi
+    _n}}} \cdot \left\langle {{{\rm{e}}^{i\theta _n^{\left( k \right)}}}} \right\rangle }}
+\end{array}\)</p>
+
+<p>We expect no correlations in the thermal motions of atoms beyond,
+perhaps, nearest neighbors, so the reference to unit cell can be eliminated
+from the time average</p>
+
+<p class=eqn>\(\left\langle {F\left( {{{\bf{r}}^*}} \right)} \right\rangle =
+\sum\nolimits_k^{} {{a^{\left( k \right)}} \cdot \left\langle {{{\rm{e}}^{i\theta
+_{}^{\left( k \right)}}}} \right\rangle \cdot \sum\nolimits_n {{{\rm{e}}^{i{\phi
+_n}}}} } \)</p>
+
+<p>We can expand the exponent of each time-average term in a
+Taylor&apos;s series. Using \(x = \theta _{}^{\left( k \right)}\), we have</p>
+
+<p class=eqn>\({{\rm{e}}^{ix}} = 1 + ix + \cfrac{1}{2}{\left( {ix} \right)^2} + \cfrac{1}{6}{\left(
+{ix} \right)^3} + \ldots = 1 + ix - \cfrac{1}{2}{x^2} - \cfrac{i}{6}{x^3} +
+\ldots \) </p>
+
+<p>The time average is</p>
+
+<p class=eqn>\(\left\langle {{{\rm{e}}^{ix}}} \right\rangle = 1 + i\left\langle x
+\right\rangle - \cfrac{1}{2}\left\langle {{x^2}} \right\rangle - \cfrac{i}{6}\left\langle
+{{x^3}} \right\rangle + \ldots \)</p>
+
+<p>If the probability distributions are symmetric about 0, then the
+odd-powered terms vanish. Including only the lowest-order correction, this
+gives</p>
+
+<p class=eqn>\(\left\langle {{{\rm{e}}^{ix}}} \right\rangle \approx 1 -
+\cfrac{1}{2}\left\langle {{x^2}} \right\rangle \)</p>
+
+<p>Notice that expansion of a gaussian distribution gives the same
+lowest-order correction</p>
+
+<p class=eqn>\(\left\langle {{{\rm{e}}^{{{ - {x^2}} / 2}}}} \right\rangle \approx 1 -
+\cfrac{1}{2}\left\langle {{x^2}} \right\rangle \)</p>
+
+<p>Thus</p>
+
+<p class=eqn>\(\left\langle {{{\rm{e}}^{i\theta _{}^{\left( k \right)}}}}
+\right\rangle \approx \left\langle {{{\rm{e}}^{ - {{{{\left( {\theta _{}^{\left( k
+\right)}} \right)}^2}} / 2}}}} \right\rangle \)</p>
+
+<p>The exponent of the time-averaged terms involve only the
+component of displacement along \({{\bf{r}}^*}\). We abbreviate \(u_{}^{\left(
+k \right)} = {{\bf{r}}^*} \cdot \delta _{}^{\left( k \right)}\), and substitute
+the Gaussian form, giving</p>
+
+<p class=eqn>\(\left\langle {{{\rm{e}}^{2\pi iu_{}^{\left( k \right)}}}}
+\right\rangle \approx {{\rm{e}}^{ - 2{\pi ^2}\left\langle {{{\left( {u_{}^{\left( k
+\right)}} \right)}^2}} \right\rangle }}\)</p>
+
+<p>Recognizing that \({r^*} = {{2\sin \theta } / \lambda }\), this
+exponential term for each atom in the unit cell is called the Debye-Waller
+factor, which contains the dependence on temperature <i>T</i> </p>
+
+<p class=eqn>\({{\rm{e}}^{ - 2{\pi ^2}\left\langle {{{\left( {u_{}^{\left( k \right)}}
+\right)}^2}} \right\rangle }} = {{\rm{e}}^{ - {M^{\left( k \right)}}\left( {\theta ,T}
+\right)}}\)</p>
+
+<p>The lattice sum is unchanged, indicating that we can write the
+scattering amplitude as</p>
+
+<p class=eqn>\(F\left( {{\bf{r}}_{}^*,T} \right) = \left\langle {F\left(
+{{{\bf{r}}^*}} \right)} \right\rangle = \cfrac{1}{v} \cdot \sum\nolimits_H
+{{F_H}\left( T \right) \cdot \Delta \left( {{\bf{r}}_{}^* - {\bf{r}}_H^*}
+\right)} \)</p>
+
+<p>where</p>
+
+<p class=eqn>\({F_H}\left( T \right) = \sum\nolimits_k {{f^{\left( k \right)}}
+\cdot {{\rm{e}}^{ - {M^{^{\left( k \right)}}}\left( {{\theta _H},T} \right)}} \cdot
+{{\rm{e}}^{2\pi i\bar H \cdot {X^{\left( k \right)}}}}} \)</p>
+
+<p>Using these observations</p>
+
+<p class=eqn>\({I_H}\left( T \right) \propto {\left| {\sum\nolimits_k
+{{f^{\left( k \right)}} \cdot {{\rm{e}}^{ - {M^{^{\left( k \right)}}}\left( {{\theta
+_H},T} \right)}} \cdot {{\rm{e}}^{2\pi i{\bf{r}}_H^* \cdot {{\bf{d}}^{\left( k
+\right)}}}}} } \right|^2}\)</p>
+
+<p>The net effect is to replace the atomic form factors in the
+structure factor sum with damped forms</p>
+
+<p class=eqn>\({f^{\left( k \right)}} \to {f^{\left( k \right)}} \cdot {{\rm{e}}^{ -
+{M^{^{\left( k \right)}}}\left( {{\theta _H}} \right)}}\).</p>
+
+<p>Thus, the primary effect of elevated temperature is not to
+broaden the reflections, but rather to reduce their intensities. The structure
+factors can be computed as</p>
+
+<p class=eqn>\({F_H}\left( T \right) = \sum\nolimits_k {{f^{\left( k \right)}}
+\cdot {{\rm{e}}^{ - {M^{^{\left( k \right)}}}\left( {{\theta _H}} \right)}} \cdot
+{{\rm{e}}^{2\pi i\bar H \cdot {X^{\left( k \right)}}}}} \) </p>
+
+<p>The assumption that \(\sum\nolimits_n {{{\rm{e}}^{i{\phi _n}}}} \cdot
+\left\langle {{{\rm{e}}^{i\theta _n^{\left( k \right)}}}} \right\rangle =
+\left\langle {{{\rm{e}}^{i\theta _{}^{\left( k \right)}}}} \right\rangle \cdot
+\sum\nolimits_n {{{\rm{e}}^{i{\phi _n}}}} \) is not precise, due to correlated motion
+among neighboring cells and, ultimately, long-range crystal vibrations, i.e.,
+phonons. The result is a continuous background in the diffracted intensity that
+increases with temperature and scattering angle. </p>
+
+<!--subsec-->
+<p class=subsec>Simplified derivation</p>
+
+<p>Alternatively, we can take the approach of assuming each atom in
+the unit cell is delocalized by the distribution \(P_{}^{\left( k
+\right)}\left( \delta \right)\) </p>
+
+<p class=eqn>\(P_{}^{\left( k \right)}\left( \delta \right) =
+\cfrac{1}{{R_{}^{\left( k \right)} \cdot \sqrt {2\pi } }} \cdot {{\rm{e}}^{ -
+{{{\delta ^2}} / {2{{\left( {R_{}^{\left( k \right)}} \right)}^2}}}}}\)</p>
+
+<p>such that</p>
+
+<p class=eqn>\(R_{}^{\left( k \right)} = \sqrt {\left\langle {{{\left( {\delta
+_{}^{\left( k \right)}} \right)}^2}} \right\rangle } \) </p>
+
+<p>is the root-mean-squared displacement, with typical room
+temperature values \(R_{}^{\left( k \right)} \approx 0.005 - 0.020\;\rm{nm}\).
+</p>
+
+<p>We consider the electron concentration of each atom in the unit
+cell to be altered by thermal motion as</p>
+
+<p class=eqn>\(\rho _{{\rm{th}}}^{\left( k \right)}\left( r \right) = \int_{r'
+= - \infty }^\infty {dr' \cdot \rho _{}^{\left( k \right)}\left( {r - r'}
+\right) \cdot P_{}^{\left( k \right)}\left( {r'} \right)} = \rho _{}^{\left( k
+\right)}\left( r \right)*P_{}^{\left( k \right)}\left( r \right)\)</p>
+
+<p>That effective structure factor at finite temperature is</p>
+
+<p class=eqn>\(F\left( {{{\bf{r}}^*},T} \right) = \Im \left[ {{\rho
+_{{\rm{th}}}}\left( {\bf{r}} \right)} \right] = \begin{array}{*{20}{c}}{\lim
+}\\{N \to \infty }\end{array}\sum\nolimits_{n = 1}^N {\sum\nolimits_k^{} {\Im
+\left[ {\rho _{{\rm{th}}}^{\left( k \right)}\left( {{\bf{r}} - {{\bf{r}}_n} -
+{{\bf{d}}^{\left( k \right)}}} \right)} \right]} } \)</p>
+
+<p>At an some non-zero temperature, using the convolution theorem,
+the atomic scattering amplitude is</p>
+
+<p class=eqn>\(f_{{\rm{th}}}^{\left( k \right)}\left( {{r^*}} \right) = \Im
+\left[ {\rho _{{\rm{th}}}^{\left( k \right)}\left( r \right)} \right] = \Im
+\left[ {{\rho ^{\left( k \right)}}\left( r \right)} \right] \cdot \Im \left[
+{P\left( r \right)} \right]\)</p>
+
+<p>The form factors \({f^{\left( k \right)}}\left( {{r^*}} \right)\)
+of the atoms without thermal motion were discussed previously. The Fourier
+transform of the probability distribution is the Debye-Waller factor</p>
+
+<p class=eqn>\(\Im \left[ {{P^{\left( k \right)}}\left( r \right)} \right] =
+{{\rm{e}}^{ - 2{\pi ^2}{{\left( {{r^*} \cdot {R^{\left( k \right)}}} \right)}^2}}} =
+{{\rm{e}}^{ - {M^{\left( k \right)}}\left( \theta \right)}}\)</p>
+
+<p>where we again recognize that \({r^*} = {{2\sin \theta } /
+\lambda }\).</p>
+
+<p class=eqn>\(f_{{\rm{th}}}^{\left( k \right)}\left( {{r^*}} \right) =
+{f^{\left( k \right)}}\left( {{r^*}} \right) \cdot {{\rm{e}}^{ - {M^{\left( k
+\right)}}\left( \theta \right)}}\)</p>
+
+<p>The exponents of the Debye-Waller temperature factors contain the
+terms</p>
+
+<p class=eqn>\({M^{\left( k \right)}}\left( \theta \right) = 8{\pi ^2} \cdot
+{\left( {{{\sin \theta \cdot {R^{\left( k \right)}}} / \lambda }} \right)^2}\)</p>
+
+<p>This analysis gives the same expression as the previous,
+microscopic description for the influences of thermal motion on structure
+factors, but does not lead to a mechanism for the thermal diffuse scattering</p>
+
+<p class=eqn>\({F_H}\left( T \right) = \sum\nolimits_k {{f^{\left( k \right)}}
+\cdot {{\rm{e}}^{ - {M^{^{\left( k \right)}}}\left( {{\theta _H}} \right)}} \cdot
+{{\rm{e}}^{2\pi i\bar H \cdot {X^{\left( k \right)}}}}} \)</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

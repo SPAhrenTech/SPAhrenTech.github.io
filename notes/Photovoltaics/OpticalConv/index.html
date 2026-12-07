@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "OpticalConv");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Optical absorption by semiconductors</span></li>
+
+<p>The absorption spectra of several important semiconductors are
+plotted below</p>
+
+<img class=fig src="images/image001.jpg">
+
+<p class=sec>Photoluminescence of semiconductors</p>
+
+<p>The photoluminescence spectrum from a semiconductor is plotted
+below. the bandgap is approximately \({\textstyle{1\over 2}}kT\) below the peak maximum.</p>
+
+<img class=fig src="images/image002.png">
+
+<p>Below are some examples of various alloys at low temperature:</p>
+
+<img class=fig src="images/image003.png">
+
+<p>It is possible to combine optical excitation at one energy and
+emission at another energy to convert a portion of the solar spectrum in a way
+that improves the overall efficiency. There are two approaches to this: up-conversion
+and down-conversion. Using up-conversion, we could conceivably collect two or
+more photons of sub-bandgap light transmitted through an absorber, and convert
+those to a fewer number of photons above the semiconductor bandgap that can
+generate photocurrent.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Up-conversion example</span></li>
+
+<p>The example below shows a concept for an up-conversion device
+using a GaAs solar cell. Sub-bandgap photons are transmitted through the GaAs,
+but are adsorbed in the ceramic with incorporated upconverting elements. This
+light can be transmitted back upward into the GaAs.</p>
+
+<img class=fig src="images/image004.png">
+
+<p>The lanthanide rare-earth elements provide a means of spectral
+conversion [M. B. Spitzer, H. P. Jenssen, and A. Cassanho, Sol. Energy Mater.
+Sol. Cells 108, 241 (2013)].</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Down-conversion process</span></li>
+
+<p>Optical down-conversion can occur by a virtual energy state.
+After absorbing a photon of energy \(2E\), half of that energy can be
+transferred non radiatively can to a virtual state in the radiative center,
+with the other half radiated from the same virtual state in a neighboring center.
+Finally, two photons, each of energy \(E\), are emitted.</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Up-conversion luminescence</span></li>
+
+<p>Up conversion is identified in photoluminescence spectra when a
+material is illuminated by a laser of photon energy E and observes emission
+with energy 2E.</p>
+
+<p>&nbsp;</p>
+
+<img class=fig src="images/image006.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Down-converting solar cell</span></li>
+
+<p>The down-converting components must precede the conventional
+absorbing solar cell, which would otherwise generate thermalization losses.</p>
+
+<img class=fig src="images/image007.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Nanostructure downconverter</span></li>
+
+<p>An approach to down-conversion using nanostructures is shown
+below.</p>
+
+<img class=fig src="images/image008.png">
+
+<p>We do not need electrical coupling between the spectrally
+converting layers and the solar cell itself.</p>
+
+<img class=fig src="images/image009.png">
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

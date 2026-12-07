@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "QuantEDX");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>EDX Intensity</span></li>
+
+<p>We discussed characteristic X-ray emission as a possible
+outcome of the ionization of atoms during electron bombardment in TEM. The
+X-ray emission energies for each element are well documented, but the detected
+intensity emitted from a thin TEM foil at some energy in a particular
+experiment will be proportional to a range of parameters that typically combine
+as linear factors: </p>
+
+<p class=eqn>\(I\left( E \right) = \alpha
+\left( E \right) \cdot {D_e} \cdot n \cdot T \cdot A\left( {T,E} \right) \cdot
+\sum\nolimits_k {{x_k} \cdot {g_k}\left( E \right)} \)</p>
+
+<p>Here, \(I\left( E \right)\)
+is the intensity at energy \(E\); \(\alpha \left( E \right)\) is a geometric
+factor that encapsulates the solid angle subtended by the detector and the
+efficiency of the detector; \({D_e}\) is
+the electron dose, which is proportional to product of the beam current density
+and the acquisition time; \(n\) is the
+atomic concentration, which can be measured in atoms/cm<sup>3</sup>; \(T\) is the foil thickness; 
+\(A\left( {T,E} \right)\) is a correction to
+account for the absorption of X rays that are generated in buried regions below
+the escape surface of the TEM foil. The sum is over elements \(k\) present in the specimen, each with
+atomic fraction \({x_k}\). Each element
+generates X rays at some rate \({g_k}\left( E
+\right)\), which is essentially the characteristic emission spectrum for
+the given element convoluted with the broadened response function of the EDX
+system. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>X-ray absorption</span></li>
+
+<p>Consider X rays generated at a depth z below the top surface
+of a thin foil, which are detected outside of the foil at some angle \(\phi \) 
+(<a class="fig link" href="#XRayAbsorp"></a>). These X rays must propagate through
+a distance \(\csc \phi \cdot z\) of
+foil to reach the surface. If the absorption in the foil at the X-ray energy is
+described by an attenuation coefficient \(\mu
+\left( E \right)\), and we assume generation is uniform throughout the
+foil thickness (i.e., the incident electron beam is unattenuated in the foil),
+then the differential contribution from depth z to the total intensity varies \(dI \propto \exp \left[ { - \mu \left( E \right)
+\cdot \csc \phi \cdot z} \right]\). </p>
+
+<img class=fig id="XRayAbsorp" src="images/image001.png" alt="XRayAbsorp">
+<li class="fig caption" id_ref="XRayAbsorp">An X ray generated within a specimen can be absorbed before 
+exiting the specimen.</li>
+
+<p>Integrating over thickness to find the total intensity
+emitted from the foil</p>
+
+<p class=eqn>\(I \propto \int_{z = 0}^T {{\rm{e}^{
+- \mu \left( E \right) \cdot \csc \phi \cdot z}} \cdot dz} \)</p>
+
+<p>We can now identify the absorption factor to be</p>
+
+<p class=eqn>\(A\left( {T,E} \right) =
+\cfrac{{1 - {{\rm{e}}^{ - \mu \left( E \right) \cdot \csc \phi \cdot
+T}}}}{{\mu \left( E \right) \cdot \csc \phi }}\) </p>
+
+<p>We usually know \(\phi \)
+from the detector geometry and we can estimate \(T\),
+but the attenuation coefficient depends on composition, which is the
+information we are trying to measure. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Absorption correction</span></li>
+
+<p>X-ray scattering cross-sections \({\sigma _k}\left( E \right)\) for elements
+are related to the atomic form factors, which can be determined from detailed
+calculations of the electronic structures of atoms. If we have only a single
+element, based on our earlier analysis of scattering, we would use</p>
+
+<p class=eqn>\(\mu \left( E \right) = n \cdot
+{\sigma _k}\left( E \right) = \cfrac{{{N_{\rm{A}}} \cdot \rho \cdot {\sigma
+_k}\left( E \right)}}{{{M_k}}}\)</p>
+
+<p>where \({N_{\rm{A}}}\)
+is Avogadro’s number, \(\rho \) is the
+mass density, and \({M_k}\)<i> </i>is
+the molar atomic mass. The ratio</p>
+
+<p class=eqn>\({\left( {\cfrac{{\mu \left( E
+\right)}}{\rho }} \right)_k} = \cfrac{{{N_x} \cdot {\sigma _k}\left( E
+\right)}}{{{M_k}}}\)</p>
+
+<p>is called the mass-attenuation coefficient for element <i>k</i>.
+These are <a href="https://www.nist.gov/pml/x-ray-mass-attenuation-coefficients">tablulated</a> 
+for nearly all elements. They show an overall decrease with energy, along with a sharp increase above
+the characteristic transitions of each element (<a class="fig link" href="#MassAbsorpCoeff"></a>).</p>
+
+<img class=fig id="MassAbsorpCoeff" src="images/image002.png" alt="MassAbsorpCoeff">
+<li class="fig caption" id_ref="MassAbsorpCoeff">Mass-absorption coefficients for elements Ga, In, P, and As.</li>
+
+<p>For a composite sample, containing multiple elements , the
+attenuation coefficient becomes </p>
+
+<p class=eqn>\(\mu \left( E \right) =
+\sum\nolimits_k {{n_k} \cdot {\sigma _k}\left( E \right)} \)</p>
+
+<p>where \({n_k}\) is
+the concentration of element \(k\). The
+concentration of each element can be related to its atomic ratio and the
+density of the composite by</p>
+
+<p class=eqn>\({n_k} = \cfrac{{{N_{\rm{A}}}
+\cdot \rho \cdot {x_k}}}{{\sum\nolimits_\ell {{x_\ell } \cdot {M_\ell }} }}\)</p>
+
+<p>This gives the combined mass-attenuation coefficient for the
+composite</p>
+
+<p class=eqn>\(\cfrac{{\mu \left( E
+\right)}}{\rho } = \cfrac{{\sum\nolimits_k {{N_{\rm{A}}} \cdot {x_k} \cdot
+{\sigma _k}\left( E \right)} }}{{\sum\nolimits_\ell {{x_\ell } \cdot {M_\ell
+}} }}\)</p>
+
+<p>Now we substitute the tabulated mass-attenuation
+coefficients</p>
+
+<p class=eqn>\({\sigma _k}\left( E \right) =
+\cfrac{{{M_k}}}{{{N_</p>
+
+<p class=eqn>No translation available for
+Unknown or missing character (0xFFFD) from Extra Math style (0x6E from
+&quot;ÿMT Extraÿ&quot;). </p>
+
+<p class=eqn>Please add a translation for
+&quot;char/0xFFFD&quot; in the file AMath.tdl, or try using AMS-LaTeX.}}}
+\cdot {\left( {\cfrac{{\mu \left( E \right)}}{\rho }} \right)_k}\)</p>
+
+<p>This gives a combined mass-attenuation coefficient of</p>
+
+<p class=eqn>\(\cfrac{{\mu \left( E
+\right)}}{\rho } = \sum\nolimits_k {\left[ {\cfrac{{{x_k} \cdot
+{M_k}}}{{\sum\nolimits_\ell {{x_\ell } \cdot {M_\ell }} }} \cdot {{\left(
+{\cfrac{{\mu \left( E \right)}}{\rho }} \right)}_k}} \right]} =
+\sum\nolimits_k {{y_k} \cdot {{\left( {\cfrac{{\mu \left( E \right)}}{\rho }}
+\right)}_k}} \)</p>
+
+<p>using the mass ratios</p>
+
+<p class=eqn>\({y_k} = \cfrac{{{x_k} \cdot
+{M_k}}}{{\sum\nolimits_\ell {{x_\ell } \cdot {M_\ell }} }}\) </p>
+
+<p>The dependence on composition tells us that we will need to
+assume a composition to include the absorption correction, then iterate using
+the computed composition until convergence.</p>
+
+<!--sec-->
+<li class=sec><span class=sec><i>k</i>-factors</span></li>
+
+<p>Say we know the EDX intensity at two different energies that
+are associated with different elements.</p>
+
+<p class=eqn>\(\begin{array}{l}I\left( {{E_1}} \right) 
+    = \alpha \left( {{E_1}} \right) \cdot {D_e} \cdot n \cdot T \cdot
+        A\left( {T,{E_1}} \right) \cdot {g_1}\left( {{E_1}} \right) \cdot
+        {x_1}\\
+I\left( {{E_2}} \right) 
+    = \alpha \left( {{E_2}} \right) \cdot {D_e}
+    \cdot n \cdot T \cdot A\left( {T,{E_2}} \right) \cdot {g_2}\left( {{E_2}}
+    \right) \cdot {x_2}\end{array}\)</p>
+
+<p>We can take the intensity ratio to eliminate common factors</p>
+
+<p class=eqn>\(\cfrac{{I\left( {{E_2}}\right)}}{{I\left( {{E_1}} \right)}} 
+    = \cfrac{{\alpha \left( {{E_2}} \right)
+        \cdot \cancel{{D_e} \cdot n \cdot T}\cdot
+        A\left( {T,{E_2}} \right) \cdot {g_2}\left( {{E_2}} \right) \cdot
+        {x_2}}}{{\alpha \left( {{E_1}} \right) \cdot \cancel{{D_e} \cdot n \cdot T} \cdot
+        A\left( {T,{E_1}} \right) \cdot {g_1}\left( {{E_1}} \right) \cdot {x_1}}}\)</p>
+
+<p>The remaining ratio is proportional to the composition ratio</p>
+
+<p class=eqn>\(\cfrac{{I{}_2}}{{{I_1}}} =
+\cfrac{1}{{{k_{12}}}} \cdot \cfrac{{{x_2}}}{{{x_1}}}\)</p>
+
+<p>The parameter \({k_{12}}\)
+is called the Cliff-Lorimer ratio for these two elements</p>
+
+<p class=eqn>\(\cfrac{{x{}_2}}{{{x_1}}} =
+{k_{12}} \cdot \cfrac{{{I_2}}}{{{I_1}}}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>&zeta;-factors</span></li>
+
+<p>The expression above can be written as</p>
+
+<p class=eqn>\(\cfrac{{I{}_2}}{{{I_1}}} =
+\cfrac{{{{{x_2}} / {{\zeta _2}}}}}{{{{{x_1}} / {{\zeta _1}}}}}\)</p>
+
+<p>We often have a bit more information to work with. We
+usually have relationships among the compositions of various constituents. For
+example, if 1 and 2 are the only elements present in the specimen, we know that
+\({x_1} + {x_2} = 1\), so \({x_2} = 1 - {x_1}\). Now we can see that</p>
+
+<p class=eqn>\(\cfrac{{1 - x{}_1}}{{{x_1}}} =
+\cfrac{{{\zeta _2} \cdot I{}_2}}{{{\zeta _1} \cdot {I_1}}}\)</p>
+
+<p>A little algebra gives</p>
+
+<p class=eqn>\({x_1} = \cfrac{{{\zeta _1} \cdot
+{I_1}}}{{{\zeta _1} \cdot {I_1} + {\zeta _2} \cdot {I_2}}}\), \({x_2} = \cfrac{{{\zeta _2} \cdot {I_2}}}{{{\zeta
+_1} \cdot {I_1} + {\zeta _2} \cdot {I_2}}}\)</p>
+
+<p>Watanabe and Williams (2006) showed that we can generalize
+the above form as follows</p>
+
+<p class=eqn>\({x_i} = \cfrac{{{\zeta _i} \cdot
+{I_i}}}{{\sum\nolimits_j {{\zeta _j} \cdot {I_j}} }}\)</p>
+
+<p>The nice thing here is that each \(\zeta \)-factor is associated with one
+element, rather than pairs of elements. This makes them more extensible than
+k-factors, as we now discuss.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Relating pairs of elements</span></li>
+
+<p>Say we have two alloys with known compositions, one with
+formula \({A_{1 - x}}{B_x}\), and the
+other with formula \({A_{1 - y}}{C_y}\).
+From EDX measurements, we can determine the ratios \({{\zeta _B^{}} / {\zeta _A^{}}}\) </p>
+
+<p class=eqn>\(\cfrac{x}{{1 - x}} =
+\cfrac{{\zeta _B^{}}}{{\zeta _A^{}}} \cdot \cfrac{{I_B^{}}}{{I_A^{}}}\)
+→\(\cfrac{{\zeta _B^{}}}{{\zeta _A^{}}} =
+\cfrac{x}{{1 - x}} \cdot {\left( {\cfrac{{I_B^{}}}{{I_A^{}}}} \right)^{ - 1}}\)</p>
+
+<p>and \({{\zeta _C^{}} / {\zeta _A^{}}}\)</p>
+
+<p class=eqn>\(\cfrac{y}{{1 - y}} =
+\cfrac{{\zeta _C^{}}}{{\zeta _A^{}}} \cdot \cfrac{{I_C^{}}}{{I_A^{}}}\)→\(\cfrac{{\zeta _C^{}}}{{\zeta _A^{}}} = \cfrac{y}{{1
+- y}} \cdot {\left( {\cfrac{{I_C^{}}}{{I_A^{}}}} \right)^{ - 1}}\)</p>
+
+<p>Now we wish to study a new alloy with formula \({B_{1 - z}}{C_z}\). We could determine \(z\) 
+if we knew \({{\zeta _C^{}} / {\zeta _B^{}}}\)</p>
+
+<p class=eqn>\(\cfrac{z}{{1 - z}} =
+\cfrac{{\zeta _C^{}}}{{\zeta _B^{}}} \cdot \cfrac{{I_C^{}}}{{I_B^{}}}\) </p>
+
+<p>Fortunately, the \(\zeta \)-factors are related</p>
+
+<p class=eqn>\(\cfrac{{\zeta _C^{}}}{{\zeta
+_B^{}}} = \cfrac{{\zeta _C^{}}}{{\zeta _A^{}}} \cdot \cfrac{{\zeta
+_A^{}}}{{\zeta _B^{}}}\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>EDX spectra are taken from three alloy samples.
+  The integrated intensities for characteristic peaks are shown below:</p>
+<table class=prob1>
+<tr class=prob1>
+    <th>sample</th>
+    <th>formula</th>
+    <th>\(I_{\rm{Ag}}\) (counts)</th>
+    <th>\(I_{\rm{Au}}\) counts)</th>
+    <th>\(I_{\rm{Pt}}\) (counts)</th>
+</tr>
+<tr>
+    <td>1</td>
+    <td>\({\rm{A}}{{\rm{g}}_{0.68}}{\rm{A}}{{\rm{u}}_{0.32}}\)</td>
+    <td>836</td>
+    <td>278</td>
+    <td>-</td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>\({\rm{A}}{{\rm{g}}_{0.88}}{\rm{P}}{{\rm{t}}_{0.12}}\)</td>
+    <td>498</td>
+    <td>-</td>
+    <td>116</td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>\({\rm{A}}{{\rm{u}}_{1 - z}}{\rm{P}}{{\rm{t}}_z}\)</td>
+    <td>-</td>
+    <td>352</td>
+    <td>573</td>
+</tr>
+</table>
+<p class=prob1>Find the composition parameter \(z\) for sample 3.</p>
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Homojunc");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction diode</span></li>
+
+<p>The most important device concept for
+the conversion of light into electrical current is the p/n junction diode. We
+first consider isolated p and n regions with no electric contact. In this case,
+we cannot assume the materials to be in electrical equilibrium with one
+another. In other words, the Fermi level is independent in each material:</span></p>
+
+<img class=fig src="images/image001.png">
+
+<p>In equilibrium, the Fermi level becomes
+constant by a redistribution of mobile carriers in the vicinity of the junction
+to form </span>an electric field, with a concomitant</span>
+band bending. Electrons tend to lowest available
+energy, so we can infer that the junction has a built-in electric field point
+from n to p</p>
+
+<img class=fig src="images/image002.png">
+
+<p>We can find the built-in potential (voltage) \({V_{bi}}\) without
+any detailed knowledge of the carrier distributions near the junction. First
+find the work function on each side of the junction. On the p-side:</p>
+
+<p class=eqn>\(\begin{array}{c}{\Phi _p} = {\left. {\left( {{E_{{\rm{vac}}}} -
+{E_{\rm{F}}}} \right)} \right|_p} = \left( {{E_{{\rm{vac}}}} - {E_{\rm{C}}}}
+\right) + \left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right)\\ = \chi - \left(
+{{E_{\rm{F}}} - {E_{\rm{V}}}} \right) + \left( {{E_{\rm{C}}} - {E_{\rm{V}}}}
+\right)\\{\Phi _p} = \chi - kT \cdot \ln \left(
+{\cfrac{{{N_{\rm{V}}}}}{{{N_{\rm{A}}}}}} \right) + {E_g}\end{array}\) </p>
+
+<p>On the n-side:</p>
+
+<p class=eqn>\(\begin{array}{c}{\Phi _n} = {\left. {\left( {{E_{{\rm{vac}}}} -
+{E_{\rm{F}}}} \right)} \right|_n} = \left( {{E_{{\rm{vac}}}} - {E_{\rm{C}}}}
+\right) + \left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right)\\{\Phi _n} = \chi + kT
+\cdot \ln \left( {\cfrac{{{N_C}}}{{{N_{\rm{D}}}}}} \right)\end{array}\) </p>
+
+<p>The voltage differences is</p>
+
+<p class=eqn>\(qV = {\Phi _p} - {\Phi _n} = {\left. {{E_{{\rm{vac}}}}}
+\right|_p} - {\left. {{E_{{\rm{vac}}}}} \right|_n} = \left( {{\Phi _p} +
+{{\left. {{E_{\rm{F}}}} \right|}_p}} \right) - \left( {{\Phi _n} + {{\left.
+{{E_{\rm{F}}}} \right|}_n}} \right)\)</p>
+
+<p>In equilibrium:</p>
+
+<p class=eqn>\({\left. {{E_{\rm{F}}}} \right|_p} = {\left. {{E_{\rm{F}}}}
+\right|_n} = {E_{\rm{F}}}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\begin{array}{c}qV = {\Phi _p} - {\Phi _n} = {E_g} - kT \cdot
+\ln \left( {\cfrac{{{N_{\rm{C}}} \cdot {N_{\rm{V}}}}}{{{N_{\rm{A}}} \cdot
+{N_{\rm{D}}}}}} \right)\\ = {E_g} - kT \cdot \ln \left( {\cfrac{{{n_i}^2 \cdot
+{{\rm{e}}^{{{{E_g}} / {kT}}}}}}{{{N_{\rm{A}}} \cdot {N_{\rm{D}}}}}} \right)\\qV
+= kT \cdot \ln \left( {\cfrac{{{N_{\rm{A}}} \cdot {N_{\rm{D}}}}}{{{n_i}^2}}}
+\right)\end{array}\) </p>
+
+<p>The equilibrium voltage drop across the junction is called the
+built-in voltage: </p>
+
+<p>\({V_{bi}} = \cfrac{{kT}}{q} \cdot \ln \left(
+{\cfrac{{{N_{\rm{A}}} \cdot {N_{\rm{D}}}}}{{{n_i}^2}}} \right)\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: space-charge region</span></li>
+
+<p>We often need to estimate E near the junction. A useful analysis
+uses the depletion approximation. It is assume that adjacent regions on either
+side of the junction are fully depleted of mobile carriers, with only the
+immobile, ionized dopants contributing to the electric field. The problem is
+then one of electrostatics. This charged volume near the junction is called the
+<i>depletion region</i> or the<i> space-charge region</i> (SCR).</p>
+
+<img class=fig src="images/image003.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: charge density</span></li>
+
+<p>We are left with ionized acceptors and donors in the SCR. Within
+this approximation, the charge density is given by: </p>
+
+<p class=eqn>\(\rho \left( x \right) = \left\{ \begin{array}{l}0, &amp; &amp;
+x\lt - {w_p}\\ - {N_{\rm{A}}}, &amp; &amp; - {w_p} \le x&amp;lt;0\\ +
+{N_{\rm{D}}}, && 0 \le x\lt {w_n}\\0, && {w_n} \le
+x\end{array} \right.\)</p>
+
+<p>The unknown parameters here are the widths \({w_p}\) and \({w_n}\).</p>
+
+<img class=fig src="images/image004.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: electric field</span></li>
+
+<p>The Poisson equation relates the charge density to the electric
+field.</p>
+
+<p class=eqn>\(\cfrac{{d{\rm E}}}{{dx}} = \cfrac{{\rho \left( x
+\right)}}{\varepsilon }\) </p>
+
+<p>Overall charge neutrality dictates that the field must vanish far
+from the junction. Then</p>
+
+<p class=eqn>\( = \int_x^{} {\left[ {\cfrac{{q \cdot \rho
+\left( x \right)}}{\varepsilon }} \right] \cdot dx} = \left\
+\begin{array}{l}0, &amp; &amp; &amp; x&amp;lt; - {w_p}\\ -
+\cfrac{{q{N_{\rm{A}}}}}{\varepsilon } \cdot \left( {x + {w_p}} \right), &amp;
+&amp; - {w_p} \le x&amp;lt;0\\ - \cfrac{{q{N_{\rm{D}}}}}{\varepsilon } \cdot
+\left( {{w_n} - x} \right), &amp; &amp; 0 \le x&amp;lt;{w_n}\\0, &amp; &amp;
+&amp; {w_n} \le x\end{array} \right.\) </p>
+
+<p>Assuming no surface charges are present at the junction, the
+field must be continuous there:</p>
+
+<p class=eqn>\({\left. {\rm E} \right|_{x = {0^ - }}} = {\left. {\rm E}
+\right|_{x = {0^ + }}}\),</p>
+
+<p>which requires that</span> \({N_{\rm{A}}}
+\cdot {w_p} = {N_{\rm{D}}} \cdot {w_n}\). The maximum field is then</p>
+
+<p class=eqn>\({{\rm E}_{\max }} = \cfrac{{q{N_{\rm{A}}} \cdot
+{w_p}}}{\varepsilon } = \cfrac{{q{N_{\rm{D}}} \cdot {w_n}}}{\varepsilon }\)</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: potential</span></li>
+
+<p>The electric field is the gradient of the potential, or \({\rm E}
+= - {{dV} / {dx}}\) in 1-D. Integrating</p>
+
+<p class=eqn>\(V\left( x \right) = \int_{x'}^{} {\left( {x'} \right) \cdot dx'} = \left\{
+\begin{array}{l}0, &amp; &amp; &amp; &amp; &amp; x&amp;lt; -
+{w_p}\\\cfrac{{q{N_{\rm{A}}}}}{{2\varepsilon }} \cdot {\left( {x + {w_p}}
+\right)^2}, &amp; &amp; &amp; &amp; - {w_p} \le
+x&amp;lt;0\\\cfrac{q}{{2\varepsilon }} \cdot \left\{ {{N_{\rm{A}}} \cdot
+{w_p}^2 + {N_{\rm{D}}} \cdot \left[ {{w_n}^2 - {{\left( {{w_n} - x}
+\right)}^2}} \right]} \right\}, &amp; 0 \le
+x&amp;lt;{w_n}\\\cfrac{q}{{2\varepsilon }} \cdot \left( {{N_{\rm{A}}} \cdot
+{w_p}^2 + {N_{\rm{D}}} \cdot {w_n}^2} \right), &amp; &amp; &amp; {w_n} \le
+x\end{array} \right.\)</p>
+
+<p>We find that the built-in potential can be written as</p>
+
+<p class=eqn>\({V_{bi}} = \cfrac{q}{{2\varepsilon }} \cdot \left( {{N_{\rm{A}}}
+\cdot {w_p}^2 + {N_{\rm{D}}} \cdot {w_n}^2} \right)\)</p>
+
+<img class=fig id="Picture 5"
+src="images/image006.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: depletion width</span></li>
+
+<p>We know that </p>
+
+<p class=eqn>\({w_p} = \cfrac{{{N_{\rm{D}}}}}{{{N_{\rm{A}}}}} \cdot {w_n}\), \({w_n}
+= \cfrac{{{N_{\rm{A}}}}}{{{N_{\rm{D}}}}} \cdot {w_p}\)</p>
+
+<p>We can write the built-in potential in terms of either \({w_p}\)
+or \({w_n}\):</p>
+
+<p class=eqn>\({V_{bi}} = \cfrac{q}{{2\varepsilon }} \cdot \left(
+{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}} \right) \cdot {\left(
+{{N_{\rm{A}}} \cdot {w_p}} \right)^2} = \cfrac{q}{{2\varepsilon }} \cdot \left(
+{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}} \right) \cdot {\left(
+{{N_{\rm{D}}} \cdot {w_n}} \right)^2}\)</p>
+
+<p>As we already know \({V_{bi}}\) from energy considerations, we
+can then solve for the dimensions of the space-charge region:</p>
+
+<p class=eqn>\({w_p} = \cfrac{1}{{{N_{\rm{A}}}}} \cdot \sqrt
+{\cfrac{{2\varepsilon {V_{bi}}}}{q} \cdot \left(
+{\cfrac{1}{{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}}}} \right)} \),
+\({w_n} = \cfrac{1}{{{N_{\rm{D}}}}} \cdot \sqrt {\cfrac{{2\varepsilon
+{V_{bi}}}}{q} \cdot \left( {\cfrac{1}{{\cfrac{1}{{{N_{\rm{A}}}}} +
+\cfrac{1}{{{N_{\rm{D}}}}}}}} \right)} \) </p>
+
+<p>The total depletion width is then:</p>
+
+<p class=eqn>\(w = {w_p} + {w_n} = \sqrt {\cfrac{{2\varepsilon {V_{bi}}}}{q}
+\cdot \left( {\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}} \right)} \)
+</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Depletion approximation: energy diagram</span></li>
+
+<p>Finally, we can plot the complete band diagram within the
+depletion approximation for the p/n junction in equilibrium.</p>
+
+<img class=fig id="Picture 13"
+src="images/image007.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction: non-equilibrium (I)</span></li>
+
+<p>Let’s include the influence of an external voltage \(V\),
+typically, which may be due to an applied bias or to photogeneration. The
+voltage drop across the SCR is apparently</p>
+
+<p class=eqn>\(\int\limits_{x = - {w_p}}^{{w_n}} {\left( x \right) \cdot dx}
+= \cfrac{q}{{2\varepsilon }}\left( {{N_{\rm{A}}} \cdot {w_p}^2 + {N_{\rm{D}}}
+\cdot {w_n}^2} \right) = {V_{bi}} - V\)</p>
+
+<p>Using the previous derivation, the width of the SCR is:</p>
+
+<p class=eqn>\(w = {w_p} + {w_n} = \sqrt {\cfrac{{2\varepsilon \cdot \left(
+{{V_{bi}} - V} \right)}}{q} \cdot \left( {\cfrac{1}{{{N_{\rm{A}}}}} +
+\cfrac{1}{{{N_{\rm{D}}}}}} \right)} \)</p>
+
+<p>Notice that the SCR becomes narrower in forward bias (\(V\gt 0\))
+and wider in reverse bias (\(V\lt 0\)). In the neutral regions (outside of
+the SCR),we expect</p>
+
+<p class=eqn>\(p = {N_{\rm{A}}} = {n_i} \cdot {\rm{e}^{{{\left( {{E_i}\left( {
+- \infty } \right) - {E_{{{\rm{F}}_p}}}\left( { - \infty } \right)} \right)} /
+{kT}}}}\), \(n = {N_{\rm{D}}} = {n_i} \cdot {\rm{e}^{{{\left(
+{{E_{{{\rm{F}}_n}}}\left( \infty \right) - {E_i}\left( \infty \right)}
+\right)} / {kT}}}}\)</p>
+
+<p>In the SCR, the quasi-Fermi levels are approximately determined
+by those of the majority carrier on either side. (We will look at this more
+carefully later).</p>
+
+<p class=eqn>\({E_{{{\rm{F}}_p}}} \approx {E_{{{\rm{F}}_p}}}\left( { - \infty }
+\right)\), \({E_{{{\rm{F}}_n}}} \approx {E_{{{\rm{F}}_n}}}\left( \infty
+\right)\)</p>
+
+<p>Consider the product</p>
+
+<p class=eqn>\({N_{\rm{A}}} \cdot {N_{\rm{D}}} = {n_i}^2 \cdot {\rm{e}^{{{\left[
+{\left( {{E_{{{\rm{F}}_n}}} - {E_{{{\rm{F}}_p}}}} \right) - \left( {{E_i}\left(
+\infty \right) - {E_i}\left( { - \infty } \right)} \right)} \right]} / {kT}}}}
+= {n_i}^2 \cdot {\rm{e}^{{{\left[ {\Delta \mu + q \cdot \left( {{V_{bi}} - V}
+\right)} \right]} / {kT}}}}\)</p>
+
+<p>Let’s find the quasi-Fermi level splitting in the SCR:</p>
+
+<p class=eqn>\(\Delta \mu = {E_{{{\rm{F}}_n}}}\left( \infty \right) -
+{E_{{{\rm{F}}_p}}}\left( { - \infty } \right) = q\left( {V -
+\cancel{{{V_{bi}}}}} \right) + kT \cdot \ln \cancel{{\left(
+{\cfrac{{{N_{\rm{A}}} \cdot {N_{\rm{D}}}}}{{{n_i}^2}}} \right)}} = qV\)</p>
+
+<p>This shows that the quasi-Fermi level splitting in the SCR is
+approximately <i>equal</i> to the external voltage.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction: non-equilibrium (II)</span></li>
+
+<p>Based on the preceding discussion, we can sketch the energy
+diagram for the p/n junction in forward bias (\(V\gt 0\)) as shown below:</p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction: non-equilibrium (III)</span></li>
+
+<p>We can sketch a slightly more complete energy diagram for a p/n
+junction in forward bias (\(V\gt 0\)). If there are no photogenerated
+carriers there is no quasi-Fermi level splitting outside the SCR:</p>
+
+<img class=fig src="images/image009.png">
+
+<p>It is fairly easy to see that the Fermi level far from the
+junction is approximately determined by the majority carrier concentration.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction: non-equilibrium (IV)</span></li>
+
+<p>First, analyze without photogeneration. Far from the junction:</p>
+
+<p class=eqn>\(n\left( { - \infty } \right) = n_0^{\left( p \right)} =
+\cfrac{{{n_i}^2}}{{{N_a}}}\), \(p\left( \infty \right) = p_0^{\left( n
+\right)} = \cfrac{{{n_i}^2}}{{{N_d}}}\)</p>
+
+<p>In the SCR:</p>
+
+<p class=eqn>\(n \cdot p = {n_i}^2 \cdot {e^{{{\Delta \mu } / {kT}}}}\)</p>
+
+<p>where \(\Delta \mu = qV\). The depletion approximation gives:</p>
+
+<p class=eqn>\(\begin{array}{l}p\left( { - {w_p}} \right) = {N_a}\\n\left( { -
+{w_p}} \right) = n_0^{\left( p \right)} \cdot {e^{{{qV} / {kT}}}}\end{array}\),
+\(\begin{array}{l}n\left( {{w_n}} \right) = {N_d}\\p\left( {{w_n}} \right) =
+p_0^{\left( n \right)} \cdot {e^{{{qV} / {kT}}}}\end{array}\)</p>
+
+<p>The excess minority-carrier concentrations at the edges of the
+SCR are</p>
+
+<p class=eqn>\(\Delta n\left( { - {w_p}} \right) = n\left( { - {w_p}} \right) -
+n_0^{\left( p \right)} = n_0^{\left( p \right)} \cdot \left( {{e^{{{qV} /
+{kT}}}} - 1} \right)\)</p>
+
+<p class=eqn>\(\Delta p\left( {{w_n}} \right) = p\left( {{w_n}} \right) -
+p_0^{\left( n \right)} = p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} /
+{kT}}}} - 1} \right)\)</p>
+
+<p>These are critical for determining the photocurrent.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Photogeneration rate</span></li>
+
+<p>Absorption</p>
+
+<p class=eqn>\(\cfrac{d}{{dx}}\left[ {b\left( {E,x} \right)} \right] = -
+\alpha \left( {E,x} \right) \cdot b\left( {E,x} \right)\)</p>
+
+<p>where \(\alpha \left( {E,x} \right)\) is the local absorption
+coefficient and \(b\left( {E,x} \right)\) is the spectral photon flux density
+in the material. We can treat each energy separately. Let’s assume uniform
+absorption [\(\alpha \left( {E,x} \right) = \alpha \left( E \right)\)].
+Separating variables</p>
+
+<p class=eqn>\(\int_{b' = b\left( 0 \right)}^{b\left( x \right)}
+{\cfrac{{db'}}{{b'}}} = - \int_{x' = 0}^x {\alpha \left( {x'} \right) \cdot
+dx'} \to - \alpha x\)</p>
+
+<p class=eqn>\(\ln \left[ {\cfrac{{b\left( x \right)}}{{b\left( 0 \right)}}}
+\right] = - \alpha x\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(b\left( {E,x} \right) = b\left( {E,0} \right) \cdot {e^{ -
+\alpha \left( E \right) \cdot x}}\)</p>
+
+<p>Note that </p>
+
+<p class=eqn>\(b\left( {E,0} \right) = \left[ {1 - R\left( E \right)} \right]
+\cdot {b_S}\left( E \right)\)</p>
+
+<p>Carrier generation rate is</p>
+
+<p class=eqn>\(\begin{array}{c}g\left( {E,x} \right) = -
+\cfrac{d}{{dx}}b\left( {E,x} \right)\\ = \alpha \left( E \right) \cdot b\left(
+{E,x} \right)\\g\left( {E,x} \right) = \left[ {1 - R\left( E \right)} \right]
+\cdot \alpha \left( E \right) \cdot {b_S}\left( E \right) \cdot {e^{ - \alpha
+\left( E \right) \cdot x}}\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (I)</span></li>
+
+<p>Let’s assume weak absorption, so that there is no attenuation of
+the incident illumination. Then \({e^{ - \alpha \left( E \right) \cdot x}}
+\approx 1\). The photogeneration rate is</p>
+
+<p class=eqn>\(g\left( {E,x} \right) \approx \left[ {1 - R\left( E \right)}
+\right] \cdot \alpha \left( E \right) \cdot {b_s}\left( E \right) \cdot \left(
+1 \right) \to g\left( E \right)\)</p>
+
+<p>This gives uniform generation, so that</p>
+
+<p class=eqn>\(G\left( x \right) \approx \int_{E = 0}^\infty {dE \cdot g\left(
+E \right)} \to G\)</p>
+
+<p>If this is band-to-band absorption, then \({G_n} = {G_p} = G\).
+In steady state, on the p-side:</p>
+
+<p class=eqn>\(n\left( { - \infty } \right) \to n_{}^{\left( p \right)} =
+n_0^{\left( p \right)} + {n_g}\)</p>
+
+<p class=eqn>\({G_n} = {U_n} = \cfrac{{n_{}^{\left( p \right)} - n_0^{\left( p
+\right)}}}{{{\tau _n}}} = \cfrac{{{n_g}}}{{{\tau _n}}} = G\)</p>
+
+<p>So, \({n_g} = G \cdot {\tau _n}\). On the n-side</p>
+
+<p class=eqn>\(p\left( \infty \right) \to {p^{\left( n \right)}} = p_0^{\left(
+n \right)} + {p_g}\)</p>
+
+<p class=eqn>\({G_p} = {U_p} = \cfrac{{p_{}^{\left( n \right)} - p_0^{\left( n
+\right)}}}{{{\tau _p}}} = \cfrac{{{p_g}}}{{{\tau _p}}} = G\)</p>
+
+<p>which gives \({p_g} = G \cdot {\tau _p}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (II)</span></li>
+
+<p>With uniform photogeneration, there are excess minority carriers
+in the neutral regions, so the quasi-Fermi levels are split:</p>
+
+<img class=fig src="images/image010.png">
+
+<p>With moderate photogeneration, the majority carrier densities are
+not largely affected, but the minority carrier densities are.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (III)</span></li>
+
+<p>Consider generation in the quasi-neutral regions (assuming
+uniform generation). On the p (n) side, outside the SCR </p>
+
+<p class=eqn>\(\Delta n\left( x \right) = n\left( x \right) - n_{}^{\left( p
+\right)}\), \(\Delta p\left( x \right) = p\left( x \right) - p_{}^{\left( n
+\right)}\)</p>
+
+<p>At the edges of the SCR</p>
+
+<p class=eqn>\(\Delta n\left( { - {w_p}} \right) = n\left( { - {w_p}} \right) -
+n_{}^{\left( p \right)}\),  \(\Delta p\left( {{w_n}} \right) = p\left(
+{{w_n}} \right) - p_{}^{\left( n \right)}\)</p>
+
+<p>The carrier concentrations are still related to the quasi
+Fermi-level spitting.</p>
+
+<p class=eqn>\(n\left( { - {w_p}} \right) = n_0^{\left( p \right)} \cdot
+{e^{{{qV} / {kT}}}}\), \(p\left( {{w_n}} \right) = p_0^{\left( n
+\right)} \cdot {e^{{{qV} / {kT}}}}\)</p>
+
+<p>So the excess minority-carrier concentration at the edges of the
+SCR are:</p>
+
+<p class=eqn>\(\Delta n\left( { - {w_p}} \right) = n_0^{\left( p \right)} \cdot
+{e^{{{qV} / {kT}}}} - \left( {n_0^{\left( p \right)} + {n_g}} \right) =
+n_0^{\left( p \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right) - {n_g}\)</p>
+
+<p class=eqn>\(\Delta p\left( {{w_n}} \right) = p_0^{\left( n \right)} \cdot
+{e^{{{qV} / {kT}}}} - \left( {p_0^{\left( n \right)} + {p_g}} \right) =
+p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right) - {p_g}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (IV)</span></li>
+
+<p>The total current density is</p>
+
+<p class=eqn>(J = - {J_n}\left( x \right) - {J_p}\left( x \right)\)</p>
+
+<p>where the sign convention used for PV is adopted, such that J is
+positive when the device is delivering power. This current must be constant at
+every point in the circuit, so</p>
+
+<p>\(J = - {J_n}\left( { - {w_p}} \right) - {J_p}\left( { - {w_p}}
+\right) = - {J_n}\left( {{w_n}} \right) - {J_p}\left( {{w_n}} \right)\)</p>
+
+<p>The depletion approximation implies that all the potential
+difference occurs across the SCR. So, E=0 at the SCR edges (\(x = -
+{w_p},{\rm{ }}x = {w_n}\)). At these points:</p>
+
+<p class=eqn>\({J_n} = q \cdot {\mu _n} \cdot \rm{{\rm E}} + q \cdot {D_n}
+\cdot \cfrac{{dn}}{{dx}} \to q \cdot {D_n} \cdot \cfrac{{dn}}{{dx}}\)</p>
+
+<p class=eqn>\({J_p} = q \cdot {\mu _p} \cdot \rm{{\rm E}} - q \cdot {D_p}
+\cdot \cfrac{{dp}}{{dx}} \to - q \cdot {D_p} \cdot \cfrac{{dp}}{{dx}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (V)</span></li>
+
+<p>In the neutral regions, we have diffusion only:</p>
+
+<p class=eqn>\(\Delta n\left( x \right) = {A_n} \cdot {e^{ - {{\left( {x +
+{w_p}} \right)} / {{L_n}}}}} + {B_n} \cdot {e^{{{\left( {x + {w_p}} \right)} /
+{{L_n}}}}}\), \(x\lt - {w_p}\)</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = {A_p} \cdot {e^{ - {{\left( {x -
+{w_n}} \right)} / {{L_p}}}}} + {B_p} \cdot {e^{{{\left( {x - {w_p}} \right)} /
+{{L_p}}}}}\), \({w_n}\lt x\)</p>
+
+<p>Assume infinitely thick neutral regions, \(\Delta n\left( { -
+\infty } \right) = 0\) and \(\Delta p\left( \infty \right) = 0\). The boundary
+conditions give</p>
+
+<p class=eqn>\(\Delta n\left( x \right) = \Delta n\left( { - {w_p}} \right)
+\cdot {e^{{{\left( {x + {w_p}} \right)} / {{L_n}}}}}\),  \(x\lt -
+{w_p}\)</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = \Delta p\left( {{w_n}} \right) \cdot
+{e^{ - {{\left( {x - {w_n}} \right)} / {{L_p}}}}}\),  \({w_n}\lt x\)</p>
+
+<p>The currents are</p>
+
+<p class=eqn>\({J_n}\left( x \right) = q \cdot {D_n} \cdot \cfrac{{d\left(
+{\Delta n} \right)}}{{dx}} = \cfrac{{q \cdot {D_n}}}{{{L_n}}} \cdot \Delta
+n\left( x \right)\)</p>
+
+<p class=eqn>\({J_p}\left( x \right) = - q \cdot {D_p} \cdot \cfrac{{d\left(
+{\Delta p} \right)}}{{dx}} = \cfrac{{q \cdot {D_p}}}{{{L_p}}} \cdot \Delta
+p\left( x \right)\)</p>
+
+<p>So we know that</p>
+
+<p class=eqn>\({J_n}\left( { - {w_p}} \right) = \cfrac{{q \cdot
+{D_n}}}{{{L_n}}} \cdot \Delta n\left( { - {w_p}} \right)\) and \({J_p}\left(
+{{w_n}} \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}} \cdot \Delta p\left( {{w_n}}
+\right)\)</p>
+
+<p>From previous results</p>
+
+<p class=eqn>\(\Delta n\left( { - {w_p}} \right) = n_0^{\left( p \right)} \cdot
+\left( {{e^{{{qV} / {kT}}}} - 1} \right) - {n_g}\)</p>
+
+<p class=eqn>\(\Delta p\left( {{w_n}} \right) = p_0^{\left( n \right)} \cdot
+\left( {{e^{{{qV} / {kT}}}} - 1} \right) - {p_g}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({J_n}\left( { - {w_p}} \right) = \cfrac{{q \cdot {D_n}}}{{{L_n}}}
+\cdot \left[ {n_0^{\left( p \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1}
+\right) - {n_g}} \right]\)</p>
+
+<p class=eqn>\({J_p}\left( {{w_n}} \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}}
+\cdot \left[ {p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1}
+\right) - {p_g}} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (VI)</span></li>
+
+<p>We know \({J_n}\left( { - {w_p}} \right)\) and \({J_p}\left(
+{{w_n}} \right)\). To find</p>
+
+<p class=eqn>\(J = - {J_n}\left( { - {w_p}} \right) - {J_p}\left( { - {w_p}}
+\right) = - {J_n}\left( {{w_n}} \right) - {J_p}\left( {{w_n}} \right)\)</p>
+
+<p>we need either</p>
+
+<p class=eqn>\({J_p}\left( { - {w_p}} \right) = {J_p}\left( {{w_n}} \right) +
+{J_{p,{\rm{SCR}}}}\left( { - {w_p}} \right)\)</p>
+
+<p>or</p>
+
+<p class=eqn>\({J_n}\left( {{w_n}} \right) = {J_n}\left( { - {w_p}} \right) +
+{J_{n,{\rm{SCR}}}}\left( {{w_n}} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\begin{array}{c}{J_{p,{\rm{SCR}}}}\left( { - {w_p}} \right) = q
+\cdot \int_{x = - {w_p}}^{{w_n}} {\left[ {U\left( x \right) - G\left( x
+\right)} \right] \cdot dx} \\ = {J_{p,{\rm{rec}}}} -
+{J_{p,{\rm{gen}}}}\end{array}\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\begin{array}{c}{J_{n,{\rm{SCR}}}}\left( {{w_n}} \right) = q
+\cdot \int_{x = - {w_p}}^{{w_n}} {\left[ {U\left( x \right) - G\left( x
+\right)} \right] \cdot dx} \\ = {J_{n,{\rm{rec}}}} -
+{J_{n,{\rm{gen}}}}\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (VII)</span></li>
+
+<p>Let’s ignore recombination in the SCR, so \({J_{p,rec}} \approx
+{J_{n,rec}} \approx 0\). If there is uniform generation in the SCR</p>
+
+<p class=eqn>\({J_{n,{\rm{gen}}}} = {J_{p,{\rm{gen}}}} = q \cdot \int_{x = -
+{w_p}}^{{w_n}} {G \cdot dx} = q \cdot G \cdot w\)</p>
+
+<p>So, we can say that</p>
+
+<p class=eqn>\({J_{p,{\rm{SCR}}}}\left( { - {w_p}} \right) =
+{J_{n,{\rm{SCR}}}}\left( {{w_n}} \right) \approx - q \cdot G \cdot w\)</p>
+
+<p>We just need one or the other. Let’s find \(J = - {J_p}\left(
+{{w_n}} \right) - {J_n}\left( {{w_n}} \right)\). We know</p>
+
+<p class=eqn>\({J_p}\left( {{w_n}} \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}}
+\cdot \left[ {p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1}
+\right) - {p_g}} \right]\)</p>
+
+<p class=eqn>\({J_n}\left( {{w_n}} \right) = {J_n}\left( { - {w_p}} \right) +
+{J_{n,SCR}}\left( {{w_n}} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({J_n}\left( { - {w_p}} \right) = \cfrac{{q \cdot
+{D_n}}}{{{L_n}}} \cdot \left[ {n_0^{\left( p \right)} \cdot \left( {{e^{{{qV} /
+{kT}}}} - 1} \right) - {n_g}} \right]\)</p>
+
+<p>and</p>
+
+<p class=eqn>\({J_{n,{\rm{SCR}}}}\left( {{w_n}} \right) \approx - q \cdot G
+\cdot w\)</p>
+
+<p>Putting these together</p>
+
+<p class=eqn>\({J_n}\left( {{w_n}} \right) = {J_n}\left( { - {w_p}} \right) +
+{J_{n,SCR}}\left( {{w_n}} \right) \approx - q \cdot G \cdot w = \cfrac{{q
+\cdot {D_n}}}{{{L_n}}} \cdot \left[ {n_0^{\left( p \right)} \cdot \left(
+{{e^{{{qV} / {kT}}}} - 1} \right) - {n_g}} \right] - q \cdot G \cdot w\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (VIII)</span></li>
+
+<p>We need</p>
+
+<p class=eqn>\(J = - {J_p}\left( {{w_n}} \right) - {J_n}\left( {{w_n}}
+\right)\)</p>
+
+<p>We have</p>
+
+<p class=eqn>\({J_p}\left( {{w_n}} \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}}
+\cdot \left[ {p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1}
+\right) - {p_g}} \right]\)</p>
+
+<p>and</p>
+
+<p class=eqn>\({J_n}\left( {{w_n}} \right) = - q \cdot G \cdot w = \cfrac{{q
+\cdot {D_n}}}{{{L_n}}} \cdot \left[ {n_0^{\left( p \right)} \cdot \left(
+{{e^{{{qV} / {kT}}}} - 1} \right) - {n_g}} \right] - q \cdot G \cdot w\)</p>
+
+<p>We can write</p>
+
+<p class=eqn>\(\cfrac{{q \cdot {D_p}}}{{{L_p}}} \cdot {p_g} = \cfrac{{q \cdot
+{D_p}}}{{{L_n}}} \cdot \left( {G \cdot {\tau _p}} \right) = q \cdot G \cdot
+{L_p}\) and \(\cfrac{{q \cdot {D_n}}}{{{L_n}}} \cdot {n_g} = \cfrac{{q \cdot
+{D_n}}}{{{L_n}}} \cdot \left( {G \cdot {\tau _n}} \right) = q \cdot G \cdot
+{L_n}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\({J_p}\left( {{w_n}} \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}}
+\cdot p_0^{\left( n \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right) - q
+\cdot G \cdot {L_p}\)</p>
+
+<p>and</p>
+
+<p class=eqn>\({J_n}\left( {{w_n}} \right) = \cfrac{{q \cdot {D_n}}}{{{L_n}}}
+\cdot n_0^{\left( p \right)} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right) - q
+\cdot G \cdot \left( {{L_n} + w} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>p/n junction solar cell (IX)</span></li>
+
+<p>The total current density is</p>
+
+<p class=eqn>\(J = q \cdot G \cdot \left( {w + {L_n} + {L_p}} \right) - \left(
+{\cfrac{{q \cdot {D_n}}}{{{L_n}}} \cdot n_0^{\left( p \right)} + \cfrac{{q
+\cdot {D_p}}}{{{L_p}}} \cdot p_0^{\left( n \right)}} \right) \cdot \left(
+{{e^{{{qV} / {kT}}}} - 1} \right)\)</p>
+
+<p>or</p>
+
+<p class=eqn>\(J = {J_{{\rm{photo}}}} - {J_0} \cdot \left( {{e^{{{qV} / {kT}}}}
+- 1} \right)\)</p>
+
+<p>where the photocurrent is</p>
+
+<p class=eqn>\({J_{{\rm{photo}}}} = q \cdot G \cdot \left( {w + {L_n} + {L_p}}
+\right)\)</p>
+
+<p>The dark (diode) current is</p>
+
+<p class=eqn>\({J_0} = q \cdot \left( {\cfrac{{{D_n}}}{{{L_n}}} \cdot
+n_0^{\left( p \right)} + \cfrac{{{D_p}}}{{{L_p}}} \cdot p_0^{\left( n \right)}}
+\right) = q \cdot {n_i}^2 \cdot \left( {\cfrac{{{D_n}}}{{{L_n} \cdot
+{N_{\rm{A}}}}} + \cfrac{{{D_p}}}{{{L_p} \cdot {N_{\rm{D}}}}}} \right)\)</p>
+
+<p>Finally, we have the most common form for the p/n junction
+solar-cell current:</p>
+
+<p class=eqn>\(J\left( V \right) = {J_{{\rm{photo}}}} - {J_0} \cdot \left(
+{{e^{{{qV} / {kT}}}} - 1} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>SCR transit time</span></li>
+
+<p>It is difficult to estimate the amount of recombination occurring
+in the SCR. The carriers move quickly through the SCR, because of the large
+electric field there. Let’s estimate the transit time for carriers to cross the
+SCR. For this, we compute the drift velocity in a constant electric field given
+by the average field in the SCR, which is \(\bar E\rm{ = }{{{E_{\max }}} / 2}\)
+in the depletion approximation. Using \(\bar v = \mu \bar E\), we have a
+transit time of </p>
+
+<p class=eqn>\(\tau = \cfrac{w}{{\bar v}} = \cfrac{{2w}}{{\mu {E_{\max }}}}\)</p>
+
+<p>The maximum field is</p>
+
+<p class=eqn>\({E_{\max }} = \cfrac{{q{N_{\rm{A}}} \cdot {w_p}}}{\varepsilon }
+= \cfrac{{q{N_{\rm{D}}} \cdot {w_n}}}{\varepsilon }\)</p>
+
+<p>Using \(w = {w_p} + {w_n}\)</p>
+
+<p class=eqn>\({N_{\rm{A}}} \cdot {w_p} = \cfrac{1}{{\cfrac{1}{{{N_{\rm{A}}}}}
++ \cfrac{1}{{{N_{\rm{D}}}}}}} \cdot w\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\({E_{\max }} = \cfrac{q}{\varepsilon } \cdot
+\cfrac{1}{{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}}} \cdot w\)</p>
+
+<p>We need the ratio</p>
+
+<p class=eqn>\(\cfrac{{{E_{\max }}}}{w} = \cfrac{q}{\varepsilon } \cdot
+\cfrac{1}{{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}}}\)</p>
+
+<p>Finally</p>
+
+<p class=eqn>\(\tau = \cfrac{{2\varepsilon }}{{\mu q}} \cdot \left(
+{\cfrac{1}{{{N_{\rm{A}}}}} + \cfrac{1}{{{N_{\rm{D}}}}}} \right)\)</p>
+
+<p>We can put in parameters for a numerical estimation. Assuming \(\varepsilon
+= 10 \times {\varepsilon _0}\), \(\mu = 100{\rm{ }}{{{\rm{c}}{{\rm{m}}^2}} /
+{{\rm{V}} \cdot {\rm{s}}}}\), and \({N_{\rm{A}}} = {N_{\rm{D}}} =
+{10^{16}}{\rm{ c}}{{\rm{m}}^{ - 3}}\), we get \(\tau = 2.2 \times {10^{ -
+11}}{\rm{ s}}\), which is short compared to typical minority carrier lifetimes
+in high-quality material, so the approximation is reasonably valid, but should
+be used with appropriate discretion.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: depletion approx. (I)</span></li>
+
+<p><u>Case 1</u>: equilibrium (\(V = 0{\rm{ V}}\), \(G = 0\))</p>
+
+<img class=fig src="images/image011.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: depletion approx. (II)</span></li>
+
+<p><u>Case 2</u>: forward bias, no illumination (\(V = 0.5{\rm{ V}}\),
+\(G = 0\))</p>
+
+<img class=fig src="images/image012.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: depletion approx. (III)</span></li>
+
+<p><u>Case 3</u>: short circuit, illuminated (\(V = 0{\rm{ V}}\), \(G
+= 5 \times {10^{19}}{\rm{ }}{1 / {{\rm{(c}}{{\rm{m}}^{\rm{3}}} \cdot
+{\rm{s)}}}}\))</p>
+
+<img class=fig src="images/image013.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: depletion approx. (IV)</span></li>
+
+<p><u>Case 4</u>: forward bias, illuminated (\(V = 0.5{\rm{ V}}\), \(G
+= 5 \times {10^{19}}{\rm{ }}{1 / {{\rm{(c}}{{\rm{m}}^{\rm{3}}} \cdot
+{\rm{s)}}}}\))</p>
+
+<img class=fig src="images/image014.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: carrier concentrations in depletion approx.</span></li>
+
+<p>The plots below show the mechanisms for current in the cases of
+forward bias with no generation and forward bias with generation. In the
+depletion approximation, the minority-carrier concentrations at the edges of
+the SCR are independent of their concentrations farther from the junction. So,
+if no photogeneration occurs, minority carriers will diffusive away from the
+junction, which constitutes the diode current. If adequate photogeneration
+occurs, minority carriers will diffuse towards the junction and contribute to
+the photocurrent.</p>
+
+<img class=fig src="images/image015.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Analysis without the depletion approx.</span></li>
+
+<p>In the following simulations, we have assumed the primary
+recombination mechanism is radiative, by specifying long SRH lifetimes. Dashed
+curves were computed using the depletion approximation. Solid curves were
+computed by varying the quasi-Fermi levels to satisfy the underlying equations.
+(Circles show nodes used for calculation.)</p>
+
+<p>1) Poisson equation</p>
+
+<p class=eqn>\(\cfrac{{{d^2}V}}{{d{x^2}}} = - \cfrac{{q \cdot \rho \left( x
+\right)}}{\varepsilon }\) </p>
+
+<p>2) electron and hole current densities</p>
+
+<p class=eqn>\({J_n} = {\mu _n} \cdot n \cdot \cfrac{{d{E_{{{\rm{F}}_n}}}}}{{dx}}\),
+\({J_p} = {\mu _p} \cdot p \cdot \cfrac{{d{E_{{{\rm{F}}_p}}}}}{{dx}}\)</p>
+
+<p>3) electron and hole continuity</p>
+
+<p class=eqn>\( - \cfrac{1}{q}\cfrac{{d{J_n}}}{{dx}} = {G_n} - {U_n}\), \(\cfrac{1}{q}\cfrac{{d{J_p}}}{{dx}}
+= {G_p} - {U_p}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: no depletion approx. (I)</span></li>
+
+<img class=fig src="images/image016.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: no depletion approx. (I)</span></li>
+
+<p>We used the depletion approximation to estimate the dimensions of
+the SCR, from which the rest of the p/n junction properties were derived. We
+assumed no recombination in the SCR. These assumptions provide a general
+insight into the J-V characteristics of the device. It is possible to find more
+accurate descriptions of these characteristics without so many assumptions.</p>
+
+<p><u>Case 1</u>: forward bias, no generation (\(V = 0.7{\rm{ V}}\),
+\(G = 0\))</p>
+
+<img class=fig src="images/image017.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: no depletion approx. (II)</span></li>
+
+<p><u>Case 2</u>: operating, illuminated (\(V = 0.7{\rm{ V}}\), \(G
+= 1 \times {10^{23}}{\rm{ }}{1 / {{\rm{(c}}{{\rm{m}}^{\rm{3}}} \cdot
+{\rm{s)}}}}\))</p>
+
+<img class=fig src="images/image018.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Plots: no depletion approx. (III)</span></li>
+
+<p><u>Case 3</u>: illuminated, short circuit (\(V = 0{\rm{ V}}\), \(G
+= 1 \times {10^{23}}{\rm{ }}{1 / {{\rm{(c}}{{\rm{m}}^{\rm{3}}} \cdot
+{\rm{s)}}}}\))</p>
+
+<img class=fig src="images/image019.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Ideality factor: high-injection</span></li>
+
+<p>The minority-carrier concentrations at the edges of the SCR are approximately:</p>
+
+<p class=eqn>\(n\left( { - {w_p}} \right) = n_0^{\left( p \right)} \cdot
+{e^{{{qV} / {kT}}}}\) and \(p\left( {{w_n}} \right) = p_0^{\left( n \right)}
+\cdot {e^{{{qV} / {kT}}}}\)</p>
+
+<p>In the high-injection case, the minority-carrier concentration
+could meet or exceed the dopant concentrations at these locations. Consider the
+extreme case:</p>
+
+<p class=eqn>\(\cfrac{{{n_i}^2}}{{{N_{\rm{A}}}}} \cdot {e^{{{qV} / {kT}}}} \gg
+{N_{\rm{A}}}\) and \(\cfrac{{{n_i}^2}}{{{N_{\rm{D}}}}} \cdot {e^{{{qV} /
+{kT}}}} \gg {N_{\rm{D}}}\)</p>
+
+<p>Charge neutrality at these points gives:</p>
+
+<p class=eqn>\(n\left( { - {w_p}} \right) = p\left( { - {w_p}} \right) -
+\cancel{{{N_{\rm{A}}}}}\) and \(p\left( {{w_n}} \right) = n\left( {{w_n}}
+\right) - \cancel{{{N_{\rm{D}}}}}\)</p>
+
+<p>We have</p>
+
+<p class=eqn>\(\begin{array}{c}n\left( { - {w_p}} \right) \cdot p\left( { -
+{w_p}} \right) \approx {\left[ {n\left( { - {w_p}} \right)} \right]^2}\\ =
+{n_i}^2 \cdot {e^{{{\left( {{E_{{{\rm{F}}_n}}} - {E_{{{\rm{F}}_p}}}} \right)} /
+{kT}}}} = {n_i}^2 \cdot {e^{{{qV} / {kT}}}}\end{array}\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\begin{array}{c}p\left( {{w_n}} \right) \cdot n\left( {{w_n}}
+\right) \approx {\left[ {p\left( {{w_n}} \right)} \right]^2}\\ = {n_i}^2 \cdot
+{e^{{{\left( {{E_{{{\rm{F}}_n}}} - {E_{{{\rm{F}}_p}}}} \right)} / {kT}}}} =
+{n_i}^2 \cdot {e^{{{qV} / {kT}}}}\end{array}\)</p>
+
+<p>Evidently</p>
+
+<p class=eqn>\(n\left( { - {w_p}} \right) = {n_i} \cdot {e^{{{qV} / {2kT}}}}\)
+and \(p\left( {{w_n}} \right) = {n_i} \cdot {e^{{{qV} / {2kT}}}}\)</p>
+
+<p>So, we find that the ideality factor approaches \(n = 2\) in this
+situation.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Measuring ideality factor</span></li>
+
+<p>Assume we have a p/n junction solar cell, for which the
+current-voltage characteristics follow:</p>
+
+<p class=eqn>\(J\left( V \right) = {J_{\rm{photo}}} - {J_0} \cdot \left(
+{{e^{{{qV} / {nkT}}}} - 1} \right)\)</p>
+
+<p>We can best analyze the diode properties by measuring \(J\left( V
+\right)\) in the dark (\({J_{{\rm{photo}}}} = 0\)). At voltages exceeding a few
+\(kT\), we have</p>
+
+<p class=eqn>\(\ln \left[ { - J\left( V \right)} \right] \approx \ln \left[
+{{J_0}} \right] + \cfrac{qV}{nkT}\)</p>
+
+<p>On a semi-log current-voltage plot, the ideality factor is
+proportional to the inverse of the slope:</p>
+
+<p class=eqn>\(\cfrac{1}{n} = \cfrac{kT}{q} \cdot \cfrac{{d\ln \left[ { -
+J\left( V \right)} \right]}}{{dV}}\)</p>
+
+<img class=fig src="images/image020.png">
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>A p/n homojunction solar cell has the following
+  		properties:</li>
+  	<p class=prob1>\({n_i} = 7.0 \times {10^8}{\rm{ c}}{{\rm{m}}^{{\rm{ - 3}}}}\)
+  		//intrinsic carrier density</p>
+  	<p class=prob1>\({N_{\rm{A}}} = 5.0 \times {10^{16}}{\rm{ c}}{{\rm{m}}^{{\rm{
+  		- 3}}}}\) //acceptor density in the p-type region</p>
+  	<p class=prob1>\({N_{\rm{D}}} = 3.0 \times {10^{17}}{\rm{ c}}{{\rm{m}}^{{\rm{
+  		- 3}}}}\) //donor density in the n-type region</p>
+  	<p class=prob1>\({\mu _n} = {\mu _p} = 1600{\rm{ }}{{c{m^\rm{2}}} / {\left(
+  		{V \cdot s} \right)}}\) //electron, hole mobilities</p>
+  	<p class=prob1>\({\tau _n} = {\tau _p} = 50{\rm{ }}\mu {\rm{s}}\) //electron,
+  		hole minority-carrier lifetimes</p>
+  	<p class=prob1>\(G = 3.0 \times {10^{18}}c{m^{ - 3}}{{\rm{s}}^{ - 1}}\)
+  		//uniform photogeneration rate</p>
+  	<p class=prob1>\({\varepsilon _s} = 12.0\) //relative permittivity</p>
+	<ol class=prob1a>
+  		<li class=prob1a>Find: </li>
+			<ol class=prob1ai>
+  				<li class=prob1ai>the built-in potential \({V_{bi}}\)</li>
+  				<li class=prob1ai>the dark current \({J_0}\);</li>
+			</ol>
+  		<li class=prob1a>The device is operated at an output voltage of \(V =
+			0.71\;{\rm{V}}\). Find the following:</li>
+			<ol class=prob1ai>
+				<li class=prob1ai>The photocurrent density\({J_{{\rm{photo}}}}\)</li>
+				<li class=prob1ai>The output power density \(P\).</li>
+			</ol>
+		<p class=prob1a>Notice that photogeneration in the space-charge region is
+			negligible.</p>
+  		<li class=prob1a>Find the open-circuit voltage \({V_{{\rm{OC}}}}\).</li>
+	</ol>
+</ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

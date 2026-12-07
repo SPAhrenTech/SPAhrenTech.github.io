@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "DiffRecSpace");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Direct lattice</span></li>
+
+<p>A crystal is a periodic structure in real space. An ideal
+crystal would have complete translational symmetry through all of space -
+infinite, that is. So, obviously, there are no ideal
+crystals, because they all have surfaces. Anyway, a crystal can be subdivided
+into identical unit cells (<a class="fig link" href="#Crystal"></a>). All unit cells are equivalent; if we see at the
+corner of any one of them, the neighboring environment should be the same.
+There is more than one way to select the unit cell. We usually pick one that
+highlights the symmetry of the crystal, such as cubic or hexagonal.</p>
+
+<img class=fig id="Crystal" src="images/image001.jpg" alt="Crystal">
+<li class="fig caption" id_ref="Crystal">Identifying the unit-cell in a crystal.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Lattice vectors</span></li>
+
+<p>A real-space (direct) lattice vector can be represented as</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} = u{{\bf{a}}_1} + v{{\bf{a}}_2} +
+w{{\bf{a}}_3}\)</p>
+
+<p>where \(\left( {u,v,w} \right)\) are integers and , \({{\bf{a}}_2}\),
+and \({{\bf{a}}_3}\) are the direct-lattice basis vectors. A reciprocal-space
+lattice vector can be represented as</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} = h{{\bf{b}}_1} + k{{\bf{b}}_2} + \ell
+{{\bf{b}}_3}\) </p>
+
+<p>where \(\left( {h,k,\ell } \right)\) are integers and \({{\bf{b}}_1}\),
+\({{\bf{b}}_2}\), and \({{\bf{b}}_3}\) are the reciprocal-lattice basis
+vectors.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Scalar and vector products</span></li>
+
+<p>There are two ways of “multiplying” vectors. Say we wave two
+vectors, expressed in Cartesian coordinates:</p>
+
+<p class=eqn>\(\begin{array}{l}{{\bf{r}}_1} = {x_1}{\bf{\hat x}} +
+{y_1}{\bf{\hat y}} + {z_1}{\bf{\hat z}}\\{{\bf{r}}_2} = {x_2}{\bf{\hat x}} +
+{y_2}{\bf{\hat y}} + {z_2}{\bf{\hat z}}\end{array}\) </p>
+
+<p>where</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{\hat x}} \cdot {\bf{\hat x}} = 1{\rm{,
+}}{\bf{\hat x}} \cdot {\bf{\hat y}} = 0{\rm{, }}{\bf{\hat x}} \cdot {\bf{\hat
+z}} = 0\\{\bf{\hat y}} \cdot {\bf{\hat x}} = 0{\rm{, }}{\bf{\hat y}} \cdot
+{\bf{\hat y}} = 1{\rm{, }}{\bf{\hat y}} \cdot {\bf{\hat z}} = 0\\{\bf{\hat z}}
+\cdot {\bf{\hat x}} = 0{\rm{, }}{\bf{\hat z}} \cdot {\bf{\hat y}} = 0{\rm{,
+}}{\bf{\hat z}} \cdot {\bf{\hat z}} = 1\end{array}\) </p>
+
+<p>The first type of multiplication gives the scalar (dot)
+product:</p>
+
+<p class=eqn>\({{\bf{r}}_1} \cdot {{\bf{r}}_2} = {x_1}{x_2} + {y_1}{y_2} +
+{z_1}{z_2}\)</p>
+
+<p>The second type is the vector (cross) product:</p>
+
+<p class=eqn>\({{\bf{r}}_1} \times {{\bf{r}}_2} = \left|
+{\begin{array}{*{20}{c}}{{\bf{\hat x}}}&amp;{{\bf{\hat y}}}&amp;{{\bf{\hat
+z}}}\\{{x_1}}&amp;{{y_1}}&amp;{{z_1}}\\{{x_2}}&amp;{{y_2}}&amp;{{z_2}}\end{array}}
+\right| = \left( {{y_1}{z_2} - {z_1}{y_2}} \right){\bf{\hat x}} - \left(
+{{x_1}{z_2} - {z_1}{x_2}} \right){\bf{\hat y}} + \left( {{x_1}{y_2} -
+{y_1}{x_2}} \right){\bf{\hat z}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Determining reciprocal-lattice basis vectors</span></li>
+
+<p>We can write the unit-cell volume using dot and cross
+products:</p>
+
+<p class=eqn>\(V = \left| {{{\bf{a}}_1} \cdot \left( {{{\bf{a}}_2} \times
+{{\bf{a}}_3}} \right)} \right|\) </p>
+
+<p>We usually want to pick right-handed set of basis vectors,
+such that \({{\bf{a}}_1} \cdot \left( {{{\bf{a}}_2} \times {{\bf{a}}_3}}
+\right)\gt 0\). In that case, the reciprocal-lattice basis vectors are
+related to the direct-lattice basis vectors:</p>
+
+<p class=eqn>\({{\bf{b}}_1} = \cfrac{{{{\bf{a}}_2} \times
+{{\bf{a}}_3}}}{V}\) , \({{\bf{b}}_2} = \cfrac{{{{\bf{a}}_3} \times
+{{\bf{a}}_1}}}{V}\) , \({{\bf{b}}_3} = \cfrac{{{{\bf{a}}_1} \times
+{{\bf{a}}_2}}}{V}\) </p>
+
+<p>These have some useful properties. For example:</p>
+
+<p class=eqn>\({{\bf{b}}_i} \cdot {{\bf{a}}_i} = 1\), and \({{\bf{b}}_i}
+\cdot {{\bf{a}}_j} = 0,{\rm{ }}\left( {i \ne j} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Matrix representation</span></li>
+
+<p>In matrix form, vectors appear as column matrices:</p>
+
+<p class=eqn>\({{\bf{a}}_1} = \left(
+{\begin{array}{*{20}{c}}{{a_{1x}}}\\{{a_{1y}}}\\{{a_{1z}}}\end{array}} \right)\)
+, \({{\bf{a}}_2} = \left(
+{\begin{array}{*{20}{c}}{{a_{2x}}}\\{{a_{2y}}}\\{{a_{2z}}}\end{array}} \right)\),
+\({{\bf{a}}_3} = \left(
+{\begin{array}{*{20}{c}}{{a_{3x}}}\\{{a_{3y}}}\\{{a_{3z}}}\end{array}} \right)\)</p>
+
+<p>We can combine this into a direct-lattice basis matrix:</p>
+
+<p class=eqn>\(A = \left(
+{\begin{array}{*{20}{c}}{{a_{1x}}}&amp;{{a_{1y}}}&amp;{{a_{1z}}}\\{{a_{2x}}}&amp;{{a_{2y}}}&amp;{{a_{2z}}}\\{{a_{3x}}}&amp;{{a_{3y}}}&amp;{{a_{3z}}}\end{array}}
+\right)\)</p>
+
+<p>This lets us write any direct-space vector as:</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} = {A^T} \cdot \left(
+{\begin{array}{*{20}{c}}u\\v\\w\end{array}} \right)\) </p>
+
+<p>where the <i>T</i> superscript represents the matrix
+transpose. We can do the same thing for the reciprocal-space basis:</p>
+
+<p class=eqn>\({{\bf{b}}_1} = \left(
+{\begin{array}{*{20}{c}}{{b_{1x}}}\\{{b_{1y}}}\\{{b_{1z}}}\end{array}} \right)\),
+\(\;{{\bf{b}}_2} = \left( {\begin{array}{*{20}{c}}{{b_{2x}}}\\{{b_{2y}}}\\{{b_{2z}}}\end{array}}
+\right)\), \({{\bf{b}}_3} = \left(
+{\begin{array}{*{20}{c}}{{b_{3x}}}\\{{b_{3y}}}\\{{b_{3z}}}\end{array}} \right)\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(B = \left(
+{\begin{array}{*{20}{c}}{{b_{1x}}}&amp;{{b_{1y}}}&amp;{{b_{1z}}}\\{{b_{2x}}}&amp;{{b_{2y}}}&amp;{{b_{2z}}}\\{{b_{3x}}}&amp;{{b_{3y}}}&amp;{{b_{3z}}}\end{array}}
+\right)\) </p>
+
+<p>and</p>
+
+<p class=eqn>\({{\bf{g}}_{hkl}} = {B^T} \cdot \left(
+{\begin{array}{*{20}{c}}h\\k\\l\end{array}} \right)\) </p>
+
+<p>Notice that </p>
+
+<p class=eqn>\({A^T} \cdot B = \left(
+{\begin{array}{*{20}{c}}{{{\bf{a}}_1} \cdot {{\bf{b}}_1}}&amp;{{{\bf{a}}_2}
+\cdot {{\bf{b}}_1}}&amp;{{{\bf{a}}_3} \cdot {{\bf{b}}_1}}\\{{{\bf{a}}_1} \cdot
+{{\bf{b}}_2}}&amp;{{{\bf{a}}_2} \cdot {{\bf{b}}_2}}&amp;{{{\bf{a}}_2} \cdot
+{{\bf{b}}_2}}\\{{{\bf{a}}_1} \cdot {{\bf{b}}_3}}&amp;{{{\bf{a}}_2} \cdot
+{{\bf{b}}_3}}&amp;{{{\bf{a}}_3} \cdot {{\bf{b}}_3}}\end{array}} \right) =
+\left(
+{\begin{array}{*{20}{c}}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}}
+\right) = \rm{1}\)</p>
+
+<p>where \({\bf{1}}\) is the identity matrix. From this we can
+see that \({\bf{A}}\) and \({\bf{B}}\) are different versions of the same
+thing:</p>
+
+<p class=eqn>\(B = {\left( {{A^T}} \right)^{ - 1}} = {\left( {{A^{ - 1}}}
+\right)^T}\) </p>
+
+<p>This points us toward a computation method to find \({\bf{B}}\)
+if we know \({\bf{A}}\), and vice versa. For example, \({\bf{B}}\) is the inverse
+of the transpose of \({\bf{A}}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Another property of RLVs</span></li>
+
+<p>Notice that the dot product of a reciprocal-lattice vector
+with a direct-lattice vector gives:</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} \cdot {{\bf{r}}_{uvw}} = hu + kv +
+\ell w = n\) </p>
+
+<p>where \(n\) is an integer. So we can say that, for any \(\left(
+{hk\ell } \right)\) and \(\left( {uvw} \right)\)</p>
+
+<p class=eqn>\({e^{2\pi i{{\bf{g}}_{hk\ell }} \cdot {{\bf{r}}_{uvw}}}} =
+1\) </p>
+
+<p>We often come across a so called “lattice sum”, which is a
+sum over many unit cells. The sum gives</p>
+
+<p class=eqn>\(\sum\nolimits_{u,v,w} {{e^{2\pi i{{\bf{g}}_{hk\ell }} \cdot
+{{\bf{r}}_{uvw}}}}} = \sum\nolimits_{n = 1}^N {{e^{2\pi i{{\bf{g}}_{hk\ell }}
+\cdot {{\bf{r}}_n}}}} = \sum\nolimits_{n = 1}^N {\left( 1 \right)} = N\) </p>
+
+<p>where \(N\) is the number of unit cells. We will use this
+result later.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Unit-cell specification</span></li>
+
+<p>The dimensions of a unit cell can, in general, be specified
+by six parameters (<a class="fig link" href="#LattParam"></a>): the lengths of the three direct-lattice basis vectors,
+called the lattice parameters (or lattice constants), and three angles between
+the vectors, where </p>
+
+<p class=eqn>\({a_1} = \left| {{{\bf{a}}_1}} \right|,{\rm{ }}{a_2} = \left|
+{{{\bf{a}}_2}} \right|,{\rm{ }}{a_3} = \left| {{{\bf{a}}_3}} \right|\) </p>
+
+<p>and</p>
+
+<p class=eqn>
+\({{\bf{a}}_2} \cdot {{\bf{a}}_3} = {a_2} \cdot {a_3} \cdot\cos {\alpha _1}\),<br>
+\({{\bf{a}}_3} \cdot {{\bf{a}}_1} = {a_3} \cdot {a_1}\cdot \cos {\alpha _2}\), and<br>
+\({{\bf{a}}_1} \cdot {{\bf{a}}_2} = {a_1} \cdot{a_2} \cdot \cos {\alpha _3}\)</p>
+
+<p>Fewer of these quantities may be needed if we have
+information on the symmetry of the unit cell. For example, a cubic crystal only
+requires a single lattice parameter.</p>
+
+<img class=fig id="LattParam" src="images/image002.jpg" alt="LattParam">
+<li class="fig caption" id_ref="LattParam">Lattice parameters of a unit cell.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Example</span></li>
+
+<p>As an example, consider an orthorhombic lattice, meaning
+that \({a_1} \ne {a_2} \ne {a_3} \ne {a_1}\) and \({\alpha _1} = {\alpha _2} =
+{\alpha _3} = 90^\circ \). We might as well orient the basis vectors along the
+Cartesian coordinate axes:</p>
+
+<p class=eqn>\({{\bf{a}}_1} = a{\bf{\hat x}},{\rm{ }}{{\bf{a}}_2} =
+b{\bf{\hat y}},{\rm{ }}{{\bf{a}}_3} = c{\bf{\hat z}}\)</p>
+
+<p>The unit-cell volume is easy to find:</p>
+
+<p class=eqn>\(V = \left| {{{\bf{a}}_1} \cdot \left( {{{\bf{a}}_2} \times
+{{\bf{a}}_3}} \right)} \right| = abc\)</p>
+
+<p>Now find the reciprocal-lattice basis vectors:</p>
+
+<p class=eqn>\({{\bf{b}}_1} = \cfrac{{\left|
+{\begin{array}{*{20}{c}}{{\bf{\hat x}}}&amp;{{\bf{\hat y}}}&amp;{{\bf{\hat
+z}}}\\0&amp;b&amp;0\\0&amp;0&amp;c\end{array}} \right|}}{{abc}} = \left(
+{\cfrac{{\cancel{b}\cancel{c}{\bf{\hat x}}}}{{a\cancel{b}\cancel{c}}}} \right)
+= \left( {\cfrac{1}{a}} \right){\bf{\hat x}}\), \({{\bf{b}}_2} = \cfrac{{\left|
+{\begin{array}{*{20}{c}}{{\bf{\hat x}}}&amp;{{\bf{\hat y}}}&amp;{{\bf{\hat
+z}}}\\0&amp;0&amp;c\\a&amp;0&amp;0\end{array}} \right|}}{{abc}} = \left(
+{\cfrac{1}{b}} \right){\bf{\hat y}}\), \({{\bf{b}}_3} = \cfrac{{\left|
+{\begin{array}{*{20}{c}}{{\bf{\hat x}}}&amp;{{\bf{\hat y}}}&amp;{{\bf{\hat
+z}}}\\a&amp;0&amp;0\\0&amp;b&amp;0\end{array}} \right|}}{{abc}} = \left(
+{\cfrac{1}{c}} \right){\bf{\hat z}}\)</p>
+
+<p>Notice that the reciprocal lattice is also orthorhombic. The
+lengths of its basis vectors are the inverses of the lengths of the
+corresponding direct-lattice basis vectors.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Direct- and reciprocal-lattice parameters</span></li>
+
+<p>We know how to find the reciprocal-lattice basis vectors,
+given a particular set of direct-lattice basis vectors. We can identify lattice
+parameters and angles for these reciprocal-space vectors in an analogous fashion.</p>
+
+<p class=eqn>\({b_1} = \left| {{{\bf{b}}_1}} \right|,{\rm{ }}{b_2} =
+\left| {{{\bf{b}}_2}} \right|,{\rm{ }}{b_3} = \left| {{{\bf{b}}_3}} \right|\) </p>
+
+<p>and</p>
+
+<p class=eqn>
+    \({{\bf{b}}_2}\cdot {{\bf{b}}_3}= {b_2} \cdot {b_3} \cdot \cos {\beta _1}\),<br>
+    \({{\bf{b}}_3}\cdot {{\bf{b}}_1}= {b_3} \cdot {b_1} \cdot \cos {\beta _2} \rm\), and<br>
+    \({{\bf{b}}_1}\cdot {{\bf{b}}_2}= {b_1} \cdot {b_2} \cdot \cos {\beta _3}\)
+</p>
+
+<p>Say we have an orthorhombic crystal.</p>
+
+<p class=eqn>\({a_1} = a,{\rm{ }}{a_2} = b,{\rm{ }}{a_3} = c,{\rm{
+}}{\alpha _1} = {\alpha _2} = {\alpha _3} = 90^\circ \)</p>
+
+<p>We saw that the reciprocal lattice is also orthorhombic,
+i.e.:</p>
+
+<p class=eqn>\({b_1} = \cfrac{1}{a},{\rm{ }}{b_2} = \cfrac{1}{b},{\rm{
+}}{b_3} = \cfrac{1}{c},{\rm{ }}{\beta _1} = {\beta _2} = {\beta _3} = 90^\circ
+\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Determining interplanar spacing</span></li>
+
+<p>The interplanar (<i>d</i>) spacing used in Bragg&apos;s law is
+given by \({d_{hk\ell }} = {1 / {\left| {{{\bf{g}}_{hk\ell }}} \right|}}\),
+where</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} = h{{\bf{b}}_1} + k{{\bf{b}}_2} + \ell
+{{\bf{b}}_3}\). </p>
+
+<p>The general method to find the length of a vector is to dot
+it with itself and take the square root, so:</p>
+
+<p class=eqn>\(\begin{array}{l}
+    \left| {{{\bf{g}}_{hk\ell }}} \right|
+    &={\left( {{{\bf{g}}_{hk\ell }} \cdot {{\bf{g}}_{hk\ell }}} \right)^{0.5}}\\
+    &={\left( {{h^2}{b_1}^2 + {k^2}{b_2}^2 + {l^2}{b_3}^2 + 2kl{{\bf{b}}_2} \cdot
+        {{\bf{b}}_3} + 2lh{{\bf{b}}_3} \cdot {{\bf{b}}_1} + 2hk{{\bf{b}}_1} \cdot
+        {{\bf{b}}_2}} \right)^{0.5}}\\\left| {{{\bf{g}}_{hk\ell }}} \right| 
+    &= {\left({{h^2}{b_1}^2 + {k^2}{b_2}^2 + {l^2}{b_3}^2 + 2kl{b_2}{b_3}\cos {\beta _1} +
+        2lh{b_3}{b_1}\cos {\beta _2} + 2hk{b_1}{b_2}\cos {\beta _3}}\right)^{0.5}}
+\end{array}\)</p>
+
+<p>This is fairly complicated for a low-symmetry crystal, but
+simplifies greatly with higher symmetry. Cubic, for example, reduces to:</p>
+
+<p class=eqn>\(\left| {{{\bf{g}}_{hkl}}} \right| = \cfrac{{\sqrt {{h^2} +
+{k^2} + {l^2}} }}{a},{\rm{ }}{d_{hkl}} = \cfrac{a}{{\sqrt {{h^2} + {k^2} +
+{l^2}} }}\)</p>
+
+<p>The <i>d</i>-spacing for orthorhombic is not what you might
+guess off the top of your head:</p>
+
+<p class=eqn>\(\left| {{{\bf{g}}_{hkl}}} \right| = \sqrt {{{\left(
+{\cfrac{h}{a}} \right)}^2} + {{\left( {\cfrac{k}{b}} \right)}^2} + {{\left(
+{\cfrac{l}{c}} \right)}^2}} ,{\rm{ }}{d_{hkl}} = {1 / {\sqrt {{{\left(
+{\cfrac{h}{a}} \right)}^2} + {{\left( {\cfrac{k}{b}} \right)}^2} + {{\left(
+{\cfrac{l}{c}} \right)}^2}} }}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Miller indices</span></li>
+
+<p>We can define a coordinate system with respect to the
+direct-lattice basis vectors using</p>
+
+<p class=eqn>\({{\bf{a}}_1} = {a_1}{{\bf{\hat a}}_1}\), \({{\bf{a}}_2} =
+{a_2}{{\bf{\hat a}}_2}\), and \({{\bf{a}}_3} = {a_3}{{\bf{\hat a}}_3}\)</p>
+
+<p>Consider an arbitrary direct-space vector, specified in
+terms of these basis vectors</p>
+
+<p class=eqn>\({\bf{r}} = x{{\bf{a}}_1} + y{{\bf{a}}_2} + z{{\bf{a}}_3}\)</p>
+
+<p>For any real numbers \(\left( {x,y,z} \right)\), \({\bf{r}}\)
+extends from the origin to a point on a plane normal to the RLV \({{\bf{g}}_{hk\ell
+}}\) if</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} \cdot {\bf{r}} = hx + ky + \ell z = A\)</p>
+
+<p>where \(A\) is a constant. A plane can generally be expressed
+in terms of its axis intercepts (<a class="fig link" href="#MillerInd"></a>):</p>
+
+<p class=eqn>\(\cfrac{x}{{{x_i}}} + \cfrac{y}{{{y_i}}} +
+\cfrac{z}{{{z_i}}} = 1\)</p>
+
+<img class=fig id="MillerInd" src="images/image003.jpg" alt="MillerInd">
+<li class="fig caption" id_ref="MillerInd">Finding Miller indices.</li>
+
+<p>Now we can find where the plane intersects any of these axes
+by setting the other coordinates to 0.</p>
+
+<p class=eqn>\(y = z = 0 \to {x_i} = \cfrac{A}{h}\), \(z = x = 0 \to {y_i}
+= \cfrac{A}{k}\), and \(x = y = 0 \to {z_i} = \cfrac{A}{\ell }\)</p>
+
+<p>Let&apos;s consider a plane passing through lattice points at \(\left(
+{p,0,0} \right)\), \(\left( {0,q,0} \right)\), and , where \(p\), \(q\), and \(r\)
+are integers:</p>
+
+<p class=eqn>\(\cfrac{x}{p} + \cfrac{y}{q} + \cfrac{z}{r} = 1\)</p>
+
+<p>Multiply this by \(pqr\):</p>
+
+<p class=eqn>\(\left( {qr} \right)x + \left( {pr} \right)y + \left( {pq}
+\right)z = pqr\)</p>
+
+<p>So there is a plane with \(h = qr\), \(k = pr\), \(\ell =
+pq\), and \(A = pqr\), where \(h\), \(k\), \(\ell \), and \(A\) are integers,
+that passes through lattice points on the coordinate axes. By allowing \(A\) to
+be any integer, we can generate a set of equally spaced, parallel planes,
+normal to \({{\bf{g}}_{hk\ell }}\), with Miller indices \(\left( {hk\ell }
+\right)\). </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Interplanar spacing</span></li>
+
+<p>To find the distance from the origin to any of the \(\left(
+{hk\ell } \right)\) planes, take the dot product of the unit vector normal to
+the planes with the a vector pointing from the origin to the plane of interest:</p>
+
+<p class=eqn>\(\cfrac{{{{\bf{g}}_{hk\ell }}}}{{\left| {{{\bf{g}}_{hk\ell
+}}} \right|}} \cdot {\bf{r}} = \cfrac{{hx + ky + \ell z}}{{\left|
+{{{\bf{g}}_{hk\ell }}} \right|}} = \cfrac{A}{{\left| {{{\bf{g}}_{hk\ell }}}
+\right|}}\) </p>
+
+<p>For the \(\left( {hk\ell } \right)\) planes, \(A\) is any
+integer. The distance between adjacent planes, say from \(A = 0\) to \(A = 1\),
+is the lattice spacing:</p>
+
+<p class=eqn>\({d_{hk\ell }} = \cfrac{1}{{\left| {{{\bf{g}}_{hk\ell }}}
+\right|}}\)</p>
+
+<p>So we have find that \({{\bf{g}}_{hk\ell }}\) is normal to
+the \(\left( {hk\ell } \right)\) planes and has length \({1 / {{d_{hk\ell }}}}\).
+We also sometimes specify the direction of \({{\bf{g}}_{hk\ell }}\) by the
+Miller indices \(\left( {hk\ell } \right)\) of the associated planes.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Notation for planes, directions, and reflections</span></li>
+
+<p>For the purposes of clarity and brevity, notations have been
+adopted to specify what is being referred to by a particular set of indices, as
+follows (<a class="tbl link" href="#TableNotationPlanes"></a>):</p>
+
+<li class="tbl caption" id_ref="TableNotationPlanes">Notation for planes, directions, and reflections.</li>
+<table class=tbl id="TableNotationPlanes">
+<tr>
+    <th>Direct Lattice</th>
+    <th>Reciprocal Lattice</th>
+    <th>Notation</th>
+</tr>
+<tr>
+    <td>vector, direction, or point</td>
+    <td>plane</td>
+    <td>\(\left[ {uvw} \right]\)</td>
+</tr>
+<tr>
+  <td>family of vectors or directions</td>
+  <td>family of planes</td>
+  <td>\(\left\langle {uvw} \right\rangle \)</td>
+</tr>
+<tr>
+    <td>plane</td>
+    <td>vector, direction or point</td>
+    <td>\(\left( {hk\ell } \right)\)</td>
+</tr>
+<tr>
+    <td>family of planes</td>
+    <td>family of vectors or directions</td>
+    <td>\(\left\{ {hk\ell } \right\}\)</td>
+ </tr>
+ <tr>
+  <td>diffracting plane</td>
+  <td>reflection</td>
+  <td>\(hk\ell \)</td>
+</tr>
+</table>
+
+<!--sec-->
+<li class=sec><span class=sec>Visualizing direct-lattice planes: Cubic</span></li>
+
+<p>The planes are abstractions, but the orientation and spacing
+are not. We can pick any point as the origin, and we usually want the planes to
+intersect the origin. For a cubic crystal, with lattice parameter \(a\), the
+(100) planes have spacing \(a\) (<a class="fig link" href="#CubicPlanes"></a>). The (200) planes have the same orientation,
+but a spacing of only \({a / 2}\). The (110) planes are rotated by 45° and have
+spacing .\({a / {\sqrt 2 }}\).. For cubic, any direction specified by its the
+direct-lattice indices, such as \(\left[ {uvw} \right]\), is the same as that
+specified by its reciprocal-lattice indices \(\left( {hk\ell } \right)\),
+whenever \(h = u\), \(k = v\), \(\ell = w\).</p>
+
+<img class=fig id="CubicPlanes" src="images/image004.jpg" alt="CubicPlanes">
+<li class="fig caption" id_ref="CubicPlanes">Planes in a cubic crystal.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Direct and reciprocal lattices: Non-cubic</span></li>
+
+<p>The Miller indices \(\left( {hk\ell } \right)\) refer to
+planes in the direct lattice. But there are also planes in the reciprocal
+lattice, which are described by the indices \(\left[ {uvw} \right]\). Take an
+arbitrary reciprocal-space vector</p>
+
+<p class=eqn>\({\bf{g}} = x'{{\bf{b}}_1} + y'{{\bf{b}}_2} +
+z'{{\bf{b}}_3}\)</p>
+
+<p>Consider some direct-lattice vector</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} = u{{\bf{a}}_1} + v{{\bf{a}}_2} +
+w{{\bf{a}}_3}\)</p>
+
+<p>The set of all points \(\left( {x',y',z'} \right)\) in
+reciprocal space for which the dot product \({\bf{g}} \cdot {{\bf{r}}_{uvw}}\) is
+constant describes a plane. Let's call the constant \(B\):</p>
+
+<p class=eqn>\({\bf{g}} \cdot {{\bf{r}}_{uvw}} = ux' + vy' + wz' = B\)</p>
+
+<p>When \(B \in \mathbb{Z}\), the plane may contain some
+reciprocal-lattice points. So the <i>direct</i>-lattice vector \({{\bf{r}}_{uvw}}\),
+which we can also write as \(\left[ {uvw} \right]\), is perpendicular to the \(\left[
+{uvw} \right]\) <i>reciprocal</i>-lattice planes.</p>
+
+<p>In general, direct- and reciprocal-lattice directions with
+the same indices are not always parallel to one another (<a class="fig link" href="#NoncubicPlanes"></a>). In other words,
+sometimes \(\left( {hk\ell } \right)\cancel{{||}}\left[ {hk\ell } \right]\). We
+saw that the \(\left( {hk\ell } \right)\) planes in the direct lattice are
+perpendicular to the reciprocal-lattice vector \({{\bf{g}}_{hk\ell }}\), which
+can also be represented as \(\left( {hk\ell } \right)\). Similarly, the \(\left[
+{uvw} \right]\) planes in the reciprocal lattice are perpendicular to the
+direct-lattice vector \({{\bf{r}}_{uvw}}\), also represented as \(\left[ {uvw}
+\right]\). The distance from (000) (the reciprocal-space origin) to the
+reciprocal space point \(\left( {hk\ell } \right)\) is \({1 / {{d_{hk\ell }}}}\),
+where \({d_{hk\ell }}\) is the interplanar spacing in direct space. But the
+distance from \(\left[ {000} \right]\) (the direct-space origin) to the point \(\left[
+{uvw} \right]\) in direct space is \({D_{uvw}}\), where \({1 / {{D_{uvw}}}}\) is
+the interlayer spacing spacing of the perpendicular reciprocal-space planes.
+Confusing?</p>
+
+<img class=fig id="NoncubicPlanes" src="images/image005.png" alt="NoncubicPlanes">
+<li class="fig caption" id_ref="NoncubicPlanes">Planes in a non-cubic crystal.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Reciprocal lattice vectors and diffraction</span></li>
+
+<p>Diffraction spots, also called reflections, are indicated by
+their corresponding lattice planes \(hk\ell \) (no parentheses) 
+(<a class="fig link" href="#LattVectDiff"></a>). The vector \({{\bf{g}}_{hk\ell}}\) 
+points from <i>0</i> to the reflection \(hk\ell \) (if there is one).</p>
+
+<img class=fig id="LattVectDiff" src="images/image006.jpg" alt="LattVectDiff">
+<li class="fig caption" id_ref="LattVectDiff">Planes in a non-cubic crystal.</li>
+
+<p>An important lesson here is how to say an expression such as
+the one that follows:</p>
+
+<p class=eqn>\(\left( {3{\rm{ }}\bar 2{\rm{ }}4} \right)\) </p>
+
+<p>This means the same as \(\left( {3, - 2,4} \right)\), but is
+more compact. The “-“ sign above the 2 is equivalent to a “-“ sign in front of
+the 2, as in -2, which is said “negative two”, or in this case “three negative
+two four”. But when we see \(\bar 2\), we say “bar two”, as in “three bar two
+four”. We do NOT say “two bar”, as in “three two bar four”, because that would
+imply \(\left( {3{\rm{ }}2{\rm{ }}\bar 4} \right)\), or \(\left( {3,2, - 4}
+\right)\). Whenever we might have said “negative”, we can just say “bar”.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bragg condition</span></li>
+
+<p>The Bragg condition implies that the scattered and incident
+wave vector differ by an RLV, i.e. (<a class="fig link" href="#BraggCond"></a>):</p>
+
+<p class=eqn>\({\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} '}} =
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }} +
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }}\)</p>
+
+<p>The scattering is elastic, so</p>
+
+<p class=eqn>\(k = \left|
+{{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }}} \right| = \left|
+{{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} '}}} \right| = \cfrac{1}{\lambda }\)</p>
+
+<p>We now know that</p>
+
+<p class=eqn>\(g = \left|
+{{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }}} \right| = \cfrac{1}{d}\)</p>
+
+<p>Bragg&apos;s law must be hidden in there somewhere. Let&apos;s square
+the wave vectors:</p>
+
+<p class=eqn>\({k^2} = {\left(
+{{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }} +
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }}} \right)^2} = {k^2} + {g^2} +
+2{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }} \cdot
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }}\)</p>
+
+<img class=fig id="BraggCond" src="images/image007.jpg" alt="BraggCond">
+<li class="fig caption" id_ref="BraggCond">Bragg condition.</li>
+
+<p>From the construction, we see that</p>
+
+<p class=eqn>\({\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }} \cdot
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }} = - k \cdot g \cdot \sin {\theta _B}\)</p>
+
+<p>So </p>
+
+<p class=eqn>\(g = 2 \cdot k \cdot \sin {\theta _B}\)</p>
+
+<p>Yes, this is Bragg&apos;s law:</p>
+
+<p class=eqn>\(2 \cdot d \cdot \sin {\theta _B} = \lambda \)</p>
+
+<p>In vector form, it can be considered a statement about momentum.
+The impulse (change in momentum) imparted to the electron in the scattering
+event is</p>
+
+<p class=eqn>\(\Delta
+{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over p} }} = h\left(
+{{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} ' - \mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over k} }}} \right) =
+h{\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} }}\)</p>
+
+<p>Bragg&apos;s law only mentions the spacing of the planes, not how
+they line up parallel to the planes. So crystals subject to stacking defects
+(such as graphite) that maintain a relatively constant interplanar spacing
+still show Bragg diffraction for those well-stacked planes. Consider the
+diagram below (<a class="fig link" href="#BraggLawObs"></a>):</p>
+
+<img class=fig id="BraggLawObs" src="images/image008.jpg" alt="BraggLawObs">
+<li class="fig caption" id_ref="BraggLawObs">Bragg's Law for planes with a lateral shift.</li>
+
+<p>The constructive interference between the adjacent planes,
+does not depend on how the atoms are lined up normal to the planes.</p>
+
+<p class=notestext style='margin-bottom:3.0pt'>We often see Bragg&apos;s law in the
+form \(2d\sin {\theta _B} = n\lambda \) , where <i>n</i> is an integer. We
+don&apos;t need the <i>n</i>, because we already said \(\left( {hk\ell } \right)\) (as
+in \({{\left| {{{\bf{g}}_{hk\ell }}} \right| = 1} / {{d_{hk\ell }}}}\)) can be
+any integers. Dividing by <i>n</i></p>
+
+<p class=eqn style='margin-bottom:3.0pt'>\(2\left( {{d / n}} \right)\sin
+{\theta _B} = \lambda \) </p>
+
+<p>We can just interpret this to mean \({d_{1 \cdot \left(
+{hk\ell } \right)}}\), \({d_{2 \cdot \left( {hk\ell } \right)}}\), \({d_{3
+\cdot \left( {hk\ell } \right)}}\) , etc.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Direct vs. reciprocal space</span></li>
+
+<p>A diagram of scattering in direct space shows trajectories.
+Bragg diffraction is similar to billiards, in that angles of incidence and reflection
+are equal, and the lattice planes play the role of bumpers (<a class="fig link" href="#BraggBilliards"></a>).</p>
+
+<img class=fig id="BraggBilliards">
+<img src="images/image009.jpg" alt="BraggBilliards">
+<li class="fig caption" id_ref="BraggBilliards">Relating Bragg diffraction to billiards.</li>
+
+<p>But we need the difference of the scattered and incident
+wave vectors to apply Bragg&apos;s law. To find the difference, we have to draw \({\bf{k'}}\)
+and \({\bf{k}}\), (or \({\bf{p'}}\) and \({\bf{p}}\)), with a common origin;
+the change in wave vector \(\Delta {\bf{k}}\) (or momentum \(\Delta {\bf{p}}\))
+closes the triangle.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Selected-area diffraction error</span></li>
+
+<p>Selected-area diffraction is great… but not perfect. We
+previously assumed our objective lens has no imperfections. Closer examination
+(<a class="fig link" href="#SAError"></a>) shows that, due to spherical aberration of the OL, the area selected is
+different for different reflections.</p>
+
+<img class=fig id="SAError" src="images/image010.png" alt="SAError">
+<li class="fig caption" id_ref="BraggBilliards">Selected-area diffraction error.</li>
+
+<p>Say we select our area in the usual way, with the SA in the
+first image plane of the OL. Paraxial (undiffracted) beams cross in the OL BFP
+to form the \(\mathit0\) spot. But diffracted beams make higher angles with respect
+to the optic axis, so they will be focused more strongly, slightly above the
+BFP. The object plane corresponding to this shorter focal length is closer to
+the lens than for the nominal focal length, and the size of the virtual
+aperture is smaller than the nominal size. When we trace rays diffracted at an
+angle \(\theta \) passing through the edges of this virtual aperture, we find
+that they are sampling not only a smaller region, but one that is laterally
+shifted from the direct beam. So, the larger the scattering angle for a
+reflection <i>g</i>, the farther off from center is the location of the area
+selected for that reflection.</p>
+
+<p>In fact, we can use the SADP shift to measure the \({C_s}\) of
+the OL. At high magnification, the shift in the effective object distance is
+about equal to the shift in focal length: \(\Delta p \approx \Delta f\). With
+spherical aberration, we saw that \(\Delta f = {C_s}{\theta ^2}\). The lateral
+shift is then \(\delta \approx \Delta p \cdot \theta = {C_s} \cdot {\theta
+^3}\).</p>
+
+<p>We can measure the lateral shift between images generated by
+\(\mathit0\) or \(g\) by defocusing the intermediate lens in diffraction mode 
+(<a class="fig link" href="#MeasCsSA"></a>).
+Now the diffraction spots become disks, and within each disk is an image of the
+sample area from which it originates. The lateral shift between these images is
+\(\delta \).</p>
+
+<p>If we know the diameter of the virtual SA aperture, we can
+use that to find the length scale within these images. The scattering angle for
+the reflection is \(\theta = 2{\theta _B} \approx {\lambda / d}\). Then use \({C_s}
+= {\delta / {{\theta ^3}}}\). However, typical estimates give much larger than
+expected values (e.g., \({C_s} = 19{\rm{ mm}}\)), so other contributions appear
+to dominate the measurement.</p>
+
+<img class=fig id="MeasCsSA" src="images/image011.png" alt="MeasCsSA">
+<li class="fig caption" id_ref="MeasCsSA">Spherical aberration affects the area selected in SA diffraction.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Conical dark-field imaging</span></li>
+
+<p>We primarily use DF imaging to control image contrast,
+though STEM-DF can also give very high resolution, in some cases. If we have
+single crystal, a \(g\)-DF image can formed by tilting the beam in one
+particular direction. But for polycrystalline solids, powders, or
+nanomaterials, there may be many crystallographic orientations within the field
+of view. One trick to highlight a large fraction of these in dark-field mode is
+to rapidly precess the beam around the optic axis, with a small OA in the BFP
+of the OL (<a class="fig link" href="#ConicalDF"></a>). Sinusoidal signals can be sent to the CL deflection coils to drive
+the beam tilt in a circular path. We don&apos;t want any shifting of the beam, only
+tilt, so alignment is important. A particular reflection <i>g</i>, which
+appears as a ring in the diffraction pattern, can be brought onto the optic
+axis to form the dark-field image. We have achieved centered dark-field
+conditions for an entire diffraction ring, not just a spot.</p>
+
+<img class=fig id="ConicalDF" src="images/image101.png" alt="ConicalDF">
+<li class="fig caption" id_ref="ConicalDF">Conical dark-field imaging method.</li>
+
+<p>If the precession rate is several Hz or higher, the beam
+motion is not even noticeable. Switching the tilt angle to zero restores the BF
+image (<a class="fig link" href="#CDF_Nanopart"></a>). With the beam tilted, stopping the precession gives a static DF image
+that highlights just a subset of the crystallites.</p>
+
+<img class=fig id="CDF_Nanopart" src="images/image102.png" alt="CDF_Nanopart">
+<li class="fig caption" id_ref="CDF_Nanopart">Conical dark-field imaging applied to nanocrystals.</li>
+
+<p>One nice thing about DF imaging is it can highlight only features
+of interest, while masking others. Conical DF images of partially crystallized,
+hydrogenated amorphous silicon (a-Si:H) show very clear contrast between
+amorphous and crystallized areas (<a class="fig link" href="#CDF_Si"></a>). In the DF image, the crystals generally
+appear either white or black, depending on whether they are at or away from the
+Bragg condition of the reflection used (111, in this case). The amorphous
+regions are essentially featureless in the DF image, making them easy to
+distinguish. In the BF image, these can show contamination or topography on the
+surface.</p>
+
+<img class=fig id="DF_Si" src="images/image103.png" alt="DF_Si">
+<li class="fig caption" id_ref="DF_Si">Conical dark-field imaging applied to partially crystallized a-Si:H.</li>
+
+<!--sec-->
+<p class=sec><li class=sec><span class=sec>Ewald sphere</span></li>
+
+<p>An important concept in diffraction is the Ewald sphere. It
+is a reciprocal-space construction used to examine the diffraction geometry (<a class="fig link" href="#Ewald"></a>).
+The Ewald sphere has radius \({1 / \lambda }\).
+Its center is called the “excitation point”, which we will label \(M\). The
+reciprocal-space origin \(\mathit{0}\) is not at the center of the sphere, but rather
+on the surface of the sphere. The incident wave vector \({\bf{k}}\) (which has length \({1 / \lambda }\)) points from <i>M </i>to <i>0</i>.</p>
+
+<img class=fig id="Ewald" src="images/image104.png" alt="Ewald">
+<li class="fig caption" id_ref="Ewald">Ewald sphere.</li>
+
+<p>We are mainly interested in elastic scattering for now, so
+we know any scattered wave vector \({\bf{k'}}\)
+will also have length \({1 / \lambda }\).
+Thus, \({\bf{k'}}\) can also be drawn
+from <i>M</i> to the surface of the Ewald sphere. So the sphere tells us all
+possible diffracted wave vectors. If we superpose the sphere on a crystal&apos;s
+reciprocal lattice, we see the relationship between \({\bf{k}}\), \({\bf{k'}}\),
+and any RLV \({\bf{g}}\) for this
+crystal. The Bragg condition requires \({\bf{k'}}
+- {\bf{k}} = {\bf{g}}\). So the reciprocal-space distance from the
+reciprocal-lattice point <i>g</i> to the sphere is a measure of how far the
+corresponding lattice planes are from the Bragg condition.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Higher-order Laue zones</span></li>
+
+<p>A plane of reciprocal lattice points is called a “Laue
+zone”. When the plane contains <i>0</i>, and extends nearly perpendicular to
+the beam, it is called the zero-order Laue zone, or ZOLZ. But this is just one
+in a series of parallel planes (<a class="fig link" href="#HOLZs"></a>). Each of the others is called a higher-order Laue
+zone, or HOLZ. The HOLZs only get close to the Ewald sphere at high angles, so
+we may have to look more carefully to see evidence of them in diffraction
+patterns. As the beam energy gets higher, the Ewald sphere curvature gets
+smaller, so the intersection with each HOLZ moves out to a larger radius in
+reciprocal space. (Surprisingly, though, the scattering angle for a HOLZ ring
+gets smaller as the beam energy increases.)</p>
+
+<img class=fig id="HOLZs" src="images/image105.png" alt="HOLZs">
+<li class="fig caption" id_ref="HOLZs">Higher-order Laue zones.</li>
+
+<p>The HOLZ rings contain useful information. The reflections
+contributing to the ring arise from reciprocal-lattice points with RLVs that
+are not perpendicular to the beam direction. So the HOLZ ring radius can be
+used to determine the lattice parameter along the beam direction. Also, notice
+that as we tilt away from the axis of the Laue zone, even the intersection of
+the ZOLZ with the Ewald sphere becomes a circle.</p>
+
+<p>An interesting example of a HOLZ diffraction
+ring arises from silicon crystals oriented in the &lt;111&gt; orientation 
+(<a class="fig link" href="#Si111"></a>).
+This shows up best in convergent-beam diffraction, which we will discuss later.</p>
+
+<img class=fig id="Si111" src="images/image106.png" alt="Si111">
+<li class="fig caption" id_ref="Si111">&lt;111&gt; selected-area diffraction pattern from Si.</li>
+
+<li class=sec><span class=sec>Excitation error (deviation parameter)</span></li>
+
+<p>A measure of how far a
+particular set of lattice planes is from the Bragg condition is the distance of
+the corresponding reciprocal-lattice point from the Ewald sphere. The vector,
+which we call the excitation error \({{\bf{s}}_{\bf{g}}}\),
+connecting a point \(g\) to the sphere (<a class="fig link" href="#ExcErr"></a>), satisfies</p>
+
+<p class=eqn>\({\bf{k'}}= {\bf{k + g + }}{{\bf{s}}_{\bf{g}}}\)</p>
+
+<p>But this does not uniquely define \({{\bf{s}}_{\bf{g}}}\). In different contexts, we
+may choose to measure it either: 1) perpendicular to \({\bf{g}}\); 2) parallel to \({\bf{k}}\); 3) normal to the surface of the
+thin TEM foil; or 4) along the direction of shortest distance to the sphere.
+Regardless, when we are at the Bragg condition, its length is zero (i.e., \({s_g} = 0\)). Notice that the length of \({{\bf{s}}_g}\) is unchanged if either the
+sample or the beam is rotated about \(g\).</p>
+
+<img class=fig id="ExcErr" src="images/image107.png" alt="ExcErr">
+<li class="fig caption" id_ref="ExcErr">Excitation error.</li>
+
+<p>We can pick a suitable orientation for sg and find an
+expression for its length. Say the foil normal is vertical (\({\bf{\hat n}} = - {\bf{\hat z}}\) ), The beam
+is directed downward with a tilt angle \(\phi \).</p>
+
+<p class=eqn>\({\bf{k}} = k \cdot \left( {
+- \sin \phi {\bf{\hat x}} + \cos \phi {\bf{\hat z}}} \right)\)</p>
+
+<p>In TEM, we are almost always interested in reflections
+arising from RLVs nearly perpendicular to \({\bf{\hat
+n}}\). Let&apos;s assume \({\bf{g}} =
+g{\bf{\hat x}}\). For reasons we will explore later, a good assumption
+is \({{\bf{s}}_{\bf{g}}} =
+{s_{\bf{g}}}{\bf{\hat z}}\). By convention, we have assumed \({s_g}\lt 0\) if <i>g</i> is outside the
+sphere. </p>
+
+<p>The lengths of the incident and scattered wave vectors must
+be equal: </p>
+
+<p class=eqn>\(k = \left| {\bf{k}} \right|
+= \left| {{\bf{k + g + }}{{\bf{s}}_{\bf{g}}}} \right|\) </p>
+
+<p>Square the lengths</p>
+
+<p class=eqn>\(\cancel{{{k^2}}} =
+\cancel{{{k^2}}} + 2{\bf{k}} \cdot \left( {{\bf{g + }}{{\bf{s}}_{\bf{g}}}}
+\right) + {\left( {{\bf{g + }}{{\bf{s}}_{\bf{g}}}} \right)^2}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\({s_g} = - k \cdot \cos
+\phi \left[ {1 \pm \sqrt {1 + 2\left( {\cfrac{g}{k}} \right)\cfrac{{\tan \phi
+}}{{\cos \phi }} - {{\left( {\cfrac{g}{{k\cos \phi }}} \right)}^2}} } \right]\)</p>
+
+<p>There are two solutions: \(
++ \) and \( - \) . The \( + \) solution represents the intersection
+with the top of the sphere, which is not a good indication of the excitation.
+It is the \( - \) solution we need. We
+are mainly interested in high-energy diffraction, with \(g \ll k\). In this case,</p>
+
+<p class=eqn>\({s_g} \approx g \cdot \tan \phi - \cfrac{{{g^2}}}{{2k\cos \phi }}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Sphere volume and ZOLZ intersection</span></li>
+
+<p>The Ewald sphere has radius \({1 / \lambda }\), so its reciprocal-space volume 
+is \(\Omega = {{4\pi {k^3}} / 3}\). We expect
+the intersection with the ZOLZ (<a class="fig link" href="#ZOLZ_Inter"></a>) to be a circle. All points on the circle have \({s_g} = 0\), 
+so the diameter \(g\) can be found by:</p>
+
+<p class=eqn>\(0 = g \cdot \tan \phi -
+\cfrac{{{g^2}}}{{2k\cos \phi }} \Rightarrow g = 2k \cdot \sin \phi \)</p>
+
+<p>If the tilt angle is small, the diameter of the circle
+becomes</p>
+
+<p class=eqn>\(g \approx 2k\phi = \cfrac{{2\phi }}{\lambda }\)</p>
+
+<img class=fig id="ZOLZ_Inter" src="images/image109.png" alt="ZOLZ_Inter">
+<li class="fig caption" id_ref="ZOLZ_Inter">Intersection of the ZOLZ with the Ewald sphere.</li>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The basis lattice vectors in
+        direct space for a particular crystal are given (in Cartesian coordinates) by:<li>
+    <p class=prob1>\({{\bf{a}}_1} = \left( {0.40{\bf{\hat x}}}
+        \right)\;{\rm{nm}}\) \({{\bf{a}}_2} = \left( {0.20{\bf{\hat x}} +
+        0.30{\bf{\hat y}}} \right)\;{\rm{nm}}\) \({{\bf{a}}_3} = \left(
+        {0.60{\bf{\hat z}}} \right)\;{\rm{nm}}\)</p>
+    <p class=prob1>Find the following:</p>
+    <ol  class=prob1a>
+        <li class=prob1a>The volume of the unit cell. </li>
+        <li class=prob1a>The three lattice constants \({a_1}\), \({a_2}\), and \({a_3}\)(in
+            nm) and the three angles \({\alpha _1}\), \({\alpha _2}\), and \({\alpha
+            _3}\) (in °) between the basis vectors (\({{\bf{a}}_i} \cdot {{\bf{a}}_j} =
+            {a_i}{a_j}\cos {\alpha _k}\), for \(i \ne j \ne k \ne i\)).</li>
+        <li class=prob1a>The reciprocal-lattice basis vectors \({{\bf{b}}_1}\),
+            \({{\bf{b}}_2}\), and \({{\bf{b}}_3}\).</li><br>
+        <li class=prob1a>The lengths of the following vectors (with appropriate units):</li>
+       <ol class=prob1ai>
+            <li class=prob1ai>\(\left[{3\bar 31} \right]\)</li>
+            <li class=prob1ai>\(\left( {3\bar 31} \right)\).</li>
+        </ol><!--prob1ai--->
+         <li class=prob1a>The angle between the vectors above.</li>
+    </ol><!--prob1a--->
+  <div class=prob></div>
+ <li class=prob1>Consider diffraction from planes with \(g = 7.0{\rm{ n}}{{\rm{m}}^{ - 1}}\), where
+    the vector \({\bf{g}} = g{\bf{\hat x}}\), using electrons with energy \(200.\) KeV. 
+    Assume the beam is tilted by \(\phi = 32.0\) mrad from vertical (i.e., \({\bf{k}}
+    \cdot {\bf{\hat x}} = - k \cdot \sin \phi \), where \({\bf{k}}\) is the incident wavevector.)</li>
+    <ol class=prob1a>
+    <li class=prob1a>Find the excitation error \({s_g}\).</li>
+    <li class=prob1a>Is the reciprocal-lattice point \(g\) inside the Ewald sphere, or outside
+        the Ewald sphere?</li>
+    </ol><!--prob1a--->
+  <div class=prob></div>
+<li class=prob1>For electrons with energy \(200.\) KeV, find:</li>
+    <ol class=prob1a>
+    <li class=prob1a>The radius of the Ewald sphere.</li>
+    <li class=prob1a>The volume of the Ewald sphere.</li>
+    <p class=prob1a>Assume the beam is tilted by \(\phi = 12.0{\rm{ mrad}}\) from the normal
+        to the ZOLZ of a crystal. Find:</p>
+    <li class=prob1a>The diameter of the circular intersection of the Ewald
+        sphere with the ZOLZ.</li>
+    </ol><!--prob1a--->
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>
+

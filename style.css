@@ -1,0 +1,34 @@
+body
+{   color: #222222;
+    font-size: 1em;
+    font-family: "Open Sans", "Helvetica Neue", sans-serif;}
+.masthead
+{   text-align: center;}
+.masthead
+{  padding: 6em 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-image: url('images/edx.jpg');
+  color: #bdd8ea;}
+.masthead-intro
+{    margin-bottom: 0.1em;
+    font-size: 2em;}
+.masthead-heading
+{   margin-top: -0.2em;
+    font-weight: bold;
+    font-size: 6em;
+    letter-spacing: -0.02em;}
+.masthead-post
+{   margin-bottom: 0.1em;
+    font-size: 1.5em;
+    font-style: italic;}
+.links
+{   width: 50%;}
+.button
+{   border: none;
+    padding : 20px;
+    appearance: none;   
+    background-color: inherit;
+    cursor: pointer;}
+button:hover
+{   transform: scale(1.1, 1.1);}

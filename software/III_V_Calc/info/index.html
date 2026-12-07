@@ -1,0 +1,282 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>III-V Calc Info</title>
+  
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js">
+  </script>
+</head>
+
+<body>
+
+<p align="center"><b>III-V Calc Info</b></p>
+<p><b>Introduction</b></p>
+<p><b>III-V Calc</b> is a software tool for determining III-V 
+semiconductor alloy properties, particular relating to epitaxial thin films used for optoelectronics. Analytical forms are assumed to compute the <a href="#Optical_Bandgap">optical bandgap</a> (direct only) and <a href="#Lattice_Constant/Misfit">lattice constant and misfit</a> with respect to a selected substrate, as functions of alloy compositions. Of the six parameters - four compositional parameters, the bandgap, and the lattice constant (misfit) - specifying values for any four parameters restricts the possible values for the other two. For example, if all four composition parameters are specified, the bandgap and lattice constant (misfit) can be determined. Assuming a self-consistent solution does exist, the two restricted parameters can be solved by <a href="#Variational_Methods">variational methods</a>. For some choices of the free parameters, either no solution will exist, or the solution may be non-physical.</p>
+<p><b><a name="Composition">Composition</a></b></p>
+<p>The composition is specified, using the parameters \(w\), \(x\), \(y\), 
+and \(z\), as:</p>
+<p style="text-indent: 25px;">
+\((\text{Al}_w\text{Ga}_{1-w})_x\text{In}_{1-x}\text{P}_{1-y}(\text{As}_{1-x}\text{Sb}_x)_y\)
+</p>
+<p>In other words:</p>
+$$
+w={{[\text{Al}]}\over{[\text{Al}]+[\text{Ga}]}}, \quad
+x={{[\text{Al}+\text{Ga}]}\over{[\text{Al}]+[\text{Ga}]+[\text{In}]}}, \quad
+y={{[\text{As}+\text{Sb}]}\over{[\text{P}]+[\text{As}]+[\text{Sb}]}}, \quad
+z={{\text{Sb}]}\over{[\text{As}]+[\text{Sb}]}}
+$$
+<p>An alternative form is: </p>
+$$
+( \text{Al}_{x_{\text{Al}}}  \text{Ga}_{x_{\text{Ga}}} \text{In}_{x_{\text{In}}} )
+( \text{P}_{y_{\text{P}}}  \text{As}_{y_{\text{As}}} \text{Sb}_{y_{\text{Sb}}} )
+$$
+<p>where</p>
+$$
+x_{\text{Al}}=w\cdot x, \quad
+x_{\text{Ga}}=(1-w)\cdot x, \quad
+x_{\text{In}}=1-x
+$$
+$$
+y_{\text{P}}=1-y, \quad
+y_{\text{As}}=y\cdot (1-z), \quad
+y_{\text{Sb}}=y\cdot z
+$$
+<p><b><a name="Optical_Bandgap">Optical Bandgap</a></b></p>
+<p>The bandgap is evaluated using:</p>
+$$ E=E^{(0)}-\Delta E $$
+<p>where the Vegard's-law behavior is:</p>
+$$
+\begin{align*}
+E^{(0)}=\quad
+&y_{\text{P}}\cdot(
+x_{\text{Al}}\cdot E^{(0)}_{\text{AlP}} +
+x_{\text{Ga}}\cdot E^{(0)}_{\text{GaP}} +
+x_{\text{In}}\cdot E^{(0)}_{\text{InP}})\\
++&y_{\text{As}}\cdot(
+x_{\text{Al}}\cdot E^{(0)}_{\text{AlAs}} +
+x_{\text{Ga}}\cdot E^{(0)}_{\text{GaAs}} +
+x_{\text{In}}\cdot E^{(0)}_{\text{InAs}})\\
++&y_{\text{Sb}}\cdot(
+x_{\text{Al}}\cdot E^{(0)}_{\text{AlSb}} +
+x_{\text{Ga}}\cdot E^{(0)}_{\text{GaSb}} +
+x_{\text{In}}\cdot E^{(0)}_{\text{InSb}})
+\end{align*}
+$$
+<p>We define the coefficients:</p>
+$$
+C_{\text{Ga,In}}=x_{Ga}\cdot x_{In}, \quad
+C_{\text{Al,In}}=x_{Al}\cdot x_{In}, \quad
+C_{\text{Al,Ga}}=x_{Al}\cdot x_{Ga}
+$$
+$$
+C_{\text{As,Sb}}=y_{As}\cdot y_{Sb}, \quad
+C_{\text{P,Sb}}=y_{P}\cdot y_{Sb}, \quad
+C_{\text{P,As}}=y_{P}\cdot y_{As}
+$$
+<p>The bowing contribution due to each pair of sublattice constituents is:</p>
+$$
+\begin{align*}
+
+\Delta E_{\text{Ga,In}}&=C_{\text{Ga,In}}\cdot
+[y_{\text{P}}\cdot b_{\text{(Ga,In)P}} + y_{\text{As}}\cdot b_{\text{(Ga,In)As}} + y_{\text{Sb}}\cdot b_{\text{(Ga,In)Sb}}]\\
+\Delta E_{\text{Al,In}}&=C_{\text{Al,In}}\cdot
+[y_{\text{P}}\cdot b_{\text{(Al,In)P}} + y_{\text{As}}\cdot b_{\text{(Al,In)As}} + y_{\text{Sb}}\cdot b_{\text{(Al,In)Sb}}]\\
+\Delta E_{\text{Al,Ga}}&=C_{\text{Al,Ga}}\cdot
+[y_{\text{P}}\cdot b_{\text{(Al,Ga)P}} + y_{\text{As}}\cdot b_{\text{(Al,Ga)As}} + y_{\text{Sb}}\cdot b_{\text{(Al,Ga)Sb}}]\\
+
+\Delta E_{\text{As,Sb}}&=C_{\text{As,Sb}}\cdot
+[x_{\text{Al}}\cdot b_{\text{Al(As,Sb)}} + x_{\text{Ga}}\cdot b_{\text{Ga(As,Sb)}} + x_{\text{In}}\cdot b_{\text{In(As,Sb)}}]\\
+\Delta E_{\text{P,Sb}}&=C_{\text{P,Sb}}\cdot
+[x_{\text{Al}}\cdot b_{\text{Al(P,Sb)}} + x_{\text{Ga}}\cdot b_{\text{Ga(P,Sb)}} + x_{\text{In}}\cdot b_{\text{In(P,Sb)}}]\\
+\Delta E_{\text{P,As}}&=C_{\text{P,As}}\cdot
+[x_{\text{Al}}\cdot b_{\text{Al(P,As)}} + x_{\text{Ga}}\cdot b_{\text{Ga(P,As)}} + x_{\text{In}}\cdot b_{\text{In(P,As)}}]
+
+\end{align*}
+$$
+<p>The bowing is taken as a linear combination of sum and average terms:</p>
+$$\Delta E=(1-c)\cdot \Delta E_{sum}+c\cdot \Delta E_{avg}$$
+<p>where</p>
+$$
+\Delta E_{sum}=
+\Delta E_{\text{Ga,In}}+\Delta E_{\text{Al,In}}+\Delta E_{\text{Ga,In}}+
+\Delta E_{\text{As,Sb}}+\Delta E_{\text{P,Sb}}+\Delta E_{\text{P,As}}
+$$
+<p>as proposed by Moon et al. [1]. Following Adachi [2]:</p>
+$$
+\Delta E_{avg}=
+{
+C_{\text{Ga,In}}\cdot \Delta E_{\text{Ga,In}}+
+C_{\text{Al,In}}\cdot \Delta E_{\text{Al,In}}+
+C_{\text{Al,Ga}}\cdot \Delta E_{\text{Al,Ga}}+
+C_{\text{As,Sb}}\cdot \Delta E_{\text{As,Sb}}+
+C_{\text{P,Sb}}\cdot \Delta E_{\text{P,Sb}}+
+C_{\text{P,As}}\cdot \Delta E_{\text{P,As}}
+}\over
+{C_{\text{Ga,In}} + C_{\text{Al,In}} + C_{\text{Al,Ga}} + 
+C_{\text{As,Sb}} + C_{\text{P,Sb}} + C_{\text{P,As}}}
+$$
+
+<p>The band type, or alignment, (i.e., direct or indirect) is estimated by 
+modeling the 3-D manifold that divides the 4-D compositional space into direct 
+and indirect subspaces. Coordinates are established as follows:</p>
+
+$$q=(1-w)\cdot x,\quad r=w\cdot x,\quad s=y\cdot(1-z),\quad t=y\cdot z$$
+
+<p>The similarity in transition points for arsenides and antimonides allows 
+mapping the 3-D smanifold onto a 2-D membrane, which can be constructed from 
+triangular segments. The band type at a compositional point can be determined 
+from the numerical sign of the solid angle spanned by the transition surface 
+with respect to that point.</p>
+<p><img border="0" src="Indirect_fig.gif" width="340" height="208"></p>
+
+<p><b><a name="Lattice_Constant/Misfit">Lattice Constant and Misfit</a></b></p>
+<p>Alloy lattice constants are assumed to obey Vegard's law:</p>
+$$
+\begin{align*}
+a=
+\quad&y_{\text{P}}\cdot (x_{\text{Al}}\cdot a_{\text{AlP}} + x_{\text{Ga}}\cdot a_{\text{GaP}} + x_{\text{In}}\cdot a_{\text{InP}})\\
++&y_{\text{As}}\cdot (x_{\text{Al}}\cdot a_{\text{AlAs}} + x_{\text{Ga}}\cdot a_{\text{GaAs}} + x_{\text{In}}\cdot a_{\text{InAs}})\\
++&y_{\text{Sb}}\cdot (x_{\text{Al}}\cdot a_{\text{AlSb}} + x_{\text{Ga}}\cdot a_{\text{GaSb}} + x_{\text{In}}\cdot a_{\text{InSb}})
+\end{align*}
+$$
+
+<p>The misfit is defined as:</p>
+$$f=100\% \cdot{\Big(1-{{a_s}\over{a}}\Big)}$$
+<p>where \(a\) and \(a_s\) are lattice constants for the film and substrate, respectively.</p>
+
+<p><b><a name="Variational_Methods">Variational Methods</a></b></p>
+<p>The Marquart-Lavenburg method is employed in <b>III-V Calc</b> to rapidly converge on a 
+consistent solution, if one exists.</p>
+<p>The figure of merit is taken as:</p>
+$$F=f_1^2 + f_2^2$$
+<p>where</p>
+$$
+f_1={{E(\tilde{w},\tilde{x},\tilde{y},\tilde{z})-\tilde{E}}\over{E_r}},\quad
+f_2={{a(\tilde{w},\tilde{x},\tilde{y},\tilde{z})-\tilde{a}}\over{a_r}}
+$$
+<p>The denominators in the expressions above are reference values.</p>
+<p>We define a parameter vector</p>
+$$
+\mathbf{X}=
+(
+\begin{matrix}
+\tilde{w} &\tilde{x} &\tilde{y} &\tilde{z} &\tilde{E} &\tilde{a}
+)^T
+\end{matrix}
+$$
+<p>The variation in \(F\) with \(\mathbf{X}\) is approximately:</p>
+$$
+F(\mathbf{X})|_{\mathbf{X=X^*}}\approx
+F(\mathbf{X})|_{\mathbf{X=X_0}}+
+\nabla F(\mathbf{X})|_{\mathbf{X=X_0}}\cdot (\mathbf{X^*-X_0})
+$$
+
+<p>In the plane of two of the variables \(p\) and \(q\), the gradient of \(F\) is:</p>
+$$\nabla F(\mathbf{X})=
+\Big({{\partial{F}}\over{\partial{p}}}\Big)\hat{\mathbf{p}}+
+\Big({{\partial{F}}\over{\partial{q}}}\Big)\hat{\mathbf{q}}
+$$
+<p>where the partial derivatives are:</p>
+$$
+{{\partial{F}}\over{\partial{p}}}=
+2\Big({{\partial{f_1}}\over{\partial{p}}}\Big)\cdot f_1 +
+2\Big({{\partial{f_2}}\over{\partial{p}}}\Big)\cdot f_2
+$$
+$$
+{{\partial{F}}\over{\partial{q}}}=
+2\Big({{\partial{f_1}}\over{\partial{q}}}\Big)\cdot f_1 +
+2\Big({{\partial{f_2}}\over{\partial{q}}}\Big)\cdot f_2
+$$ 
+<p>The gradient vanishes at the minimum. Therefore:</p>
+$$
+0=
+\Big({{\partial{f_1}}\over{\partial{p}}}\Big)\cdot f_1 +
+\Big({{\partial{f_2}}\over{\partial{p}}}\Big)\cdot f_2
+$$
+$$
+0=
+\Big({{\partial{f_1}}\over{\partial{q}}}\Big)\cdot f_1 +
+\Big({{\partial{f_2}}\over{\partial{q}}}\Big)\cdot f_2
+$$ 
+<p>or</p>
+$$
+\Big(\begin{matrix}0\\0\end{matrix}\Big) =
+\big[\mathbf{J}\big]^T\cdot\Big(\begin{matrix}f_1\\f_2\end{matrix}\Big)
+$$
+<p>where the Jacobian matrix is:</p>
+$$
+\big[\mathbf{J}\big]=
+\Bigg(\begin{matrix}
+{{\partial{f_1}}\over{\partial{p}}} & {{\partial{f_1}}\over{\partial{q}}}\\
+{{\partial{f_2}}\over{\partial{p}}} & {{\partial{f_2}}\over{\partial{q}}}
+\end{matrix}\Bigg)
+$$
+<p>Considering a small change in coordinates:</p>
+$$
+\Big(\begin{matrix}p\\q\end{matrix}\Big)=
+\Big(\begin{matrix}p^{(0)}\\q^{(0)}\end{matrix}\Big)+
+\Big(\begin{matrix}\delta_p\\\delta_q\end{matrix}\Big)
+$$
+<p>the Taylor expansion can be used to estimate the changes in the function 
+vector:</p>
+$$
+\Big(\begin{matrix}f_1\\f_2\end{matrix}\Big)\approx
+\Bigg(\begin{matrix}f_1^{(0)}\\f_2^{(0)}\end{matrix}\Bigg)+
+\big[\mathbf{J}\big]\cdot
+\Big(\begin{matrix}\delta_p\\\delta_q\end{matrix}\Big)
+$$
+<p>Combining:</p>
+$$
+\Big(\begin{matrix}0\\0\end{matrix}\Big) =
+\big[\mathbf{J}\big]^T\cdot
+\Bigg[\Bigg(\begin{matrix}f_1^{(0)}\\f_2^{(0)}\end{matrix}\Bigg)+
+\big[\mathbf{J}\big]\cdot
+\Big(\begin{matrix}\delta_p\\\delta_q\end{matrix}\Big)\Bigg]
+$$
+<p>We obtain the system of two equations with two unknowns:</p>
+$$
+\big[\mathbf{J}\big]^T\cdot\big[\mathbf{J}\big]\cdot
+\Big(\begin{matrix}\delta_p\\ \delta_q\end{matrix}\Big) =
+-\big[\mathbf{J}\big]^T\cdot
+\Bigg(\begin{matrix}f_1^{(0)}\\f_2^{(0)}\end{matrix}\Bigg)
+$$
+<p>The increment vector is found by using</p>
+$$
+\Big(\begin{matrix}\delta_p\\ \delta_q\end{matrix}\Big) =
+-\big[\mathbf{J}\big]^{L,damped}\cdot
+\Bigg(\begin{matrix}f_1^{(0)}\\f_2^{(0)}\end{matrix}\Bigg)
+$$
+<p>where the damped, left pseudoinverse of the covariance matrix is calculated with a parameter \(\lambda\) to enhance the diagonal terms:</p>
+$$
+\big[\mathbf{J}\big]^{L,damped}=
+\Big(\big[\mathbf{J}\big]^T\cdot \big[\mathbf{J}\big]+
+\lambda\cdot
+diag\Big([\mathbf{J}\big]^T\cdot [\mathbf{J}\big]\Big)\Big)^{-1}\cdot
+[\mathbf{J}\big]^T
+$$
+<p>Increments are computed for \(\lambda\) and \(\lambda/n\). If \(F\) is improved using
+\(\lambda\), the increments computed using \(\lambda/n\) are accepted, with the change \(\lambda\to\lambda/n\). If \(F\) improves using
+\(\lambda\), but not using \(\lambda/n\), the increments computed using \(\lambda\) are accepted. If neither \(\lambda\) 
+nor \(\lambda/n\) improves \(F\), no increments are accepted and the change is made \(\lambda\to n\cdot\lambda\). This process is 
+iterated to convergence.</p>
+
+<p><u><b>References</b></u></p>
+<p>1.&nbsp;&nbsp;&nbsp;&nbsp; R. L. Moon, G. A. Antypas, L. W. James, <i>J. 
+Electron. Mat.</i>, <u>3</u>, 635 (1974).</p>
+<p>2.&nbsp;&nbsp;&nbsp; S. Adachi, <i>J. Appl. Phys.</i>, <u>53</u>, 8775 
+(1982).</p>
+
+<p><u><b>Acknowledgement</b></u></p>
+<p><span style="font-family: Times New Roman">This material is based upon work 
+supported by the Department of Energy-EPSCoR program under Award Number
+<span style="color:black">DE-FG02-09ER46503.</span></span></p>
+
+<p>&nbsp;</p>
+
+</body>
+
+</html>

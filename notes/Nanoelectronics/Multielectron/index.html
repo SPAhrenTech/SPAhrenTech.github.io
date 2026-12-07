@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "Multielectron");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Multielectron energy levels</span></li>
+
+<p>Let's assume the total electron energy for \(N\) electrons in a
+particular energy level of a nanostructure is the sum of a core energy \(\tilde
+\varepsilon \) for each electron with the total electrostatic repulsion between
+all pairs of electrons and the potential energy \({U_L} = q{V_g}\) due to an applied
+gate voltage with respect to the source:</p>
+
+<p class=eqn>\(E\left( N \right) = N \cdot \tilde \varepsilon + {U_{ee}}\left(
+N \right) - N \cdot {U_L}\)</p>
+
+<p>Let's assume the electrostatic repulsive energy among electrons
+in a nanostructure is the same value \({U_0}\) for every electron pair. Summing
+over all pairs gives</p>
+
+<p class=eqn>\({U_{ee}}\left( N \right) = {U_0} \cdot \sum\nolimits_{n = 1}^N
+{\left( {n - 1} \right)} = {U_0} \cdot {S_N}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\begin{array}{c}{S_N} = \sum\nolimits_{n = 1}^N {\left( {n - 1}
+\right)} = \sum\nolimits_{n = 1}^N N - \sum\nolimits_{n = 1}^N {\left( {N - n
++ 1} \right)} \\ = {N^2} - \sum\nolimits_{n = 1}^N n = {N^2} - \left\{ {\left[
+{\sum\nolimits_{n = 1}^N {\left( {n - 1} \right)} } \right] + N}
+\right\}\\{S_N} = {N^2} - N - {S_N}\end{array}\)</p>
+
+<p>So \(2{S_N} = {N^2} - N\) and \({S_N} = {{N \cdot \left( {N - 1}
+\right)} / 2}\). Now</p>
+
+<p class=eqn>\({U_{ee}}\left( N \right) = \cfrac{{N \cdot \left( {N - 1}
+\right)}}{2} \cdot {U_0}\)</p>
+
+<p>The function \(E\left( N \right)\) has a minimum at a positive
+value of \(N\) if \({U_L}\gt\tilde \varepsilon - {{{U_0}} / 2}\).</p>
+
+<img class=fig id="E_N" src="images/image001.png" alt="E_N">
+<li class="fig caption" id_ref="E_N">\( E(N) \).</li>
+
+<p>The energy to decrease the number of electrons from \(N\) to \(N
+- 1\), called the ionization level, is</p>
+
+<p class=eqn>\(\varepsilon _N^{\left( - \right)} = E\left( N \right) -
+E\left( {N - 1} \right) = \tilde \varepsilon + \left( {N - 1} \right) \cdot
+{U_0} - {U_L}\)</p>
+
+<p>The energy to increase the number of electrons from \(N\) to \(N
++ 1\), called the affinity level, is</p>
+
+<p class=eqn>\(\varepsilon _N^{\left( + \right)} = E\left( {N + 1} \right) -
+E\left( N \right) = \tilde \varepsilon + N \cdot {U_0} - {U_L}\)</p>
+
+<p>Clearly \(\varepsilon _N^{\left( - \right)} = \varepsilon _{N -
+1}^{\left( + \right)}\). Let us then refer only to the ionization levels for
+simplicity, i.e.</p>
+
+<p>&nbsp;</p>
+
+<p class=eqn>\(\varepsilon _N^{} = \varepsilon _N^{\left( - \right)} =
+\varepsilon _{N - 1}^{\left( + \right)}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Solution</span></li>
+
+<p>Equilibrium between a source contact and the channel can be
+considered a microscopic steady-state condition. That is, the rate at which
+electrons enter the channel from the source is proportional to the fraction of
+filled source levels at energy \({\varepsilon _N}\) (the \(N - 1\) affinity
+level) times the probability that the channel contains only \(N - 1\)
+electrons, while the rate at which electrons enter source from the the channel
+is proportional to the fraction of empty source levels at energy \({\varepsilon
+_N}\) (the \(N\) ionization level) times the probability that the channel
+contains \(N\) electrons. Assuming the electron transfer process is reversible,
+the rate constants for either process should be equal, so</p>
+
+<p class=eqn>\(\cancel{r} \cdot {f_0}\left( {{\varepsilon _N} - \mu } \right)
+\cdot {P_{N - 1}} = \cancel{r} \cdot \left[ {1 - {f_0}\left( {{\varepsilon _N}
+- \mu } \right)} \right] \cdot {P_N}\)</p>
+
+<p>Now we can find the ratio</p>
+
+<p class=eqn>\({R_N} = \cfrac{{{P_N}}}{{{P_{N - 1}}}} = \cfrac{{{f_0}\left(
+{{\varepsilon _N} - \mu } \right)}}{{1 - {f_0}\left( {{\varepsilon _N} - \mu }
+\right)}}\)</p>
+
+<p>Define</p>
+
+<p class=eqn>\({x_N} = {\rm{e}^{{{\left( {{\varepsilon _N} - \mu } \right)}
+/ {kT}}}}\)</p>
+
+<p>Then</p>
+
+<p>\({R_N} = \cfrac{{\cfrac{1}{{{x_N} + 1}}}}{{1 - \cfrac{1}{{{x_N}
++ 1}}}} = \cfrac{1}{{{x_N}}} = {\rm{e}^{{{ - \left( {{\varepsilon _N} - \mu
+} \right)} / {kT}}}}\)</p>
+
+<p>We see that </p>
+
+<p class=eqn>\(\cfrac{{{P_N}}}{{{P_0}}} = \cfrac{{{P_N}}}{{{P_{N - 1}}}} \cdot
+\cfrac{{{P_{N - 1}}}}{{{P_{N - 2}}}} \cdots \cfrac{{{P_1}}}{{{P_0}}} = {R_N}
+\cdot {R_{N - 1}} \cdots {R_1}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\cfrac{{{P_N}}}{{{P_0}}} = \exp \left[ { - \sum\nolimits_{n =
+1}^N {{{\left( {{\varepsilon _n} - \mu } \right)} / {kT}}} } \right]\)</p>
+
+<p>Observe that</p>
+
+<p class=eqn>\(\begin{array}{c}\sum\nolimits_{n = 1}^N {{{\left( {{\varepsilon
+_n} - \mu } \right)} / {kT}}} = \sum\nolimits_{n = 1}^N {{{\left[ {\tilde
+\varepsilon + \left( {n - 1} \right) \cdot {U_0} - {U_L} - \mu } \right]} /
+{kT}}} \\ = - {{\left[ {E\left( N \right) - N \cdot \mu } \right]} /
+{kT}}\end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\cfrac{{{P_N}}}{{{P_0}}} = {{\mathop{\rm e}\nolimits} ^{{{ -
+\left[ {E\left( N \right) - N \cdot \mu } \right]} / {kT}}}}\)</p>
+
+<p>This allows us to find the average number of electrons in the
+channel</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \sum\nolimits_{N =
+0}^{{N_\varepsilon }} {N \cdot {P_N}} \)</p>
+
+<p>We know that </p>
+
+<p class=eqn>\(\sum\nolimits_{N = 0}^{{N_\varepsilon }} {{P_N}} = 1\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\sum\nolimits_{N = 0}^{{N_\varepsilon }}
+{\cfrac{{{P_N}}}{{{P_0}}}} = \cfrac{1}{{{P_0}}}\)</p>
+
+<p>Which gives</p>
+
+<p class=eqn>\({P_0} = \cfrac{1}{{\sum\nolimits_{N = 0}^{{N_\varepsilon }}
+{\cfrac{{{P_N}}}{{{P_0}}}} }}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({P_N} = \cfrac{{{{\mathop{\rm e}\nolimits} ^{{{ - \left[
+{E\left( N \right) - N \cdot \mu } \right]} / {kT}}}}}}{{\sum\nolimits_{n =
+0}^{{N_\varepsilon }} {{{\mathop{\rm e}\nolimits} ^{{{ - \left[ {E\left( n
+\right) - n \cdot \mu } \right]} / {kT}}}}} }}\)</p>
+
+<p>Now we can write</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \sum\nolimits_{N =
+0}^{{N_\varepsilon }} {N \cdot {P_N}} = \cfrac{{\sum\nolimits_{N =
+0}^{{N_\varepsilon }} {N \cdot {{\mathop{\rm e}\nolimits} ^{{{ - \left[
+{E\left( N \right) - N \cdot \mu } \right]} / {kT}}}}} }}{{\sum\nolimits_{N =
+0}^{{N_\varepsilon }} {{{\mathop{\rm e}\nolimits} ^{{{ - \left[ {E\left( N
+\right) - N \cdot \mu } \right]} / {kT}}}}} }}\)</p>
+
+<p>This is suitable for exact computation of \(\left\langle N \right\rangle
+\) within our model. Once we have determined \(\left\langle N \right\rangle \),
+we can find the energy level using</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = {N_\varepsilon } \cdot
+{f_0}\left( {\varepsilon - \mu } \right)\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\(\varepsilon - \mu = kT \cdot \ln \left(
+{\cfrac{{{N_\varepsilon }}}{{\left\langle N \right\rangle }} - 1} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Interpretation</span></li>
+
+<p>At typical temperatures and biases, when the level is partially
+filled, the difference \(\varepsilon - \mu \) will be quite small. A simple
+estimate of \(\left\langle N \right\rangle \) in these conditions be obtained
+by finding the most probable value of<br>
+\(N\), that is, find \({N^*}\) where \(\exp \left\{ {{{ - \left[ {E\left(
+{{N^*}} \right) - {N^*} \cdot \mu } \right]} / {kT}}} \right\}\) is a maximum.
+If \({U_0} \gg kT\), the probability distribution will be sharply peaked.</p>
+
+<img class=fig id="P_N" src="images/image002.png" alt="P_N">
+<li class="fig caption" id_ref="P_N">\( P(N) \).</li>
+
+<p>Notice that </p>
+
+<p class=eqn>\(\cfrac{\partial }{{\partial N}}{\rm{e}^{f\left( N \right)}} =
+\left[ {\cfrac{\partial }{{\partial N}}f\left( N \right)} \right] \cdot
+{\rm{e}^{f\left( N \right)}}\)</p>
+
+<p>Applying this gives</p>
+
+<p class=eqn>\({\left. {\cfrac{\partial }{{\partial N}}{\rm{e}^{{{ - \left[
+{E\left( N \right) - N \cdot \mu } \right]} / {kT}}}}} \right|_{N = {N^*}}} =
+{\left. {\left\{ {\left[ {\cfrac{{\partial E\left( N \right)}}{{\partial N}} -
+\mu } \right] \cdot {\rm{e}^{{{ - \left[ {E\left( N \right) - N \cdot \mu }
+\right]} / {kT}}}}} \right\}} \right|_{N = {N^*}}} = 0\)</p>
+
+<p>We can write with some generality</p>
+
+<p class=eqn>\(\cfrac{{\partial E\left( N \right)}}{{\partial N}} = \tilde
+\varepsilon + \cfrac{{\partial {U_{ee}}\left( N \right)}}{{\partial N}} -
+{U_L}\)</p>
+
+<p>We define a self-consistent-field energy as</p>
+
+<p class=eqn>\({U_{SCF}}\left( N \right) = {\left. {\cfrac{{\partial
+{U_{ee}}}}{{\partial N}}} \right|_N} = \left( {N - \cfrac{1}{2}} \right) \cdot
+{U_0}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\tilde \varepsilon + {U_{SCF}}\left( {{N^*}} \right) - {U_L} -
+\mu = 0\)</p>
+
+<p>Under conditions where this approximation is valid, the energy
+level is very near the Fermi level, so we can estimate the energy level as</p>
+
+<p class=eqn>\({\varepsilon ^*} = \tilde \varepsilon + {U_{SCF}}\left( {{N^*}}
+\right) - {U_L}\)</p>
+
+<p>In particular,</p>
+
+<p class=eqn>\({\varepsilon ^*} = \tilde \varepsilon + \left( {{N^*} -
+\cfrac{1}{2}} \right) \cdot {U_0} - {U_L}\)</p>
+
+<p>which gives the estimate</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = {N^*} = \cfrac{1}{2} - \left[
+{\cfrac{{\left( {\tilde \varepsilon - \mu } \right) - {U_L}}}{{{U_0}}}}
+\right]\)</p>
+
+<p>Let's say that when the channel is neutral, the level contains \({N^{\left(
+0 \right)}}\) electrons. </p>
+
+<p class=eqn>\(\mu \approx {\varepsilon '^{\left( 0 \right)}} = \tilde
+\varepsilon + {U_{SCF}}\left( {{N^{\left( 0 \right)}}} \right) - U_L^{\left( 0
+\right)}\)</p>
+
+<p>When we decouple the channel from the source (without changing
+its charge) and remove the gate voltage, the chemical potential in the channel
+moves to \({\mu ^{\left( 0 \right)}} = \mu + U_L^{\left( 0 \right)}\). But the
+channel charge stays the same, so the energy level is at \({\varepsilon
+^{\left( 0 \right)}} \approx {\mu ^{\left( 0 \right)}}\). We then know the
+energy level in the isolated, neutral channel</p>
+
+<p class=eqn>\({\varepsilon ^{\left( 0 \right)}} = \tilde \varepsilon +
+{U_{SCF}}\left( {{N^{\left( 0 \right)}}} \right) = \tilde \varepsilon + \left(
+{{N^{\left( 0 \right)}} - \cfrac{1}{2}} \right) \cdot {U_0}\)</p>
+
+<p>Although we calculated this in the continuous limit, it is a
+useful reference for analyzing the energy levels in the channel in the discrete
+case. A comparison of the number of channel electrons with varying gate voltage
+is plotted below (\({N_\varepsilon } = 4\),\({N^{\left( 0 \right)}} = 2\)\({U_0}
+= 0.50{\rm{ eV}}\), \({C_L} = 0.9\), \({\mu ^{\left( 0 \right)}} - {\mu _s} =
+0.9{\rm{ eV}}\), \({\mu _s} = 0\)). The variation of the energy levels with
+gate voltage is also shown. Plotting these energies vs. the number of channel
+electrons shows that the single-electron energy levels computed in the
+multielectron picture shift each time the number of electrons in the channel
+changes. However, the energy level \(\varepsilon \) is pinned very close to the
+chemical potential during charging.</p>
+
+<img class=fig id="Bias" src="images/image003.png" alt="Bias">
+<li class="fig caption" id_ref="Bias">Bias.</li>
+
+<p>The single-electron energy levels also allow a simpler
+description of the above behavior that provides a good estimation of quantities
+in the full multielectron picture, assuming \({U_0} \gg kT\). In this case, the
+separation of the \({\varepsilon _N}\) is much greater than \(kT\), so we can
+can calculate the occupancy of each using the Fermi function. Then</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \sum\nolimits_{N =
+1}^{{N_\varepsilon }} {{f_0}\left( {{\varepsilon _N} - \mu } \right)} \)</p>
+
+<p>Notice that </p>
+
+<p class=eqn>\({f_0}\left( {{\varepsilon _N} - \mu } \right) = \cfrac{1}{{1 +
+\cfrac{1}{{{R_N}}}}}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \sum\nolimits_{N =
+1}^{{N_\varepsilon }} {\left( {\cfrac{1}{{1 + \cfrac{1}{{{R_N}}}}}} \right)} =
+\cfrac{{\sum\nolimits_{N = 1}^{{N_\varepsilon }} {\left( {1 +
+\cfrac{1}{{{R_N}}}} \right)} }}{{\Pi _{N = 1}^{{N_\varepsilon }}\left( {1 +
+\cfrac{1}{{{R_N}}}} \right)}}\)</p>
+
+<p>In the multielectron picture, we had</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \cfrac{{\sum\nolimits_{N =
+0}^{{N_\varepsilon }} {\left( {N \cdot \Pi _{n = 0}^N{R_n}} \right)}
+}}{{\sum\nolimits_{N = 0}^{{N_\varepsilon }} {\left( {\Pi _{n = 0}^N{R_n}}
+\right)} }}\)</p>
+
+<p>At some level of filling \(N\), we have \({R_N} \gg 1\) and \({R_{N
++ 1}} \ll 1\) (assuming \({U_0} \gg kT\)), and the two expressions above become
+equal. Notice that, if \({\varepsilon _N} - \mu = 0\), then</p>
+
+<p class=eqn>\(N = 1 - \left( {\cfrac{{\tilde \varepsilon - \mu -
+{U_L}}}{{{U_0}}}} \right)\) </p>
+
+<p>But \({f_0}\left( {{\varepsilon _N} - \mu } \right) = {1 / 2}\),
+so we expect</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = N - \cfrac{1}{2}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \cfrac{1}{2} - \left(
+{\cfrac{{\tilde \varepsilon - \mu - {U_L}}}{{{U_0}}}} \right)\)</p>
+
+<p>in agreement with the multielectron picture. A graphical
+depiction of the energy levels with increasing gate voltage is shown below.</p>
+
+<img class=fig id="Levels" src="images/image004.png" alt="Levels">
+<li class="fig caption" id_ref="Levels">Levels.</li>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

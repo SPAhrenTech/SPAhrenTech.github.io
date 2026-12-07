@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {      
+            await addChapLabels("../labels.json", "Transport","../../..");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Drift current</span></li>
+
+<p>The Drude model describes conduction by random collision events
+between carriers and fixed atoms. A uniform electric field accelerates the
+charge:</p>
+
+<p class=eqn>\(F = \pm q{\rm{E}} = ma\)</p>
+
+<img class=fig src="images/image001.png" alt=drude.png></p>
+
+<p>The mean current density is proportional to the mean velocity</p>
+
+<p class=eqn>\(\left\langle J \right\rangle = \pm qn\left\langle v
+\right\rangle = \cfrac{{{q^2}n{\rm{E}}}}{m} \cdot \tau = \sigma {\rm{E}}\) </p>
+
+<p>using the relaxation time to relate a and \lt v\gt . \(\left\langle
+v \right\rangle = a \cdot \tau \)<span style='color:black'>. The conductivity
+is: </span></p>
+
+<p class=eqn>\(\sigma = \cfrac{{{q^2}n\tau }}{m} = q\mu n\)</p>
+
+<p>which refers to the carrier mobility:</p>
+
+<p class=eqn>\(\mu = \cfrac{{q\tau }}{m}\)</p>
+
+<p>Mobility is the ratio of the mean carrier velocity to electric
+field, called drift. The drift velocity is:</p>
+
+<p class=eqn>\(\left\langle v \right\rangle = \pm \mu {\rm{E}}\)</p>
+
+<p>with units \(\left[ \mu \right] = {{{\rm{c}}{{\rm{m}}^{\rm{2}}}}
+/ {{\rm{V}} \cdot {\rm{s}}}}\). So</p>
+
+<p class=eqn>\(\left\langle J \right\rangle = qn\mu {\rm{E}}\)</p>
+
+<p>Combining both carrier types present</p>
+
+<p class=eqn>\(J = {J_n} + {J_p} = q \cdot \left( {{\mu _n} \cdot n + {\mu _p}
+\cdot p} \right) \cdot {\rm E} = \sigma {\rm E}\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\sigma = q \cdot \left( {{\mu _n} \cdot n + {\mu _p} \cdot p}
+\right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diffusion current</span></li>
+
+<p>Electron and hole transport of charge must also include the
+many-body effects of diffusion, which results from concentration gradients.
+Fick's law assumes that the flux \(\Phi \) of diffusing particles (with units 
+\(\left[\Phi \right] = \# / ({cm}^2 \cdot s)\)) is proportional to the
+concentration gradient</p>
+
+<p class=eqn>\(\Phi = - D \cdot \cfrac{{d\rho }}{{dx}}\) </p>
+
+<p>where \(D\) is the diffusion constant (with units \(\left[ D
+\right] = {{{cm}^2}} / {\rm{s}}}\)) and \({{d\rho } / {dx}}\) is the slope in
+particle concentration \(\rho \). Essentially, random motions to the right and
+left lead to a net flux in the direction of lower concentration.</p>
+
+<img class=fig src="images/image002.png">
+
+<p>For electrons and holes, this gives the diffusion currents</p>
+
+<p class=eqn>\(\begin{array}{l}J_n^{\left( {{\rm{diff}}} \right)} = - q \cdot
+{\Phi _n} = - q \cdot \left( { - {D_n} \cdot \cfrac{{dn}}{{dx}}} \right) =
+q{D_n} \cdot \cfrac{{dn}}{{dx}}\\J_p^{\left( {{\rm{diff}}} \right)} = + q
+\cdot {\Phi _p} = q \cdot \left( { - {D_p} \cdot \cfrac{{dp}}{{dx}}} \right) =
+- q{D_p} \cdot \cfrac{{dp}}{{dx}}\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Einstein relations</span></li>
+
+<p>The net currents are:</p>
+
+<p class=eqn>\({J_n} = q{\mu _n}n{\rm E} + q{D_n} \cdot \cfrac{{dn}}{{dx}}\), \({J_p}
+= q{\mu _p}p{\rm E} - q{D_p} \cdot \cfrac{{dp}}{{dx}}\)</p>
+
+<p>where the first term in each is the drift current and the second
+term is the diffusion current. The constants \({D_n}\) and \({D_p}\) are
+electron and hole diffusion constants, respectively.</p>
+
+<p>The E-field represents a change in
+electrical potential w.r.t. position: </span>\({\rm E} = - {{dV} / {dx}}\). 
+Further note that the band edges indicate
+potential energies of electrons. For example, the energy of an electron at the
+conduction band edge is \({E_{\rm{C}}}\left( x \right) = {E_{{\rm{C}}0}} -
+qV\left( x \right)\). Using (), we see that the variation in \({E_{\rm{C}}}\left(
+x \right)\) indicates a corresponding variation in electron
+concentration</p>
+
+<p class=eqn>\(n\left( x \right) = {N_{\rm{C}}} \cdot {e^{ - {{\left[
+{{E_{\rm{C}}}\left( x \right) - {E_{\rm{F}}}} \right]} / {kT}}}}\) </p>
+
+<p>The gradient in \(n\left( x \right)\) is</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dx}} = - \left( {\cfrac{1}{{kT}}} \right) \cdot
+\cfrac{{d{E_{\rm{C}}}}}{{dx}} \cdot n\left( x \right) = \cfrac{{ - q{\rm
+E}}}{{kT}} \cdot n\left( x \right)\)</p>
+
+<p>In equilibrium, the electron current is zero, so:</p>
+
+<p class=eqn>\({J_n} = 0 = \cancel{q}{\mu _n}\cancel{n}\cancel{{\rm E}} -
+\cancel{q}{D_n} \cdot \left( {\cfrac{{q\cancel{{\rm E}}}}{{kT}}} \right) \cdot
+\cancel{n}\) </p>
+
+<p>The same principle applies for holes. This gives the Einstein
+relations:</p>
+
+<p class=eqn>\(\cfrac{{{D_n}}}{{{\mu _n}}} = \cfrac{{kT}}{q}\) and \(\cfrac{{{D_p}}}{{{\mu
+_p}}} = \cfrac{{kT}}{q}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Continuity equation (I)</span></li>
+
+<p>The continuity equation is a well-known principle from
+electrodynamics. Incorporating the generation rate, \({G_n}\), and
+recombination rate, \({U_n}\),</p>
+
+<p class=eqn>\(\cfrac{{\partial n}}{{\partial t}} =
+\cfrac{1}{q}\cfrac{{\partial {J_n}}}{{\partial x}} + {G_n} - {U_n}\)</p>
+
+<p>Consider steady state: \({{\partial n} / {\partial t}} = 0\). So</p>
+
+<p class=eqn>\(0 = \cfrac{1}{q}\cfrac{{d{J_n}}}{{dx}} + {G_n} - {U_n}\)</p>
+
+<p>For holes: </p>
+
+<p class=eqn>\(\cfrac{{\partial p}}{{\partial t}} = -
+\cfrac{1}{q}\cfrac{{\partial {J_p}}}{{\partial x}} + {G_p} - {U_p}\)</p>
+
+<p>In steady state: \({{\partial p} / {\partial t}} = 0\). So</p>
+
+<p class=eqn>\(0 = - \cfrac{1}{q}\cfrac{{d{J_p}}}{{dx}} + {G_p} - {U_p}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Continuity equation (II)</span></li>
+
+<p>In steady state, we can write for electrons</p>
+
+<p class=eqn>\( - \cfrac{1}{q}\cfrac{{d{J_n}}}{{dx}} = {G_n} - {U_n}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\cfrac{{d{J_n}}}{{dx}} = q{\mu _n} \cdot \cfrac{{dn}}{{dx}}
+\cdot {\rm E} + q{\mu _n} \cdot n \cdot \cfrac{{d{\rm E}}}{{dx}} + q{D_n} \cdot
+\cfrac{{{d^2}n}}{{d{x^2}}}\)</p>
+
+<p>leading to</p>
+
+<p class=eqn>\( - {D_n} \cdot \cfrac{{{d^2}n}}{{d{x^2}}} - {\mu _n} \cdot {\rm
+E} \cdot \cfrac{{dn}}{{dx}} - {\mu _n} \cdot \cfrac{{d{\rm E}}}{{dx}} \cdot n =
+{G_n} - {U_n}\)</p>
+
+<p>For holes in steady state</p>
+
+<p class=eqn>\(\cfrac{1}{q}\cfrac{{d{J_p}}}{{dx}} = {G_p} - {U_p}\)</p>
+
+<p>In this case</p>
+
+<p class=eqn>\(\cfrac{{d{J_p}}}{{dx}} = q{\mu _p} \cdot \cfrac{{dp}}{{dx}}
+\cdot {\rm E} + q{\mu _p} \cdot p \cdot \cfrac{{d{\rm E}}}{{dx}} - q{D_p} \cdot
+\cfrac{{{d^2}p}}{{d{x^2}}}\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\( - {D_p} \cdot \cfrac{{{d^2}p}}{{d{x^2}}} + {\mu _p} \cdot {\rm
+E} \cdot \cfrac{{dp}}{{dx}} + {\mu _p} \cdot \cfrac{{d{\rm E}}}{{dx}} \cdot p =
+{G_p} - {U_p}\)</p>
+
+<p><span class=textChar>We will return to these forms later</span>.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Non-equilibrium, steady state</span></li>
+
+<p>The equilibrium analysis presented to this point can encapsulate
+time-independent, non-equilibrium phenomena, the so-called steady state. This
+quasi-equilibrium situation is always present under illumination, or with
+applied, assuming sufficient time has elapsed for transient effects to
+diminish. In particular, we cannot assume equilibrium between the carrier
+populations in the CB and VB. However, we continue to assume equilibrium within
+these bands. Thus, we have Fermi levels in the two bands\({E_{{{\rm{F}}_n}}}\)
+and \({E_{{{\rm{F}}_p}}}\) , called quasi-Fermi levels, and temperatures \({T_n}\)
+and \({T_p}\). However, equilibration of carriers in the bands with the lattice
+at temperature T eliminates any &quot;hot&quot; carriers, so we usually assume
+a uniform temperature \({T_n} \approx {T_p} = T\) </p>
+
+<p class=eqn>\({f_n} = \cfrac{1}{{{e^{{{\left( {E - {E_{{{\rm{F}}_n}}}}
+\right)} / {k{T_n}}}}} + 1}} \to \cfrac{1}{{{e^{{{\left( {E -
+{E_{{{\rm{F}}_n}}}} \right)} / {kT}}}} + 1}}\)</p>
+
+<p class=eqn>\({f_p} = \cfrac{1}{{{e^{{{\left( {E - {E_{{{\rm{F}}_p}}}}
+\right)} / {k{T_p}}}}} + 1}} \to \cfrac{1}{{{e^{{{\left( {E -
+{E_{{{\rm{F}}_p}}}} \right)} / {kT}}}} + 1}}\) </p>
+
+<p>separate states of equilibrium (distributions) within CB and VB.
+The carrier concentrations are</p>
+
+<p class=eqn>\(n = {n_i} \cdot {e^{{{\left( {{E_{{{\rm{F}}_n}}} - {E_i}}
+\right)} / {kT}}}} = {N_{\rm{C}}} \cdot {e^{{{\left( {{E_{\rm{C}}} -
+{E_{{{\rm{F}}_n}}}} \right)} / {kT}}}}\) and \(p = {n_i} \cdot {e^{{{\left(
+{{E_i} - {E_{{{\rm{F}}_p}}}} \right)} / {kT}}}} = {N_{\rm{V}}} \cdot
+{e^{{{\left( {{E_{{{\rm{F}}_p}}} - {E_{\rm{V}}}} \right)} / {kT}}}}\) </p>
+
+<p>The \(n \cdot p\) product now depends on the quasi-Fermi-level
+splitting, according to the “law of mass action”:</p>
+
+<p class=eqn>\(n \cdot p = {n_i}^2 \cdot {e^{{{\left( {{E_{{{\rm{F}}_n}}} -
+{E_{{{\rm{F}}_p}}}} \right)} / {kT}}}} = {n_i}^2 \cdot {e^{{{\Delta \mu } /
+{kT}}}}\) </p>
+
+<p>The chemical potential difference \(\Delta \mu =
+{E_{{{\rm{F}}_n}}} - {E_{{{\rm{F}}_p}}}\) is a measure of the deviation from
+equilibrium.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Steady-state current</span></li>
+
+<p>We know from equilibrium analysis that:</p>
+
+<p class=eqn>\({J_n} = {\mu _n} \cdot \left( {qn{\rm E} + kT \cdot
+\cfrac{{dn}}{{dx}}} \right)\) and \({J_p} = {\mu _p} \cdot \left( {qp{\rm E} -
+kT \cdot \cfrac{{dp}}{{dx}}} \right)\)</p>
+
+<p>In quasi-equilibrium, the carrier concentrations follow: </p>
+
+<p class=eqn>\(n\left( x \right) = {n_i} \cdot {e^{{{\left[
+{{E_{{{\rm{F}}_n}}}\left( x \right) - {E_i}\left( x \right)} \right]} /
+{kT}}}}\) and \(p\left( x \right) = {n_i} \cdot {e^{{{\left[ {{E_i}\left( x
+\right) - {E_{{{\rm{F}}_p}}}} \right]} / {kT}}}}\) </p>
+
+<p>The presence of an electric field \({\rm E} = - {{dV} / {dx}}\)
+affects the intrinsic energy according to \({E_i}\left( x \right) = {E_{i0}} -
+qV\left( x \right)\). Using \({{d{E_i}} / {dx}} = q{\rm E}\):</p>
+
+<p class=eqn>\(kT \cdot \cfrac{{dn}}{{dx}} = \left(
+{\cfrac{{d{E_{{{\rm{F}}_n}}}}}{{dx}} - \cfrac{{d{E_i}}}{{dx}}} \right) \cdot n
+= \left( {\cfrac{{d{E_{{{\rm{F}}_n}}}}}{{dx}} - q\user2{{\rm E}}} \right) \cdot
+n\)</p>
+
+<p class=eqn>\(kT \cdot \cfrac{{dp}}{{dx}} = \left( {\cfrac{{d{E_i}}}{{dx}} -
+\cfrac{{d{E_{{{\rm{F}}_p}}}}}{{dx}}} \right) \cdot p = \left( {q\user2{{\rm E}}
+- \cfrac{{d{E_{{{\rm{F}}_p}}}}}{{dx}}} \right) \cdot p\)</p>
+
+<p>These provide simple forms for current
+densities in terms of gradients in \({E_{{{\rm{F}}_n}}}\) and 
+\({E_{{{\rm{F}}_p}}}\):</p>
+
+<p class=eqn>\({J_n} = {\mu _n} \cdot n \cdot
+\cfrac{{d{E_{{{\rm{F}}_n}}}}}{{dx}}\) and \({J_p} = {\mu _p} \cdot p \cdot
+\cfrac{{d{E_{{{\rm{F}}_p}}}}}{{dx}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diffusion length</span></li>
+
+<p>Assume we have non-equilibrium carrier concentrations \(n = {n_0}
++ \Delta n\) and \(p = {p_0} + \Delta p\), where \({n_0}\) and \({p_0}\) are
+the equilibrium concentrations and \(\Delta n\) and \(\Delta p\) are the excess
+carrier concentrations. The recombination rate is often proportional to the
+excess carrier concentration:</p>
+
+<p class=eqn>\({U_n} = \cfrac{{dn}}{{dt}} = \cfrac{{d\left( {\Delta n}
+\right)}}{{dt}} = \cfrac{{\Delta n}}{{{\tau _n}}} = \cfrac{{n - {n_0}}}{{{\tau
+_n}}}\) and \({U_p} = \cfrac{{dp}}{{dt}} = \cfrac{{d\left( {\Delta p}
+\right)}}{{dt}} = \cfrac{{\Delta p}}{{{\tau _p}}} = \cfrac{{p - {p_0}}}{{{\tau
+_p}}}\)</p>
+
+<p>In steady-state, for electrons</p>
+
+<p class=eqn>\(\cfrac{{\partial n}}{{\partial t}} = 0 = \cfrac{1}{q}\cfrac{{d{J_n}}}{{dx}}
++ {G_n} - {U_n}\)</p>
+
+<p>Using our previous result</p>
+
+<p class=eqn>\(0 = {D_n} \cdot \cfrac{{{d^2}n}}{{d{x^2}}} + {\mu _n} \cdot
+{\rm{E}} \cdot \cfrac{{dn}}{{dx}} + {\mu _n} \cdot \cfrac{{d{\rm{E}}}}{{dx}}
+\cdot n + {G_n} - {U_n}\)</p>
+
+<p>Assume we are in a region with no electric field (\({\rm{E}} = 0\)
+and \({{d{\rm{E}}} / {dx}} = 0\)) and no generation \({G_n} = 0\). Then</p>
+
+<p class=eqn>\(\cfrac{{{d^2}n}}{{d{x^2}}} = \cfrac{{n - {n_0}}}{{{D_n} \cdot
+{\tau _n}}} = \cfrac{{n - {n_0}}}{{{L_n}^2}}\)</p>
+
+<p>We have defined the <i>diffusion length</i> for electrons \({L_n}
+= \sqrt {{D_n} \cdot {\tau _n}} \).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diffusion problem</span></li>
+
+<p>Let&apos;s consider a problem in which diffusion length is important.
+The general solution for the preceding second-order differential equation is</p>
+
+<p class=eqn>\(\Delta n\left( x \right) = A \cdot {e^{{x / {{L_n}}}}} + B \cdot
+{e^{{{ - x} / {{L_n}}}}} = \left( {A + B} \right) \cdot \cosh \left(
+{\cfrac{x}{{{L_n}}}} \right) + \left( {A - B} \right) \cdot \sinh \left(
+{\cfrac{x}{{{L_n}}}} \right)\)</p>
+
+<p>In this example, let&apos;s assume the excess carrier concentration is
+fixed to be \(\Delta {n_b}\)at boundaries \(x = \pm {x_0}\). The solution must
+satisfy</p>
+
+<p class=eqn>\(\begin{array}{c}\Delta {n_b} = \left( {A + B} \right) \cdot \cosh
+\left( {\cfrac{{{x_0}}}{{{L_n}}}} \right) - \left( {A - B} \right) \cdot \sinh
+\left( {\cfrac{{{x_0}}}{{{L_n}}}} \right)\\ = \left( {A + B} \right) \cdot
+\cosh \left( {\cfrac{{{x_0}}}{{{L_n}}}} \right) + \left( {A - B} \right) \cdot
+\sinh \left( {\cfrac{{{x_0}}}{{{L_n}}}} \right)\end{array}\)</p>
+
+<p>Clearly \(A = B\), so</p>
+
+<p class=eqn>\(A + B = \cfrac{{\Delta {n_b}}}{{\cosh \left(
+{\cfrac{{{x_0}}}{{{L_n}}}} \right)}}\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\Delta n\left( x \right) = \Delta {n_b} \cdot \cfrac{{\cosh
+\left( {\cfrac{x}{{{L_n}}}} \right)}}{{\cosh \left( {\cfrac{{{x_0}}}{{{L_n}}}}
+\right)}}\)</p>
+
+<img class=fig src="images/image003.png">
+
+<p>We might be interested in the excess carrier concentration at \(x
+= 0\):</p>
+
+<p class=eqn>\(\Delta n\left( 0 \right) = \cfrac{{\Delta {n_b}}}{{\cosh \left(
+{\cfrac{{{x_0}}}{{{L_n}}}} \right)}}\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>A semiconductor
+  		has electron mobility \({\mu _n} = 200{\;{{\rm{cm}}^2} / {\left({\rm{V} \cdot \rm{s}}
+  		\right)}}\). At a particular point, the electron density is \(n = 4.5 \times
+		{10^{17}}\;{\rm{ cm}}^{- 3}\) and the electron quasi-Fermi level has slope \({{d{E_{{F_n}}}}
+  		/ {dx}} = 0.083\;{\rm{eV} / \rm{cm}}\).</li>
+		<ol class=prob1a>
+  			<li class=prob1a>Find the electron current \({J_n}\) at this point. (Recall
+  				that \(1{\rm{ V = 1 }}{{\rm{J}} / {\rm{C}}}\).)</li>
+			<li class=prob1a>Assume the current arises from <i>drift</i> only. 
+				Find the electric field \({\rm E}\) at this point:</p>
+			<li class=prob1a></li>Assume instead that
+				the current arises from <i>diffusion</i> only. (Hint: Use the Einstein
+				relation.) Find the concentration gradient \({{dn} / {dx}}\) (in \(\rm{cm}^{-4}\))</p>
+  		</ol>
+ </ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

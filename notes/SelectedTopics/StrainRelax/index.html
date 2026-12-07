@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "StrainRelax");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Elasticity</span></li>
+
+<p>The component of stress \({\sigma _{ij}}\)on a volume element of
+a material describes the force in direction \({\hat x_i}\) per unit area on
+face \({\hat x_j}\): The various components comprise a 3 × 3 tensor:</p>
+
+<img class=fig id="StressComp"auto src="images/image000.png">
+<li class="fig caption" id_ref="StressComp">Components of stress.</li>
+
+<p>If the volume element is not subjected to net torque, \(\tilde
+\sigma \) is diagonally symmetric (\({\sigma _{ij}} = {\sigma _{ji}}\)). </p>
+
+<p class=eqn>\(\tilde \sigma = \left( {\begin{array}{*{20}{c}}{{\sigma
+_{11}}}&{{\sigma _{12}}}&{{\sigma _{13}}}\\{{\sigma
+_{12}}}&{{\sigma _{22}}}&{{\sigma _{23}}}\\{{\sigma _{13}}}&{{\sigma
+_{23}}}&{{\sigma _{33}}}\end{array}} \right)\) </p>
+
+<p>Strain deformation is a response to stress. Deformation displaces
+a point in the material from its original position \({\bf{r}} = \sum\nolimits_i
+{{x_i}{{{\bf{\hat x}}}_i}} \) to a new position \({\bf{r'}} = \sum\nolimits_m
+{{{x'}_m}{{{\bf{\hat x}}}_m}} \). A differential change in the original
+coordinates is related to that in any of the new coordinates using</p>
+
+<p class=eqn>\(d{x'_m} = \sum\nolimits_i {\cfrac{{\partial {{x'}_m}}}{{\partial
+{x_i}}}d{x_i}} \)</p>
+
+<p>A differential length squared in the original coordinates is</p>
+
+<p class=eqn>\({\left( {d\ell } \right)^2} = \sum\nolimits_i {{{\left( {d{x_i}}
+\right)}^2} = } \sum\nolimits_{ij} {d{x_i}{\delta _{ij}}d{x_j}} \)</p>
+
+<p>The length squared between corresponding points in the new coordinates
+is</p>
+
+<p class=eqn>\(\begin{array}{c}{\left( {d\ell '} \right)^2} = \sum\nolimits_m
+{{{\left( {d{{x'}_m}} \right)}^2}} = \sum\nolimits_{mn} {d{{x'}_m} \cdot
+{\delta _{mn}} \cdot d{{x'}_n}} \\ = \sum\nolimits_{mn} {\left(
+{\sum\nolimits_i {\cfrac{{\partial {{x'}_m}}}{{\partial {x_i}}}d{x_i}} }
+\right)} \cdot {\delta _{mn}} \cdot \left( {\sum\nolimits_j {\cfrac{{\partial
+{{x'}_n}}}{{\partial {x_j}}}d{x_j}} } \right)\\{\left( {d\ell '} \right)^2} =
+\sum\nolimits_{ij} {\left[ {\sum\nolimits_{mn} {\cfrac{{\partial
+{{x'}_m}}}{{\partial {x_i}}} \cdot \cfrac{{\partial {{x'}_n}}}{{\partial
+{x_j}}} \cdot {\delta _{mn}}} } \right] \cdot d{x_i} \cdot d{x_j}} \end{array}\)</p>
+
+<p>The difference is</p>
+
+<p class=eqn>\({\left( {d\ell '} \right)^2} - {\left( {d\ell } \right)^2} =
+\sum\nolimits_{ij} {\left[ {\sum\nolimits_{mn} {\cfrac{{\partial
+{{x'}_m}}}{{\partial {x_i}}} \cdot \cfrac{{\partial {{x'}_n}}}{{\partial
+{x_j}}} \cdot {\delta _{mn}}} - {\delta _{ij}}} \right] \cdot d{x_i} \cdot
+d{x_j}} \)</p>
+
+<p>The factor in square brackets is the strain tensor</p>
+
+<p class=eqn>\({\varepsilon _{ij}} = \cfrac{1}{2} \cdot \left(
+{\sum\nolimits_{mn} {\cfrac{{\partial {{x'}_m}}}{{\partial {x_i}}} \cdot
+\cfrac{{\partial {{x'}_n}}}{{\partial {x_j}}} \cdot {\delta _{mn}}} - {\delta
+_{ij}}} \right)\)</p>
+
+<p>Consider a vector displacement field \({\bf{u}}\left( {\bf{r}}
+\right)\) extending through the volume of a material, i.e.,</p>
+
+<p class=eqn>\({\bf{r'}} = {\bf{r}} + {\bf{u}}\left( {\bf{r}} \right)\)</p>
+
+<p>The components are related by</p>
+
+<p class=eqn>\({x'_i} = {x_i} + {u_i}\)</p>
+
+<p>We can write the partial derivatives above as</p>
+
+<p class=eqn>\(\cfrac{{\partial {{x'}_m}}}{{\partial {x_i}}} = \cfrac{{\partial
+{u_m}}}{{\partial {x_i}}} + {\delta _{mi}}\), \(\cfrac{{\partial
+{{x'}_n}}}{{\partial {x_j}}} = \cfrac{{\partial {u_n}}}{{\partial {x_j}}} +
+{\delta _{nj}}\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\begin{array}{c}{\varepsilon _{ij}} = \cfrac{1}{2} \cdot \left[
+{\sum\nolimits_{mn} {\left( {\cfrac{{\partial {u_m}}}{{\partial {x_i}}} +
+{\delta _{mi}}} \right)} \cdot \left( {\cfrac{{\partial {u_n}}}{{\partial
+{x_j}}} + {\delta _{nj}}} \right) \cdot {\delta _{mn}} - {\delta _{ij}}}
+\right]\\ = \cfrac{1}{2} \cdot \left[ {\cfrac{{\partial {u_j}}}{{\partial
+{x_i}}} + \cfrac{{\partial {u_i}}}{{\partial {x_j}}} + \sum\nolimits_m {\left(
+{\cfrac{{\partial {u_m}}}{{\partial {x_i}}}} \right)} \cdot \left(
+{\cfrac{{\partial {u_n}}}{{\partial {x_j}}}} \right)} \right]\end{array}\)</p>
+
+<p>For small strain, the last term above is neglected, so the strain
+tensor is commonly defined as</p>
+
+<p class=eqn>\({\varepsilon _{ij}} = \cfrac{1}{2} \cdot \left( {\cfrac{{\partial
+{u_i}}}{{\partial {x_j}}} + \cfrac{{\partial {u_j}}}{{\partial {x_i}}}}
+\right)\)</p>
+
+<p>Like the stress tensor, the matrix \(\tilde \varepsilon \) is
+also diagonally symmetric. The diagonal elements are normal-strain components;
+off-diagonal elements are shear-strain components.</p>
+
+<p class=eqn>\(\tilde \varepsilon = \left(
+{\begin{array}{*{20}{c}}{{\varepsilon _{11}}}&{{\varepsilon
+_{12}}}&{{\varepsilon _{13}}}\\{{\varepsilon _{12}}}&{{\varepsilon
+_{22}}}&{{\varepsilon _{23}}}\\{{\varepsilon _{13}}}&{{\varepsilon
+_{23}}}&{{\varepsilon _{33}}}\end{array}} \right)\) </p>
+
+<img class=fig id="Displacement"auto src="images/image001.png">
+<li class="fig caption" id_ref="Displacement">Displacement components.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Hooke’s law</span></li>
+
+<p>Linear elasticity assumes the strain tensor is related to the stress
+tensor by a fourth-rank compliance tensor \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}}
+\over s} \): </p>
+
+<p class=eqn>\(\tilde \varepsilon = \mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}}
+\over s} \cdot \tilde \sigma \)</p>
+
+<p>It is more common to write:</p>
+
+<p class=eqn>\(\tilde \sigma =
+\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}} \over
+c} \cdot \tilde \varepsilon \) </p>
+
+<p>where \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}}
+\over c} \) is the fourth-rank stiffness tensor that contains the elastic
+coefficients of the material. This is evaluated as</p>
+
+<p class=eqn>\({\sigma _{ij}} = \sum\nolimits_{k\ell } {{c_{ijk\ell }} \cdot
+{\varepsilon _{k\ell }}} \)</p>
+
+<p>This form is useful for correct transformation of coordinates.
+But, in its general form above, it would appear that \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}}
+\over c} \) contains \({3^4} = 81\) independent parameters. We can apply
+various symmetries to reduce this number. First, the stress and strain tensors can
+be manipulated as 9-component linear vectors. Each component \({\sigma _{ij}}\)
+or \({\varepsilon _{k\ell }}\) becomes \({\sigma _m}\) or \({\varepsilon _n}\)
+using</p>
+
+<table class=MsoTableGrid border=0 cellspacing=0 cellpadding=0
+ style='margin-left:67.25pt;border-collapse:collapse;border:none'>
+ <tr>
+  <td width=66 valign=top style='width:49.6pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>&nbsp;</p>
+  </td>
+  <td width=78 valign=top style='width:58.45pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>\(j\) or \(\ell \) </p>
+  </td>
+  <td width=78 colspan=2 valign=top style='width:58.45pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>&nbsp;</p>
+  </td>
+  <td width=78 valign=top style='width:58.5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>&nbsp;</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=66 valign=top style='width:49.6pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>\(i\) or \(k\) </p>
+  </td>
+  <td width=84 colspan=2 valign=top style='width:62.9pt;border:none;border-bottom:
+  solid windowtext 1.0pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>1</p>
+  </td>
+  <td width=72 valign=top style='width:.75in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>2</p>
+  </td>
+  <td width=78 valign=top style='width:58.5pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>3</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=66 valign=top style='width:49.6pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>1</p>
+  </td>
+  <td width=84 colspan=2 valign=top style='width:62.9pt;border:none;padding:
+  0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>1</p>
+  </td>
+  <td width=72 valign=top style='width:.75in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>4</p>
+  </td>
+  <td width=78 valign=top style='width:58.5pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>5</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=66 valign=top style='width:49.6pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>2</p>
+  </td>
+  <td width=84 colspan=2 valign=top style='width:62.9pt;border:none;padding:
+  0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>7</p>
+  </td>
+  <td width=72 valign=top style='width:.75in;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>2</p>
+  </td>
+  <td width=78 valign=top style='width:58.5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>6</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=66 valign=top style='width:49.6pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>3</p>
+  </td>
+  <td width=84 colspan=2 valign=top style='width:62.9pt;border:none;padding:
+  0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>8</p>
+  </td>
+  <td width=72 valign=top style='width:.75in;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>9</p>
+  </td>
+  <td width=78 valign=top style='width:58.5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>3</p>
+  </td>
+ </tr>
+ <tr height=0>
+  <td width=66 style='border:none'></td>
+  <td width=78 style='border:none'></td>
+  <td width=6 style='border:none'></td>
+  <td width=72 style='border:none'></td>
+  <td width=78 style='border:none'></td>
+ </tr>
+</table>
+
+<p>Likewise, \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\leftrightarrow$}}
+\over c} \) becomes a 9×9 matrix, with the mapping \({c_{ijk\ell }} \to
+{c_{mn}}\). However, we saw that the stress and strain tensors each had only
+six independent components; they can be mapped onto 6-component linear vectors
+as follows.</p>
+
+<table class=MsoTableGrid border=0 cellspacing=0 cellpadding=0
+ style='margin-left:67.0pt;border-collapse:collapse;border:none'>
+ <tr>
+  <td width=432 colspan=9 valign=top style='width:324.1pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text style='margin-bottom:0in;line-height:normal'>\(m\) or \(n\) </p>
+  </td>
+ </tr>
+ <tr>
+  <td width=48 valign=top style='width:36.2pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>1</p>
+  </td>
+  <td width=48 valign=top style='width:35.95pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>2</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>3</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>4</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>5</p>
+  </td>
+  <td width=48 valign=top style='width:35.95pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>6</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>7</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>8</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>9</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=48 valign=top style='width:36.2pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>1</p>
+  </td>
+  <td width=48 valign=top style='width:35.95pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>2</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>3</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>4</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>5</p>
+  </td>
+  <td width=48 valign=top style='width:35.95pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>6</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>4</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>5</p>
+  </td>
+  <td width=48 valign=top style='width:.5in;border:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=text align=center style='margin-bottom:0in;text-align:center;
+  line-height:normal'>6</p>
+  </td>
+ </tr>
+</table>
+
+<p>In this form, a matrix
+representation of the stress-strain relationship requires doubling some strain
+terms:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{l}}{{\sigma _{11}}}\\{{\sigma
+_{22}}}\\{{\sigma _{33}}}\\{{\sigma _{23}}}\\{{\sigma _{31}}}\\{{\sigma
+_{12}}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{l}}{{c_{11}}}&{{c_{12}}}&{{c_{13}}}&{{c_{14}}}&{{c_{15}}}&{{c_{16}}}\\{{c_{21}}}&{{c_{22}}}&{{c_{23}}}&{{c_{24}}}&{{c_{25}}}&{{c_{26}}}\\{{c_{31}}}&{{c_{32}}}&{{c_{33}}}&{{c_{34}}}&{{c_{35}}}&{{c_{36}}}\\{{c_{41}}}&{{c_{42}}}&{{c_{43}}}&{{c_{44}}}&{{c_{45}}}&{{c_{46}}}\\{{c_{51}}}&{{c_{52}}}&{{c_{53}}}&{{c_{54}}}&{{c_{55}}}&{{c_{56}}}\\{{c_{61}}}&{{c_{62}}}&{{c_{63}}}&{{c_{64}}}&{{c_{65}}}&{{c_{66}}}\end{array}}
+\right)\left( {\begin{array}{*{20}{l}}{{\varepsilon _{11}}}\\{{\varepsilon
+_{22}}}\\{{\varepsilon _{33}}}\\{{\gamma _{23}}}\\{{\gamma _{31}}}\\{{\gamma
+_{12}}}\end{array}} \right)\)</p>
+
+<p>where \({\gamma _{ij}} = 2{\varepsilon _{ij}}\) is the <i>engineering</i>
+strain. One further simplification is found by considering the change in strain
+energy per unit volume of a material by the application of stress. For elastic
+deformation, the strain energy is equal to the work done on the system. In the
+original notation:</p>
+
+<p class=eqn>\(\delta w = \sum\nolimits_{ij} {{\sigma _{ij}} \cdot \delta
+{\varepsilon _{ij}}} \)</p>
+
+<p>We can see that:</p>
+
+<p class=eqn>\(\cfrac{{\partial w}}{{\partial {\varepsilon _{pq}}}} = {\sigma
+_{pq}} = \sum\nolimits_{k\ell } {{c_{pqk\ell }} \cdot {\varepsilon _{k\ell }}}
+\)</p>
+
+<p>Next, observe that</p>
+
+<p class=eqn>\(\cfrac{{\partial {\sigma _{pq}}}}{{\partial {\varepsilon
+_{rs}}}} = {c_{pqrs}}\)</p>
+
+<p>which can be thought of as a definition of each elastic constant.
+Now</p>
+
+<p class=eqn>\(\cfrac{{{\partial ^2}w}}{{\partial {\varepsilon _{rs}}\partial
+{\varepsilon _{pq}}}} = {c_{pqrs}}\)</p>
+
+<p>However, elasticity implies a conservative field, so the energy
+density does not depend on the order of differentiation. Thus</p>
+
+<p class=eqn>\(\cfrac{{{\partial ^2}w}}{{\partial {\varepsilon _{rs}}\partial
+{\varepsilon _{pq}}}} = \cfrac{{{\partial ^2}w}}{{\partial {\varepsilon
+_{pq}}\partial {\varepsilon _{rs}}}}\)</p>
+
+<p>Now we see that \({c_{pqrs}} = {c_{rspq}}\). The number of
+independent elastic constants for an arbitrary material is then reduced to \({{6
+\cdot \left( {6 + 1} \right)} / 2} = 21\). This number will be further reduced
+by the crystal symmetry of most materials. For a cubic material, which is
+usually oriented with its fourfold-rotation axes along the coordinate axes, we
+can assign, for \(i \ne j\)</p>
+
+<p class=eqn>\({c_{iiii}} = {c_{11}}\), \({c_{iijj}} = {c_{12}}\), \({c_{ijij}}
+= {c_{44}}\)</p>
+
+<p>Further analysis shows that all other elastic constants are zero.
+So for a cubic material in this orientation, the coupling to shear components
+is greatly reduced. The entire set of equations is:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\sigma _{11}}}\\{{\sigma
+_{22}}}\\{{\sigma _{33}}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{12}}}&{{c_{11}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon
+_{11}}}\\{{\varepsilon _{22}}}\\{{\varepsilon _{33}}}\end{array}} \right)\), \({\sigma
+_{23}} = {c_{44}} \cdot {\gamma _{23}}\), \({\sigma _{31}} = {c_{44}} \cdot
+{\gamma _{31}}\), \({\sigma _{12}} = {c_{44}} \cdot {\gamma _{12}}\)</p>
+
+<p>In the absence of shear stresses and strains, we can simplify \({\sigma
+_{ii}} \to {\sigma _i}\) \({\varepsilon _{ii}} \to {\varepsilon _i}\). We are
+left with</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\sigma _x}}\\{{\sigma
+_y}}\\{{\sigma _z}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{12}}}&{{c_{11}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon _x}}\\{{\varepsilon
+_y}}\\{{\varepsilon _z}}\end{array}} \right)\)</p>
+
+<p>We can identify the total strain-energy density that satisfies the
+above conditions:</p>
+
+<p class=eqn>\(w = \cfrac{1}{2}\sum\nolimits_{ij} {{\sigma _{ij}} \cdot
+{\varepsilon _{ij}}} = \cfrac{1}{2}\sum\nolimits_{ijk\ell } {{c_{ijk\ell }}
+\cdot {\varepsilon _{ij}} \cdot {\varepsilon _{k\ell }}} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Elastic constants</span></li>
+
+<p>Assume we stress a solid along one direction. Consider a
+rectangular rod of length <i>L</i> and cross-sectional area <i>A</i>. Opposing
+forces<i> F</i> applied to the ends along the rod axis produce a normal strain \({\sigma
+_{zz}} = {F / A}\).</p>
+
+<img class=fig id="Young"auto src="images/image002.png">
+<li class="fig caption" id_ref="Young">Young's modulus.</li>
+
+<p>There are no other stress components, i.e., \({\sigma _{xx}} =
+{\sigma _{yy}} = 0\), \({\gamma _{yz}} = {\gamma _{zx}} = {\gamma _{xy}} = 0\).
+Inverting,</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\varepsilon _x}}\\{{\varepsilon
+_y}}\\{{\varepsilon _z}}\end{array}} \right) = {\left( {\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{12}}}&{{c_{11}}}\end{array}}
+\right)^{ - 1}} \cdot \left( {\begin{array}{*{20}{c}}0\\0\\{{\sigma
+_z}}\end{array}} \right)\)</p>
+
+<p>The inverse is given by</p>
+
+<p class=eqn>\({\left( {\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{12}}}&{{c_{11}}}\end{array}}
+\right)^{ - 1}} = \cfrac{1}{{\left( {{c_{11}} + 2{c_{12}}} \right) \cdot \left(
+{{c_{11}} - {c_{12}}} \right)}} \cdot \left( {\begin{array}{*{20}{c}}{{c_{11}}
++ {c_{12}}}&{ - {c_{12}}}&{ - {c_{12}}}\\{ - {c_{12}}}&{{c_{11}} +
+{c_{12}}}&{ - {c_{12}}}\\{ - {c_{12}}}&{ - {c_{12}}}&{{c_{11}} +
+{c_{12}}}\end{array}} \right)\)</p>
+
+<p>We find normal strains on all faces</p>
+
+<p class=eqn>\({\varepsilon _x} = {\varepsilon _y} = \cfrac{{ -
+{c_{12}}}}{{\left( {{c_{11}} + 2{c_{12}}} \right) \cdot \left( {{c_{11}} -
+{c_{12}}} \right)}} \cdot {\sigma _z}\) and \({\varepsilon _z} =
+\cfrac{{{c_{11}} + {c_{12}}}}{{\left( {{c_{11}} + 2{c_{12}}} \right) \cdot
+\left( {{c_{11}} - {c_{12}}} \right)}} \cdot {\sigma _z}\)</p>
+
+<p>Young’s modulus is defined by \({\sigma _{zz}} = Y \cdot
+{\varepsilon _{zz}}\), thus</p>
+
+<p class=eqn>\(Y = \cfrac{{\left( {{c_{11}} + 2{c_{12}}} \right) \cdot \left(
+{{c_{11}} - {c_{12}}} \right)}}{{{c_{11}} + {c_{12}}}}\)</p>
+
+<p>The strains along the orthogonal directions are related to that
+along the stress axis by the Poisson’s ratio, using\({\varepsilon _x} =
+{\varepsilon _y} = - \nu \cdot {\varepsilon _z}\). We find</p>
+
+<p class=eqn>\(\nu = \cfrac{{{c_{12}}}}{{{c_{11}} + {c_{12}}}}\)</p>
+
+<p>To continue, we have</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\varepsilon _x}}\\{{\varepsilon
+_y}}\\{{\varepsilon _z}}\end{array}} \right) = {\left(
+{\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{12}}}&{{c_{11}}}\end{array}}
+\right)^{ - 1}} \cdot \left( {\begin{array}{*{20}{c}}{{\sigma _x}}\\{{\sigma
+_y}}\\{{\sigma _z}}\end{array}} \right)\)</p>
+
+<p>This becomes</p>
+
+<p class=eqn>\(Y \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon
+_x}}\\{{\varepsilon _y}}\\{{\varepsilon _z}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}1&{ - \nu }&{ - \nu }\\{ - \nu }&1&{ -
+\nu }\\{ - \nu }&{ - \nu }&1\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{\sigma _x}}\\{{\sigma _y}}\\{{\sigma _z}}\end{array}}
+\right)\)</p>
+
+<p>It is useful to note that any time we have a ratio involving
+linear combinations of \({c_{11}}\) and \({c_{12}}\), we can write it in terms
+of Poisson's ratio, i.e.,</p>
+
+<p class=eqn>\(\cfrac{{A \cdot {c_{11}} + B \cdot {c_{12}}}}{{C \cdot {c_{11}}
++ D \cdot {c_{12}}}} = \cfrac{{A + \left( {B - A} \right) \cdot \nu }}{{C +
+\left( {D - C} \right) \cdot \nu }}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Shear strain</span></li>
+
+<p>Under rotational coordinate transformations, normal and shear
+stress and strain components may be interchanged. First, we note that the
+displacement and position vectors transform under a rotation by matrix \(\user1{\tilde
+T}\) as </p>
+
+<p class=eqn>\({u'_i} = \sum\nolimits_j {{T_{ij}} \cdot {u_j}} \) and \({x'_i}
+= \sum\nolimits_j {{T_{ij}} \cdot {x_j}} \)</p>
+
+<p>A strain component in the rotated coordinates is</p>
+
+<p class=eqn>\({\varepsilon '_{ij}} = \cfrac{1}{2} \cdot \left(
+{\cfrac{{\partial {{u'}_i}}}{{\partial {{x'}_j}}} + \cfrac{{\partial
+{{u'}_j}}}{{\partial {{x'}_i}}}} \right)\)</p>
+
+<p>The rotation is isometric, so \(\user1{\tilde T}\) represents a
+unitary transformation, indicating that its inverse its transpose (\(T_{ij}^{ -
+1} = T_{ji}^{}\)). Then</p>
+
+<p class=eqn>\({\varepsilon '_{ij}} = \sum\nolimits_{k\ell } {{T_{ik}} \cdot
+{T_{j\ell }} \cdot {\varepsilon _{k\ell }}} \)</p>
+
+<p>Not surprisingly, then</p>
+
+<p class=eqn>\({\sigma '_{ij}} = \sum\nolimits_{k\ell } {{T_{ik}} \cdot
+{T_{j\ell }} \cdot {\sigma _{k\ell }}} \)</p>
+
+<p>Finally, specifying a stress-strain relationship in the rotated
+coordinates</p>
+
+<p class=eqn>\({\sigma '_{ij}} = \sum\nolimits_{k\ell } {{{c'}_{ijk\ell }}}
+{\varepsilon '_{k\ell }}\)</p>
+
+<p>Using the symmetry of \(\user1{\tilde T}\)</p>
+
+<p class=eqn>\({\sigma _{ij}} = \sum\nolimits_{mn} {{T_{mi}} \cdot {T_{nj}}
+\cdot {{\sigma '}_{mn}}} \) and \({\varepsilon '_{pq}} = \sum\nolimits_{k\ell }
+{{T_{pk}} \cdot {T_{q\ell }} \cdot {\varepsilon _{k\ell }}} \)</p>
+
+<p>We have</p>
+
+<p>\(\begin{array}{c}{\sigma _{ij}} = \sum\nolimits_{mn} {{T_{mi}}
+\cdot {T_{nj}} \cdot \sum\nolimits_{pq} {{{c'}_{mnpq}}} \left(
+{\sum\nolimits_{k\ell } {{T_{pk}} \cdot {T_{q\ell }} \cdot {\varepsilon _{k\ell
+}}} } \right)} \\ = \sum\nolimits_{k\ell } {\left( {\sum\nolimits_{mnpq}
+{{T_{mi}} \cdot {T_{nj}} \cdot {{c'}_{mnpq}} \cdot {T_{pk}} \cdot {T_{q\ell }}}
+} \right) \cdot {\varepsilon _{k\ell }}} \end{array}\)</p>
+
+<p>This leads to</p>
+
+<p class=eqn>\({c'_{ijk\ell }} = \sum\nolimits_{mnqp} {{T_{im}} \cdot {T_{jn}}
+\cdot {T_{kp}} \cdot {T_{\ell q}} \cdot {c_{mnpq}}} \)</p>
+
+<p>For a cubic material that is only subject to a single component
+of shear stress \({\sigma _{xy}}\), we see that \({\sigma _{xy}} = {c_{44}}
+\cdot {\gamma _{xy}}\). The coefficient is called the shear modulus \(\mu =
+{c_{44}}\). Now consider uniaxial deformation of a cube along its x axis by
+application of appropriate stresses, resulting in only the normal strain
+component \({\varepsilon _{xx}}\). The tensors are</p>
+
+<p class=eqn>\(\tilde \varepsilon = {\varepsilon _{xx}} \cdot \left( {\begin{array}{*{20}{c}}1&0&0\\0&0&0\\0&0&0\end{array}}
+\right)\), \(\tilde \sigma = {\varepsilon _{xx}} \cdot \left(
+{\begin{array}{*{20}{c}}{{c_{11}}}&0&0\\0&{{c_{12}}}&0\\0&0&{{c_{12}}}\end{array}}
+\right)\)</p>
+
+<p>Next consider the same situation viewed in coordinates rotated by
+45°. </p>
+
+<img class=fig id="DispRot"auto src="images/image003.png">
+<li class="fig caption" id_ref="DispRot">Rotated displacements.</li>
+
+<p>The transformation matrix is</p>
+
+<p class=eqn>\(\user1{\tilde T = }\left( {\begin{array}{*{20}{c}}{{1 / {\sqrt 2
+}}}&{{1 / {\sqrt 2 }}}&0\\{{{ - 1} / {\sqrt 2 }}}&{{1 / {\sqrt 2
+}}}&0\\0&0&1\end{array}} \right)\)</p>
+
+<p>We find that </p>
+
+<p class=eqn>\(\tilde \varepsilon ' = {\varepsilon _{xx}} \cdot \left(
+{\begin{array}{*{20}{c}}{{1 / 2}}&{{{ - 1} / 2}}&0\\{{{ - 1} /
+2}}&{{1 / 2}}&0\\0&0&0\end{array}} \right)\), \(\tilde \sigma '
+= {\varepsilon _{xx}} \cdot \left( {\begin{array}{*{20}{c}}{{{\left( {{c_{11}}
++ {c_{12}}} \right)} / 2}}&{{{\left( {{c_{12}} - {c_{11}}} \right)} /
+2}}&0\\{{{\left( {{c_{12}} - {c_{11}}} \right)} / 2}}&{{{\left(
+{{c_{11}} + {c_{12}}} \right)} / 2}}&0\\0&0&{{c_{12}}}\end{array}}
+\right)\)</p>
+
+<p>We can see that \({\sigma '_{xy}} = {{\left( {{c_{12}} -
+{c_{11}}} \right) \cdot {\varepsilon _{xx}}} / 2} = \left( {{c_{11}} -
+{c_{12}}} \right){\varepsilon '_{xy}}\). But, for an isotropic material, the
+stiffness tensor is the same in the rotated coordinates, so we know that \({\sigma
+'_{xy}} = 2{c_{44}} \cdot {\varepsilon '_{xy}}\). Therefore, \({c_{44}} =
+{{\left( {{c_{11}} - {c_{12}}} \right)} / 2}\) for an isotropic material. Anisotropy
+is minor in many cubic materials, so we typically assume this holds.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Dislocations</span></li>
+
+<p>Dislocations in crystals are linear defects that can be is
+revealed by comparing a closed Burger’s circuit in a perfect crystal to the
+equivalent circuit around the dislocation line. The Burger’s vector that closes
+the circuit is a measure of the dislocation character. The Burger’s circuit
+must be constructed sufficiently far from the dislocation core so that the
+atomic configuration along the circuit is not affected by the dislocation.</p>
+
+<img class=fig id="Disloc"auto src="images/image004.png">
+<li class="fig caption" id_ref="Disloc">Dislocations.</li>
+
+<p>Consider the angle \(\theta \) between \({\bf{b}}\) and the local
+direction \(\vec \xi \) of the dislocation line. The limiting cases of \(\theta
+= 0^\circ \) and \(\theta = 90^\circ \) are referred to as screw and edge dislocations,
+respectively. Any other value of \(\theta \) corresponds to a mixed
+dislocation, i.e.:</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{b}}||\vec \xi {\rm{: screw dislocation}}\\{\bf{b}}
+\bot \vec \xi {\rm{: edge dislocation}}\\{\rm{general case: mixed
+dislocation}}\end{array}\)</p>
+
+<p>It is a challenge to identify and describe the plastic
+deformation the comprises the core structure of a dislocation, but beyond its
+core, the primary characteristic of a dislocation is its strain field, which
+can be described by elasticity theory. </p>
+
+<img class=fig id="DislocDiag"auto src="images/image005.png">
+<li class="fig caption" id_ref="DislocDiag">Dislocation configurations.</li>
+
+<p>To predict whether an epitaxial film will be coherent or
+partially relaxed, it is useful to compare the total energy of each
+configuration. Elastic strain is associated with either case. The energy of a
+dislocated film may be less than the coherent strain energy of the film without
+the dislocation. The total energy of the dislocation consists of the strain
+energy in the medium around the dislocation line and the core energy. We will
+need to determine the strain fields around the dislocation.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Screw dislocations</span></li>
+
+<p>The vector displacement field around a straight screw dislocation
+in an infinite medium points along the dislocation axis. Far from the
+dislocation core, the displacement in one revolution around the dislocation
+equals the Burgers vector <b>b</b>. Orienting the dislocation line along z
+gives</p>
+
+<p class=eqn>\(u_z^{}\left( \theta \right) = \cfrac{\theta }{{2\pi }} \cdot b\)</p>
+
+<p>where \(\theta \) is the azimuthal angle in radians. Cylindrical coordinates
+may best suit the problem, but we could use \(\theta = \user1{ta}{\user1{n}^{
+- 1}}\left( {{y / x}} \right)\). Then</p>
+
+<p class=eqn>\(u_z^{}\left( {x,y} \right) = \cfrac{b}{{2\pi }} \cdot
+\user1{ta}{\user1{n}^{ - 1}}\left( {{y / x}} \right)\)</p>
+
+<p>The shear strains are </p>
+
+<p class=eqn>\(\gamma _{yz}^{} = \cancel{{\cfrac{{\partial u_y^{}}}{{\partial
+z}}}} + \cfrac{{\partial u_z^{}}}{{\partial y}} = \cfrac{b}{{2\pi }} \cdot
+\cfrac{{\cos \theta }}{r}\), \(\gamma _{zx}^{} = \cancel{{\cfrac{{\partial
+u_x^{}}}{{\partial z}}}} + \cfrac{{\partial u_z^{}}}{{\partial x}} = -
+\cfrac{b}{{2\pi }} \cdot \cfrac{{\sin \theta }}{r}\)</p>
+
+<p>with all other terms equal to zero. Alternatively, we can change
+back to polar coordinates by rotation of \(\tilde \varepsilon \) by \(\theta \)
+about the z axis:</p>
+
+<p class=eqn>\(\gamma _{\theta z}^{} = \cos \theta \cdot \gamma _{zx}^{} +
+\sin \theta \cdot \gamma _{yz}^{} = \cfrac{b}{{2\pi r}}\), \({\gamma _{rz}} =
+- \sin \theta \cdot {\gamma _{zx}} + \cos \theta \cdot {\gamma _{zy}} = 0\)</p>
+
+<p>The only non-zero stress component is then</p>
+
+<p class=eqn>\(\sigma _{\theta z}^{} = \mu \cdot \gamma _{\theta z}^{} =
+\cfrac{{\mu \cdot b}}{{2\pi r}}\)</p>
+
+<p>The strain energy density is</p>
+
+<p class=eqn>\(w = \cfrac{1}{2}\sum\nolimits_{ij} {{\sigma _{ij}} \cdot
+{\varepsilon _{ij}}} = \cfrac{1}{2}{\sigma _{\theta z}} \cdot {\gamma _{\theta
+z}} = \cfrac{1}{2}\cfrac{{\mu {b^2}}}{{{{\left( {2\pi r} \right)}^2}}}\)</p>
+
+<p>The total strain energy is found by volume integration. </p>
+
+<p class=eqn>\(E_d^{\left( {||} \right)} = \int_{\bf{r}} {{d^3}r \cdot w\left(
+r \right)} \)</p>
+
+<p>Cylindrical symmetry allows us to write \({d^3}r = 2\pi r \cdot
+dr \cdot dz\). For a length \(\ell \) of screw dislocation,</p>
+
+<p class=eqn>\(E_d^{\left( {||} \right)} = \cfrac{{\mu {b^2}\ell }}{{4\pi }}
+\cdot \int_{r = {r_0}}^R {\cfrac{{dr}}{r}} = \cfrac{{\mu {b^2}\ell }}{{4\pi }}
+\cdot \ln \left( {\cfrac{R}{{{r_0}}}} \right)\)</p>
+
+<p>where \({r_0}\) is the core radius and \(R\) is the range of the
+strain field. A reasonable assumption is \({r_0} \approx b\). So the energy per
+unit length is</p>
+
+<p class=eqn>\(\cfrac{{E_d^{\left( {||} \right)}}}{\ell } = \cfrac{{\mu
+{b^2}}}{{4\pi }} \cdot \ln \left( {\cfrac{R}{b}} \right)\)</p>
+
+<p>We simplistically assume </p>
+
+<p class=eqn>\(\cfrac{{E_{{\rm{core}}}^{\left( {||} \right)}}}{\ell } =
+\cfrac{{\mu {b^2}}}{{4\pi }}\)</p>
+
+<p>Thus, for a screw dislocation, we have</p>
+
+<p class=eqn>\(\cfrac{{E_d^{\left( {||} \right)}}}{\ell } = \cfrac{{\mu
+{b^2}}}{{4\pi }} \cdot \left[ {\ln \left( {\cfrac{R}{b}} \right) + 1} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Wedge dislocation</span></li>
+
+<p>We now consider <i>wedge</i> dislocations, because they help in
+the analysis of edge dislocations. Wedge dislocations do not occur in bulk
+crystals, because the average strain energy density diverges rapidly with
+increasing volume.</p>
+
+<p>A wedge dislocation exists by “cutting out” a wedge-shaped slice
+of the cylinder, discarding the wedge-shaped piece, inserting a wedge spanning
+a different angle , then stitching the cylinder back together at the seams. In
+this case, strain of roughly comparable magnitude will be induced at any given
+distance from the cylinder core. </p>
+
+<img class=fig id="Wedge"auto src="images/image006.png">
+<li class="fig caption" id_ref="Wedge">Wedge dislocation.</li>
+
+<p>To close the gap in the wedge dislocation, we have displaced
+material azimuthally by the change in circumference at each radius. The radial
+displacement \(r\) is more difficult to identify, but since we know that the
+location of the fissure in producing the wedge dislocation is irrelevant, \(u_r^{\left(
+w \right)}\) will be some function of radius times a constant, so we write </p>
+
+<p class=eqn>\(u_r^{} = \cfrac{\Omega }{{2\pi }} \cdot r \cdot f\left( r
+\right)\), \(u_\theta ^{} = \cfrac{\Omega }{{2\pi }} \cdot \theta \cdot r\)</p>
+
+<p>For plane strain, we know that \({u_z} = 0\). Therefore \({\varepsilon
+_{\theta z}} = {\varepsilon _{zr}} = 0\). A more general expression for the
+components of strain is</p>
+
+<p class=eqn>\({\varepsilon _{ij}} = \cfrac{1}{2}\left( {{{{\bf{\hat x}}}_j}
+\cdot \cfrac{{\partial {\bf{u}}}}{{\partial {x_i}}} + {{{\bf{\hat x}}}_i} \cdot
+\cfrac{{\partial {\bf{u}}}}{{\partial {x_j}}}} \right)\)</p>
+
+<p>In polar coordinates</p>
+
+<p class=eqn>\({\varepsilon _{rr}} = \cfrac{{\partial {u_r}}}{{\partial r}}\), \({\varepsilon
+_{\theta \theta }} = \cfrac{1}{r}\cfrac{{\partial {u_\theta }}}{{\partial
+\theta }} + \cfrac{{{u_r}}}{r}\),\({\gamma _{r\theta }} = \cfrac{{\partial
+{u_\theta }}}{{\partial r}} + \cfrac{1}{r}\cfrac{{\partial {u_r}}}{{\partial \theta
+}} - \cfrac{{{u_\theta }}}{r}\) </p>
+
+<p>This leads to</p>
+
+<p class=eqn>\({\varepsilon _{rr}} = \cfrac{\Omega }{{2\pi }} \cdot \left( {rf'
++ f} \right)\), \({\varepsilon _{\theta \theta }} = \cfrac{\Omega }{{2\pi }}
+\cdot \left( {1 + f} \right)\), \({\varepsilon _{r\theta }} = 0\)</p>
+
+<p>Note that, if no internal, unbalanced forces are present,
+equilibrium requires:</p>
+
+<p class=eqn>\(\sum\nolimits_i {\left( {\nabla \cdot {{{\bf{\hat x}}}_i} +
+{{{\bf{\hat x}}}_i} \cdot \nabla } \right){{\bf{T}}^{\left( i \right)}}} =
+{\bf{0}}\)</p>
+
+<p>where \({{\bf{T}}^{\left( i \right)}}\) is the traction on face <i>i</i>,
+i.e.,</p>
+
+<p class=eqn>\({{\bf{T}}^{\left( i \right)}} = \sum\nolimits_j {{\sigma
+_{ji}}{{{\bf{\hat x}}}_j}} \)</p>
+
+<p>In this case, there are no z-components of strain, so it follows
+that \({\sigma _{\theta z}} = {\sigma _{zr}} = 0\). We also found that \({\varepsilon
+_{r\theta }} = 0\), \({\sigma _{r\theta }} = 0\). With plane strain, in polar
+coordinates</p>
+
+<p class=eqn>\(\left( {\nabla \cdot {\bf{\hat r}} + {\bf{\hat r}} \cdot \nabla
+} \right){{\bf{T}}^{\left( r \right)}} + \left( {\nabla \cdot \hat \theta +
+\hat \theta \cdot \nabla } \right){{\bf{T}}^{\left( \theta \right)}} =
+{\bf{0}}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\nabla = {\bf{\hat r}}\cfrac{\partial }{{\partial r}} + \hat
+\theta \cfrac{1}{r}\cfrac{\partial }{{\partial \theta }}\)</p>
+
+<p>Note that</p>
+
+<p class=eqn>\(\cfrac{\partial }{{\partial \theta }}{\bf{\hat r}} = \hat \theta
+\), \(\cfrac{\partial }{{\partial \theta }}\hat \theta = - {\bf{\hat r}}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\nabla \cdot {\bf{\hat r}} + {\bf{\hat r}} \cdot \nabla =
+\cfrac{\partial }{{\partial r}} + \cfrac{1}{r}\), \(\nabla \cdot \hat \theta
++ \hat \theta \cdot \nabla = \cfrac{1}{r}\cfrac{\partial }{{\partial \theta
+}}\)</p>
+
+<p>The \({\bf{\hat r}}\) and \(\hat \theta \) terms are separately
+zero: </p>
+
+<p class=eqn>\(\cfrac{{\partial {\sigma _{rr}}}}{{\partial r}} +
+\cfrac{1}{r}\cfrac{{\partial {\sigma _{r\theta }}}}{{\partial \theta }} +
+\cfrac{{{\sigma _{rr}} - {\sigma _{\theta \theta }}}}{r} = 0\), \(\cfrac{{\partial
+{\sigma _{r\theta }}}}{{\partial r}} + \cfrac{1}{r}\cfrac{{\partial {\sigma
+_{\theta \theta }}}}{{\partial \theta }} + \cfrac{{2{\sigma _{r\theta }}}}{r} =
+0\)</p>
+
+<p>For the wedge dislocation, we have simply</p>
+
+<p class=eqn>\(\cfrac{{\partial {\sigma _{rr}}}}{{\partial r}} +
+\cfrac{{{\sigma _{rr}} - {\sigma _{\theta \theta }}}}{r} = 0\), \(\cfrac{{\partial
+{\sigma _{\theta \theta }}}}{{\partial \theta }} = 0\)</p>
+
+<p>The normal stresses and strains are related by</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\sigma _{rr}}}\\{{\sigma
+_{\theta \theta }}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{c_{11}}}&{{c_{12}}}\\{{c_{12}}}&{{c_{11}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon
+_{rr}}}\\{{\varepsilon _{\theta \theta }}}\end{array}} \right)\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\sigma _{rr}}}\\{{\sigma
+_{\theta \theta }}}\end{array}} \right) = \cfrac{\Omega }{{2\pi }} \cdot \left(
+{\begin{array}{*{20}{c}}{\left( {{c_{11}} + {c_{12}}} \right)f + {c_{11}}rf' +
+{c_{12}}}\\{\left( {{c_{11}} + {c_{12}}} \right)f + {c_{12}}rf' + {c_{11}}}\end{array}}
+\right)\)</p>
+
+<p>Then equilibrium requires</p>
+
+<p class=eqn>\({c_{11}}{r^2}f'' + 3{c_{11}}rf' - \left( {{c_{11}} - {c_{12}}}
+\right) = 0\)</p>
+
+<p>The solution is</p>
+
+<p class=eqn>\(f\left( r \right) = \alpha \cdot \ln \left(
+{\cfrac{r}{{{r_0}}}} \right)\)</p>
+
+<p>where \(\alpha = {{\left( {{c_{11}} - {c_{12}}} \right)} /
+{2{c_{11}}}}\). For the wedge dislocation we have</p>
+
+<p class=eqn>\({\varepsilon _{rr}} = \cfrac{\Omega }{{2\pi }} \cdot \alpha
+\cdot \left[ {\ln \left( {\cfrac{r}{{{r_0}}}} \right) + 1} \right]\), \({\varepsilon
+_{\theta \theta }} = \cfrac{\Omega }{{2\pi }} \cdot \left[ {\alpha \cdot \ln
+\left( {\cfrac{r}{{{r_0}}}} \right) + 1} \right]\)</p>
+
+<p>We can summarize the displacement vector for the wedge
+dislocation as follows</p>
+
+<p class=eqn>\({{\bf{u}}^{\left( w \right)}} = \left(
+{\begin{array}{*{20}{c}}{u_r^{\left( w \right)}}\\{u_\theta ^{\left( w
+\right)}}\end{array}} \right) = \cfrac{{\Omega \cdot r}}{{2\pi }} \cdot \left(
+{\begin{array}{*{20}{c}}{\alpha \cdot \ln \left( {\cfrac{r}{{{r_0}}}}
+\right)}\\\theta \end{array}} \right)\) </p>
+
+<p>This result will be useful in the following analysis.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Edge dislocations</span></li>
+
+<p>The strain field surrounding an edge dislocations can be
+calculated by drawing analogy to wedge dislocations. An edge dislocation is
+formed by shifting the original wedge by a slight radial offset in either
+direction parallel to one of the cuts, straining the material to align the
+outer edges, then reattaching the cylinder back together at the seams. In this
+case, deformation at the cylinder center (the dislocation core) will be
+relatively large and complex, but the amount of deformation will decrease with
+radius.</p>
+
+<p>Eshelby observed that creating both a positive and negative wedge
+dislocation of equal magnitude (wedge angle) in a cylinder results in no net
+effect, so the associated displacement fields must be equal, but opposite, i.e.,
+\({{\bf{u}}^{\left( {w - } \right)}} = - {{\bf{u}}^{\left( {w + } \right)}} =
+- {{\bf{u}}^{\left( w \right)}}\). The displacements associated with positive
+(negative) edge dislocation arise by superposing those for a positive
+(negative) wedge dislocation with those of a negative (positive) wedge
+dislocation offset radially.</p>
+
+<img class=fig id="EdgeFromWedge"auto src="images/image007.png">
+<li class="fig caption" id_ref="EdgeFromWedge">Transforming a wedge dislocation into an edge dislocation.</li>
+
+<p>Then \({{\bf{u}}^{\left( { \bot , + } \right)}} =
+{{\bf{u}}^{\left( w \right)}}\left( {x,y} \right) - {{\bf{u}}^{\left( w
+\right)}}\left( {x,y + d} \right) = {{\bf{u}}^{\left( \bot \right)}}\). The Burger’s
+vector corresponds to the lateral displacement \(b = \Omega d\) in the
+x-direction. At large radii, we can write</p>
+
+<p class=eqn>\({{\bf{u}}^{\left( \bot \right)}} = - \cfrac{b}{\Omega
+}\cfrac{\partial }{{\partial y}}{{\bf{u}}^{\left( w \right)}}\)</p>
+
+<p>It is useful to note</p>
+
+<p class=eqn>\(\cfrac{{\partial r}}{{\partial y}} = \sin \theta \) and \(\cfrac{{\partial
+\theta }}{{\partial y}} = \cfrac{{\cos \theta }}{r}\)</p>
+
+<p>Also</p>
+
+<p class=eqn>\(\cfrac{{\partial {\bf{\hat r}}}}{{\partial y}} = \cfrac{{\cos
+\theta }}{r}\hat </p>
+
+<p class=eqn>No translation available for Unknown or missing character (0xFFFD)
+from Extra Math style (0x6E from &quot;ÿEuclid Extraÿ&quot;). </p>
+
+<p class=eqn>Please add a translation for &quot;char/0xFFFD&quot; in the file
+AMath.tdl, or try using AMS-LaTeX.\), \(\cfrac{{\partial \hat </p>
+
+<p class=eqn>No translation available for Unknown or missing character (0xFFFD)
+from Extra Math style (0x6E from &quot;ÿEuclid Extraÿ&quot;). </p>
+
+<p class=eqn>Please add a translation for &quot;char/0xFFFD&quot; in the file
+AMath.tdl, or try using AMS-LaTeX.}}{{\partial y}} = - \cfrac{{\cos \theta
+}}{r}{\bf{\hat r}}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\({{\bf{u}}^{\left( \bot \right)}} = \left(
+{\begin{array}{*{20}{c}}{u_r^{\left( \bot \right)}}\\{u_\theta ^{\left(
+\bot \right)}}\end{array}} \right) = \cfrac{{ - b}}{{2\pi }} \cdot \left(
+{\begin{array}{*{20}{c}}{\alpha \cdot \left[ {\ln \left( {\cfrac{r}{{{r_0}}}}
+\right) + 1} \right] \cdot \sin \theta - \theta \cdot \cos \theta }\\{\left[
+{\alpha \cdot \ln \left( {\cfrac{r}{{{r_0}}}} \right) + 1} \right] \cdot \cos
+\theta + \theta \cdot \sin \theta }\end{array}} \right)\)</p>
+
+<p>This can be used to simulate the atomic positions of a square
+lattice containing an edge dislocation.</p>
+
+<img class=fig id="EdgeCalc"auto src="images/image008.png">
+<li class="fig caption" id_ref="EdgeCalc">Calculated atomic positions near an edge dislocation.</li>
+
+<p>We can now find the strain field for an edge dislocation</p>
+
+<p class=eqn>\(\varepsilon _{rr}^{\left( \bot \right)} = \varepsilon _{\theta
+\theta }^{\left( \bot \right)} = \cfrac{{ - b \cdot \alpha }}{{2\pi }} \cdot
+\cfrac{{\sin \theta }}{r}\), \(\gamma _{r\theta }^{\left( \bot \right)} =
+\cfrac{b}{{2\pi }} \cdot \left( {\cfrac{1}{{1 - \nu }}} \right) \cdot
+\cfrac{{\cos \theta }}{r}\)</p>
+
+<p>The stresses are found by Hooke's law</p>
+
+<p class=eqn>\(\sigma _{rr}^{\left( \bot \right)} = \sigma _{\theta \theta
+}^{\left( \bot \right)} = \left( {{c_{11}} + {c_{12}}} \right) \cdot \cfrac{{
+- b \cdot \alpha }}{{2\pi }} \cdot \cfrac{{\sin \theta }}{r}\), \(\sigma
+_{r\theta }^{\left( \bot \right)} = \mu \cdot \cfrac{b}{{2\pi }} \cdot
+\left( {\cfrac{1}{{1 - \nu }}} \right) \cdot \cfrac{{\cos \theta }}{r}\)</p>
+
+<p>The strain energy density is</p>
+
+<p class=eqn>\({w^{\left( \bot \right)}} = \cfrac{1}{2}\left( {\sigma _{rr}^{}
+\cdot \varepsilon _{rr}^{} + \sigma _{\theta \theta }^{} \cdot \varepsilon
+_{\theta \theta }^{} + \sigma _{r\theta }^{} \cdot \gamma _{r\theta }^{}}
+\right) = \cfrac{{\mu {b^2}}}{{8{\pi ^2}\left( {1 - \nu } \right)}} \cdot
+\cfrac{1}{{{r^2}}} \cdot \left[ {1 + \cfrac{{1 + 2\nu }}{{2\left( {1 - \nu }
+\right)}} \cdot \cos \left( {2\theta } \right)} \right]\)</p>
+
+<p>As for the screw dislocation, the energy per unit length of
+dislocation is found by integrating over volume</p>
+
+<p class=eqn>\(\cfrac{{E_d^{\left( \bot \right)}}}{\ell } = \cfrac{{\mu
+{b^2}}}{{4\pi \left( {1 - \nu } \right)}} \cdot \ln \left( {\cfrac{R}{{{r_0}}}}
+\right)\)</p>
+
+<p>As for the screw dislocation, we simplistically assume </p>
+
+<p class=eqn>\(\cfrac{{E_{{\rm{core}}}^{\left( \bot \right)}}}{\ell } =
+\cfrac{{\mu {b^2}}}{{4\pi \left( {1 - \nu } \right)}}\)</p>
+
+<p>Thus, for an edge dislocation, we have</p>
+
+<p class=eqn>\(\cfrac{{E_d^{\left( \bot \right)}}}{\ell } = \cfrac{{\mu
+{b^2}}}{{4\pi \left( {1 - \nu } \right)}} \cdot \left[ {\ln \left( {\cfrac{R}{b}}
+\right) + 1} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Mixed dislocations</span></li>
+
+<p>Unless a dislocation is perfectly straight, it will generally
+have varying amounts of both screw and edge components. Within the assumptions
+of linear elasticity, displacement fields from screw and edge components are
+superposable. When the angle of the Burger's vector from the dislocation line
+is \(\phi \), we can write</p>
+
+<p class=eqn>\({\bf{u}}\left( {\bf{r}} \right) = \cos \phi \cdot
+{{\bf{u}}^{\left( {||} \right)}}\left( {\bf{r}} \right) + \sin \phi \cdot
+{{\bf{u}}^{\left( \bot \right)}}\left( {\bf{r}} \right)\)</p>
+
+<p>The strain tensor then becomes</p>
+
+<p class=eqn>\(\tilde \varepsilon = \left( {\begin{array}{*{20}{c}}{\sin \phi
+\cdot \varepsilon _{rr}^{\left( \bot \right)}}&0&0\\0&{\sin \phi
+\cdot \varepsilon _{\theta \theta }^{\left( \bot \right)}}&{\cos \phi
+\cdot \varepsilon _{\theta z}^{\left( {||} \right)}}\\0&{\cos \phi \cdot
+\varepsilon _{\theta z}^{\left( {||} \right)}}&0\end{array}} \right)\)</p>
+
+<p>The elastic strain is for the mixed dislocation is found to be a
+sum of screw and edge components</p>
+
+<p class=eqn>\(E_d^{} = {\cos ^2}\phi \cdot E_d^{\left( {||} \right)} + {\sin
+^2}\phi \cdot E_d^{\left( \bot \right)}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\cfrac{{E_d^{}}}{\ell } = \cfrac{{\mu {b^2}}}{{4\pi \left( {1 -
+\nu } \right)}} \cdot \left( {1 - \nu \cdot {{\cos }^2}\phi } \right) \cdot
+\left[ {\ln \left( {\cfrac{R}{b}} \right) + 1} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Misfit dislocations</span></li>
+
+<p >Misfit dislocations can arise at a heteroepitaxial
+film/substrate interface as a result of strain relaxation or misorientation. In
+the case of strain relaxation of cubic materials with no crystallographic
+tilting, we can extend the Burger’s circuit across a film/substrate interface
+by ignoring the chemical differences. The Burger’s vector is determined by
+comparison of an ideal, coherent film, with no strain relaxation, to the
+partially relaxed film, with a misfit dislocation at the interface.</p>
+
+<img class=fig id="MisfitDisl"auto src="images/image009.png">
+<li class="fig caption" id_ref="MisfitDisl">Misfit dislocations.</li>
+
+<p>The lattice mismatch of a film material with respect to a particular substrate can
+be expressed by the misfit:</p>
+
+<p class=eqn>\(f = 1 - \cfrac{{{a_s}}}{a}\)</p>
+
+<p>where \(a\) and \(a_s\) are the film and substrate
+equilibrium lattice parameters, respectively. Biaxial stress on the epitaxial
+film causes a change in the film’s in-plane lattice parameter \({a^{\left(
+{||} \right)}}\ with
+respect to its equilibrium value. This results in an in-plane strain of</p>
+
+<p class=eqn>\({\varepsilon ^{\left( {||} \right)}} = \cfrac{{{a^{\left( {||}
+\right)}}}}{a} - 1\)</p>
+
+<p>A arbitrary distance parallel to the interface can be evaluated
+by the number of in-plane lattice parameters, \(n\) or \({n_s}\), in the film
+or substrate, respectively, using</p>
+
+<p class=eqn>\(n \cdot {a^{\left( {||} \right)}} = {n_s} \cdot {a_s}\)</p>
+
+<p>A non-zero difference \(n - {n_s}\) indicates the presence of
+misfit dislocations at the interface. Say m dislocations, with in-plane, edge
+component of the Burger’s vector, \(b_ \bot ^{\left( {||} \right)}\), are
+crossed some distance along the interface. Then we must have</p>
+
+<p class=eqn>\({n_s} \cdot {a_s} = \left\{ \begin{array}{l}{n_s} \cdot
+{a^{\left( {||} \right)}} - m \cdot b_ \bot ^{\left( {||} \right)}, &
+f\gt0\\{n_s} \cdot {a^{\left( {||} \right)}} + m \cdot b_ \bot ^{\left( {||}
+\right)}, & f\lt0\end{array} \right.\)</p>
+
+<p>We can write \(b_ \bot ^{\left( {||} \right)} = \gamma {a^{\left(
+{||} \right)}}\). Let’s assume \(f\gt0\). Then</p>
+
+<p class=eqn>\(\cfrac{m}{{{n_s}}} = \cfrac{1}{\gamma } \cdot \left( {1 -
+\cfrac{{{a_s}}}{{a{}^{\left( {||} \right)}}}} \right)\).</p>
+
+<p>The average distance between misfit dislocations is \({{{n_s}
+\cdot {a_s}} / m}\), so the misfit dislocation density is \(\eta = {m / {{n_s}
+\cdot {a_s}}}\). Combining gives</p>
+
+<p class=eqn>\(\eta = \cfrac{1}{\gamma } \cdot \left( {\cfrac{1}{{{a_s}}} -
+\cfrac{1}{{a{}^{\left( {||} \right)}}}} \right)\)</p>
+
+<p>We can use the misfit and strain</p>
+
+<p class=eqn>\(\eta = \cfrac{1}{{\gamma a}} \cdot \left( {\cfrac{1}{{1 - f}} -
+\cfrac{1}{{1 + \varepsilon {}^{\left( {||} \right)}}}} \right) \approx
+\cfrac{{f + \varepsilon {}^{\left( {||} \right)}}}{{b_ \bot ^{\left( {||}
+\right)}}}\)</p>
+
+<p>It is useful to define the in-plane misfit</p>
+
+<p class=eqn>\({f^{\left( {||} \right)}} = \cfrac{{{a^{\left( {||} \right)}} -
+{a_s}}}{a} = f + {\varepsilon ^{\left( {||} \right)}}\)</p>
+
+<p>The in-plane misfit is zero for a coherent film; after the onset
+of strain relaxation it tends towards f. For either sign of misfit, we can
+write</p>
+
+<p class=eqn>\(\eta = \cfrac{{\left| {f{}^{\left( {||} \right)}} \right|}}{{b_
+\bot ^{\left( {||} \right)}}}\)</p>
+
+<p>If an epitaxial film has zero strain, we would expect a misfit
+dislocation density of \({\eta _m} = {f / {b_ \bot ^{\left( {||} \right)}}}\).</p>
+
+<p>For a 2-D dislocation array, we need the dislocation energy per
+unit area. Given \(N\) dislocations per unit length \(L\) along the interface
+(normal to the dislocation line), we have</p>
+
+<p class=eqn>\(E_d^{} = \cfrac{N}{L} \cdot \cfrac{{E_d^{}}}{\ell } =
+\eta \cdot \cfrac{{E_d^{}}}{\ell } = \cfrac{{\left| {{f^{\left( {||}
+\right)}}} \right|}}{{b_ \bot ^{\left( {||} \right)}}} \cdot \cfrac{{\mu
+{b^2}}}{{4\pi \left( {1 - \nu } \right)}} \cdot \left( {1 - \nu \cdot {{\cos
+}^2}\phi } \right) \cdot \left[ {\ln \left( {\cfrac{R}{b}} \right) + 1}
+\right]\)</p>
+
+<p>The range R of the strain field surrounding the dislocation may
+be taken as the distance from the dislocation to a surface or to the strain
+field of another dislocation. For a thin film of thickness h, with a low
+dislocation density (\(h\lt{1 / {2\eta }}\)), the misfit dislocations are
+primarily non-interacting, so we may assume \(R \approx h\). For thicker films
+with higher dislocation densities, a better assumption is \(R \approx {1 /
+{2\eta }}\). But either, way the variation of dislocation energy with R is
+sub-linear. For the sake of qualitative analysis, it is reasonable to define
+the &quot;constant&quot;</p>
+
+<p class=eqn>\(A = \cfrac{{\mu {b^2}}}{{4\pi b_ \bot ^{\left( {||}
+\right)}\left( {1 - \nu } \right)}} \cdot \left( {1 - \nu \cdot {{\cos
+}^2}\phi } \right) \cdot \left[ {\ln \left( {\cfrac{R}{b}} \right) + 1}
+\right]\)</p>
+
+<p>We can then write</p>
+
+<p class=eqn>\(E_d^{} = A \cdot \left| {{f^{\left( {||} \right)}}}
+\right|\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Coherency strain</span></li>
+
+<p>In epitaxial growth, there is no stress normal to the growth
+surface (\({\sigma _z} = 0\)). We obtain</p>
+
+<p class=eqn>\({\varepsilon _x} + {\varepsilon _y} = \cfrac{{1 - \nu }}{Y}
+\cdot \left( {{\sigma _x} + {\sigma _y}} \right)\), \({\varepsilon _z} =
+\cfrac{{ - \nu }}{Y} \cdot \left( {{\sigma _x} + {\sigma _y}} \right)\)</p>
+
+<p>We may consider the in-plane strain to be the average \({\bar
+\varepsilon ^{\left( {||} \right)}} = {{\left( {{\varepsilon _x} + {\varepsilon
+_y}} \right)} / 2}\), and rename \({\varepsilon ^{\left( \bot \right)}} =
+{\varepsilon _z}\) Then strain along the growth direction is</p>
+
+<p class=eqn>\({\bar \varepsilon ^{\left( \bot \right)}} = \cfrac{{ - 2\nu
+}}{{1 - \nu }} \cdot {\varepsilon ^{\left( {||} \right)}}\)</p>
+
+<p>Notice that a value of \(\nu = {1 / 3}\) gives \({\varepsilon
+^{\left( \bot \right)}} = - {\bar \varepsilon ^{\left( {||} \right)}}\). For
+comparison, consider a small change of volume: </p>
+
+<p class=eqn>\(V + \Delta V = \left( {h + \Delta h} \right) \cdot \left( {w +
+\Delta w} \right) \cdot \left( {\ell + \Delta \ell } \right)\) </p>
+
+<p>To first order, the dilatation is</p>
+
+<p class=eqn>\(e = \cfrac{{\Delta V}}{V} \approx \cfrac{{\Delta h}}{h} +
+\cfrac{{\Delta w}}{w} + \cfrac{{\Delta \ell }}{\ell } = {\varepsilon _x} +
+{\varepsilon _y} + {\varepsilon _z}\)</p>
+
+<p>For an epitaxial film, as described above:</p>
+
+<p class=eqn>\(\cfrac{{\Delta V}}{V} = - \left( {1 - 2\nu } \right) \cdot
+{\varepsilon _z}\)</p>
+
+<p>Thus, if there is no volume change, we have \(\nu = {1 / 2}\).
+Typically, it is safe to assume \(\nu \lt{1 / 2}\), with \(\nu \approx {1 /
+3}\) being a common value.</p>
+
+<img class=fig id="Biaxial"auto src="images/image013.png">
+<li class="fig caption" id_ref="Biaxial">Biaxial stress.</li>
+
+<p>The strain-energy density in an epitaxial film is</p>
+
+<p class=eqn>\(w = \cfrac{1}{2}\sum\nolimits_n {{\sigma _n} \cdot {\varepsilon
+_n}} = \cfrac{1}{2} \cdot \left[ {{\sigma _x} \cdot {\varepsilon _x} + {\sigma
+_y} \cdot {\varepsilon _y} + \left( 0 \right) \cdot {\varepsilon _z}} \right]\)</p>
+
+<p>Assuming isotropic strain parallel to the substrate (\({\varepsilon
+_x} = {\varepsilon _y} = {\bar \varepsilon ^{\left( {||} \right)}} \to
+\varepsilon \)), the in-plane stress is also isotropic with \({\sigma _x} =
+{\sigma _y} = {\sigma ^{\left( {||} \right)}} \to \sigma \). Then</p>
+
+<p class=eqn>\(\sigma = \cfrac{Y}{{1 - \nu }} \cdot \varepsilon \)</p>
+
+<p>so</p>
+
+<p class=eqn>\(w = \cfrac{Y}{{1 - \nu }} \cdot {\varepsilon ^2}\)</p>
+
+<p>We often need to know the total strain energy per unit area of
+film with a thickness\(h\). </p>
+
+<p class=eqn>\({E_\varepsilon } = B \cdot {\varepsilon ^2} \cdot h\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Equilibrium structure</span></li>
+
+<p>The total energy per unit area of the epitaxial film is then </p>
+
+<p class=eqn>\(E = A \cdot \left| {{f^{\left( {||} \right)}}} \right| +
+B \cdot {\varepsilon ^2} \cdot h\)</p>
+
+<p>Note that for a coherent film, \({f^{\left( {||} \right)}} = 0\),
+so \(\varepsilon = - f\), which is called the coherency strain. There are no
+misfit dislocations, so the only energy contribution is strain energy. Thus,
+for the coherent film</p>
+
+<p class=eqn>\(E = B \cdot {f^2} \cdot h\)</p>
+
+<p>In this <i>pseudomorphic</i> state, the energy increases linearly
+with thickness. </p>
+
+<p>Now let's consider a film that is partially relaxed, which is
+referred to as a <i>metamorphic</i> state. Let us assume for simplicity that \(f\gt0\)
+and concurrently assume \( - f \le \varepsilon \le 0\). (This assumption can
+be checked later for validity.) Then</p>
+
+<p class=eqn>\(E = A \cdot \left( {f + \varepsilon } \right) + B \cdot
+{\varepsilon ^2} \cdot h\)</p>
+
+<p>In equilibrium, this energy will be a minimum at some strain
+value \({\varepsilon ^*}\):</p>
+
+<p class=eqn>\({\left. {\cfrac{{dE}}{{d\varepsilon }}}
+\right|_{\varepsilon = {\varepsilon _0}}} = 0 = A + 2B \cdot {\varepsilon _0}
+\cdot h\)</p>
+
+<p>The equilibrium strain in this configuration is</p>
+
+<p class=eqn>\({\varepsilon _0} = \cfrac{{ - A}}{{2Bh}}\)</p>
+
+<p>The corresponding in-plane misfit is</p>
+
+<p class=eqn>\({f^{\left( {||} \right)}} = f - \cfrac{A}{{2Bh}}\) </p>
+
+<p>Note that this many negative, so we need to take the absolute
+value when evaluating dislocation energy. The total energy of this
+configuration is</p>
+
+<p class=eqn>\(E = A \cdot \left| {f - \cfrac{A}{{2Bh}}} \right| +
+\cfrac{{{A^2}}}{{4Bh}}\)</p>
+
+<p>In the limit of very small h, this becomes \(E \sim
+{{{A^2}} / {4Bh}}\). So it is energetically favorable for very thin films to
+remain coherent, with \(\varepsilon = - f\). So we don't expect But at very
+large h, this reaches the limit \(E = A \cdot f\). So the two
+configurations must have equal energy at some critical thickness \({h_c}\):</p>
+
+<p class=eqn>\(A \cdot \left| {f - \cfrac{A}{{2B{h_c}}}} \right| +
+\cfrac{{{A^2}}}{{4B{h_c}}} = B \cdot {f^2} \cdot {h_c}\)</p>
+
+<p>We observe that this condition is satisfied if</p>
+
+<p class=eqn>\({h_c} = \cfrac{A}{{2Bf}}\)</p>
+
+<p>We now conclude that the equilibrium configuration is
+pseudomorphic for thicknesses less than \({h_c}\), and metamorphic for
+thicknesses greater than \({h_c}\). </p>
+
+<img class=fig id="Pseudomorph"auto src="images/image014.png">
+<li class="fig caption" id_ref="Pseudomorph">Pseudomorphic structure.</li>
+
+<p>The equilibrium strain is</p>
+
+<p class=eqn>\({\varepsilon _0} = - f \cdot \left\{ \begin{array}{l}1, &
+& h\lt{h_c}\\{{{h_c}} / h}, & & h \ge {h_c}\end{array} \right.\)</p>
+
+<p>The dislocation density is</p>
+
+<p class=eqn>\(\eta = {\eta _m} \cdot \left\{ \begin{array}{l}0, & &
+h\lt{h_c}\\1 - \cfrac{{{h_c}}}{h}, & & h \ge {h_c}\end{array} \right.\)</p>
+
+<p>This also fits in well with an expected sequence during epitaxial
+growth. The film will initially grow pseudomorphically, with a transition to
+metamorphic at greater thicknesses.</p>
+
+<img class=fig id="PseudoMeta"auto src="images/image015.png">
+<li class="fig caption" id_ref="PseudoMeta">Pseudomorphic vs. metamorphic growth.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Non-equilibrium analysis</span></li>
+
+<p>Equilibrium theory provides a good description of the trends in
+strain relaxation of epitaxial films. However, kinetic barriers impede the film
+from entirely assuming the equilibrium structure. Assume the equilibrium strain
+of a metamorphic film is \({\varepsilon _0}\), but the actual strain is \(\varepsilon
+\). The in-plane stress on the film in each case is</p>
+
+<p class=eqn>\({\sigma _0} = \cfrac{Y}{{1 - \nu }} \cdot {\varepsilon _0}\), \(\sigma
+= \cfrac{Y}{{1 - \nu }} \cdot \varepsilon \)</p>
+
+<p>The excess stress is the difference between the actual stress and
+the value in equilibrium:</p>
+
+<p class=eqn>\(\Delta \sigma = \cfrac{Y}{{1 - \nu }} \cdot \left(
+{\varepsilon - {\varepsilon _0}} \right)\)</p>
+
+<p>We would expect a larger \(\Delta \sigma \) to increase the
+driving forces advancing the structure to its equilibrium state. New
+dislocations most frequently emerge by the motion and extension of existing
+dislocations at some velocity \(v\). The time rate of change of dislocation
+density can be modeled as</p>
+
+<p class=eqn>\(\cfrac{{d\eta }}{{dt}} \propto \Delta \sigma \cdot v \cdot \eta
+\) </p>
+
+<p>The dislocation velocity is expected to be a thermally activated
+process that is itself driven by excess stress. Therefore</p>
+
+<p class=eqn>\(v \propto \Delta \sigma \cdot \exp \left( {{{ - U} / {kT}}}
+\right)\) </p>
+
+<p>where \(U\) is an activation energy. Note that \(\eta \propto
+{f^{\left( {||} \right)}}\), and \({f^{\left( {||} \right)}} = f + \varepsilon
+\). Using the equilibrium strain for a metamorphic film from the preceding
+section, we expect the strain to vary with time as</p>
+
+<p class=eqn>\(\cfrac{{d\varepsilon }}{{dt}} = C\left( T \right) \cdot {\left(
+{f \cdot \cfrac{{{h_c}}}{h} + \varepsilon } \right)^2} \cdot \left( {f +
+\varepsilon } \right)\)</p>
+
+<p>For an isothermal anneal (\({{dT} / {dt}} = 0\)) with growth
+suspended (\({{dh} / {dt}} = 0\)), we can separate variables and perform the
+integral analytically, though the solution is not in closed form.</p>
+
+<p class=eqn>\(\ln \left[ {\cfrac{{{{\left( {\varepsilon - {\varepsilon _0}}
+\right)} / {f_{}^{\left( {||} \right)}}}}}{{{{\left( {{\varepsilon _i} -
+{\varepsilon _0}} \right)} / {f_i^{\left( {||} \right)}}}}}} \right] +
+f_0^{\left( {||} \right)} \cdot \left( {\cfrac{1}{{\varepsilon - {\varepsilon
+_0}}} - \cfrac{1}{{{\varepsilon _i} - {\varepsilon _0}}}} \right) + {\left(
+{f_0^{\left( {||} \right)}} \right)^2} \cdot C\left( T \right) \cdot t = 0\)</p>
+
+<p>No mechanism for the nucleation of dislocations was included in
+the model above, so relaxation requires an initial, background dislocation
+density. We assume \({\eta _i} = {{f_i^{\left( {||} \right)}} / {b_ \bot
+^{\left( {||} \right)}}}\), where \(f_i^{\left( {||} \right)} = f +
+{\varepsilon _i}\)taking \({\varepsilon _i} = - \left( {1 - \delta } \right)
+\cdot f\), with \(\delta \ll 1\). Numerical evaluation of \(\varepsilon \left(
+t \right)\)requires iteration. We see that a higher activation energy for
+dislocation motion causes the structure to approach equilibrium more slowly.</p>
+
+<img class=fig id="NonEq"auto src="images/image016.png"></p>
+<li class="fig caption" id_ref="NonEq">Non-equilibrium analysis.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Misfit grading</span></li>
+
+<p>Even if the equilibrium structure for a film of a target
+thickness \(h\) with a given misfit \(f\) is metamorphic, it is often possible
+to insert compositionally graded layers on which the film can be grown
+pseudomorphically, essentially forming a virtual substrate. The misfit is
+graded uniformly with a grading rate \(G = {{df} / {dz}}\). </p>
+
+<img class=fig id="Grading"auto src="images/image015.png"></p>
+<li class="fig caption" id_ref="Grading">Misfit grading.</li>
+
+<p>Now, \({{d{f^{\left( {||} \right)}}} / {dz}} = G + {{d\varepsilon
+} / {dz}}\), so the dislocation density per unit length along the growth
+direction is</p>
+
+<p class=eqn>\(\cfrac{{d\eta }}{{dz}} = \cfrac{{G + {{d\varepsilon } /
+{dz}}}}{{b_ \bot ^{\left( {||} \right)}}}\). </p>
+
+<p>The energy per unit area in some thickness h is</p>
+
+<p class=eqn>\(E = \int_{z = 0}^h {dz \cdot \left\{ {A \cdot \left[ {G
++ \cfrac{{d\varepsilon }}{{dz}}} \right] + B \cdot {\varepsilon ^2}} \right\}}
+\)</p>
+
+<p>We find that</p>
+
+<p class=eqn>\( \varepsilon \left( z \right) = \left\{ {\begin{array}{*{20}{c}}{
+- G \cdot \left[ {z - \left( {h - {h_r}} \right)} \right], & z\gth -
+{h_r}}\\{0, & & & z \le h - {h_r}}\end{array}} \right. \)</p>
+
+<img class=fig id="Relaxation"auto src="images/image018.png">
+<li class="fig caption" id_ref="Relaxation">Strain relaxation.</li>
+
+<p>There is a pseudomorphic layer at the top surface of thickness</p>
+
+<p class=eqn>\({h_r} = \sqrt {\cfrac{A}{{B \cdot G}}} \)</p>
+
+<p>The strain at the surface is then</p>
+
+<p class=eqn>\(\varepsilon = - G \cdot {h_r} = - \sqrt {\cfrac{{A \cdot
+G}}{B}} \)</p>
+
+<p>Note that the strain is independent of the total thickness, i.e.,
+the amount of grading. </p>
+
+<img class=fig id="LinearGrade"auto src="images/image019.png">
+<li class="fig caption" id_ref="LinearGrade">Linear grade.</li>
+
+<p>If the grade is terminated with a buffer (a layer with uniform
+misfit) The variation of the strain with thickness is</p>
+
+<img class=fig id="Buffer"auto src="images/image020.png">
+<li class="fig caption" id_ref="Buffer">Linear grade with buffer.</li>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+ 
+</html>

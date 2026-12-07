@@ -1,0 +1,20 @@
+{
+    "names" : [
+        "TableFCC_A_Cubic",
+        "TableFCC_A_Rhom",
+        "TableFCC_A_Hex",
+        "TableCP_111_AB_Rhom",
+        "TableCP_111_AB_Hex",
+        "TableCP_111_AB_Cubic",
+        "TableCP_111_AB_dRhom",
+        "TableCP_n111_AB_Cubic",
+        "TableZB_AC_Cubic",
+        "TableZB_AC_Rhom",
+        "TableZB_AC_Hex",
+        "TableCP_111_ABC2_dRhom",
+        "TableCP_111_ABC2_Rhom",
+        "TableCP_111_ABC2_Hex",
+        "TableCP_n111_ABC2_Rhom",
+        "TableCP_n111_ABC2_Hex"
+    ]
+}

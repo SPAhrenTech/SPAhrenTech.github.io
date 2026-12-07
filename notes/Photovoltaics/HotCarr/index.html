@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "HotCarr");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Hot-carriers</span></li>
+
+<p>We need to consider the short-time (transient) behavior to analyze
+hot-carrier distributions. Within the conduction band the evolution before and
+immediately after excitation with a short pulse proceeds through various
+stages:</p>
+
+<img class=fig src="images/image001.png">
+
+<p>These are: 1) equilibrium, 2) coherent population of hot
+carriers, 3) carrier/carrier scattering, 4) hot-carriers reach thermal
+distribution, 5) carrier cooling (radiation...), 6) carrier thermalization to
+lattice temperature, 7) recombination (population shrinks), 8) equilibrium.</p>
+
+<p>Assume the CB and VB distributions are described by same
+temperature.</p>
+
+<img class=fig src="images/image002.png">
+
+<p>We can describe the J-V behavior as</p>
+
+<p class=eqn>\(J = q \cdot \left\{ {{f_S} \cdot N\left( {{E_g},\infty ,{T_S},0}
+\right) - \left[ {{f_C} \cdot N\left( {{E_g},\infty ,{T_C},\Delta {\mu _H}}
+\right) - \left( {{f_C} - {f_S}} \right) \cdot N\left( {{E_g},\infty ,{T_A},0}
+\right)} \right]} \right\}\)</p>
+
+<p>where the chemical potential is \(\Delta {\mu _H} = {E_{Fn,H}} -
+{E_{Fp,H}}\). The electron and hole distributions are</p>
+
+<p class=eqn>\(n = {N_C} \cdot {e^{{{ - \left( {{E_C} - {E_{Fn,H}}} \right)} /
+{k{T_H}}}}}\), \(p = {N_V} \cdot {e^{{{ - \left( {{E_{{F_p},H}} - {E_V}}
+\right)} / {k{T_H}}}}}\)</p>
+
+<p>The Fermi distribution involves different temperatures</p>
+
+<p class=eqn>\(f\left( {E - {E_F},T} \right) = \cfrac{1}{{{e^{{{\left( {E -
+{E_F}} \right)} / {kT}}}} + 1}}\)</p>
+
+<img class=fig src="images/image003.png">
+
+<p>The thermal distribution in the n-side contacts is related to
+that in the absorber CB by</p>
+
+<p class=eqn>\(f\left( {{E_n} - {E_{Fn,H}},{T_H}} \right) = f\left( {{E_n} -
+{E_{Fn,A}},{T_A}} \right)\)</p>
+
+<p>On the n-side</p>
+
+<p class=eqn>\(f\left( {{E_n} - {E_{Fn,H}},{T_H}} \right) = f\left( {{E_n} -
+{E_{Fn,A}},{T_A}} \right)\)</p>
+
+<p>so</p>
+
+<p class=eqn>\(\cfrac{{{E_{Fn,A}} - {E_n}}}{{{T_A}}} = \cfrac{{{E_{Fn,H}} -
+{E_n}}}{{{T_H}}}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\({E_{Fn,A}} = {E_n} + \cfrac{{{T_A}}}{{{T_H}}} \cdot \left(
+{{E_{Fn,H}} - {E_n}} \right)\)</p>
+
+<p>On the p-side</p>
+
+<p class=eqn>\(\cancel{{1 - }}f\left( {{E_p} - {E_{{F_p},H}},{T_H}} \right) =
+\cancel{{1 - }}f\left( {{E_p} - {E_{{F_p},A}},{T_A}} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\cfrac{{{E_p} - {E_{{F_p},A}}}}{{{T_A}}} = \cfrac{{{E_p} -
+{E_{{F_p},H}}}}{{{T_H}}}\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\({E_{Fp,A}} = {E_p} + \cfrac{{{T_A}}}{{{T_H}}} \cdot \left(
+{{E_{Fp,H}} - {E_p}} \right)\)</p>
+
+<p>We need to know \(\Delta E = {E_n} - {E_p}\). The output voltage
+equals the quasi-Fermi-level splitting between the contacts (at ambient
+temperature) \(\Delta {\mu _A} = {E_{Fn,A}} - {E_{Fp,A}}\). So</p>
+
+<p class=eqn>\(qV = \Delta {\mu _A} = {E_{Fn,A}} - {E_{Fp,A}} = \Delta E +
+\cfrac{{{T_A}}}{{{T_H}}} \cdot \left( {\Delta {\mu _H} - \Delta E} \right) =
+\left( {1 - \cfrac{{{T_A}}}{{{T_H}}}} \right) \cdot \Delta E +
+\cfrac{{{T_A}}}{{{T_H}}} \cdot \Delta {\mu _H}\)</p>
+
+<p>Notice that if \({T_H} \gg {T_A}\), the chemical potential
+splitting in the absorber becomes unimportant. We can find the output power
+density using \({P / A} = J \cdot V\) </p>
+
+<p>We make energy-selective contacts using periodic nanostructures.
+For example, superlattice minibands can be tuned to match a particular energy
+within the bulk CB and VB.</p>
+
+<img class=fig src="images/image004.png">
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>A hot-carrier solar cell has selective contacts that
+  		extract carriers with an energy separation \(\Delta E = 3.4\;{\rm{eV}}\).
+  		Assume the hot carriers have a temperature \({T_h} = 3000\;\rm{ K}\) and
+  		power is extracted to the ambient at \({T_a} = 300\;\rm{K}\). If the hot
+  		carriers have a quasi-Fermi-level splitting of \(\Delta {\mu _h} = 1.10\;{\rm{eV}}\),
+  		find the output voltage \(V\) of the cell.</li>
+</ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

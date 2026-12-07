@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "TransSymm");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>States of matter</span></li>
+
+<p>There are three principal states of matter: gas, liquid, and
+solid. Gases and liquids are fluids. (They flow.)</p>
+
+<p><i>gas: </i></p>
+
+<p>-Isolated molecules with occasional collisions. </p>
+
+<p>-No definite shape or volume (or density)</p>
+
+<p>-Expand to occupy available space</p>
+
+<p><i>liquid:</i></p>
+
+<p>-Molecules in contact (approx.)</p>
+
+<p>-Essentially incompressible (density ~ constant)</p>
+
+<p>-No definite shape; conform to container</p>
+
+<p>-Sufficient thermal energy to escape attraction of neighbors</p>
+
+<p><i>solid:</i></p>
+
+<p>-Crystalline materials with distinct atomic arrangements</p>
+
+<p>-Definite shape and volume</p>
+
+<p>-Insufficient thermal energy to change bonds among neighbors</p>
+
+<p>-Resists shear deformation</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Microhomogeneity of crystals</span></li>
+
+<p>The 3<sup>rd</sup> law of thermodynamics involves the entropy,
+which is defined by statistical mechanics as \(S = k \cdot \ln W\), where k is
+the Boltzmann constant and \(W\) is the number of microstates that can be
+assumed by the constituent particles (atoms or molecules) (<a class="fig link" href="#Boltzmann"></a>). The 3<sup>rd</sup>
+law is sometimes interpreted as <i>the entropy of a system tends towards zero
+as the temperature approaches absolute zero</i>. The Helmoltz free energy, expressed
+by \(F = U - T \cdot S\), where \(U\) is the internal energy and \(T\) is the
+absolute temperature, is a minimum for a mechanically isolated system at
+constant \(T\). At some finite temperature, the configuration that establishes
+this minimum depends on the coordinates and momenta of each of the particles.
+Thus, the state of a collection of particles at \(T = 0{\rm{ K}}\)would be
+determined entirely by \(U\), which depends only on the particle coordinates. If
+this configuration is unique (non-degenerate), only a single microstate would
+represent the ground state assumed at absolute zero, so that \(W = 1\), in
+which case we would have \(S = 0\). Whereas this would hold for an ensemble of
+featureless spherical particles without quantum-mechanical properties, in
+reality, there are other contributions to entropy, such as internal degrees of
+freedom, that will affect this conclusion. Nonetheless, it can be argued that a
+substance tends towards its ground state at low temperatures, and this state is
+likely to be small in number.</p>
+
+<p>We do know that matter is discrete, meaning it is composed of
+atoms, rather than continuous. Though an atom may have spherical symmetry, its
+electronic structure changes with distance from the nucleus, so not all points
+are unique. Therefore, for a collection of atoms, some arrangement of the atoms
+must represent the minimum energy for the configuration, and any two matching
+collections of atoms must share the same ground-state configuration. If these
+collections represent subvolumes within a macroscopic system of condensed
+matter, then all other subvolumes selected from within this larger volume must
+share the same configuration. This requires the system to be translationally
+invariant, i.e., periodic. This property of “microhomogeneity” is used to argue
+that the minimum-energy (ground) state any material would be a crystalline
+solid. However, it may be difficult or impossible to reach that state for any
+given material at standard pressure, due to an inability to sufficiently cool
+the material. Increasing pressure has a similar effect to reducing temperature,
+so it sometimes possible to solidify (“freeze”) materials (e.g., H) by
+increasing pressure. </p>
+
+<img class=fig id="Boltzmann" src="images/image001.png" alt="Boltzmann">
+<li class="fig caption" id_ref="Boltzmann">Boltzmann's ideas enabled a statistical understanding of thermodynamics.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Amorphous materials</span></li>
+
+<p>A pair of oppositely charged ions clearly has a net electrostatic
+attraction. But even neutral atoms typically have a net attraction due to the
+covalent sharing of electrons that overcomes the electrostatic repulsion of the
+positive nuclei. For both ionic and covalent bonding, some equilibrium
+separation is established (<a class="fig link" href="#EqSepar"></a>).</p>
+
+<img class=fig id="EqSepar" src="images/image002.png" alt="EqSepar">
+<li class="fig caption" id_ref="EqSepar">An amorphous state can be stabilized by kinetic barriers to solidification as a crystal.</li>
+
+<p>A material may be trapped in a metastable, disordered or
+nanocrystalline state when, for example it is synthesized under non-equilibrium
+conditions, which may involve quenching from a high temperature. The physical
+properties of these materials may resemble those of solids, but they do not
+have long-range translation symmetry. They can be considered “overcooled” solids.</p>
+
+<p>Glass and pitch are two common examples of amorphous materials.
+Disordered glass can be referred to as a-SiO<sub>2</sub>. Its crystalline
+counterpart is crystal quartz (<a class="fig link" href="#Quartz"></a>), referred to as c-SiO<sub>2</sub>. These have the
+same chemical formula (although glass often contains impurities to affect its
+properties) and are both optically transparent. However, glass fractures in an
+irregular manner, whereas quartz cleaves on distinct crystal faces. The small
+fragments of broken quartz exhibit many of the same facets as large pieces of
+quartz. Glass is composed of long changes of randomly arranged SiO<sub>2</sub>
+molecules. Quartz contains a periodic, 3-D repetition of SiO<sub>2</sub>
+molecules, which are arranged into SiO<sub>4</sub> tectrahedra. Glass has no
+definite melting temperature; it exhibits increasing fluidity as the
+temperature is increased. Essentially, the constituent atoms have insufficient
+mobility to crystallize in a measurable time. Quartz melts at near 1700 °C.</p>
+
+<img class=fig id="Quartz" src="images/quartz.png" alt="Quartz">
+<li class="fig caption" id_ref="Quartz">Images and atomic structure of quartz.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Transformations, congruence, and symmetry</span></li>
+
+<p><i>Isometric </i>transformations are movements that keep the
+distance between any pair of points on an object unchanged.</p>
+
+<p>Objects are <i>congruent </i>if there is a one-to-one
+correspondence between related points on the objects, such that the distance
+between two points on one of the objects is equal to that between the related
+points on the other object.</p>
+
+<p>Congruence may be <i>direct</i> or <i>opposite</i>.</p>
+
+<p>Objects with direct congruence may be brought into coincidence by
+<q>direct</q> <i>movement</i> (<a class="fig link" href="#Movement"></a>). A direct movement of an object is one in which the
+object behaves like a rigid body. We can envision the undistorted object at all
+intermediate steps. Direct movements are also called motions, proper motions,
+direct motions, or motions of the fist kind. Only one of the following three
+kinds of direct movement are required, in general, to bring congruent objects
+into coincidence. </p>
+
+<p>1) translation</p>
+
+<p>2) rotation</p>
+
+<p>3) rototranslation</p>
+
+<p>Objects with opposite congruence are called <i>enantiomers</i>
+(enantiomeric). They are isometric, but not superposable on each other. Objects
+with opposite congruence may be brought into coincidence by <q>opposite</q> movement.
+An opposite movement of an object cannot be pictured as a continuous
+transformations of a rigid body. Opposite movements are also called improper
+motions, opposite motions, or motions of the second kind. Objects with opposite
+congruence may be brought into coincidence by the following improper motions:</p>
+
+<p>1) inversion (w.r.t. a point)</p>
+
+<p>2) reflection (w.r.t. a plane)</p>
+
+<p>3) rotoinversion (w.r.t. an axis and a point on the axis, in
+either order)</p>
+
+<p>4) glide</p>
+
+<p>5) rotoreflection</p>
+
+<img class=fig id="Movements" src="images/image005.png" alt="Movements"">
+<li class="fig caption" id_ref="Movements">Isometric transformations may comprise direct or opposite movements.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Symmetry operations and elements</span></li>
+
+<p>A symmetry operation is an isometric transformation of an entire
+space that leaves all properties of the space unchanged.</p>
+
+<p>A symmetry element is a point, line, or plane w.r.t. which
+symmetry operations are performed. Points on the symmetry element often remain
+unaffected by the transformation, except, for example, when a translation is
+involved.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Isometric transformations can be performed by dired</span></li>
+
+<p>An <i>affine</i> transformation maps points to points, lines to
+lines, and planes to planes, but it does not necessarily preserve angles. These
+transformations can always be written in the general form </p>
+
+<p class=eqn>\({\bf{r'}} = \rm{M} \cdot {\bf{r}} + {\bf{t}}\) </p>
+
+<p>where \(M\) is a matrix. We can specify a vector in cartesian
+coordinates as \({\bf{r}} = x{\bf{\hat x}} + y{\bf{\hat y}} + z{\bf{\hat z}}\).
+This can be factored into the product of a matrix with a column vector</p>
+
+<p class=eqn>\({\bf{r}} = \left( {\begin{array}{*{20}{c}}{{\bf{\hat
+x}}}&{{\bf{\hat y}}}&{{\bf{\hat z}}}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}x\\y\\z\end{array}} \right)\)</p>
+
+<p>For the moment, let&apos;s call the matrix \({\rm{A}^T}\). We will
+study its properties later. In unit cartesian coordinates, it is simply
+identity. That is, the basis refers the unit vectors to themselves.</p>
+
+<p class=eqn>\({\rm{A}^T} = \left( {\begin{array}{*{20}{c}}{{\bf{\hat
+x}}}&{{\bf{\hat y}}}&{{\bf{\hat z}}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}1&0&0\\0&1&0\\0&0&1\end{array}}
+\right) = I\)</p>
+
+<p>So, we can pass between two forms to write a vector.</p>
+
+<p class=eqn>\({\bf{r}}\rm{ = }{\rm{A}^T} \cdot \rm{X}\),\(\rm{X} =
+\left( {\begin{array}{*{20}{c}}x\\y\\z\end{array}} \right)\)</p>
+
+<p>Our affine transformation can be written</p>
+
+<p class=eqn>\(\rm{X' = M} \cdot \rm{X + T}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Types of isometric transformations</span></li>
+
+<p>Consider a vector connecting two points 1 and 2: \({\bf{r}} =
+{{\bf{r}}_2} - {{\bf{r}}_1}\) . After an affine transformation of all points in
+space, the vector is \({\bf{r'}} = {{\bf{r'}}_2} - {{\bf{r'}}_1}\), where \({{\bf{r'}}_1}
+= M \cdot {{\bf{r}}_1} + {\bf{t}}\) and \({{\bf{r'}}_2} = M \cdot {{\bf{r}}_2}
++ {\bf{t}}\). So \({\bf{r'}} = \rm{M} \cdot {\bf{r}}\). If the
+transformation is isometric, then \(\left| {{\bf{r'}}} \right| = \left|
+{\bf{r}} \right|\). We can use </p>
+
+<p class=eqn>\({\left| {\bf{r}} \right|^2} = {\bf{r}} \cdot {\bf{r}} =
+{\rm{X}^T} \cdot \rm{X}\)</p>
+
+<p>and </p>
+
+<p class=eqn>\({\left| {{\bf{r'}}} \right|^2} = {\bf{r'}} \cdot {\bf{r'}} =
+{\rm{X'}^T} \cdot \rm{X'} = {\left( {\rm{MX}} \right)^T} \cdot
+\rm{MX}\)</p>
+
+<p>So </p>
+
+<p class=eqn>\({\rm{X}^T} \cdot \rm{X} = {\left( {\rm{MX}} \right)^T}
+\cdot \rm{MX}\).</p>
+
+<p>The transpose of a product is the product of the transposes: </p>
+
+<p class=eqn>\({\rm{X}^T} \cdot \rm{X} = \left( {{\rm{X}^T} \cdot
+{\rm{M}^T}} \right) \cdot \rm{M} \cdot \rm{X} = {\rm{X}^T} \cdot
+\left( {{\rm{M}^T} \cdot \rm{M}} \right) \cdot {\bf{X}}\)</p>
+
+<p>Apparently \({\rm{M}^T} \cdot \rm{M} = \rm{I}\), so \({\rm{M}^T}
+= {\rm{M}^{ - 1}}\). Since \(\det (I) = 1\) , we know that \(\det \left(
+{{\rm{M}^T} \cdot \rm{M}} \right) = 1\). The determinant of a product is
+the product of the determinants (if the determinants exist), i.e., \(\det
+\left( {\rm{A} \cdot \rm{B}} \right) = \det \left( \rm{A} \right)
+\cdot \det \left( \rm{B} \right)\) . So \(1 = \det \left( {{\rm{M}^T}}
+\right) \cdot \det \left( \rm{M} \right)\). But \(\det \left(
+{{\rm{M}^T}} \right) = \det \left( \rm{M} \right)\), so \({\det ^2}\left(
+\rm{M} \right) = 1\). This means that \(\det \left( \rm{M} \right) = \pm
+1\). We have two types of isometric transformations:</p>
+
+<p class=eqn>\(\det \left( \rm{M} \right) = \left\{ \begin{array}{l} + 1,
+& {\rm{proper}}\\ - 1, & {\rm{improper}}\end{array} \right.\)</p>
+
+<p>In 2-D, we can write M in the generic form</p>
+
+<p class=eqn>\(\rm{M} = \left(
+{\begin{array}{*{20}{c}}a&b\\c&d\end{array}} \right)\) </p>
+
+<p>Clearly </p>
+
+<p class=eqn>\({\rm{M}^T} \cdot \rm{M} = \left(
+{\begin{array}{*{20}{c}}a&c\\b&d\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}a&b\\c&d\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{a^2} + {c^2}}&{ab + cd}\\{ab + cd}&{{b^2} +
+{d^2}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}1&0\\0&1\end{array}} \right)\)</p>
+
+<p>So we know three things</p>
+
+<p class=eqn>i) \(1 = {a^2} + {c^2} = {b^2} + {d^2}\)</p>
+
+<p class=eqn>ii) \(0 = ab + cd\) </p>
+
+<p class=eqn>iii) \( \pm 1 = ad - bc\)</p>
+
+<p>From i), we can define two angles: \(a = \cos {\theta _1}\), \(b
+= - \sin {\theta _2}\)\(c = \sin {\theta _1}\), and \(d = \cos {\theta _2}\). From
+iii), we have</p>
+
+<p class=eqn>\( \pm 1 = \cos {\theta _1}\cos {\theta _2} + \sin {\theta _1}\sin
+{\theta _2} = \cos \left( {{\theta _2} - {\theta _1}} \right)\)</p>
+
+<p>From ii), we know that \({c / a} = - {b / d}\), so \(\tan
+{\theta _1} = \tan {\theta _2}\). Then \({\theta _2} - {\theta _1} = n\pi \),
+where \(n \in \mathbb{Z}\), where proper transformations have \(n\) even and
+improper have \(n\) odd. Let&apos;s rename \({\theta _2} \to \theta \). We have</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{\cos \left( {\theta
+- n\pi } \right)}&{ - \sin \theta }\\{\sin \left( {\theta - n\pi }
+\right)}&{\cos \theta }\end{array}} \right)\)</p>
+
+<p>The proper transformations (<i>n</i> even) give</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{\cos \theta }&{
+- \sin \theta }\\{\sin \theta }&{\cos \theta }\end{array}} \right)\)</p>
+
+<p>and the improper transformations (<i>n</i> odd) give</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{ - \cos \theta
+}&{ - \sin \theta }\\{ - \sin \theta }&{\cos \theta }\end{array}}
+\right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotations</span></li>
+
+<p>A point <i>P</i> can be located by the vector \({\bf{r}}\)
+pointing from the origin (\(\mathit0\)) to <i>P</i>. In 2-D cartesian coordinates:</p>
+
+<p class=eqn>\({\bf{r}} = x{\bf{\hat x}} + y{\bf{\hat y}} = r \cdot \cos \phi
+{\bf{\hat x}} + r \cdot \sin \phi {\bf{\hat y}}\)</p>
+
+<p>where \(r\) is the length of \({\bf{r}}\) and \(\phi \) is the
+angle from the x axis. </p>
+
+<p>Rotating <i>P</i> about the origin by an angle \(\theta \) onto \(P'\),
+located by the vector \({\bf{r'}}\), gives</p>
+
+<p class=eqn>\({\bf{r'}} = x'{\bf{\hat x}} + y'{\bf{\hat y}} = r \cdot \cos
+\left( {\phi + \theta } \right){\bf{\hat x}} + r \cdot \sin \left( {\phi +
+\theta } \right){\bf{\hat y}}\)</p>
+
+<p>where the distance from the origin is unchanged. Using trig
+identities:</p>
+
+<p class=eqn>\(\begin{array}{l}x' = r \cdot \cos \left( {\phi + \theta }
+\right) = r \cdot \cos \phi \cdot \cos \theta - r \cdot \sin \phi \cdot \sin
+\theta \\y' = r \cdot \sin \left( {\phi + \theta } \right) = r \cdot \cos
+\phi \cdot \sin \theta + r \cdot \sin \phi \cdot \cos \theta \end{array}\)</p>
+
+<p>So </p>
+
+<p class=eqn>\(\begin{array}{l}x' = \cos \theta \cdot x - \sin \theta \cdot
+y\\y' = \sin \theta \cdot x + \cos \theta \cdot y\end{array}\)</p>
+
+<p>The coefficients can be represent by a matrix</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{x'}\\{y'}\end{array}} \right) =
+\left( {\begin{array}{*{20}{c}}{\cos \theta }&{ - \sin \theta }\\{\sin
+\theta }&{\cos \theta }\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}x\\y\end{array}} \right)\)</p>
+
+<p>or \({\bf{r'}} = {\rm{R}_\theta } \cdot {\bf{r}}\). The matrix
+is the same as our 2-D proper transformation, so the angle in \(\rm{M}\) for
+proper transformations can be identified as the angle of rotation.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reflections</span></li>
+
+<p>Consider the improper transformation with \(\theta = 0\).</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}{ -
+1}&0\\0&1\end{array}} \right)\)</p>
+
+<p>Applying this to a point located by vector r gives </p>
+
+<p class=eqn>\({\bf{r'}} = \rm{M} \cdot {\bf{r}} = \left(
+{\begin{array}{*{20}{c}}{ - x}\\y\end{array}} \right)\)</p>
+
+<p>This is a reflection in x (across the y axis). So we can label
+this particular matrix</p>
+
+<p class=eqn>\({m_x} = \left( {\begin{array}{*{20}{c}}{ -
+1}&0\\0&1\end{array}} \right)\)</p>
+
+<p>Another case to consider is \(\theta = 180^\circ \):</p>
+
+<p class=eqn>\(\rm{M} = \left( {\begin{array}{*{20}{c}}1&0\\0&{ -
+1}\end{array}} \right)\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\({\bf{r'}} = \rm{M} \cdot {\bf{r}} = \left(
+{\begin{array}{*{20}{c}}x\\{ - y}\end{array}} \right)\)</p>
+
+<p>so this is a reflection in y (across the x axis). </p>
+
+<p class=eqn>\({m_y} = \left( {\begin{array}{*{20}{c}}1&0\\0&{ -
+1}\end{array}} \right)\)</p>
+
+<p>But x and y axes are 90° apart, so how do we interpret the angle \(\theta
+\)?</p>
+
+<p>Let&apos;s reflect across a line with its normal at angle \(\theta \)
+from the x axis . We can do this with the following steps: 1) rotate CW by \(\theta
+\); 2) reflect across x; 3) rotate CCW by \(\theta \). We will call the
+combined operation \({m_\theta }\)  (<a class="fig link" href="#Reflection"></a>).</p>
+
+<p class=eqn>\({\bf{r'}} = {\rm{R}_\theta } \cdot {m_x} \cdot {\rm{R}_{ -
+\theta }} \cdot {\bf{r}} = {m_\theta } \cdot {\bf{r}}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({m_\theta } = \left( {\begin{array}{*{20}{c}}{\cos \theta
+}&{ - \sin \theta }\\{\sin \theta }&{\cos \theta }\end{array}} \right)
+\cdot \left( {\begin{array}{*{20}{c}}{ - 1}&0\\0&1\end{array}} \right)
+\cdot \left( {\begin{array}{*{20}{c}}{\cos \theta }&{\sin \theta }\\{ -
+\sin \theta }&{\cos \theta }\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{
+- \cos \left( {2\theta } \right)}&{ - \sin \left( {2\theta } \right)}\\{ -
+\sin \left( {2\theta } \right)}&{\cos \left( {2\theta }
+\right)}\end{array}} \right)\)</p>
+
+<img class=fig id="Reflection" src="images/image006.png" alt="Reflection"">
+<li class="fig caption" id_ref="Reflection">Reflection.</li>
+
+<p>So we need to use this form to reflect across a line with its
+normal at angle \(\theta \) from the x axis. Now we can say \({m_x} =
+{m_{0^\circ }}\) and \({m_y} = {m_{90^\circ }}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Invariant points</span></li>
+
+<p>The only matrices we need for isometric transformations in 2-D
+describe rotations (proper):</p>
+
+<p class=eqn>\({\rm{R}_\theta } = \left( {\begin{array}{*{20}{c}}{\cos
+\theta }&{ - \sin \theta }\\{\sin \theta }&{\cos \theta }\end{array}}
+\right)\)</p>
+
+<p>or reflections (improper)</p>
+
+<p class=eqn>\({m_\theta } = \left( {\begin{array}{*{20}{c}}{ - \cos \left(
+{2\theta } \right)}&{ - \sin \left( {2\theta } \right)}\\{ - \sin \left(
+{2\theta } \right)}&{\cos \left( {2\theta } \right)}\end{array}} \right)\)</p>
+
+<p>We often associate the transformation with the locust of points
+that are unchanged by the transformation; that is, those with coordinates \(\rm{X}\)
+satisfying \(\rm{M} \cdot \rm{X} = \rm{X}\). For a rotation in 2-D,
+the only invariant point, which must satisfy \({\rm{R}_\theta } \cdot
+\rm{X} = \rm{X}\), is the origin \(O\), i.e.</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}0\\0\end{array}} \right)\) </p>
+
+<p>We recognize the transformation to be a CW rotation by \(\theta \)
+about the origin.</p>
+
+<p>Points that are invariant under reflection must satisfy \({m_\theta
+} \cdot \rm{X} = \rm{X}\). Some algebra gives the equation \(\cos \theta
+\cdot x + \sin \theta \cdot y = 0\). We could write the locust of invariant
+points as</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = s
+\cdot \left( {\begin{array}{*{20}{c}}{ - \sin \theta }\\{\cos \theta
+}\end{array}} \right)\)</p>
+
+<p>where \(s\) is a free variable. We can see that this set of
+points crosses the origin when \(s = 0\). </p>
+
+<p>Consider the set of all points along the y axis, which is, by
+definition, a line</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}0\\s\end{array}} \right)\)</p>
+
+<p>We could rotate all points on the line by applying \({R_\theta }\)</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\cos \theta }&{ - \sin \theta }\\{\sin \theta
+}&{\cos \theta }\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}0\\s\end{array}} \right) = s \cdot \left( {\begin{array}{*{20}{c}}{
+- \sin \theta }\\{\cos \theta }\end{array}} \right)\)</p>
+
+<p>So we can see that the set of invariant points under reflection \({m_\theta
+}\) are this along a line rotated CW by an angle \(\theta \) from the y axis.
+When we continue to 3-D transformations, we will see that is more practical to
+describe a reflection by the direction normal to the locust of invariant
+points. This normal direction is 90\(^\circ \) from the line of reflection,
+corresponding to a CW rotation of \(\theta \) from the x-direction. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Double reflection-intersecting lines</span></li>
+
+<p>Now consider the sequential reflection in 2-D across two lines \({m_1}\)
+and \({m_2}\) at an angle \(\alpha \) from each other (<a class="fig link" href="#DoubleRef"></a>). Let&apos;s assume the lines
+intersect at O. Their normals are at \({\theta _1}\) and \({\theta _2}\) from
+the x-axis. Reflecting first across\({m_1}\), then across \({m_2}\):</p>
+
+<p class=eqn>\(\begin{array}{c}{\bf{r'}} = {m_{_{{\theta _2}}}} \cdot
+{m_{_{{\theta _1}}}} \cdot {\bf{r}}\\ = \left( {\begin{array}{*{20}{c}}{ - \cos
+\left( {2{\theta _2}} \right)}&{ - \sin \left( {2{\theta _2}} \right)}\\{ -
+\sin \left( {2{\theta _2}} \right)}&{\cos \left( {2{\theta _2}} \right)}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{ - \cos \left( {2{\theta _1}}
+\right)}&{ - \sin \left( {2{\theta _1}} \right)}\\{ - \sin \left( {2{\theta
+_1}} \right)}&{\cos \left( {2{\theta _1}} \right)}\end{array}} \right)
+\cdot {\bf{r}}\\{\bf{r'}} = \left( {\begin{array}{*{20}{c}}{\cos \left[
+{2\left( {{\theta _2} - {\theta _1}} \right)} \right]}&{ - \sin \left[
+{2\left( {{\theta _2} - {\theta _1}} \right)} \right]}\\{\sin \left[ {2\left(
+{{\theta _2} - {\theta _1}} \right)} \right]}&{\cos \left[ {2\left(
+{{\theta _2} - {\theta _1}} \right)} \right]}\end{array}} \right) \cdot
+{\bf{r}} = {\rm{R}_{2\left( {{\theta _2} - {\theta _1}} \right)}} \cdot
+{\bf{r}}\end{array}\)</p>
+
+<p>The net effect is the rotation \({\rm{R}_{2\alpha }}\), which
+is twice the angle between the lines.</p>
+
+<img class=fig id="DoubleRef" src="images/image007.png" alt="DoubleRef">
+<li class="fig caption" id_ref="DoubleRef">Double reflection.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>2-D transformations</span></li>
+
+<p>We can use an asymmetric right triangle as a “metric” in 2-D (<a class="fig link" href="#TwoDTransf"></a>).  
+Say we want to map congruent triangles onto each other. One way to map \(A'B'C'\)
+onto \(ABC\) is to translate by the vector \({\bf{t}} = A - A'\) , which bring \(A'\)
+into coincidence with \(A\). Then we rotate to bring \(B'\) and \(C'\) into coincidence
+with \(B\) and \(C\). We could have brought any corresponding points on the
+metric into coincidence, then used that point as the rotation center. </p>
+
+<img class=fig id="TwoDTransf" src="images/image008.png" alt="TwoDTransf">
+<li class="fig caption" id_ref="TwoDTransf">Isometric transformation in two dimensions.</li>
+
+<p>We can write out the 2-D transformation 
+\(X' = M \cdot X + T\) as follows:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{x'}\\{y'}\end{array}} \right) =
+\left(
+{\begin{array}{*{20}{c}}{{m_{11}}}&{{m_{12}}}\\{{m_{21}}}&{{m_{22}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) + \left(
+{\begin{array}{*{20}{c}}{{t_x}}\\{{t_y}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{m_{11}}x + {m_{12}}y + {t_x}}\\{{m_{21}}x + {m_{22}}y
++ {t_y}}\end{array}} \right)\) </p>
+
+<p>Let&apos;s define a new type of column vector with one extra row. </p>
+
+<p class=eqn>\(\rm{Y'} = \left( {\begin{array}{*{20}{c}}{x'}\\{y'}\\1\end{array}}
+\right) = \left(
+{\begin{array}{*{20}{c}}{{m_{11}}}&{{m_{12}}}&{{t_x}}\\{{m_{21}}}&{{m_{22}}}&{{t_y}}\\0&0&1\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}x\\y\\1\end{array}} \right) =
+\rm{N} \cdot \rm{Y}\)</p>
+
+<p>We could write this new matrix as</p>
+
+<p class=eqn>\(\rm{N} = \left( {\begin{array}{*{20}{c}}{\left( \rm{M}
+\right)}&{\bf{t}}\\0&1\end{array}} \right)\)</p>
+
+<p>Say we know three points of corresponding point pairs, i.e. \({X_1}
+\to {X'_1}\), \({X_2} \to {X'_2}\), \({X_3} \to {X'_3}\). These can be sorted
+into matrices</p>
+
+<p class=eqn>\(\rm{Y} = \left(
+{\begin{array}{*{20}{c}}{{x_1}}&{{x_2}}&{{x_3}}\\{{y_1}}&{{y_2}}&{{y_3}}\\1&1&1\end{array}}
+\right)\) and \(\rm{Y'} = \left(
+{\begin{array}{*{20}{c}}{{{x'}_1}}&{{{x'}_2}}&{{{x'}_3}}\\{{{y'}_1}}&{{{y'}_2}}&{{{y'}_3}}\\1&1&1\end{array}}
+\right)\)</p>
+
+<p>If \(\rm{Y}\) is invertible, we can now find \(\rm{N}\)
+using \(\rm{N} = \rm{Y'} \cdot {\rm{Y}^{ - 1}}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Inverting a matrix</span></li>
+
+<p>A general procedure for inverting a matrix \(\rm{M}\) is
+described by the notation</p>
+
+<p class=eqn>\({\rm{M}^{ - 1}} = \cfrac{1}{{\det \left( \rm{M} \right)}}
+\cdot {\rm{adj}}\left( \rm{M} \right)\) </p>
+
+<p>where \(\det \left( \rm{M} \right)\) is the determinant and \({\rm{adj}}\left(
+\rm{M} \right)\) refers to the adjugate matrix \({\rm{adj}}\left( \rm{M}
+\right) = {\rm{C}^T}\), where \(\rm{C}\) contains the cofactors of \(\rm{M}\)
+</p>
+
+<p class=eqn>\({C_{ij}} = {\left( { - 1} \right)^{i + j}} \cdot \det \left[
+{\rm{M}\left( {i|j} \right)} \right]\)</p>
+
+<p>Here, \(\rm{M}\left( {i|j} \right)\) is found from \(\rm{M}\)
+with row \(i\) and column \(j\) removed. This can be used to write the
+determinant in a recursive form</p>
+
+<p class=eqn>\(\det \left( \rm{M} \right) = \sum\nolimits_j {{{\left( { - 1}
+\right)}^j} \cdot M_{1j}^{} \cdot \det \left[ {\rm{M}\left( {1|j} \right)}
+\right]} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Transformations with translations</span></li>
+
+<p>We will often want to group a transformation \({\bf{r'}} =
+\rm{M} \cdot {\bf{r}} + {\bf{t}}\) differently to make the type of
+transformation more obvious, for example</p>
+
+<p class=eqn>\({\bf{r'}} = \rm{M} \cdot \left( {{\bf{r}} - {{\bf{r}}_0}}
+\right) + {{\bf{r}}_0} + {{\bf{t}}_0}\) </p>
+
+<p>in which case \({\bf{t}} = \left( {\rm{I} - \rm{M}} \right)
+\cdot {{\bf{r}}_0} + {{\bf{t}}_0}\). In the form above, \({{\bf{r}}_0}\)
+represents the plane, line, or point at which the reflection, rotation, or
+inversion, respectively, is performed, while \({{\bf{t}}_0}\) represents the
+translation component of the transformation. We first translate the point at \({{\bf{r}}_0}\)
+to the origin, apply M, translate back, then apply the pure translation by \({{\bf{t}}_0}\).
+This will be useful for the symmetry operations relevant to crystallography, because
+we are interested in those for which the multiplication by \(M\) commutes with
+the addition of \({{\bf{t}}_0}\). (This allows identification unique set of
+transformations that don&apos;t depend on how we decide to group terms.) Therefore, \(M
+\cdot \left( {{\bf{r}} - {{\bf{r}}_0}} \right) + {{\bf{r}}_0} + {{\bf{t}}_0} =
+M \cdot \left( {{\bf{r}} - {{\bf{r}}_0} + {{\bf{t}}_0}} \right) + {{\bf{r}}_0}\),
+which requires \(M \cdot {{\bf{t}}_0} = {{\bf{t}}_0}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotation about an arbitrary point</span></li>
+
+<p>The rotation matrix \({\rm{R}_\theta }\) rotates by \(\theta \)
+about \( O \). To rotate a space by \(\theta \) about an arbitrary point at \({{\bf{r}}_0}\) 
+ (<a class="fig link" href="#RotAboutArbPoint"></a>),
+we can first translate by \( - {{\bf{r}}_0}\), then apply \({\rm{R}_\theta
+}\), then translate back by \({{\bf{r}}_0}\), so \({\bf{r'}} =
+{\rm{R}_\theta } \cdot \left( {{\bf{r}} - {{\bf{r}}_0}} \right) +
+{{\bf{r}}_0}\). </p>
+
+<img class=fig src="images/image009.png" id="RotAboutArbPoint" alt="RotAboutArbPoint">
+<li class="fig caption" id_ref="RotAboutArbPoint">Rotation about an arbitrary point.</li>
+
+<p>Grouping things differently leads to other possibilities. For
+example, defining \({\bf{t}} = {{\bf{r}}_0} - {\rm{R}_\theta } \cdot
+{{\bf{r}}_0}\), we can write \({\bf{r'}} = {\rm{R}_\theta } \cdot {\bf{r}} +
+{\bf{t}}\). This is a rotation about \(O\), <i>followed</i> by a translation
+by \({\bf{t}}\) (<a class="fig link" href="#RotBeforeTrans"></a>).</p>
+
+<img class=fig src="images/image010.png" id="RotBeforeTrans" alt="RotBeforeTrans">
+<li class="fig caption" id_ref="RotBeforeTrans">A rotation about <i>O</i> <i>before</i> a translation.</li>
+
+<p>If we define \({\bf{t'}} = {\rm{R}_{ - \theta }} \cdot
+{{\bf{r}}_0} - {{\bf{r}}_0}\) , then the transformation is \({\bf{r'}} =
+{\rm{R}_\theta } \cdot \left( {{\bf{r}} + {\bf{t'}}} \right)\), which
+represents a rotation about <i>O</i> <i>after</i> a translation by \({\bf{t'}}\)
+(<a class="fig link" href="#RotAfterTrans"></a>).</p>
+
+<img class=fig src="images/image011.png" id="RotAfterTrans" alt="RotAfterTrans">
+<li class="fig caption" id_ref="RotAfterTrans">A rotation about <i>O</i> <i>after</i> a translation.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Reflection across an arbitrary line</span></li>
+
+<p>Now let&apos;s reflect across a rotated line that does not pass
+through <i>O</i>. We can locate the line by a vector \({{\bf{r}}_0}\) that points from
+<i>O</i> to any point on the line (so it is not unique). Translate by \( -
+{{\bf{r}}_0}\), apply \({m_\theta }\), then translate back by \({{\bf{r}}_0}\):
+\({\bf{r'}} = {m_\theta } \cdot \left( {{\bf{r}} - {{\bf{r}}_0}} \right) +
+{{\bf{r}}_0}\) (<a class="fig link" href="#ReflectTrans1"></a>).</p>
+
+<img class=fig src="images/image012.png" id="ReflectTrans1" alt="ReflectTrans1">
+<li class="fig caption" id_ref="ReflectTrans1">Reflection across an arbitrary line in the sequence 
+translation, reflection, translation.</li>
+
+<p>Again, we can group things in different ways. Defining \({\bf{t}}
+= {{\bf{r}}_0} - {m_\theta } \cdot {{\bf{r}}_0}\), we have \({\bf{r'}} =
+{m_\theta } \cdot {\bf{r}} + {\bf{t}}\), which represents a reflection,
+followed by a translation. Alternatively, using \({\bf{t'}} = {m_\theta } \cdot
+{{\bf{r}}_0} - {{\bf{r}}_0}\), we can write \({\bf{r'}} = {m_\theta } \cdot
+\left( {{\bf{r}} + {\bf{t'}}} \right)\), which describes a translation,
+followed by a reflection (<a class="fig link" href="#ReflectTrans2"></a>).</p>
+
+<img class=fig src="images/image013.png" id="ReflectTrans2" alt="ReflectTrans2">
+<li class="fig caption" id_ref="ReflectTrans2">Reflection across an arbitrary line by reflection, 
+followed by a translation.</li>
+
+<p>How can we interpret the form \({\bf{r'}} = {m_\theta } \cdot
+{\bf{r}} + {\bf{t}}\), where \({\bf{t}} = \left( {I - {m_\theta }} \right)
+\cdot {{\bf{r}}_0}\)? The difference matrix is:</p>
+
+<p>\({\bf{t}} = \left( {\rm{I} - {m_\theta }} \right) \cdot
+{{\bf{r}}_0}\). Notice</p>
+
+<p class=eqn>\(\rm{I} - {m_\theta } = \left(
+{\begin{array}{*{20}{c}}1&0\\0&1\end{array}} \right) - \left(
+{\begin{array}{*{20}{c}}{ - \cos \left( {2\theta } \right)}&{ - \sin \left(
+{2\theta } \right)}\\{ - \sin \left( {2\theta } \right)}&{\cos \left(
+{2\theta } \right)}\end{array}} \right) = 2 \cdot \left(
+{\begin{array}{*{20}{c}}{{{\cos }^2}\theta }&{\sin \theta \cdot \cos \theta
+}\\{\sin \theta \cdot \cos \theta }&{{{\sin }^2}\theta }\end{array}}
+\right)\)</p>
+
+<p>We can write this as</p>
+
+<p class=eqn>\(\rm{I} - {m_\theta } = 2\left( {\begin{array}{*{20}{c}}{\cos
+\theta }\\{\sin \theta }\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{\cos \theta }&{\sin \theta }\end{array}} \right) =
+2\rm{N} \cdot {\rm{N}^T}\)</p>
+
+<p>This notation refers to a column vector \(\rm{N}\) that
+contains the components of a unit vector \({\bf{\hat n}}\) oriented normal to
+the reflecting plane. Writing the components of \({\bf{t}}\) and \({{\bf{r}}_0}\)
+as \(\rm{T}\) and \({\rm{X}_0}\), respectively, this gives \(\rm{T} =
+2\rm{N} \cdot ({\rm{N}^T} \cdot {\rm{X}_0})\). We can identify the
+normal component of \({{\bf{r}}_0}\) as \(r_0^{\left( \bot \right)} =
+{\bf{\hat n}} \cdot {{\bf{r}}_0}\). Thus \({\bf{t}} = 2r_0^{\left( \bot
+\right)}{\bf{\hat n}}\), indicating that we can affect the reflection across
+the offset line by first reflecting across a parallel line through the origin,
+then translating by twice the normal component of the position vector.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Chasles center</span></li>
+
+<p>In 2-D, it is always possible to perform the transformation by
+rotation only, where the rotation center is a unique point, called the <i>Chasles
+center</i> (<a class="fig link" href="#ChaslesCenter"></a>). It can be found by construction: find the line segment connecting
+any two corresponding points. Then find the line normal to the connecting line
+that passes through the midpoint. The Chasles center is somewhere on this
+second line. Now repeat for another pair of corresponding points. This second
+bisecting line will intersect the first at the Chasles center.</p>
+
+<img class=fig src="images/image014.png" id="ChaslesCenter" alt="ChaslesCenter">
+<li class="fig caption" id_ref="ChaslesCenter">A 2-D isometric transformation can be represented by a rotation 
+about the Chasles center.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Translation by two reflections</span></li>
+
+<p>Consider a sequence of reflections across parallel lines, \({m_1}\)
+and \({m_2}\) (<a class="fig link" href="#TransByRef"></a>). The locations of the lines can be specified by coordinates \({{\bf{r}}_1}\)
+and \({{\bf{r}}_2}\), respectively. Both reflections are generated by the same
+matrix \({m_{_\theta }}\). The complete transformation can be written as</p>
+
+<p class=eqn>\({\bf{r'}} = {m_\theta } \cdot \left\{ {\left[ {{m_\theta } \cdot
+\left( {{\bf{r}} - {{\bf{r}}_1}} \right) + {{\bf{r}}_1}} \right] -
+{{\bf{r}}_2}} \right\} + {{\bf{r}}_2}\)</p>
+
+<p>Using \({m_{_\theta }} \cdot {m_{_\theta }} = I\) (identity), we
+have </p>
+
+<p class=eqn>\({\bf{r'}} = {\bf{r}} + \left( {\rm{I} - {m_\theta }} \right)
+\cdot \left( {{{\bf{r}}_2} - {{\bf{r}}_1}} \right)\)</p>
+
+<p>This represents a pure translation, with translation vector \({\bf{t}}
+= \left( {\rm{I} - {m_\theta }} \right) \cdot \left( {{{\bf{r}}_2} -
+{{\bf{r}}_1}} \right)\).</p>
+
+<img class=fig src="images/image015.png" id="TransByRef" alt="TransByRef">
+<li class="fig caption" id_ref="TransByRef">A translation acheived by reflections across parallel lines.</li>
+
+<p>We saw previously that</p>
+
+<p class=eqn>\(\rm{I} - {m_\theta } = 2\left( {\begin{array}{*{20}{c}}{\cos
+\theta }\\{\sin \theta }\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{\cos \theta }&{\sin \theta }\end{array}} \right) =
+2\rm{N} \cdot {\rm{N}^T}\)</p>
+
+<p>where \(\rm{N}\) describes the normal unit vector \({\bf{n}}\).
+In the case </p>
+
+<p class=eqn>\({\bf{t}} = 2 \cdot {\left( {{{\bf{r}}_2} - {{\bf{r}}_1}}
+\right)^{\left( \bot \right)}}{\bf{\hat n}}\)</p>
+
+<p>The translation vector is normal to the lines, and has a length
+of twice their separation.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Equation for a line in 2-D</span></li>
+
+<p>We saw earlier that the equation for a line could be developed by
+rotating points along the y axis CW by an angle \(\theta \). More generally, we
+want to include an offset from the origin \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over \Delta } = {\left( {\begin{array}{*{20}{c}}{{\delta _x}}&{{\delta
+_y}}\end{array}} \right)^T}\), giving (<a class="fig link" href="#EqnForLine"></a>)</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\cos \theta }&{ - \sin \theta }\\{\sin \theta
+}&{\cos \theta }\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}0\\s\end{array}} \right) + \left( {\begin{array}{*{20}{c}}{{\delta
+_x}}\\{{\delta _y}}\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{ -
+\sin \theta \cdot s + {\delta _x}}\\{\cos \theta \cdot s + {\delta
+_y}}\end{array}} \right)\)</p>
+
+<img class=fig src="images/image016.png" id="EqnForLine" alt="EqnForLine">
+<li class="fig caption" id_ref="EqnForLine">Specification of a line.</li>
+
+<p>This represents two equations</p>
+
+<p class=eqn>\( - \sin \theta \cdot x + \cos \theta \cdot y = s + \left( { -
+\sin \theta \cdot {\delta _x} + \cos \theta \cdot {\delta _y}} \right)\)</p>
+
+<p class=eqn>\(\cos \theta \cdot x + \sin \theta \cdot y = \cos \theta \cdot
+{\delta _x} + \sin \theta \cdot {\delta _y}\)</p>
+
+<p>Defining \(\Delta = \sqrt {{\delta _x}^2 + {\delta _y}^2} \), we
+have \(\cos \theta = {{{\delta _x}} / \Delta }\), \(\sin \theta = {{{\delta
+_y}} / \Delta }\), or \({\delta _x} = \cos \theta \cdot \Delta \), \({\delta
+_y} = \sin \theta \cdot \Delta \). These give \(\cos \theta \cdot {\delta _x}
++ \sin \theta \cdot {\delta _y} = \Delta \) and \( - \sin \theta \cdot
+{\delta _x} + \cos \theta \cdot {\delta _y} = 0\). Now the line can be
+described by</p>
+
+<p>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) =
+\left( {\begin{array}{*{20}{c}}{ - \sin \theta }&{\cos \theta }\\{\cos
+\theta }&{\sin \theta }\end{array}} \right) \cdot \left( {\begin{array}{*{20}{c}}s\\\Delta
+\end{array}} \right)\)</p>
+
+<p>All points on the line satisfy \(\cos \theta \cdot x + \sin \theta \cdot y =
+\Delta \). The squared
+distance from the origin of any point on the line is \({x^2} + {y^2} =
+{s^2} + {\Delta ^2}\). The point of closes approach occurs when</p>
+
+<p class=eqn>\({\left. {\cfrac{d}{{ds}}\left( {{x^2} + {y^2}} \right)}
+\right|_{s = {s_{\min }}}} = 2s_{\min }^{} = 0\)</p>
+
+<p>Therefore, \(s_{\min }^{} = 0\), and the point of closest
+approach has coordinates</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}x\\y\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{\delta _x}}\\{{\delta _y}}\end{array}} \right)\)</p>
+
+<p>We can further write \(\left( {\cos \theta \cdot \Delta }
+\right) \cdot x + \left( {\sin \theta \cdot \Delta } \right) \cdot y = {\Delta
+^2}\), which gives the form</p>
+
+<p class=eqn>\({\delta _x} \cdot x + {\delta _y} \cdot y = {\Delta ^2}\)</p>
+
+<p>A line can be described by its axis intercepts as</p>
+
+<p class=eqn>\(\cfrac{x}{{{x_i}}} + \cfrac{y}{{{y_i}}} = 1\)</p>
+
+<p>We see that</p>
+
+<p class=eqn>\(\cfrac{x}{{\left( {\cfrac{{{\Delta ^2}}}{{{\delta _x}}}}
+\right)}} + \cfrac{y}{{\left( {\cfrac{{{\Delta ^2}}}{{{\delta _y}}}} \right)}}
+= 1\)</p>
+
+<p>So the intercepts are</p>
+
+<p class=eqn>\({x_i} = \cfrac{{{\Delta ^2}}}{{{\delta _x}}}\), \({y_i} =
+\cfrac{{{\Delta ^2}}}{{{\delta _y}}}\)</p>
+
+<p>We know that \(\cos \theta \cdot x + \sin \theta \cdot y =
+\Delta \). Notice that \(\cos \theta \cdot {\delta _x} + \sin \theta \cdot
+{\delta _y} = \Delta \), so points on the line satisfy</p>
+
+<p class=eqn>\(\cos \theta \cdot \left( {x - {\delta _x}} \right) + \sin
+\theta \cdot \left( {y - {\delta _y}} \right) = 0\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Equation for a line through two points</span></li>
+
+<p>We sometimes wish to know the equation for a line passing through
+two points \(\left( {{x_1},{y_1}} \right)\) and \(\left( {{x_2},{y_2}} \right)\).
+Using the following three equations</p>
+
+<p class=eqn>1) \(\cos \theta \cdot \left( {x - {\delta _x}} \right) + \sin
+\theta \cdot \left( {y - {\delta _y}} \right) = 0\)</p>
+
+<p class=eqn>2) \(\cos \theta \cdot \left( {{x_1} - {\delta _x}} \right) +
+\sin \theta \cdot \left( {{y_1} - {\delta _y}} \right) = 0\)</p>
+
+<p class=eqn>3) \(\cos \theta \cdot \left( {{x_2} - {\delta _x}} \right) +
+\sin \theta \cdot \left( {{y_2} - {\delta _y}} \right) = 0\)</p>
+
+<p>We can take the differences 1)-2) and 1)-3) and separate x and y
+terms to obtain</p>
+
+<p class=eqn>\(\cos \theta \cdot \left( {x - {x_1}} \right) = - \sin \theta
+\cdot \left( {y - {y_1}} \right)\)</p>
+
+<p class=eqn>\(\cos \theta \cdot \left( {x - {x_2}} \right) = - \sin \theta
+\cdot \left( {y - {y_2}} \right)\)</p>
+
+<p>The ratio of the LHS equals that of the RHS:</p>
+
+<p class=eqn>\(\cfrac{{x - {x_1}}}{{x - {x_2}}} = \cfrac{{y - {y_1}}}{{y -
+{y_2}}}\)</p>
+
+<p>Expand and simplify</p>
+
+<p class=eqn>\(\left( {{y_2} - {y_1}} \right) \cdot x - \left( {{x_2} - {x_1}}
+\right) \cdot y = {x_1} \cdot {y_2} - {x_2} \cdot {y_1}\)</p>
+
+<p>The angle \(\theta \) is found by</p>
+
+<p class=eqn>\(\cos \theta = \cfrac{{{y_2} - {y_1}}}{{\sqrt {{{\left( {{x_2} -
+{x_1}} \right)}^2} + \left( {{y_2} - {y_1}} \right){}^2} }}\), \(\sin \theta =
+\cfrac{{ - \left( {{x_2} - {x_1}} \right)}}{{\sqrt {{{\left( {{x_2} - {x_1}}
+\right)}^2} + \left( {{y_2} - {y_1}} \right){}^2} }}\)</p>
+
+<p>and delta is</p>
+
+<p class=eqn>\(\Delta = \cfrac{{{x_1} \cdot {y_2} - {x_2} \cdot {y_1}}}{{\sqrt
+{{{\left( {{x_2} - {x_1}} \right)}^2} + \left( {{y_2} - {y_1}} \right){}^2} }}\)
+</p>
+
+<p>with components</p>
+
+<p class=eqn>\({\delta _x} = \cfrac{{\left( {{x_1} \cdot {y_2} - {x_2} \cdot
+{y_1}} \right) \cdot \left( {{y_2} - {y_1}} \right)}}{{{{\left( {{x_2} - {x_1}}
+\right)}^2} + \left( {{y_2} - {y_1}} \right){}^2}}\), \({\delta _y} = \cfrac{{
+- \left( {{x_1} \cdot {y_2} - {x_2} \cdot {y_1}} \right) \cdot \left( {{x_2} -
+{x_1}} \right)}}{{{{\left( {{x_2} - {x_1}} \right)}^2} + \left( {{y_2} - {y_1}}
+\right){}^2}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Equation for a perpendicular line through a point</span></li>
+
+<p>Let&apos;s find a line perpendicular to \(\cos \theta \cdot \left( {x
+- {\delta _x}} \right) + \sin \theta \cdot \left( {y - {\delta _y}} \right) =
+0\) that passes through a point \(\left( {{x_0},{y_0}} \right)\). The new line
+will satisfy</p>
+
+<p class=eqn>\(\cos \left( {\theta + 90^\circ } \right) \cdot \left( {x -
+{x_0}} \right) + \sin \left( {\theta + 90^\circ } \right) \cdot \left( {y -
+{y_0}} \right) = 0\)</p>
+
+<p class=MsoNormal><span style='font-family:"Times New Roman",serif'>which
+gives</span></p>
+
+<p class=eqn>\( - \sin \theta \cdot \left( {x - {x_0}} \right) + \cos \theta
+\cdot \left( {y - {y_0}} \right) = 0\)</p>
+
+<p>Casting the new line in the form \({\delta '_x} \cdot x + {\delta
+'_y} \cdot y = {\left( {\Delta '} \right)^2}\), we have</p>
+
+<p class=eqn>\({\delta '_x} = {\sin ^2}\theta \cdot {x_0} - \sin \theta \cdot
+\cos \theta \cdot {y_0}\)</p>
+
+<p class=eqn>\({\delta '_y} = - \sin \theta \cdot \cos \theta \cdot {x_0} +
+{\cos ^2}\theta \cdot {y_0}\)</p>
+
+<p class=MsoNormal><span style='font-family:"Times New Roman",serif'>and</span></p>
+
+<p class=eqn>\(\Delta ' = - \sin \theta \cdot {x_0} + \cos \theta \cdot
+{y_0}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Equation for a line bisecting a segment connecting two points</span></li>
+
+<p>A line containing two points \(\left( {{x_1},{y_1}} \right)\) and
+\(\left( {{x_2},{y_2}} \right)\) has equation</p>
+
+<p class=eqn>\(\left( {{y_2} - {y_1}} \right) \cdot x + \left( {{x_1} - {x_2}}
+\right) \cdot y = {x_1} \cdot {y_2} - {x_2} \cdot {y_1}\)</p>
+
+<p>A line perpendicular to this segment that passes through a point \(\left(
+{{x_0},{y_0}} \right)\) has the form </p>
+
+<p class=eqn>\(\left( {{x_2} - {x_1}} \right) \cdot x + \left( {{y_2} - {y_1}}
+\right) \cdot y = \left( {{x_2} - {x_1}} \right) \cdot {x_0} + \left( {{y_2} -
+{y_1}} \right) \cdot {y_0}\)</p>
+
+<p>The midpoint of the line segment has coordinates</p>
+
+<p class=eqn>\({x_0} = \cfrac{{{x_1} + {x_2}}}{2}\), \({y_0} = \cfrac{{{y_1} +
+{y_2}}}{2}\)</p>
+
+<p>The bisecting line has equation</p>
+
+<p class=eqn>\(\left( {{x_2} - {x_1}} \right) \cdot x + \left( {{y_2} - {y_1}}
+\right) \cdot y = \cfrac{{\left( {{x_2}^2 - {x_1}^2} \right) + \left( {{y_2}^2
+- {y_1}^2} \right)}}{2}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Intersection of two lines</span></li>
+
+<p>Let&apos;s find the point of intersection \(\left( {{x_0},{y_0}} \right)\) of lines \({\delta _{x1}}
+\cdot x + {\delta _{y1}} \cdot y = {\left( {{\Delta _1}} \right)^2}\) and \({\delta _{x2}} \cdot
+x + {\delta _{y2}} \cdot y = {\left( {{\Delta _2}} \right)^2}\). The system of equations</p>
+
+<p class=eqn>\({\delta _{x1}} \cdot {x_0} + {\delta _{y1}} \cdot {y_0} = {\left(
+{{\Delta _1}} \right)^2}\)</p>
+
+<p class=eqn>\({\delta _{x2}} \cdot {x_0} + {\delta _{y2}} \cdot {y_0} =
+{\left( {{\Delta _2}} \right)^2}\)</p>
+
+<p>can be written</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\delta _{x1}}}&{{\delta
+_{y1}}}\\{{\delta _{x2}}}&{{\delta _{y2}}}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{x_0}}\\{{y_0}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{\Delta _1}^2}\\{{\Delta _2}^2}\end{array}} \right)\)</p>
+
+<p>so</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{x_0}}\\{{y_0}}\end{array}}
+\right) = {\left( {\begin{array}{*{20}{c}}{{\delta _{x1}}}&{{\delta
+_{y1}}}\\{{\delta _{x2}}}&{{\delta _{y2}}}\end{array}} \right)^{ - 1}}
+\cdot \left( {\begin{array}{*{20}{c}}{{\Delta _1}^2}\\{{\Delta
+_2}^2}\end{array}} \right)\)</p>
+
+<p>Taking the inverse</p>
+
+<p class=eqn>\({\left( {\begin{array}{*{20}{c}}{{\delta _{x1}}}&{{\delta
+_{y1}}}\\{{\delta _{x2}}}&{{\delta _{y2}}}\end{array}} \right)^{ - 1}} =
+\cfrac{1}{{{\delta _{x1}} \cdot {\delta _{y2}} - {\delta _{x2}} \cdot {\delta
+_{y1}}}} \cdot \left( {\begin{array}{*{20}{c}}{{\delta _{y2}}}&{ - {\delta
+_{y1}}}\\{ - {\delta _{x2}}}&{{\delta _{x1}}}\end{array}} \right)\)</p>
+
+<p>The point of intersection is</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{x_0}}\\{{y_0}}\end{array}}
+\right) = \cfrac{1}{{{\delta _{x1}} \cdot {\delta _{y2}} - {\delta _{x2}} \cdot
+{\delta _{y1}}}} \cdot \left( {\begin{array}{*{20}{c}}{{\delta _{y2}}}&{ -
+{\delta _{y1}}}\\{ - {\delta _{x2}}}&{{\delta _{x1}}}\end{array}} \right)
+\cdot \left( {\begin{array}{*{20}{c}}{{\Delta _1}^2}\\{{\Delta
+_2}^2}\end{array}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reorienting vectors and matrices</span></li>
+
+<p>We can reorient an object so that its properties at a vector \({\bf{r}}\)
+become those at a vector \(\bf{q}\) by multiplying by a matrix \(T\) that
+transforms the coordinates from one orientation into another, i.e., \({\bf{q}}
+= \rm{T} \cdot {\bf{r}}\). Often our objective is to apply a symmetry
+transformation that has a known form in the orientation with coordinates \({\bf{q}}\),
+for example, \({\bf{q'}} = \rm{M} \cdot {\bf{q}}\), so \({\bf{q'}} =
+\rm{M} \cdot \rm{T} \cdot {\bf{r}}\). Now we reorient the transformed
+object back to the original coordinates by applying the inverse transformation \({\rm{T}^{
+- 1}}\), i.e., \({\bf{r'}} = {\rm{T}^{ - 1}} \cdot {\bf{q'}} = {\rm{T}^{
+- 1}} \cdot \rm{M} \cdot \rm{T} \cdot {\bf{r}}\). Apparently, the symmetry
+operation could be performed in the original orientation with multiplication by
+the matrix</p>
+
+<p class=eqn>\(\rm{M'} = {\rm{T}^{ - 1}} \cdot \rm{M} \cdot \rm{T}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reorienting objects and functions</span></li>
+
+<p>Let&apos;s consider transforming an object within space, rather than
+the vectors that describe the space. Say an object has a property described by
+the function \(P\left( {\bf{r}} \right)\). After transformation of the object, the
+property is described by the function \(Q\left( {\bf{r}} \right)\), where \(Q\left(
+{\rm{T} \cdot {\bf{r}}} \right) = P\left( {\bf{r}} \right)\), where \(\rm{T}\)
+is the matrix used above to transform a vector. Now assume a transformation of
+the object turns the function \(Q\left( {\bf{r}} \right)\) into \(Q'\left( {\bf{r}}
+\right)\), such that \(Q'\left( {\rm{M} \cdot {\bf{r}}} \right) = Q\left(
+{\bf{r}} \right)\). After this transformation, we transform back to the
+original orientation using \(P'\left( {{\rm{T}^{ - 1}} \cdot {\bf{r}}}
+\right) = Q'\left( {\bf{r}} \right)\). Then \(P'\left( {{\rm{T}^{ - 1}}
+\cdot \rm{M} \cdot \rm{T} \cdot {\bf{r}}} \right) = P\left( {\bf{r}}
+\right)\). If this is a symmetry operation, then \(P'\left( {\bf{r}} \right) =
+P\left( {\bf{r}} \right)\), so \(P\left( {\bf{r}} \right) = P\left(
+{{\rm{T}^{ - 1}} \cdot \rm{M} \cdot \rm{T} \cdot {\bf{r}}} \right) =
+P\left( {\rm{M'} \cdot {\bf{r}}} \right)\). The transformation matrix for
+this symmetry operation is again \(\rm{M'} = {\rm{T}^{ - 1}} \cdot
+\rm{M} \cdot \rm{T}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Proper, isometric transformations about the origin in 3-D</span></li>
+
+<p>In 2-D, a rotation is performed about a point; in 3-D, a rotation
+is performed about an axis, i.e., a line. A rotation about an axis in 3-D does
+not affect coordinates parallel to the axis, so the generalization of our 2-D
+result is straightforward. A vector can be rotated by angle \(\omega \) about
+the z-axis by multiplying by the matrix</p>
+
+<p class=eqn>\({\rm{R}_{z,\omega }} = \left( {\begin{array}{*{20}{c}}{\cos
+\omega }&{ - \sin \omega }&0\\{\sin \omega }&{\cos \omega
+}&0\\0&0&1\end{array}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotation about an arbitrary axis</span></li>
+
+<p>Let&apos;s find the matrix to rotate a vector about an arbitrary axis \({\bf{\hat
+n}}\) by an angle \(\omega \), written \({\rm{R}_{{\bf{\hat n}},\omega }}\).
+Assume \({\bf{\hat n}}\) makes an angle \(\theta \) (the polar angle) wrt the
+z axis and its projection on the x-y plane makes an angle \(\phi \) (the
+azimuthal angle) wrt the x axis. Note that</p>
+
+<p class=eqn>\({\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }} = \left(
+{\begin{array}{*{20}{c}}{\cos \theta \cdot \cos \phi }&{ - \sin \phi
+}&{\sin \theta \cdot \cos \phi }\\{\cos \theta \cdot \sin \phi
+}&{\cos \phi }&{\sin \theta \cdot \sin \phi }\\{ - \sin \theta
+}&0&{\cos \theta }\end{array}} \right)\)</p>
+
+<p>It is useful to note that \({\left( {{\rm{R}_{z,\phi }} \cdot
+{\rm{R}_{y,\theta }}} \right)^{ - 1}} = {\left( {{\rm{R}_{z,\phi }} \cdot
+{\rm{R}_{y,\theta }}} \right)^T}\)This gives</p>
+
+<p class=eqn>\({\bf{\hat n}} = {\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta
+}} \cdot {\bf{\hat z}} = \left( {\begin{array}{*{20}{c}}{\sin \theta \cdot
+\cos \phi }\\{\sin \theta \cdot \sin \phi }\\{\cos \theta }\end{array}}
+\right)\)</p>
+
+<p>A rotation \({\rm{R}_{{\bf{\hat n}},\omega }}\) of any vector
+can be performed by rotating the object to bring \({\bf{\hat n}}\)along the z
+axis, applying \({\rm{R}_{z,\omega }}\), then rotating back to bring z along
+\({\bf{\hat n}}\)</p>
+
+<p class=eqn>\({\rm{R}_{{\bf{\hat n}},\omega }} = \left( {{\rm{R}_{z,\phi
+}} \cdot {\rm{R}_{y,\theta }}} \right) \cdot {\rm{R}_{z,\omega }} \cdot
+{\left( {{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}} \right)^{ - 1}}\)</p>
+
+<p>It is not very helpful to write out the full product in the
+general case. Notice that</p>
+
+<p class=eqn>\(\begin{array}{c}{\rm{R}_{{\bf{\hat n}},\omega }} \cdot
+{\bf{\hat n}} = \left( {{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}}
+\right) \cdot {\rm{R}_{z,\omega }} \cdot \cancel{{{{\left(
+{{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}} \right)}^{ - 1}}}} \cdot
+\cancel{{{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}}} \cdot {\bf{\hat
+z}}\\ = \left( {{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}} \right)
+\cdot {\rm{R}_{z,\omega }} \cdot {\bf{\hat z}} = \left( {{\rm{R}_{z,\phi
+}} \cdot {\rm{R}_{y,\theta }}} \right) \cdot {\bf{\hat z}} = {\bf{\hat
+n}}\end{array}\)</p>
+
+<p>Points on the axis are unchanged by the rotation about the axis.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rotations about the x and y axes</span></li>
+
+<p>Say we want to rotate an object by \(\omega \) about the x-axis,
+with \(\theta = 90^\circ \), \(\phi = 0^\circ \):</p>
+
+<p class=eqn>\({\rm{R}_{z,0^\circ }} \cdot {\rm{R}_{y,90^\circ }} =
+\left( {\begin{array}{*{20}{c}}0&0&1\\0&1&0\\{ -
+1}&0&0\end{array}} \right)\) and \({\bf{\hat n}} = \left(
+{\begin{array}{*{20}{c}}1\\0\\0\end{array}} \right) = {\bf{\hat x}}\)</p>
+
+<p>We find</p>
+
+<p class=eqn>\({\rm{R}_{x,\omega }} = \left(
+{\begin{array}{*{20}{c}}1&0&0\\0&{\cos \omega }&{ - \sin \omega
+}\\0&{\sin \omega }&{\cos \omega }\end{array}} \right)\)</p>
+
+<p>To rotate about the y-axis, we use \(\theta = 90^\circ \), \(\phi
+= 90^\circ \):</p>
+
+<p class=eqn>\({\rm{R}_{z,90^\circ }} \cdot {\rm{R}_{y,90^\circ }} =
+\left( {\begin{array}{*{20}{c}}0&{ - 1}&0\\0&0&1\\{ -
+1}&0&0\end{array}} \right)\) and \({\bf{\hat n}} = \left(
+{\begin{array}{*{20}{c}}0\\1\\0\end{array}} \right) = {\bf{\hat y}}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\({\rm{R}_{y,\omega }} = \left( {\begin{array}{*{20}{c}}{\cos
+\omega }&0&{\sin \omega }\\0&1&0\\{ - \sin \omega
+}&0&{\cos \omega }\end{array}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Some other useful rotation matrices</span></li>
+
+<p>Let&apos;s assume \(\theta = 90^\circ \), \(\phi = 45^\circ \), and \(\omega
+= 180^\circ \). Then</p>
+
+<p class=eqn>\({\rm{R}_{z,45^\circ }} \cdot {\rm{R}_{y,90^\circ }} =
+\left( {\begin{array}{*{20}{c}}0&{ - {\textstyle{1 \over {\sqrt 2
+}}}}&{{\textstyle{1 \over {\sqrt 2 }}}}\\0&{{\textstyle{1 \over {\sqrt
+2 }}}}&{{\textstyle{1 \over {\sqrt 2 }}}}\\{ - 1}&0&0\end{array}}
+\right)\), \({\rm{R}_{z,180^\circ }} = \left( {\begin{array}{*{20}{c}}{ -
+1}&0&0\\0&{ - 1}&0\\0&0&1\end{array}} \right)\), and \({\bf{\hat
+n}} = \cfrac{1}{{\sqrt 2 }}\left( {\begin{array}{*{20}{c}}1\\1\\0\end{array}}
+\right)\)</p>
+
+<p>We can refer to the axis as \(\left[ {110} \right]\). The
+transformation corresponds to</p>
+
+<p class=eqn>\({\rm{R}_{\left[ {110} \right],180^\circ }} = \left(
+{\begin{array}{*{20}{c}}0&1&0\\1&0&0\\0&0&{ -
+1}\end{array}} \right) = {2_{\left[ {110} \right]}}\)</p>
+
+<p>We will explore this notation more fully in a later section. For
+the moment, the designation “2” can be interpreted here to indicate that an
+object with an axis of 180° rotational symmetry will return to its original
+orientation after the transformation is applied twice.</p>
+
+<p>Now consider the special case \(\theta = 54.7^\circ \) (i.e., \(\sin
+\theta = \sqrt {{2 / 3}} \), \(\cos \theta = {1 / {\sqrt 3 }}\)) , \(\phi =
+45^\circ \), and \(\omega = 120^\circ \). Then</p>
+
+<p class=eqn>\({\rm{R}_{z,45^\circ }} \cdot {\rm{R}_{y,54.7^\circ }} =
+\left( {\begin{array}{*{20}{c}}{{\textstyle{1 \over {\sqrt 6 }}}}&{ -
+{\textstyle{1 \over {\sqrt 2 }}}}&{{\textstyle{1 \over {\sqrt 3 }}}}\\{{\textstyle{1
+\over {\sqrt 6 }}}}&{{\textstyle{1 \over {\sqrt 2 }}}}&{{\textstyle{1
+\over {\sqrt 3 }}}}\\{ - \sqrt {{\textstyle{2 \over 3}}}
+}&0&{{\textstyle{1 \over {\sqrt 3 }}}}\end{array}} \right)\), \({\rm{R}_{z,120^\circ
+}} = \left( {\begin{array}{*{20}{c}}{ - {\textstyle{1 \over 2}}}&{ - \sqrt
+{{\textstyle{3 \over 2}}} }&0\\{\sqrt {{\textstyle{3 \over 2}}} }&{ -
+{\textstyle{1 \over 2}}}&0\\0&0&1\end{array}} \right)\), and \({\bf{\hat
+n}} = \cfrac{1}{{\sqrt 3 }}\left( {\begin{array}{*{20}{c}}1\\1\\1\end{array}}
+\right)\)</p>
+
+<p>This axis is along \(\left[ {111} \right]\). The transformation
+corresponds to</p>
+
+<p class=eqn>\({\rm{R}_{\left[ {111} \right],120^\circ }} = \left(
+{\begin{array}{*{20}{c}}0&0&1\\1&0&0\\0&1&0\end{array}}
+\right) = {3_{\left[ {111} \right]}}\)</p>
+
+<p>Here, the “3” is used because an object with an axis of 120°
+rotational symmetry is left unchanged if the rotational transformation is
+applied three times.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reflections in x and y</span></li>
+
+<p>Similarly, reflections across a plane only change the coordinate
+normal to the plane. So, for example, reflections in x (across the y-z plane),
+or y (across the x-z plane), involve</p>
+
+<p class=eqn>\({m_x} = \left( {\begin{array}{*{20}{c}}{ -
+1}&0&0\\0&1&0\\0&0&1\end{array}} \right)\) and \({m_y}
+= \left( {\begin{array}{*{20}{c}}1&0&0\\0&{ -
+1}&0\\0&0&1\end{array}} \right)\)</p>
+
+<p>Let&apos;s perform the sequence of all three reflections.</p>
+
+<p class=eqn>\(\rm{M} = {m_z} \cdot {m_y} \cdot {m_x} = \left(
+{\begin{array}{*{20}{c}}1&0&0\\0&1&0\\0&0&{ -
+1}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}1&0&0\\0&{ -
+1}&0\\0&0&1\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{ -
+1}&0&0\\0&1&0\\0&0&1\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{ - 1}&0&0\\0&{ - 1}&0\\0&0&{ -
+1}\end{array}} \right) = - \rm{I} = \bar 1\)</p>
+
+<p>What is the effect of the combined transformation? Notice that</p>
+
+<p class=eqn>\({\bf{r'}} = \rm{M} \cdot {\bf{r}} = - {\bf{r}}\)</p>
+
+<p>This is an inversion (\(\rm{M} = - \rm{I}\)) through the
+origin, referred to as \(\bar 1\). Clearly \(\det \left( {\bar 1} \right) = -
+1\), so it is an improper transformation.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Improper, isometric transformations about the origin in 3-D</span></li>
+
+<p>Consider a rotation by \(\omega \) about the z axis coupled with
+an inversion</p>
+
+<p class=eqn>&nbsp;</p>
+
+<p>Obviously \( - {R_{z,0^\circ }} = - I\) and \( - {R_{z,180^\circ
+}} = {m_z}\). We transform this to other orientations in the same manner as
+that used for rotations:</p>
+
+<p class=eqn>\( - {\rm{R}_{{\bf{\hat n}},\omega }} = \left(
+{{\rm{R}_{z,\phi }} \cdot {\rm{R}_{y,\theta }}} \right) \cdot \left( { -
+{\rm{R}_{z,\omega }}} \right) \cdot {\left( {{\rm{R}_{z,\phi }} \cdot
+{\rm{R}_{y,\theta }}} \right)^{ - 1}}\)\( - {\rm{R}_{z,\omega }} = \left(
+{\begin{array}{*{20}{c}}{ - \cos \omega }&{\sin \omega }&0\\{ - \sin
+\omega }&{ - \cos \omega }&0\\0&0&{ - 1}\end{array}} \right)\)</p>
+
+<p>For example, \(\theta = 90^\circ \), \(\phi = 45^\circ \), and
+\(\omega = 180^\circ \) give</p>
+
+<p class=eqn>\( - {\rm{R}_{\left[ {110} \right],180^\circ }} = \left(
+{\begin{array}{*{20}{c}}0&{ - 1}&0\\{ -
+1}&0&0\\0&0&1\end{array}} \right) = {m_{\left[ {110} \right]}}\)</p>
+
+<p>Likewise, \(\theta = 54.7^\circ \) , \(\phi = 45^\circ \), and
+\(\omega = 120^\circ \) give</p>
+
+<p class=eqn>\( - {\rm{R}_{\left[ {111} \right],120^\circ }} = \left(
+{\begin{array}{{c}}0&0&{ - 1}\\{ - 1}&0&0\\0&{ -
+1}&0\end{array}} \right) = {\bar 3_{\left[ {111} \right]}}\)</p>
+
+<p>This matrix describes a 120° rotation about [111], combined with
+an inversion through the origin. Despite the designation, this transformation
+does not restore an object to its original orientation until after having been
+applied six times [i.e., \({\left( {{{\bar 3}_{\left[ {111} \right]}}}
+\right)^6} = I\)].</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>Clearly emphasize the method of your solution, not just the answer.</li>
+  	<p class=prob1>Triangles \(A'B'C'\) and \(ABC\) have direct congruence 
+		(<a class="fig link" href="#TransfProb"></a>).</p>
+  	<p class=prob1>Triangles \(A''B''C''\) and \(ABC\) have opposite congruence.</p>
+  	<img class=fig src="images/image017.png" id="TransfProb" alt="TransfProb">
+	<ol class=prob1a>
+  		<li class=prob1a>Find the translation vector \({\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+  		\over t} }} = \left( {{t_x},{t_y}} \right)\) to bring \(A'B'C'\) into coincidence with \(ABC\) <i>after</i> a counter-clockwise
+  		rotation by 90° around each of the following points:</li>
+		<ol class=prob1ai>
+			<li class=prob1ai>\(A'\),</li>
+			<li class=prob1ai>\(C\),</li>
+			<li class=prob1ai>(0,0)</li>
+		</ol>
+		<li class=prob1a>Repeat a. if the translation is instead performed <i>before</i> the rotation about the
+  			specified point. </li>
+ 		<li class=prob1a>Find an equation in the form \(u \cdot x + v \cdot y = w\) for a line bisecting each of the
+  			following segments:</li>
+		<ol class=prob1ai>
+  			<li class=prob1ai>\(A' - A\)</li>
+			<li class=prob1ai>\(B' - B\)</li>
+		</ol>
+  		<li class=prob1a>Determine the Chasles center to transform \(A'B'C' \to ABC\) by pure rotation.</li>
+		<li class=prob1a>Consider a line of reflection \({m_1}\) with equation \(4x - y = 10\). 
+			Find the equation for a second line \({m_2}\), such that a reflection across \({m_1}\), 
+			followed by a reflection across \({m_2}\), transforms \(A'B'C' \to ABC\).</li>
+		<li class=prob1a>For the glide transformation \(A''B''C'' \to ABC\), find:</li>
+		<ol class=prob1ai>
+  			<li class=prob1ai>an equation for the glide line;</li>
+			<li class=prob1ai>the translation component \({\bf{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+  				\over t} }}\).</li>
+		</ol>
+  		<li class=prob1a>Find the Chasles center to rotate \(A''B''C'' \to ABC\) <i>after</i> a reflection across the line 
+			\(x = 0\).</li>
+  	</ol>
+</ol>
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

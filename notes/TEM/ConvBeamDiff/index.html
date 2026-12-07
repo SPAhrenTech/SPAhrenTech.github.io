@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "ConvBeamDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Selected-area diffraction: Influence of thickness</span></li>
+<p>Selected-area diffraction patterns don&apos;t generally get much
+better when the specimen gets thicker. Sometimes a faint feature will be
+enhanced a bit that we may want to see, but mostly we just get more diffuse
+scattering and Kikuchi bands that are not especially revealing about the
+crystal structure (<a class="fig link" href="#SA_thick"></a>).</p>
+
+<img class=fig id="SA_thick" src="images/image001.png" alt="SA thick">
+<li class="fig caption" id_ref="SA_thick">Influence of thickness on selected-area diffraction pattern.</li>
+
+<li class=sec><span class=sec>Selected-area vs. convergent-beam diffraction</span></li>
+<p>Convergent-beam diffraction is another useful mode of
+diffraction. Instead of sharp spots, CBED patterns give diffraction disks that
+may contain complicated intensity features (<a class="fig link" href="#Fig_SA_vs_CB"></a>). Each mode has some relative advantages 
+and disadvantages.</p>
+
+<img class=fig id="Fig_SA_vs_CB" src="images/image002.png" alt="Fig_SA_vs_CB">
+<li class="fig caption" id_ref="Fig_SA_vs_CB">Selected-area and convergent-beam diffraction patterns.</li>
+
+<p>Selected-area diffraction patterns are easy to index,
+because the spots are nearly point-like. The sharp spots make it easy to
+measure d-spacing, since we can locate their centers precisely. And we can
+isolate low-angle features, such as superlattice diffraction satellites without
+too much trouble, because there is not much overlap among closely spaced
+diffraction features.</p>
+
+<p>Convergent-beam diffraction patterns generally contain more
+crystallographic, especially 3-D, information (though if may be challenging to
+extract some of that information.) CBED samples specific, nanoscale-sized
+areas, so we can acquire patterns from particular small features of interest.
+Also, since any tiny area is - in a sense - more uniform than a larger area,
+Kikuchi lines are usually sharper in CBED.</p>
+
+<li class=sec><span class=sec>Ray diagrams for SA and CB diffraction</span></li>
+<p>Changing from selected-area to convergent-beam diffraction
+is very easy. The optics after the sample should be identical, except that we
+don&apos;t need the selected-are diffraction aperture. Above the sample, though, we
+want too converge the beam to a crossover on the sample, using the condenser
+lens, of course. usually, this is done in imaging mode so we can make sure the
+probe is small and focused. It is sometimes necessary to correct the condenser
+stigmation here, if the beam spot does not look very circular. I wouldn&apos;t
+recommend doing this on the CCD camera, because the intensity of the spot is
+very high. (It&apos;s about the same as the direct beam in diffraction mode using
+parallel illumination with no selected-are aperture in.) Then, as usual, we
+switch to diffraction mode, which causes the intermediate lens to focus on the
+BFP of the objective lens (<a class="fig link" href="#SA_CB_ray_diags"></a>). From the ray diagram, it is less obvious that the
+BFP represents the diffraction pattern in this case, but we the camera length
+has been calibrated for these settings, so we especially do not want to change
+the objective lens focus at this point. The IL can be focused a bit, but it is
+even tricky to know exactly when a CBED pattern is focused.</p>
+
+<img class=fig id="SA_CB_ray_diags" src="images/image003.png" alt="SA_CB_ray_diags">
+<li class="fig caption" id_ref="SA_CB_ray_diags">Ray diagrams for SA and CB diffraction.</li>
+
+<li class=sec><span class=sec>Example: Si&lt;111&gt;</span></li>
+<p>Compare a selected-area pattern and a CBED pattern acquire
+from the same sample under nominally identical conditions (<a class="fig link" href="#SA_CB_Si111"></a>). We see stronger
+Kikuchi lines, because the variations in crystal orientation that might smear
+them out in selected-area diffraction are much smaller in the small volume
+sampled by the convergent probe. The HOLZ rings are sharper, too, and almost
+continuous around their circumference. This is because the ring is strongest in
+CBED wherever a HOLZ reflection reaches the Bragg condition, not where the
+relrod crosses the Ewald sphere. Another result is that the diameter of the HOLZ
+ring is more well-defined for measurement.</p>
+
+<img class=fig id="SA_CB_Si111" src="images/image004.png" alt="SA_CB_Si111">
+<li class="fig caption" id_ref="SA_CB_Si111">Comparison of SA and CB patterns from Si&lt;111&gt;.</li>
+
+<p>The features within the CBED disks have information, too,
+that we will analyze shortly.</p>
+
+<li class=sec><span class=sec>Influence of convergence angle</span></li>
+<p>The diameter of the CBED disks corresponds to the
+convergence angle \(\alpha \) of the
+incident probe. We saw that the most immediate influence on \(\alpha \) is the condenser aperture
+diameter, though it can also be controlled using the condenser lens settings (<a class="fig link" href="#CB_types"></a>).
+The separation of the disks depends on the crystal structure, so that shouldn’t
+change if we change \(\alpha \).
+Normally, we don’t want the disks to overlap (though we prob1ably want their
+diameters to be as large as possible). If the disks don’t overlap, the pattern
+is called a Kossel-Mollenstedt (K-M) pattern.</p>
+
+<img class=fig id="CB_types" src="images/image005.png" alt="CB_types">
+<li class="fig caption" id_ref="CB_types">Types of CBED patterns.</li>
+
+<p>For larger \(\alpha \), the disks will overlap, producing a Kossel (K) pattern. If the electron source
+is highly coherent, there can be interesting information about the relative
+phases of the structure factors in the overlap region. Unfortunately, the
+amount of coherence has to be very high, or else the crystal’s unit cell very
+large, to see these effects. So with a thermionic electron source, we usually
+acquire CBED patterns with a K-M condition, instead.</p>
+
+<li class=sec><span class=sec>Influence of condenser aperture size</span></li>
+<p>The outer edge of the CBED disks is defined by the CA, so it
+directly affects the disk diameter (<a class="fig link" href="#InfluenceAlpha"></a>). (In principle, they all have same diameter
+in a single pattern.) We know the CA doesn’t affect the camera length, and
+changing to a smaller-sized CA doesn’t change the intensity variations with
+each disk, except to define where its hard edge appears. Now, if we orient on a
+zone axis, we might notice that the outer edges of the higher-angle reflections
+are not so sharply defined, because the excitation of the spot gets weaker
+moving outward.</p>
+
+<img class=fig id="InfluenceAlpha" src="images/image006.png" alt="InfluenceAlpha">
+<li class="fig caption" id_ref="InfluenceAlpha"">Influence of CA size.</li>
+
+<li class=sec><span class=sec>CBED disks and HOLZ rings</span></li>
+<p>In CBED, we can&apos;t even think about our reliable, old Ewald
+sphere in the same way. Because there is a range of incident beam directions,
+there is a range of excitation points, with an Ewald sphere essentially center
+around each of these points. The excitation points trace out an spherical
+section in reciprocal space (<a class="fig link" href="#CB_RecSpace"></a>). The crystal and its relrods are still the same.</p>
+
+<img class=fig id="CB_RecSpace" src="images/image007.jpg" alt="CB_RecSpace">
+<li class="fig caption" id_ref="CB_RecSpace">Reciprocal-space diagram of CBED difraction.</li>
+
+<li class=sec><span class=sec>CBED features (I)</span></li>
+<p>The features in a CBED patterns depend on where we look and
+the camera length we use. On low-index zone axes, we see roughly sinusoidal
+intensity variations, particularly in the \(\it{0}\) and low-angle \(g\)
+beams. These are called K-M fringes. They are really the pendellosung
+oscillations we discussed before, due to the range of orientations of the beam
+with respect to the crystal and changes in excitation for each incident
+direction.</p>
+
+<p>Higher-index patterns tend to show more HOLZ rings that can
+be found at short camera length. At longer camera length, the features in the \(\it{0}\)
+disk, which is called the “bright-field” disk (<a class="fig link" href="#BF_disk"></a>), are called HOLZ lines.</p>
+
+<img class=fig id="BF_disk" src="images/image008.png" alt="BF_disk">
+<li class="fig caption" id_ref="BF_disk">CBED bright-field disk.</li>
+
+<p>HOLZ lines that appear in the BF disk on high-index (lower
+symmetry) zone axes are very sharp, linear features. If the sample is thick
+enough, we cans ee how these connect to HOLZ Kikuchi lines that continue
+outside of the disks. The HOLZ lines within the disk should really be called
+“defect HOLZ Bragg lines”. They result from Bragg diffraction into a segment of
+a HOLZ ring at some higher angle, leaving a dark, shadow-like trace showing the
+where the diffracted electrons came from. Though they are related to the
+Kikuchi lines, they are the results of just the usual coherent Bragg
+diffraction, not incoherent, Kikuchi diffraction. The fact that the lines can
+be very sharp and intersect in an intricate pattern makes them very useful for
+precision measurements (<a class="fig link" href="#CB_features"></a>). The trajectories of the HOLZ lines are very sensitive
+to slight changes in lattice parameter.</p>
+
+<img class=fig id="CB_features" src="images/image009.png" alt="CBED features">
+<li class="fig caption" id_ref="CB_features">Features in CBED patterns.</li>
+
+<li class=sec><span class=sec>CBED bright-field patterns</span></li>
+<p>The intensity within the \(\mathit0\), or BF disk, is called the
+“bright-field” CBED pattern (<a class="fig link" href="#CB_BF_analysis"></a>). We can find the equation for a HOLZ line within
+the BF disk fairly easily. It occurs where the Bragg condition for some HOLZ
+reflection \(g\) is satisfied, so for
+that reflection, the incident beam wave vector has</p>
+
+<p class=eqn>\(k = \left| {{\bf{k}} + {\bf{g}}} \right|\)</p>
+
+<p>If we square this, we get the equation</p>
+
+<p class=eqn>\(0 = {g_x} \cdot {k_x}
++ {g_y} \cdot {k_y} + {g_z} \cdot {k_z} + \cfrac{{{g^2}}}{2}\)</p>
+
+<p>In the BF disk, the tilt of our incident beam must be less
+than \(\alpha \), which is usually very
+small (tens of mrad, at most). So we can approximate \({k_z} \approx - k\). Then we have an
+equation for a line in the x-y plane with coordinates \(\left( {{k_x},{k_y}} \right)\) </p>
+
+<p class=eqn>\({g_x} \cdot {k_x} +
+{g_y} \cdot {k_y} = - {g_z} \cdot k - \cfrac{{{g^2}}}{2}\)</p>
+
+<p>By determining the equation for the line, we can find \({\bf{g}}\) and/or \(k\)<i>,</i> allowing refinement of the
+crystal structure or beam energy, respectively.</p>
+
+<img class=fig id="CB_BF_analysis" src="images/image010.png" alt="CB_BF_analysis">
+<li class="fig caption" id_ref="CB_BF_analysis">Analysis of CBED bright-field disk.</li>
+
+<li class=sec><span class=sec>Energy correction</span></li>
+<p>The preceding discussion assumed that the HOLZ line for some
+reflection \(g\) appears along the
+roughly linear path for which the excitation error is zero, that is, when then
+Bragg condition is satisfied. This would be true in the kinematical case, but
+it may be inaccurate in the presence of dynamical effects. That means we have
+to consider Bloch waves again. On any zone axis, we will have a collection of
+ZOLZ reflections that give rise to most of the broad intensity variations with
+the BF disk. Let's indicate all of these ZOLZ reflections by \({g_i}\), for various integers \(i\), and our
+HOLZ reflection of interest as \(h\).
+(We are only considering where those locations where a single HOLZ line
+appears. In places where two or more coupled HOLZ reflections would be excited,
+they will not appear as straight lines due to dynamical scattering.)</p>
+
+<p>We need to include components of the direct beam \(\it{0}\), all of
+the ZOLZ (reflections \({g_i}\) and the
+HOLZ reflection \(h\) in the Bloch waves
+\(\left| {{\psi ^{\left( j \right)}}}
+\right\rangle \), as well as in the matrix \(\tilde{\rm{A}}\), i.e.</p>
+
+<p class=eqn>\(\left| {{\psi ^{\left(
+j \right)}}} \right\rangle = \left( {\begin{array}{*{20}{l}}{C_0^{\left( j
+\right)}}\\{C_{{{\bf{g}}_1}}^{\left( j \right)}}\\{C_{{{\bf{g}}_2}}^{\left( j
+\right)}}\\{{\rm{ }} \vdots }\\{C_{\bf{h}}^{\left( j \right)}}\end{array}}
+\right)\), \(\tilde{\rm{A}} = \left(
+{\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_1}}}}}}&amp;{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_2}}}}}}&amp;.&amp;{\cfrac{1}{{2{\xi
+_{\bf{h}}}}}}\\{\cfrac{1}{{2{\xi _{ -
+{{\bf{g}}_1}}}}}}&amp;{{s_{{{\bf{g}}_1}}}}&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_2}
+- {{\bf{g}}_1}}}}}}&amp;.&amp;{\cfrac{1}{{2{\xi _{{\bf{h}} -
+{{\bf{g}}_1}}}}}}\\{\cfrac{1}{{2{\xi _{ -
+{{\bf{g}}_2}}}}}}&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_1} -
+{{\bf{g}}_2}}}}}}&amp;{{s_{{{\bf{g}}_2}}}}&amp;.&amp;{\cfrac{1}{{2{\xi
+_{{\bf{h}} - {{\bf{g}}_2}}}}}}\\.&amp;.&amp;.&amp;.&amp;.\\{\cfrac{1}{{2{\xi _{
+- {\bf{h}}}}}}}&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_1} - {\bf{h}}}}}}}&amp;{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_2} - {\bf{h}}}}}}}&amp;.&amp;{{s_{\bf{h}}}}\end{array}} \right)\)</p>
+
+<p>We can consider the HOLZ reflection to contribute just a
+small perturbation to the total wave function, which occurs only near the
+narrow region where \({s_{\bf{h}}}\) is
+small. So we can break the matrix up into two terms as \(\tilde{\rm{A}}={\tilde{\rm{A}}}_0 + {\tilde{\rm{A}}}'\),
+ where \({\tilde{\rm{A}}}_0\) omits the influence of \(h\)
+(but still recognizes its existence by including its diagonal term).</p>
+
+<p class=eqn>\({\tilde{\rm{A}}}_0 = \left(
+{\begin{array}{*{20}{c}}0&amp;{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_1}}}}}}&amp;{\cfrac{1}{{2{\xi
+_{{{\bf{g}}_2}}}}}}&amp;.&amp;0\\{\cfrac{1}{{2{\xi _{ -
+{{\bf{g}}_1}}}}}}&amp;{{s_{{{\bf{g}}_1}}}}&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_2}
+- {{\bf{g}}_1}}}}}}&amp;.&amp;0\\{\cfrac{1}{{2{\xi _{ -
+{{\bf{g}}_2}}}}}}&amp;{\cfrac{1}{{2{\xi _{{{\bf{g}}_1} -
+{{\bf{g}}_2}}}}}}&amp;{{s_{{{\bf{g}}_2}}}}&amp;.&amp;0\\.&amp;.&amp;.&amp;.&amp;.\\0&amp;0&amp;0&amp;.&amp;{{s_{\bf{h}}}}\end{array}}
+\right)\), 
+\(\tilde{\rm{A}} = \left(
+{\begin{array}{*{20}{c}}0&amp;0&amp;0&amp;.&amp;{\cfrac{1}{{2{\xi
+_{\bf{h}}}}}}\\0&amp;0&amp;0&amp;.&amp;{\cfrac{1}{{2{\xi _{{\bf{h}} -
+{{\bf{g}}_1}}}}}}\\0&amp;0&amp;0&amp;.&amp;{\cfrac{1}{{2{\xi _{{\bf{h}} -
+{{\bf{g}}_2}}}}}}\\.&amp;.&amp;.&amp;.&amp;.\\0&amp;0&amp;0&amp;.&amp;0\end{array}}
+\right)\)</p>
+
+<p>The eigenfunctions of \({\tilde
+A_0}\) include the dominant Bloch wave, with eigenvalue \(\gamma \) identified above, and a second
+with eigenvalue \(s\). These have the
+forms</p>
+
+<p class=eqn>\(\left| {{\phi _1}}
+\right\rangle = \left(
+{\begin{array}{*{20}{c}}{C_0^{}}\\{C_{{{\bf{g}}_1}}^{}}\\{C_{{{\bf{g}}_2}}^{}}\\
+\vdots \\0\end{array}} \right)\), \(\left|
+{{\phi _2}} \right\rangle = \left( {\begin{array}{*{20}{c}}0\\0\\0\\ \vdots
+\\1\end{array}} \right)\)</p>
+
+<p>where \({\tilde A_0}\left|
+{{\phi _1}} \right\rangle = \gamma \cdot \left| {{\phi _1}} \right\rangle \)
+and \({\tilde A_0}\left| {{\phi _2}}
+\right\rangle = s \cdot \left| {{\phi _2}} \right\rangle \) Our goal is
+to find the Bloch waves in the presence of the perturbation \({\tilde{\rm{A}}}'\). The perturbed Bloch
+waves can be written as linear combinations of \(\left|
+{{\phi _1}} \right\rangle \) and \(\left|
+{{\phi _2}} \right\rangle \):</p>
+
+<p class=eqn>\(\left| {{\psi ^{\left(
+j \right)}}} \right\rangle = c_1^{\left( j \right)}\left| {{\phi _1}}
+\right\rangle + c_2^{\left( j \right)}\left| {{\phi _2}} \right\rangle \)
+</p>
+
+<p>We wish to solve \(\tilde{\rm{A}}\left| {{\psi ^{\left( j \right)}}} \right\rangle = {\gamma ^{\left( j
+\right)}} \cdot \left| {{\psi ^{\left( j \right)}}} \right\rangle \).
+Evaluating \(\left\langle {{\phi _i}}
+\right|\tilde{\rm{A}}\left| {{\psi ^{\left( j \right)}}} \right\rangle \),
+and defining \({A'_{ij}} = \left\langle {{\phi
+_1}} \right|{\tilde{\rm{A}}}'\left| {{\phi _j}} \right\rangle \), we
+obtain a new eigenvalue problem</p>
+
+<p class=eqn>\(\left(
+{\begin{array}{*{20}{c}}{\gamma +
+{{A'}_{11}}}&amp;{{{A'}_{12}}}\\{{{A'}_{21}}}&amp;{s + {{A'}_{22}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}{c_1^{\left( j
+\right)}}\\{c_2^{\left( j \right)}}\end{array}} \right) = {\gamma ^{\left( j
+\right)}} \cdot \left( {\begin{array}{*{20}{c}}{c_1^{\left( j
+\right)}}\\{c_2^{\left( j \right)}}\end{array}} \right)\) </p>
+
+<p>Notice that \({A'_{11}} =
+{A'_{22}} = 0\), and \({A'_{21}} =
+{\left( {{{A'}_{12}}} \right)^*}\). Explicitly,</p>
+
+<p class=eqn>\({A'_{12}} =
+\sum\limits_{{\bf{h}} \ne {\bf{g}}} {\left( {\cfrac{1}{{2{\xi _{{\bf{g}} -
+{\bf{h}}}}}}} \right) \cdot C_{\bf{h}}^*} = \cfrac{1}{{2{\xi
+_{\rm1{eff}}}}}\)</p>
+
+<p>Diagonalizing</p>
+
+<p class=eqn>\(\det \left(
+{\begin{array}{*{20}{c}}{\gamma - {\gamma ^{\left( j
+\right)}}}&amp;{\cfrac{1}{{2{\xi _{\rm{eff}}}}}}\\{\cfrac{1}{{2{{\left(
+{{\xi _{\rm{eff}}}} \right)}^*}}}}&amp;{s - {\gamma ^{\left( j
+\right)}}}\end{array}} \right) = 0\)</p>
+
+<p>we find that</p>
+
+<p class=eqn>\({\gamma _ \pm } =
+\cfrac{1}{2}\left[ {s + \gamma \pm \sqrt {{{\left( {s - \gamma } \right)}^2} +
+\cfrac{1}{{{{\left| {{\xi _{\rm{eff}}}} \right|}^2}}}} } \right]\)</p>
+
+<p>Define \(x = s - \gamma \)
+and \(y = {1/\xi
+_{\rm{eff}}}\). We see that </p>
+
+<p class=eqn>\({r^ \pm } = {\left(
+{\cfrac{{{c_2}}}{{{c_1}}}} \right)^ \pm } = \cfrac{{x \pm \sqrt {{x^2} +
+{{\left| y \right|}^2}} }}{y}\)</p>
+
+<p>The Bloch waves have the form</p>
+
+<p class=eqn>\(\left| {{\psi ^ \pm }}
+\right\rangle = c_1^ \pm \cdot \left(
+{\begin{array}{*{20}{c}}{C_0^{}}\\{C_{{{\bf{g}}_1}}^{}}\\{C_{{{\bf{g}}_2}}^{}}\\
+\vdots \\0\end{array}} \right) + c_2^ \pm \cdot \left(
+{\begin{array}{*{20}{c}}0\\0\\0\\ \vdots \\1\end{array}} \right)\)</p>
+
+<p>The excitation amplitude of each Bloch wave is give by the
+direct-beam coefficient for that wave, i.e., \({\varepsilon
+^ \pm } = {\left( {c_1^ \pm } \right)^*} \cdot C_0^*\). </p>
+
+<p class=eqn>\(\begin{array}{c}\psi
+\left( {\bf{r}} \right) = C_0^* \cdot \left\{ {\sum\limits_{{\bf{h}} \ne
+{\bf{g}}} {\left[ {\left( {{{\left| {c_1^ + } \right|}^2} \cdot
+{\rm{e}^{2\pi i{\gamma ^ + }z}} + {{\left| {c_1^ - } \right|}^2} \cdot
+{\rm{e}^{2\pi i{\gamma ^ - }z}}} \right) \cdot {C_{\bf{h}}}} \right]} }
+\right. \cdot {\rm{e}^{2\pi i{\bf{h}} \cdot {\bf{r}}}}\\\left. { + \left[
+{{{\left( {c_1^ + } \right)}^*} \cdot c_2^ + \cdot {\rm{e}^{2\pi i{\gamma ^
++ }z}} + {{\left( {c_1^ - } \right)}^*} \cdot c_2^ - \cdot {\rm{e}^{2\pi
+i{\gamma ^ - }z}}} \right] \cdot {\rm{e}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}}
+\right\} \cdot {\rm{e}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\end{array}\)</p>
+
+<p>The diffracted beam amplitude is</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+z \right) = C_0^* \cdot \left[ {{{\left( {c_1^ + } \right)}^*} \cdot c_2^ +
+\cdot {\rm{e}^{2\pi i{\gamma ^ + }z}} + {{\left( {c_1^ - } \right)}^*} \cdot
+c_2^ - \cdot {\rm{e}^{2\pi i{\gamma ^ - }z}}} \right] \cdot {\rm{e}^{ -
+2\pi i{s_{\bf{g}}}z}}\)</p>
+
+<p>Normalization requires \({\left(
+{c_1^ \pm } \right)^2} + {\left( {c_2^ \pm } \right)^2} = 1\). Notice
+that</p>
+
+<p class=eqn>\(\left( {c_1^* \cdot
+c_2^{}} \right) = {\left| {c_1^{}} \right|^2} \cdot r = \cfrac{r}{{1 + {{\left|
+r \right|}^2}}}\)</p>
+
+<p>The diffracted intensity becomes</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+z \right) = C_0^* \cdot \left[ {\cfrac{{{r^ + }}}{{1 + {{\left| {{r^ + }}
+\right|}^2}}} \cdot {\rm{e}^{2\pi i{\gamma ^ + }z}} + \cfrac{{{r^ - }}}{{1 +
+{{\left| {{r^ - }} \right|}^2}}} \cdot c_2^ - \cdot {\rm{e}^{2\pi i{\gamma
+^ - }z}}} \right] \cdot {\rm{e}^{ - 2\pi isz}}\) </p>
+
+<p>A little algebra shows that</p>
+
+<p class=eqn>\(\cfrac{{{r^ \pm }}}{{1
++ {{\left| {{r^ \pm }} \right|}^2}}} = \pm \cfrac{{{y^*}}}{{2\sqrt {{x^2} +
+{{\left| y \right|}^2}} }} = \pm \cfrac{1}{{2\xi _{e{\rm{ff}}}^* \cdot
+{{s'}_{{\rm{eff}}}}}}\)</p>
+
+<p>using the definition</p>
+
+<p class=eqn>\({s'_{{\rm{eff}}}} =
+\sqrt {{{\left( {s - \gamma } \right)}^2} + \cfrac{1}{{{{\left| {{\xi
+_{\rm{eff}}}} \right|}^2}}}} \)</p>
+
+<p>The combined exponents are</p>
+
+<p class=eqn>\(2\pi i\left( {{\gamma
+_ \pm } - s} \right) \cdot z = \pi i\left( {\gamma - s \pm
+{{s'}_{{\rm{eff}}}}} \right) \cdot z\)</p>
+
+<p>Finally</p>
+
+<p class=eqn>\({\Psi _{\bf{g}}}\left(
+z \right) = i \cdot C_0^* \cdot \cfrac{{\sin \left( {\pi \cdot
+{{s'}_{{\rm{eff}}}} \cdot z} \right)}}{{\xi _{{\rm{eff}}}^{\rm{*}} \cdot
+{{s'}_{{\rm{eff}}}}}} \cdot {\rm{e}^{ - \pi i\left( {s - \gamma } \right)
+\cdot z}}\)</p>
+
+<p>Note the similarities to the two-beam case. The diffracted
+intensity is</p>
+
+<p class=eqn>\({I_{\bf{g}}}\left( z
+\right) = \left| {{\Psi _{\bf{g}}}\left( z \right)} \right| = {\left| {C_0^{}}
+\right|^2} \cdot \cfrac{{{{\sin }^2}\left( {\pi \cdot {{s'}_{{\rm{eff}}}}
+\cdot z} \right)}}{{{{\left| {\xi _{{\rm{eff}}}^{}} \right|}^2} \cdot
+{{s'}_{{\rm{eff}}}}^2}}\)</p>
+
+<p>The HOLZ reflection is strongest when \(s = \gamma \). This could have been
+anticipated, based on the expectation that one Bloch wave dominates on the zone
+axis. In this case, the diffracted amplitude is simply</p>
+
+<p class=eqn>\({\Psi _{\bf{h}}}\left(
+z \right) = C_{\bf{0}}^*C_{\bf{h}}^{}{\rm{e}^{2\pi i\left( {\gamma -
+{s_{\bf{g}}}} \right) \cdot z}}\)</p>
+
+<p>The coefficient for beam \({\bf{h}}\)
+is determined by</p>
+
+<p class=eqn>\(C_{\bf{h}}^{} \approx
+\cfrac{1}{{{\gamma ^{}} - {s_{\bf{h}}}}} \cdot \sum\limits_{{\bf{g}} \ne
+{\bf{h}}} {\left( {\cfrac{1}{{2{\xi _{{\bf{h - g}}}}}}} \right) \cdot
+C_{\bf{g}}^{}} \)</p>
+
+<p>How can we use this to find the correct HOLZ line position?
+Consider the condition for elastic scattering slightly away from the Bragg
+condition.</p>
+
+<p class=eqn>\(k = \left| {{\bf{k}} +
+{\bf{g}} + {\bf{s}}} \right|\) </p>
+
+<p>We can then find an equation for the contour with constant
+excitation error. Again assuming \({k_z}
+\approx k\), this gives the equation:</p>
+
+<p class=eqn>\({g_x} \cdot {k_x} +
+{g_y} \cdot {k_y} = - \left( {s + {g_z}} \right) \cdot k - \cfrac{{{g^2}}}{2}\)</p>
+
+<p>To cast this in the more usual form, we write </p>
+
+<p class=eqn>\(\left( {s + {g_z}}
+\right) \cdot k = {g_z} \cdot k'\)</p>
+
+<p>where \(k'\)
+represents a modified wavenumber that accounts for the shift in line position.
+To lowest order in s</p>
+
+<p class=eqn>\({\left( {k'}
+\right)^2} \approx \left( {1 + \cfrac{{2s}}{{{g_z}}}} \right) \cdot {k^2}\)</p>
+
+<p>Assuming a corresponding energy \(E + \Delta E\), where \(E\) is the actual beam energy</p>
+
+<p class=eqn>\(\begin{array}{c}{\left(
+{k'} \right)^2} = \cfrac{{\left( {E + \Delta E} \right) \cdot \left( {E +
+\Delta E + 2{m_0}{c^2}} \right)}}{{{{\left( {hc} \right)}^2}}}\\ \approx {k^2}
++ \cfrac{{2\left( {E + {m_0}{c^2}} \right)}}{{{{\left( {hc} \right)}^2}}} \cdot
+\Delta E\end{array}\)</p>
+
+<p>We then have</p>
+
+<p class=eqn>\(\Delta E =
+{k^2}\cfrac{{{{\left( {hc} \right)}^2} \cdot s}}{{\left( {E + {m_0} \cdot
+{c^2}} \right) \cdot {g_z}}}\)</p>
+
+<p>Finally, we substitute \(\gamma
+\) for s, write the wavenumber in terms of beam energy E. We also know
+that all reflections in the Nth HOLZ is have \({g_z}
+= NH\), where H is the HOLZ separation. Now we find the energy
+correction to be [34]:
+</p>
+
+<p class=eqn>\(\Delta E = \cfrac{{E
+\cdot \left( {E + 2{m_0} \cdot {c^2}} \right)}}{{\left( {E + {m_0} \cdot {c^2}}
+\right)}} \cdot \cfrac{\gamma }{{NH}}\)</p>
+
+<li class=sec><span class=sec>ZAP indexing example: <i>sc</i> [001]</span></li>
+<p>We looked at indexing ZOLZ patterns. We will refer to the
+diagram of a diffraction pattern from Laue zone of any order as a zone-axis
+pattern (ZAP) (<a class="fig link" href="#SC_001"></a>). The Miller indices \(hk\ell \)
+for the reflections on any \(\left[ {uvw} \right]\)
+ZAP satisfy the Weiss zone law:</p>
+
+<p class=eqn>\(hu + kv + \ell w = N\)</p>
+
+<p>where\(N\) is an
+integer. (It is usually non-negative, in practice, because only the Laue zones
+with \(N \ge 0\) intersect the Ewald
+sphere.)</p>
+
+<img class=fig id="SC_001" src="images/image011.jpg" alt="SC_001">
+<li class="fig caption" id_ref="SC_001">ZAP patterns for <i>sc</i> [001].</li>
+
+<p>The first example is a series of ZAPs from a sc crystal in
+[001] orientation. The zone law for any of these zones is simply \(\ell = N\).</p>
+
+<p>We know there are no restrictions on the \(hk\ell \) for allowed reflections from an sc
+crystal. The ZOLZ always contains the direct beam \(000\). So the ZOLZ must have \(N = 0\). So the zone law for this ZOLZ is \(\ell = 0\). Also in this zone are 100, 010,
+and 110, and every combination of the form \(hk0\).</p>
+
+<p>Next consider \(N = 1\).
+I usually put an \( \times \) to locate
+the projected position of <i>0</i> in each ZAP. Are there any allowed
+reflections in this zone, i.e. \(\ell = 1\)?
+If we can find even one, then \(N = 1\)
+is the FOLZ. Yes, there are some reflections. In fact every combination of the
+form \(hk1\) is in this zone, e.g., 011,
+111.</p>
+
+<p>Next up is \(N = 2\),
+with \(\ell = 2\). By the same
+reasoning, this is the SOLZ.</p>
+
+<li class=sec>ZAP indexing example: fcc [001]</li>
+<p>This one should be easy, because we have already indexed sc
+[001], so we just need to erase the systematic absences (<a class="fig link" href="#FCC_001"></a>). We find that 001 is no
+longer allowed for \(N = 1\), but we
+still have 111 and 131, so \(N = 1\) is
+still the FOLZ. The SOLZ has 002, with \(N = 2\),
+so the assignment of the HOLZs as FOLZ, SOLZ, etc., doesn&apos;t change.</p>
+
+<img class=fig id="FCC_001" src="images/image012.jpg" alt="FCC_001">
+<li class="fig caption" id_ref="FCC_001">ZAP patterns for <i>fcc</i> [001].</li>
+
+<li class=sec><span class=sec>ZAP indexing example: fcc [110]</span></li>
+<p>In this case (<a class="fig link" href="#SC_110"></a>), we have \(h +
+k = N\). In addition to 000, the ZOLZ (which always has \(N = 0\)) contains \(002\)and \(\bar
+220\). </p>
+
+<img class=fig id="SC_110" src="images/image013.jpg" alt="SC_110">
+<li class="fig caption" id_ref="SC_110">ZAP patterns for <i>sc</i> [110].</li>
+
+<p>What about \(N = 1\)?
+Is it the FOLZ? We need to have \(h + k = 1\),
+but if \(hk\ell \)are all even or all
+odd, there are no combinations of integers that satisfy this condition. So \(N = 1\) is not a ZAP for fcc [110].</p>
+
+<p>We then move on to \(N = 2\). We can have \(h + k = 2\), no problem,
+e.g., 020, 200. So \(N = 2\) is a ZAP - It is the FOLZ!</p>
+
+<li class=sec><span class=sec>Constructing HOLZ patterns example: <i>sc</i> [001]</span></li>
+<p>Correctly drawing the ZAP for a HOLZ takes some thought (<a class="fig link" href="#ConstrSC_001"></a>). One
+can work back up the beam axis (out of the page) by imagining other ZOLZs that
+are perpendicular to the our zone axis of interest. Some of these will contain
+reflections that are also in our HOLZ ZAP. For example, if we want to find the
+[001] FOLZ, we can start with the [001] ZOLZ. The [100] ZOLZ is perpendicular
+to these, so it might contain some reflections in the [001] FOLZ. Those
+reflections reside in a systematic row of the [100] ZOLZ having \(\ell = 1\) (e.g., 001, 011). Others can be
+found in the \([0\bar 10]\) ZOLZ (e.g.,
+101). Once we have the identities and locations of three reflections in the
+[001] FOLZ, we can navigate around to ID the rest.</p>
+
+<img class=fig id="ConstrSC_001" src="images/image014.jpg" alt="ConstrSC_001">
+<li class="fig caption" id_ref="ConstrSC_001">Constructing the FOLZ for <i>sc</i> [001].</li>
+
+<li class=sec><span class=sec>Projecting onto the ZOLZ</span></li>
+<p>We can decompose an RLV into components parallel and perpendicular to a HOLZ (<a class="fig link" href="#ProjHOLZ"></a>):</p>
+
+<p class=eqn>\({\bf{g}} =
+{{\bf{g}}_{||}} + {{\bf{g}}_ \bot }\) </p>
+
+<p>For reflections in the HOLZ, we now that \({{\bf{r}}_{uvw}} \cdot {\bf{g}} = N\).
+ So \({{\bf{r}}_{uvw}} \cdot {{\bf{g}}_ \bot } = N\)
+and \({{\bf{r}}_{uvw}} \cdot {{\bf{g}}_{||}} = 0\). We could write</p>
+
+<p class=eqn>\({{\bf{g}}_ \bot } = N
+\cdot H \cdot {{\bf{\hat r}}_{uvw}} = N \cdot H \cdot
+\cfrac{{{{\bf{r}}_{uvw}}}}{{\left| {{{\bf{r}}_{uvw}}} \right|}}\)</p>
+
+<p>Now take the dot product and use the zone law to find the Laue-zone separation \(H\):</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} \cdot
+{{\bf{g}}_ \bot } = N = N \cdot H \cdot \left| {{{\bf{r}}_{uvw}}} \right|\),
+so \(H = \cfrac{1}{{\left| {{{\bf{r}}_{uvw}}}\right|}}\)</p>
+
+<p>Be aware, though, that some values of \(N\) may not correspond to Laue zones, so the
+actual separation could be an integer times \(H\).</p>
+
+<img class=fig id="ProjHOLZ" src="images/image015.png" alt="ProjHOLZ">
+<li class="fig caption" id_ref="ProjHOLZ">Projecting HOLZ coordinates onto the ZOLZ plane.</li>
+
+<li class=sec><span class=sec>Cubic ZOLZ projection</span></li>
+<p>Cubic has some nice properties we can use to simplify HOLZ
+indexing. For one thing, the direct- and reciprocal-lattice basis vectors are
+related by \({{\bf{a}}_i} = {a^2} \cdot
+{{\bf{b}}_i}\). So the direct-lattice vector \({{\bf{r}}_{uvw}} = u{{\bf{a}}_1} + v{{\bf{a}}_2} +
+w{{\bf{a}}_3}\) that defines our zone axis is necessarily parallel to a
+RLV. </p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} =
+{a^2} \cdot \left( {u{{\bf{b}}_1} + v{{\bf{b}}_2} + w{{\bf{b}}_3}} \right)\)</p>
+
+<p>Now we can find the Miller indices for the perpendicular
+component \({{\bf{g}}_ \bot }\) of an
+RLV in a particular HOLZ:</p>
+
+<p class=eqn>\({{\bf{g}}_ \bot } =
+\cfrac{{N \cdot {{\bf{r}}_{uvw}}}}{{{{\left| {{{\bf{r}}_{uvw}}} \right|}^2}}} =
+\cfrac{{N \cdot \cancel{{{a^2}}} \cdot \left( {u{{\bf{b}}_1} + v{{\bf{b}}_2} +
+w{{\bf{b}}_3}} \right)}}{{\cancel{{{a^2}}} \cdot \left( {{u^2} + {v^2} + {w^2}}
+\right)}} = {h_ \bot }{{\bf{b}}_1} + {k_ \bot }{{\bf{b}}_2} + {\ell _ \bot
+}{{\bf{b}}_3}\)</p>
+
+<p>We then now that the center of the HOLZ (aligned with 000)
+has Miller indices</p>
+
+<p class=eqn>\({\left( {hk\ell }
+\right)_ \bot } = \cfrac{{N \cdot \left( {uvw} \right)}}{{{u^2} + {v^2} +
+{w^2}}}\) </p>
+
+<p>The in-plane components of the Miller indices are then</p>
+
+<p class=eqn>\({\left( {hk\ell }
+\right)_{||}} = \left( {hk\ell } \right) - {\left( {hk\ell } \right)_ \bot }\)</p>
+
+<li class=sec><span class=sec>CBED features (II)</span></li>
+<p>Common features in a CBED pattern can be seen in the example
+below (<a class="fig link" href="#MoreCBEDFeat"></a>). Excess and defect ZOLZ Kikuchi lines are fairly strong and broad.
+(Defect) HOLZ (Bragg) lines and defect HOLZ Kikuchi lines are relatively sharp.</p>
+
+<img class=fig id="MoreCBEDFeat" src="images/image016.png" alt="MoreCBEDFeat">
+<li class="fig caption" id_ref="MoreCBEDFeat">Another look at CBED features</li>
+
+<li class=sec><span class=sec>Influence of thickness</span></li>
+<p>The K-M fringe oscillation frequency generally increases
+with thickness. Beyond some thickness, though, there is so much diffuse
+scattering, they get a bit hard to see (<a class="fig link" href="#CB_Thick"></a>).</p>
+
+<img class=fig id="CB_Thick" src="images/image017.png" alt="CB_Thick">
+<li class="fig caption" id_ref="CB_Thick">Fig. 17.17. Influence of thickness on CBED patterns.</li>
+
+<li class=sec><span class=sec>Intensity oscillation in a CBED disk (I)</span></li>
+<p>We can get a sense of where the K-M fringes arise from our
+analysis of the variation in intensity with excitation error in a two beam
+condition. There we found</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left[
+{\cfrac{{\sin \left( {\pi {s_\rm{eff}}T} \right)}}{{{s_\rm{eff}}\xi }}} \right]^2}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({s_\rm{eff}} \equiv \sqrt
+{{s^2} + \left( {\cfrac{1}{{{\xi ^2}}}} \right)} \)</p>
+
+<p>The intensity profile depends on excitation error \(s\), extinction distance \(\xi \) , and thickness \(T\) (<a class="fig link" href="#IntOsc"></a>). This should be related to the intensity
+in the DF disk, where a line through the center of the disk is at the Bragg
+condition.</p>
+
+<img class=fig id="IntOsc" src="images/image018.jpg" alt="IntOsc">
+<li class="fig caption" id_ref="IntOsc">Intensity oscillations in a CBED disk.</li>
+
+<p>According to the same model, the BF intensity should be</p>
+
+<p class=eqn>\({I_{\bf{0}}} = 1 -
+{\left[ {\cfrac{{\sin \left( {\pi {s_\rm{eff}}T} \right)}}{{{s_\rm{eff}}\xi }}}
+\right]^2}\)</p>
+
+<p>Let&apos;s see if this holds.</p>
+
+<li class=sec>Intensity oscillation in a CBED disk (I)</li>
+<p>The oscillations near a 220 two-beam condition in the 000
+(BF) and 220 (DF) disks can be seen below (<a class="fig link" href="#CB_Bragg"></a>). </p>
+
+<img class=fig id="CB_Bragg" src="images/image019.png" alt="CB_Bragg">
+<li class="fig caption" id_ref="CB_Bragg">CBED disks near a Bragg condition.</li>
+
+<p>Using Kikuchi diffraction, we found that \(s = g\cdot x/k\), where the quantity \(x\) was
+measure outward from a diffraction spot to the excess Kikuchi line. The excess
+line indicates where the crystal would satisfy the Bragg condition if the beam
+tilt were changed. In CBED, for a two-beam condition, this corresponds to the
+bright, central band through the disk, perpendicular to \(g\). So, to again relate \(s\) to \(x\),
+we need to measure from the center of the band (<a class="fig link" href="#MeasIntProf"></a>). So \(s\) changes from positive to negative as we
+move outward radially through the disk.</p>
+
+<img class=fig id="MeasIntProf" src="images/image020.png" alt="MeasIntProf">
+<li class="fig caption" id_ref="MeasIntProf">Measured intensity profiles in CBED disks.</li>
+
+<p>The only major difference with the preceding theory is that
+half of the BF disk looks darker than the other half. This is due to absorption
+effects, sometimes called “anomalous absorption” which we will now investigate.</p>
+
+<li class=sec><span class=sec>Absorption</span></li>
+<p>Absorption in this context, refers to incoherent and
+inelastic scattering that attenuate the coherent electrons. Mathematically, it
+manifests itself as an imaginary term in the crystal potential \(\Phi \left( {\bf{r}} \right)\). Say for
+example, we just have a uniform potential that is complex:</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = {\Phi _{\bf{0}}} + i{\Phi '_{\bf{0}}}\)</p>
+
+<p>Where \({\Phi _{\bf{0}}}\)
+and \({\Phi '_{\bf{0}}}\) are both real.
+Then the crystal structure function is</p>
+
+<p class=eqn>\(U\left( {\bf{r}}
+\right) = {U_{\bf{0}}} + i{U'_{\bf{0}}}\)</p>
+
+<p>Where \({U_{\bf{0}}}\)
+and \({U'_{\bf{0}}}\) are also both
+real. Now the electron wave equation is</p>
+
+<p class=eqn>\(\left[ {{\nabla ^2} +
+4{\pi ^2}\left( {{k^2} + {U_{\bf{0}}} + i{{U'}_{\bf{0}}}} \right)} \right]\psi
+\left( {\bf{r}} \right) = 0\)</p>
+
+<p>The solution is now an attenuated plane wave</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}}
+\right) = {{\rm{e}}^{2\pi i\left( {{\bf{K}} + i{\bf{K'}}} \right) \cdot
+{\bf{r}}}} = {{\rm{e}}^{2\pi i{\bf{K}} \cdot {\bf{r}}}}{{\rm{e}}^{ - 2\pi
+{\bf{K'}} \cdot {\bf{r}}}}\)</p>
+
+<p>If we put this back in to the wave equation</p>
+
+<p class=eqn>\({\nabla ^2}\psi \left(
+{\bf{r}} \right) = \left( {{K^2} - {{K'}^2} + 2iKK'} \right)\psi \left(
+{\bf{r}} \right)\)</p>
+
+<p>We get conditions on \(K\) and \(K'\)</p>
+
+<p class=eqn>\({K^2} - {K'^2} = {k^2}
++ {U_{\bf{0}}}\) and \(2KK' = {U'_{\bf{0}}}\)</p>
+
+<p>Then we can figure out \(K\)
+and \(K'\), etc.</p>
+
+<li class=sec><span class=sec>Absorption in a crystal</span></li>
+<p>In a crystal, the potential with absorption could be written
+\(\Phi \left( {\bf{r}} \right) + i\Phi '\left({\bf{r}} \right)\), and the crystal structure function
+ is \(U\left( {\bf{r}} \right) + iU'\left( {\bf{r}}\right)\).
+ Now the eigenvalue operator for our wave function is \(\tilde{\rm{A}} + i{\tilde{\rm{A}}}'\),
+ where \(\tilde{\rm{A}}\) and \({\tilde{\rm{A}}}'\) are Hermitian matrices. As you
+recall, the diagonal elements of \(\tilde{\rm{A}}\)
+are \({s_g}\), and the off-diagonal
+elements are \( 1/2{\xi _{{{\bf{g}}_2} - {{\bf{g}}_1}}}\).
+ The elements of \({\tilde{\rm{A}}}'\) are \( 1/2{{\xi'}_{{\bf{g}}_2 - {\bf{g}}_1}} \).
+ (Notice that the diagonal elements of \({\tilde{\rm{A}}}'\) are all
+ \( 1/2{{\xi'}_{\bf{0}}}\) We should now have eigenvalues that are
+complex:</p>
+
+<p class=eqn>\(\left( {\tilde{\rm{A}} +
+i{\tilde{\rm{A}}}'} \right)\left| {{\psi ^{\left( j \right)}}} \right\rangle = \left(
+{{\gamma ^{\left( j \right)}} + i{{\gamma '}^{\left( j \right)}}} \right)\left|
+{{\psi ^{\left( j \right)}}} \right\rangle \)</p>
+
+<p>Then our Bloch waves will have a damping term</p>
+
+<p class=eqn>\({\psi ^{\left( j
+\right)}}\left( {\bf{r}} \right) \to \left\{ {\sum\nolimits_{\bf{g}}
+{C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} }
+\right\}{{\rm{e}}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}{{\rm{e}}^{2\pi i{\gamma
+^{\left( j \right)}}z}}{{\rm{e}}^{ - 2\pi {{\gamma '}^{\left( j \right)}}z}}\)</p>
+
+<p>The only problem is, this is a difficult problem to solve.
+Since \(\tilde{\rm{A}} + i{\tilde{\rm{A}}}'\)is
+non-Hermitian, it can be very hard to diagonalize.</p>
+
+<li class=sec><span class=sec>Treat absorption as a perturbation</span></li>
+<p>The trick is to treat absorption as a perturbation. We
+typically expect \(\Phi' \ll \Phi \). A
+common assumption is that \({\Phi '_{\bf{g}}}
+\approx \left( {0.10} \right){\Phi _{\bf{g}}}\), that will at least give
+us a qualitative sense. In that case, we just solve the Bloch waves first,
+while ignoring absorption. The we apply first-order perturbation theory to estimate
+the imaginary (damping) terms.</p>
+
+<p class=eqn>\({\gamma'^{\left( j
+\right)}} \approx \left\langle {{\psi ^{\left( j \right)}}}
+\right|{\tilde{\rm{A}}}'\left| {{\psi ^{\left( j \right)}}} \right\rangle =
+\sum\nolimits_{{\bf{g}},{\bf{g'}}} {{{\left[ {C_{\bf{g}}^{\left( j \right)}}
+\right]}^*} \cdot \left( {\cfrac{1}{{2{{\xi '}_{{\bf{g}} - {\bf{g'}}}}}}}
+\right) \cdot C_{{\bf{g'}}}^{\left( j \right)}} \)</p>
+
+<li class=sec><span class=sec>Two-beam simulation</span></li>
+<p>A two-beam simulation using these assumptions is shown
+below (<a class="fig link" href="#SimTwoBeamDisk"></a>). It gets the main features of the experimental CBED pattern.</p>
+
+<img class=fig id="SimTwoBeamDisk" src="images/image021.png" alt="SimTwoBeamDisk">
+<li class="fig caption" id_ref="SimTwoBeamDisk">Simulated two-beam BF and DF disks.</li>
+
+<p>Fortunately, the period of oscillation in the DF disk is not
+changed by absorption. So as long as we don&apos;t care about the absolute
+intensity, we can still back out \(s\), \(\xi \), and \(T\) (<a class="fig link" href="#SimIntProf"></a>).</p>
+
+<img class=fig id="SimIntProf" src="images/image022.png" alt="SimIntProf">
+<li class="fig caption" id_ref="SimIntProf">Simulated two-beam BF and DF intensity profiles.</li>
+
+<li class=sec><span class=sec>HOLZ ring radius</span></li>
+<p>A simple construction can be used to find the
+reciprocal-space radius \({G_N}\) of the
+\(n_{th}\) HOLZ ring (<a class="fig link" href="#EwaldHOLZ"></a>). If the displacement from the ZOLZ is \(nH\), we must have</p>
+
+<p class=eqn>\(k = \sqrt {{{\left( {k - NH} \right)}^2} + {G_N}^2} \)</p>
+
+<p>We can solve for the radius \({G_N}\)and approximate</p>
+
+<p class=eqn>\({G_N} = NH\sqrt
+{\cfrac{{2k}}{{NH}} - 1} \approx \sqrt {2kNH} \)</p>
+
+<img class=fig id="EwaldHOLZ" src="images/image023.jpg" alt="EwaldHOLZ">
+<li class="fig caption" id_ref="EwaldHOLZ">Ewald sphere showing HOLZ ring radii.</p>
+
+<li class=sec><span class=sec>Find <i>H</i> from HOLZ ring diameter</span></li>
+<p>We may measure a HOLZ ring radius\({G_N}\) and want to calculate \(H\) 
+(<a class="fig link" href="#MeasFOLZ_Ring"></a>). First measure the diameter \(2{G_N}\), as shown below for a pattern from
+Si taken on the [001] zone at 125 KeV.</p>
+
+<img class=fig id="MeasFOLZ_Ring" src="images/image024.jpg" alt="MeasFOLZ_Ring">
+<li class="fig caption" id_ref="MeasFOLZ_Ring">Measuring the FOLZ ring diameter.</li>
+
+<p>Now solve for \(H\):</p>
+
+<p class=eqn>\(NH = \cfrac{1}{\lambda
+} - \sqrt {\cfrac{1}{{{\lambda ^2}}} - {G_N}^2} \left[ { \approx
+\cfrac{{\lambda {{\left( {{G_N}} \right)}^2}}}{2}} \right]\)</p>
+
+<p>Here are the numbers in this example.</p>
+
+<p class=eqn>\(2{G_N} =
+67.9\;{\rm{n}}{{\rm{m}}^{{\rm{ - 1}}}} \to {G_N} = 34.0\;{\rm{n}}{{\rm{m}}^{{\rm{
+- 1}}}} \to NH = 1.89\;{\rm{n}}{{\rm{m}}^{{\rm{ - 1}}}}\)</p>
+
+<p>We can relate \(H\) to the lattice parameter in the \(z\)
+direction. We found earlier that \( H = {1/\left|{{{\bf{r}}_{uvw}}} \right|} \) for any structure. For cubic
+[001], \( \left| {\bf{r}}_{uvw} \right| \). For fcc, we know the FOLZ has \(N= 1\), so \(H = {1/a}\).</p>
+
+<p>Putting the numbers in, I get \(a = 0.53\;{\rm{nm}}\). The accepted value
+for Si is \(a = 0.54\;{\rm{nm}}\).</p>
+
+<li class=sec><span class=sec>Symmetry in CBED patterns</span></li>
+<p>The symmetry of CBED patterns (<a class="fig link" href="#CB_Symm"></a>) can be used to solve directly
+the crystal structure of a material, particularly to classify the crystal by
+its crystallographic space group. The symmetry of the whole-pattern is called
+the “whole-pattern” symmetry. It could be either a K or a K-M pattern.</p>
+
+<p>The details in K-M patterns are also useful. The details
+within the BF disk provide the BF symmetry. Those in a reflection can be used
+to find the DF symmetry.</p>
+
+<img class=fig id="CB_Symm" src="images/image025.jpg" alt="CB_Symm">
+<li class="fig caption" id_ref="CB_Symm">Analyzing symmetry in CBED patterns.</li>
+
+<p>A popular example is the BF symmetry of Si in the [111]
+orientation. Whereas the ZOLZ has six-fold symmetry, the BF disk features a
+central triangle of HOLZ lines with only three-fold symmetry. Imagine
+projecting a cube along its diagonal onto a plane. The edges of the projection
+would outline a hexagon and have six-fold symmetry. But if we look at the 3-D
+cube itself in the same direction, we see only three faces; the other three are
+on the opposite side (<a class="fig link" href="#InterpSi111"></a>). If we rotate the cube about this axis by 60°, the shadow
+is unchanged. But we have to rotate the cube by 120° for it to end up in an
+equivalent orientation to when we started. So, looking at the [111] BF pattern,
+we now that this zone is along a three-fold rotation symmetry axis, which is
+consistent with a cubic crystal, not six-fold, which would be consistent with an
+hexagonal crystal.</p>
+
+<img class=fig id="InterpSi111" src="images/image026.png" alt="InterpSi111">
+<li class="fig caption" id_ref="InterpSi111">Interpreting Si&lt;111&gt; symmetry.</li>
+
+<li class=sec><span class=sec>Polarity determination</span></li>
+<p>Another use of CBED is determination of polarity of a
+non-centrosymmetric crystal. GaAs has the zincblende structure. The &lt;110&gt;
+faces normal to an [001] surface with the bonds oriented in two possible ways.
+We can label these \(\left[ {110} \right]\)
+and \(\left[ {1\bar 10} \right]\).
+Setting up a four-beam condition that couples either 119 and \(( {1,1,\overline {11} } )\) to \(00\bar 2\), or \(11\bar 9\) and (1,1,11) to 002, dynamical
+diffraction gives rise to either a bright cross or a dark cross in the location
+of the 002 spot depending on which axis we are looking along (<a class="fig link" href="#Polarity"></a>).</p>
+
+<img class=fig id="Polarity" src="images/image027.png" alt="Polarity">
+<li class="fig caption" id_ref="Polarity">GaAs polarity determination.</li>
+
+<li class=sec><span class=sec>Large-angle CBED</span></li>
+<p>The LACBED method was developed by Tanaka. In imaging (MAG)
+mode, start with the probe focused on the sample, like in CBED. Then raise the
+sample using the <i>z</i> control. The probe splits into several spots that
+look like a diffraction pattern. Put the diffraction aperture around the direct
+beam to block out the others. Then switch to diffraction (DIFF) mode. Nothing exciting
+yet, but then take out the condenser aperture (<a class="fig link" href="#LACBED_Method"></a>). (Sometimes you need to remove a
+screw put in to prevent you from doing this.) You will see a CBED pattern that
+looks like the BF disk, only with enormous convergence angle \(\alpha \). </p>
+
+<img class=fig id="LACBED_Method" src="images/image028.png" alt="LACBED_Method">
+<li class="fig caption" id_ref="LACBED_Method">LACBED method.</li>
+
+<p>There is lots of information in the LACBED patterns, but it
+doesn’t all come from one spot, as it does in normal CBED. That’s because the
+probe is not focused on the sample. If you move the sample around, you will
+notice that it is a pattern superposed on an image (<a class="fig link" href="#LACBED_Pattern"></a>). There are some tricks to
+get around this using computer automation, but none of them are easy as the
+method just described.</p>
+
+<img class=fig id="LACBED_Pattern" src="images/image029.jpg" alt="LACBED_Pattern">
+<li class="fig caption" id_ref="LACBED_Pattern">LACBED pattern.</li>
+</ol>
+
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>PbSe has the
+  NaCl (rocksalt) structure, having cubic lattice parameter \(a = 0.58\;{\rm{nm}}\). A CBED pattern is
+  acquired along the [311] zone axis, using a 200-KeV electron beam, and a
+  semi-angle of convergence \(\alpha =
+  4.8\;{\rm{mrad}}\). Is this a Kossel-Mollenstadt pattern, or a Kossel
+  pattern? Explain.</li>
+
+<div class=prob></div>
+<li class=prob1>A CBED pattern is acquired from a sample of
+  thickness \(T = 108\;{\rm{nm}}\), using
+  a two-beam condition for reflection \(g\), where \({\xi_{\bf{g}}} = 125\;{\rm{nm}}\). Is the
+  central (\(s = 0\)) portion of the
+  CBED disk for <i>g</i> a local intensity minimum, or a maximum?</li>
+
+<div class=prob></div>
+<li class=prob1>A CBED pattern acquired at 200. KeV shows a FOLZ
+  ring (\(n = 1\)) with diameter \(2{G_1} = 36.8{\rm{ n}}{{\rm{m}}^{ - 1}}.\)
+  Find:</li>
+<ol class=prob1a>
+  <li class=prob1a>The zone separation \(H\);</li>
+  <li class=prob1a>The diameter \(2{G_2}\) of the SOLZ (\(n = 2\)).</li>
+</ol>
+</li>
+
+<div class=prob></div>
+<li class=prob1>In a strong two-beam condition, the Bloch waves
+  in a crystal have eigenfunctions:</li>
+
+  <p class="eqn prob1">\(\left| {{\psi
+    ^{\left( 1 \right)}}} \right\rangle = \left(
+    {\begin{array}{*{20}{c}}{C_0^{\left( 1 \right)}}\\{C_g^{\left( 1
+    \right)}}\end{array}} \right) = \cfrac{1}{{\sqrt 2 }}\left(
+    {\begin{array}{*{20}{c}}1\\{ - 1}\end{array}} \right)\), \(\left| {{\psi ^{\left( 2 \right)}}}
+    \right\rangle = \left( {\begin{array}{*{20}{c}}{C_0^{\left( 2
+    \right)}}\\{C_g^{\left( 2 \right)}}\end{array}} \right) = \cfrac{1}{{\sqrt 2
+    }}\left( {\begin{array}{*{20}{c}}1\\1\end{array}} \right)\)</p>
+  <p class=prob1>The eigenvalues are </p>
+  <p class="eqn prob1">\({\gamma ^{\left( 1
+    \right)}} = - \cfrac{1}{{2{\xi _g}}}\) and \({\gamma ^{\left( 2 \right)}} = \cfrac{1}{{2{\xi
+    _g}}}\)</p>
+  <p class=prob1>Assume the operator for the imaginary part of the
+    potential is:</p>
+  <p class="eqn prob1">\({\rm{\hat A'}} =
+    \cfrac{\alpha }{2} \cdot \left( {\begin{array}{*{20}{c}}{\cfrac{1}{{{\xi
+    _0}}}}&{\cfrac{1}{{{\xi _g}}}}\\{\cfrac{1}{{{\xi
+    _g}}}}&{\cfrac{1}{{{\xi _0}}}}\end{array}} \right)\)</p>
+  <p class=prob1>where \(\alpha \) is a small, dimensionless coefficient.</p>
+  <ol class=prob1a>
+    <li class=prob1a>Find expressions for the imaginary components of
+      the eigenvalues \({\gamma'^{\left( 1
+      \right)}}\) and \({\gamma'^{\left( 2
+      \right)}}\) using:</li>
+    <p class="eqn prob1a">\({\gamma '^{\left(
+      {1,2} \right)}} = \left\langle {{\psi ^{\left( {1,2} \right)}}} \right|\hat
+      A'\left| {{\psi ^{\left( {1,2} \right)}}} \right\rangle \)</p>
+    <li class=prob1a>Evaluate \({\gamma
+      ^{\left( {1,2} \right)}}\) and \({\gamma
+      '^{\left( {1,2} \right)}}\), assuming \({\xi
+      _0} = {\rm{ }}48{\rm{ nm}}\), \({\xi
+      _g} = {\rm{ }}96{\rm{ nm}}\), and \(\alpha = 0.10\).</li>
+  </ol><!--prob1a--->
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--"fig caption"--->
+</ol><!--notessec--->
+</ul><!--noteschap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

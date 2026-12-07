@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "MagSources");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Lens equation</span></li>
+
+<p>Let&apos;s first consider the properties of an ideal lens. We
+want rays diverging from a point on an object in front of the lens to converge
+to a corresponding point on an image in back of the lens. Let&apos;s assume that
+rays parallel to the optic axis passing from the front of the lens through the
+lens plane converge to a focal point (\(F'\)) on the back of the lens, and that
+rays passing through the center of the lens continue undeflected on the
+opposite side of the lens (<a class="fig link" href="#LensEqn"></a>). The direction of the rays is reversible, so rays parallel
+to the optic axis on the back of the lens must also pass through a focal point
+(\(F\)) on the front of the lens.</p>
+
+<img class=fig id="LensEqn" src="images/image001.jpg" alt="LensEqn">
+<li class="fig caption" id_ref="LensEqn">Derivation of lens equation.</li>
+
+<p>Drawing the lens with an example of each of these rays passing
+through a point on an object shows that pairs of similar, right triangles are
+formed by the various intersections. Similar triangles are scaled versions of
+each other, so the ratios of the corresponding side lengths must be equal.
+Measuring from the lens plane, we call the object distance \(p\) and the image
+distance \(q\). This gives three equal ratios: </p>
+
+<p class=eqn>\(\cfrac{h}{f} = \cfrac{H}{{q - f}}\), \(\cfrac{h}{p} =
+\cfrac{H}{q}\), \(\cfrac{h}{{p - f}} = \cfrac{H}{f}\)</p>
+
+<p>The focal length on either side of the lens is \(f\). \(H\)
+and \(h\) are the distances of corresponding image and object points from the optic
+axis. Combining any two of these of these ratios results in the ideal lens
+equation:</p>
+
+<p class=eqn>\(\cfrac{1}{p} + \cfrac{1}{q} = \cfrac{1}{f}\)</p>
+
+<!--subsection-->
+<p class=subsec>Lateral magnification</p>
+
+<p>Lateral magnification \(M\) (often just called
+magnification) is the ratio of the size of the image, measured perpendicular
+(lateral) to the optical axis, divided by the size of the object. </p>
+
+<p class=eqn>\(M = \cfrac{H}{h}\)</p>
+
+<p>We defined \(M\) such that the image is inverted with
+respect to the object. We can use the ratios above to write \(M\) in various
+ways. It is especially useful to notice</p>
+
+<p class=eqn>\(M = \cfrac{q}{p}\) </p>
+
+<p>A magnified (\(\left| M \right|\gt 1\)) image always
+appears farther from the lens plane than the object, and a demagnified image (\(\left|
+M \right|\lt 1\)) is always closer. For a fixed \(f\), the position and
+orientation of the image change depending on where we place the object. Notice</p>
+
+<p class=eqn>\(q = \cfrac{1}{{\cfrac{1}{f} - \cfrac{1}{p}}}\) </p>
+
+<p>We had assumed a real image is formed with \(q\gt 0\),
+behind the lens. But some configurations give a virtual image, with \(q\lt 0\),
+in front of the lens (<a class="fig link" href="#LaterMag"></a>). From the back of the lens, a virtual image appears to
+exist at some location in front of the lens, but there is not actually an image
+at that location. However, rays can still be magnified and reproduced to form a
+real image further along the optical axis, in back of the lens.</p>
+
+<img class=fig id="LaterMag" src="images/image002.png" alt="LaterMag">
+<li class="fig caption" id_ref="LaterMag">Lateral magnification.</li>
+
+<p>For an object in front of the lens, the image falls into the
+following three ranges:</p>
+
+<p class=eqn>1) \(p\gt 2f\), image real, \(M\lt 1\), \(2f\gt q\gt f\),
+demagnified, inverted</p>
+
+<p class=eqn>2) \(2f\gt p\gt f\), image real, \(M\gt 1\), \(q\gt 2f\),
+magnified, inverted</p>
+
+<p class=eqn>3) \(f\gt p\gt 0\) , image virtual, \(M\lt - 1\),
+\(q\lt 0\) magnified, not inverted</p>
+
+<p>If our object distance \(p\) is fixed, and we are changing \(f\)
+(turning the focus knob on the TEM), a useful form is</p>
+
+<p class=eqn>\(M = \cfrac{1}{{\cfrac{p}{f} - 1}}\) </p>
+
+<p>Here we can see that \(M\) is positive (image inverted) when
+the object is outside of the focal point (\(p\gt f\)) and negative (image not
+inverted) when the object is inside the focal point (\(f\gt p\)). Also the
+image is magnified (\(\left| M \right|\gt 1\)) when \(p\lt 2f\) (<a class="fig link" href="#MagObjPos"></a>). </p>
+
+<img class=fig id="MagObjPos" src="images/image003.png" alt="MagObjPos">
+<li class="fig caption" id_ref="MagObjPos">Magnification vs. object position.</li>
+
+<!--subsection-->
+<p class=subsec>Angular magnification</p>
+
+<p>Consider rays diverging from an on-axis point on the object
+at angle \(\theta \) from the optic axis towards the lens. The rays cross the
+lens plane at a radius \(r\), so \(\tan \theta = {r / p}\) (<a class="fig link" href="#AngMag"></a>). 
+These rays must
+again converge to a point on the image, so on the back side of the lens they
+make a different angle \(\theta '\) from the optic axis, so \(\tan \theta ' =
+{r / q}\). The angular magnification is given by</p>
+
+<p class=eqn>\({M_\theta } = \cfrac{{\theta '}}{\theta }\) </p>
+
+<p>If we assume small angles</p>
+
+<p class=eqn>\({M_\theta } \approx \cfrac{{\tan \theta '}}{{\tan \theta }}
+= \cfrac{p}{q} = \cfrac{1}{M}\)</p>
+
+<p>So angular magnification is the inverse of lateral
+magnification. </p>
+
+<img class=fig id="AngMag" src="images/image004.jpg" alt="AngMag">
+<li class="fig caption" id_ref="AngMag">Angular magnification.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Source brightness</span></li>
+
+<p>We often say “brightness” to express something like
+intensity, and our TEM even has a knob labeled “BRIGHTNESS” that changes the
+size of the beam spot in the plane of the specimen. But there is a mathematical
+definition of the brightness of a source of illumination; in this case,
+electrons. It is a characteristic of the source itself, given by:</p>
+
+<p class=eqn>\({\rm{Brightness}} = \cfrac{{{\rm{Current Density}}}}{{{\rm{Solid
+Angle}}}}\), or \(\beta = \cfrac{j}{\Omega }\)</p>
+
+<p>Current density \(j\) is electrical current per unit area.
+Solid angle \(\Omega \) is the angle by which the beam converges or diverges at
+a crossover (focus) point. The crossover plane actually contains an image of
+the original source. Say that image is a roughly uniform, circular disk with
+area \(a\). If the current in the disk is \(i\), the current density is \(j =
+{i / a}\). If the beam converges with solid angle \(\Omega \), we have </p>
+
+<p class=eqn>\(\beta = \cfrac{i}{{a \cdot \Omega }}\) </p>
+
+<p>where \(\beta \) is the brightness, with units </p>
+
+<p class=eqn>\(\left[ \beta \right] =
+\cfrac{{\rm{A}}}{{{\rm{c}}{{\rm{m}}^{\rm{2}}} \cdot {\rm{sr}}}}\) </p>
+
+<p>We usually talk about the diameter (size) \(d\) of the probe
+image, rather than its area \(a\), so for a circular probe \(a = \pi \cdot
+{\left( {{d / 2}} \right)^2}\). We also usually know the semi-angle of
+convergence \(\alpha \) of the probe, rather than the solid angle. A little
+trig shows that \(\Omega = 2\pi \cdot \left( {1 - \cos \alpha } \right)\) ,
+so for small \(\alpha \), \(\Omega \approx \pi {\alpha ^2}\) (<a class="fig link" href="#Brightness"></a>).</p>
+
+<img class=fig id="Brightness" src="images/image005.png" alt="Brightness">
+<li class="fig caption" id_ref="Brightness">Analysis of source brightness.</li>
+
+<p>We can show that \(\beta \)has the same value when measured <i>at
+any crossover</i> along the electron-optical column. If we measure \(\beta \)at
+the crossover in plane 1, which is just before an aperture and lens combination,
+we have</p>
+
+<p class=eqn>\({\beta _1} = \cfrac{{{i_1}}}{{{a_1} \cdot {\Omega _1}}}\) </p>
+
+<p>The lens focuses the beam to a second crossover in plane 2.
+The aperture reduces the solid angle on the incident side to some solid angle \(\Omega
+\), thus limiting the current, so the current reaching the crossover at point
+2, below the lens, is</p>
+
+<p class=eqn>\({i_2} = {i_1}\cfrac{\Omega }{{{\Omega _1}}}\)</p>
+
+<p>The area of the crossover spot varies as its diameter
+squared, so</p>
+
+<p class=eqn>\({a_2} = {M^2}{a_1}\)</p>
+
+<p>But the solid angle varies as the angular magnification
+squared, so</p>
+
+<p class=eqn>\({\Omega _2} = \cfrac{\Omega }{{{M^2}}}\) </p>
+
+<p>Now let&apos;s find the brightness at point 2:</p>
+
+<p class=eqn>\({\beta _2} = \cfrac{{{i_2}}}{{{a_2} \cdot {\Omega _2}}} =
+\cfrac{{\left( {{i_1}\cfrac{\Omega }{{{\Omega _1}}}} \right)}}{{\left(
+{{M^2}{a_1}} \right) \cdot \left( {\cfrac{\Omega }{{{M^2}}}} \right)}} =
+\cfrac{{{i_1}}}{{{a_1} \cdot {\Omega _1}}} = {\beta _1}\) </p>
+
+<p>We see the the brightness is the same for the two focused
+probes. It is a characteristic of the source, regardless of how we form its
+image (<a class="fig link" href="#BrightLenses"></a>).</p>
+
+<img class=fig id="BrightLenses" src="images/image006.jpg" alt="BrightLenses">
+<li class="fig caption" id_ref="BrightLenses">The brightness of a source remains constant throughout the optical system.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Electron sources</span></li>
+
+<p>There are two main types of electron sources: 1) thermionic
+and 2) field-emission. Thermionic sources emit electrons by virtue of high
+temperature (\(T\)). Field-emission sources emit electrons by virtue of high
+electric field (\(\rm{E}\)). </p>
+
+<p>The current from a thermionic source is given by:</p>
+
+<p class=eqn>\(j = A{T^2}\exp \left( { - \cfrac{{{\Phi _w}}}{{kT}}}\right)\)</p>
+
+<p>Here \(A\) is called the Richardson&apos;s constant for the
+material and \({\Phi _w}\) is the work function: the minimum energy to transfer
+an electron from equilibrium in the material into the vacuum:</p>
+
+<p>The current from a field-emission source results from
+quantum-mechanical tunneling of electrons through the potential barrier
+presented by the work function:</p>
+
+<p class=eqn>\(j = \cfrac{{A{\rm{E}^2}}}{{{\Phi _w}}}\exp \left(
+{ - \cfrac{{B{\Phi _w}^{1.5}}}{{\left| E \right|}}} \right)\)</p>
+
+<p>There are only a few examples of each of these that are used
+in almost every TEM and SEM. Thermionic sources are almost always bent wires of
+tungsten (W) or LaB<sub>6</sub> crystals mounted to a wire of refractory metal
+(maybe W) with a carbon support. In the case of W, we correctly call this a
+“filament”, because a current is passed through it to heat it resistively, and
+part of this current is emitted thermionically. Strictly speaking, it is not
+correct to call a LaB<sub>6</sub> source a filament, because it is heated
+indirectly by thermal conduction through the carbon support. Instead, we call
+the LaB<sub>6</sub> source a “cathode”. (But we my call the wire that heats it
+a filament.)</p>
+
+<p>A field-emission source does not have to be hot at all, but
+it does have to be very sharp for a high electric field to be established
+around it. Because the tip is so small, it is practically a point source of
+electrons, so the emission has very high coherence, which has advantages for
+some techniques (<a class="fig link" href="#ElecSources"></a>).</p>
+
+<img class=fig id="ElecSources" src="images/image007.png" alt="ElecSources">
+<li class="fig caption" id_ref="ElecSources">Types of electron sources.</li>
+
+<p>We often call any of these sources, along with their
+housing, the “gun”.</p>
+
+<p>The geometry of these different types of sources are shown
+below in SEM images (courtesy M. Grimson) (<a class="fig link" href="#SourcesSEM"></a>).</p>
+
+<img class=fig id="SourcesSEM" src="images/image008.png" alt="SourcesSEM">
+<li class="fig caption" id_ref="SourcesSEM">SEM images of electron sources.</li>
+
+<!--subsection-->
+<p class=subsec>Brightnesses of electron sources</p>
+
+<p>The approximate brightnesses of these sources are listed below 
+(<a class="tbl link" href="#TableBrightness"></a>).
+W filaments are very inexpensive ($100), but they have a short life, maybe a few
+hundred hours. They are good for low-mag work where uniform illumination is
+needed. LaB<sub>6</sub> cathodes are quite expensive, usually around $1K. They
+have long life if used carefully, and are best for medium to high magnification
+TEM work. Field emission sources are the most expensive, maybe $3K. They are
+the best for very high-mag work, especially using STEM.</p>
+
+<li class="tbl caption" id_ref="TableBrightness">Typical brightnesses of electron sources.</li>
+<table class=tbl id="TableBrightness">
+<tr style="border-bottom: double">
+    <th style="text-align:right; border-right:1px solid black">Source Type</th>
+   	<th style="text-align:left">Brightness [\(\rm{A}/(\rm{cm}^2\cdot \rm{sr}\)]</th>
+</tr>
+<tr>
+	<td style="text-align:right; border-right:1px solid black">W</td>
+	<td style="text-align:left; padding-left:24pt">\(10^4\)</td>
+</tr>
+<tr>
+	<td style="text-align:right; border-right:1px solid black">LaB<sub>6</sub></sub></td>
+	<td style="text-align:left; padding-left:24pt">\(10^5\)</td>
+</tr>
+<tr>
+	<td style="text-align:right; border-right:1px solid black">Field Emission</td>
+	<td style="text-align:left; padding-left:24pt">\(10^7\)</td>
+</tr>
+</table>
+
+<p>Degradation of the source can usually be observed in an
+optical microscope. An optical image of a LaB<sub>6</sub> crystal after 720 h
+of use is shown below (<a class="fig link" href="#LaB6"></a>).</p>
+
+<img class=fig id="LaB6" src="images/image010.jpg" alt="LaB6">
+<li class="fig caption" id_ref="LaB6">Photo of a LaB<sub>6</sub> source.</li>
+
+<!--subsection-->
+<p class=subsec>Triode gun</p>
+
+<p>A thermionic electron source is usually in a triode
+configuration , meaning that it is part of a three-terminal electrical circuit. The
+gun is connected to the high-voltage cathode (negative) terminal with respect
+to the anode (ground), which accelerates the beam electrons into the microscope
+column. But a third connection is made to an electron valve, called the Wehnelt cap. 
+This is a metal shield around the gun with a small aperture in the center
+that sits very close to the cathode tip, between the cathode and anode. The
+voltage on the Wehnelt, called the “bias”, along with its distance from the
+tip, allow additional control of the beam current, as well as focusing to form
+a demagnified image of the tip (<a class="fig link" href="#Triode"></a>). 
+The cap is a type of electrostatic lens, which
+creates a potential barrier in the range of a few hundred volts that pushes
+electrons towards the optical axis.</p>
+
+<img class=fig id="Triode" src="images/image011.png" alt="Triode">
+<li class="fig caption" id_ref="Triode">Simplified triode gun circuit.</li>
+
+<p>The actual current that heats the filament is driven by a
+fairly small (tens of V) DC voltage riding on top of the accelerating voltage.
+The bias voltage is usually created by a variable resistor between the cathode
+and Wehnelt. But, some current is collected by the Wehnelt, which causes the
+bias voltage to vary with the emission current. As the emission current
+increases, the bias increases, damping out further increases in emission
+current. This is called a self-biasing configuration. It helps to protect the
+filament and stabilize the beam current.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>An electron probe with lateral diameter \(d =
+  116\;\rm{nm}\) diverges at a semi-angle \(\alpha = 15.0\;\rm{mrad}\) at a
+  distance \(p = 1.08\;\rm{cm}\) in front of a lens with focal length \(f =
+  0.82\;\rm{cm}\). In back of the lens, find:</li>
+	<ol class=prob1a>
+	<li class=prob1a>The image distance \(q\);</li><br>
+	<li class=prob1a>the lateral magnification \(M\);</li><br>
+	<li class=prob1a>the lateral size \(d'\) of the image;</li><br>
+	<li class=prob1a>the angular magnification \({M_\theta }\);</li><br>
+	<li class=prob1a>The convergence semi-angle \(\alpha '\) of the image
+		of the probe.</li>
+ 	</ol>
+  <div class=prob></div>
+<li class=prob1>An electron source has brightness \(\beta = 6.3
+  	\times {10^9}\;\rm{A} / \left(\rm{cm}^2 \cdot \rm{sr} \right)\).</li>
+	<ol class=prob1a>
+	<li class=prob1a>An image of the source at point 1 has diameter \({d_1}
+  		= 2.4\;\mu \rm{m}\) and semi-angle of convergence \({\alpha _1} = 8.2\;\rm{mrad}\). 
+		Find the probe current \({i_1}\).</li><br>
+  	<li class=prob1a>A second image of the source at point 2 has diameter \({d_2}
+  		= 28\;\rm{nm}\) and current \({i_2} = 12.3\;\mu\rm{A}\). Find the
+  		semi-angle of convergence \({\alpha _2}\) (in mrad) at point 2.</li>
+	</ol>
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--tbl.caption--->
+</ol><!--fig caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

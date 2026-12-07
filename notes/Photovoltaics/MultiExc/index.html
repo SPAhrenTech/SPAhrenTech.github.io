@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "MultiExc");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<p>We assumed that adjustment of carrier concentrations to
+their equilibrium values could be characterized by a lifetime. We need to
+identify the relevant recombination processes to identify the influences on
+lifetime. Three distinct bulk recombination mechanisms are identified in the
+following sections.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Multiple-carrier excitation solar cells</span></li>
+
+<p>Impact ionization in a semiconductor is like an avalanche
+effect. It is a very weak process in bulk materials due to phonon excitation.</p>
+
+<img class=fig src="images/image001.png">
+
+<p>MEG allows recovery of energy greater than bandgap by
+subsequent excitations. This is known as Auger generation (or inverse Auger
+recombination). There is a low prob1ability of phonon generation in
+nanoparticles, due to energy gaps between discrete levels, which restricts
+thermalization of excited carriers. Note that MEG is only possible if photon
+energy &gt; <span class=MTConvertedEquation>\(2{E_g}\</span>).</p>
+
+<img class=fig src="images/image002.png" alt=MEG.png>
+
+<p>The internal quantum efficiency (IQE) for multiple carrier
+excitation is greater than unity.</p>
+
+<p class=eqn>\(IQE =
+\cfrac{{{J_{{\rm{photo}}}}}}{{J_{{\rm{equivalent}}}^{\left( {{\rm{internal}}}
+\right)}}}\), \(EQE =
+\cfrac{{{J_{{\rm{photo}}}}}}{{J_{{\rm{equivalent}}}^{\left( {{\rm{external}}}
+\right)}}}\)</p>
+
+<p>We can easily discuss the IQE without considering AR
+coatings or optical thickness.</p>
+
+<img class=fig src="images/image003.png" alt="IQE_MEG.png">
+
+<p>A IQE exceeding 100% is a clear signature of
+multiple-carrier excitation. </p>
+
+<img class=fig src="images/image004.png">
+
+<p>Efficiencies remain less than 5%.</p>
+
+<p>Narrow bandgap semiconductors, such as PbSe and PbTe
+nanocrystal arrays, are prominent contenders for multiple-carrier excitation
+solar cells. A challenge is the extraction of photocurrent from
+quantum-confined nanostructures.</p>
+
+<img class=fig src="images/image005.png">
+
+<p>The bandgap of these nanoparticles increases as the size is
+increased. </p>
+
+<img class=fig src="images/image006.png">
+
+<p>Differential transient absorption has been used to detect the
+presence of multiple-carrier excitation. The quantum yield is the # of carriers
+(or excitons) generated per photon [R. Ellingson et al., Nano Letters, 5, 865,
+(2005)].</p>
+
+<img class=fig src="images/image007.png">
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

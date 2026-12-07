@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "CNTs");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Graphene</span></li>
+
+<p>Graphene consists of two-dimensional sheets of carbon (C)
+atoms in an hexagonal lattice. The 2-D unit cell contains two C atoms, which
+are usually selected to be nearest neighbors, separated by a distance of \({a_0}
+= 0.142{\rm{\;nm}}\). Though possibly not the best choice, one could define
+lattice vectors</p>
+
+<p class=eqn>\({{\bf{a}}_1} = a{\bf{\hat x}} + b{\bf{\hat y}}\) and \({{\bf{a}}_2}
+= a{\bf{\hat x}} - b{\bf{\hat y}}\)</p>
+
+<p>where \(a = {{3{a_0}} / 2}\) and \(b = {{\sqrt 3 {a_0}} /
+2}\).</p>
+
+<img class=fig id="Graphene" src="images/image001.png" alt="Graphene">
+<li class="fig caption" id_ref="Graphene">Graphene.</li>
+
+<p>Consider the electronic structure of an isolated C atom.
+Just as for a He atom, its core electrons are in 1s orbitals, with four
+additional electrons in its valence shell. Its lowest-energy configuration has
+two electrons in the 2s orbital and two in 2p orbitals. The 2s orbital is
+spherically symmetric, with one radial node, whereas the 2p orbitals have a
+node at the origin.</p>
+
+<img class=fig id="AtomicOrbitals" src="images/image002.png" alt="AtomicOrbitals">
+<li class="fig caption" id_ref="AtomicOrbitals">Atomic orbitals.</li>
+
+<p>Molecular orbitals can form by hybridization of any
+combination of these basis states. In this case, we can form 2sp<sup>2</sup>
+bonding orbitals oriented parallel to the plane of the graphene sheet. For
+example, 2p<sub>x</sub> and 2p<sub>y</sub> can be combined with amplitudes
+specified by an angle \(\theta \), i.e.</p>
+
+<p class=eqn>\({\psi _{{\rm{2}}{{\rm{p}}^{\rm{2}}},\theta }} = \cos \theta
+\cdot {\psi _{{\rm{2}}{{\rm{p}}_{\rm{x}}}}} + \sin \theta \cdot {\psi
+_{{\rm{2}}{{\rm{p}}_y}}}\) </p>
+
+<p>These can be mixed with the 2s orbital as</p>
+
+<p class=eqn>\({\psi _{{\rm{2}}{{\rm{p}}^{\rm{2}}},\theta }} = \cfrac{1}{{\sqrt
+3 }} \cdot {\psi _{{\rm{2s}}}} + \sqrt {\cfrac{2}{3}} \cdot {\psi
+_{{\rm{2}}{{\rm{p}}^{\rm{2}}},\theta }}\)</p>
+
+<p>We could write the hybridized state as</p>
+
+<p class=eqn>\(\left| \theta \right\rangle = \cfrac{1}{{\sqrt 3 }} \cdot
+\left| {2{\rm{s}}} \right\rangle + \sqrt {\cfrac{2}{3}} \cdot \left( {\cos
+\theta \cdot \left| {2{{\rm{p}}_x}} \right\rangle + \sin \theta \cdot \left|
+{2{{\rm{p}}_y}} \right\rangle } \right)\) </p>
+
+<p>We can interpret this linear combination as shown below:</p>
+
+<img class=fig id="LinearComb" src="images/image003.png" alt="LinearComb">
+<li class="fig caption" id_ref="LinearComb">Linear combination of atomic orbitals.</li>
+
+<p>Notice that the state is normalized for any angle \(\theta \):</p>
+
+<p class=eqn>\(\left\langle \theta \right.\left| \theta \right\rangle =
+\cfrac{1}{3} + \cfrac{2}{3} \cdot \left( {{{\cos }^2}\theta + {{\sin
+}^2}\theta } \right) = 1\)</p>
+
+<p>Let's pick \(\theta = 0^\circ \). Then</p>
+
+<p class=eqn>\(\left| {0^\circ } \right\rangle = \cfrac{1}{{\sqrt 3 }} \cdot
+\left| {2{\rm{s}}} \right\rangle + \sqrt {\cfrac{2}{3}} \cdot \left|
+{2{{\rm{p}}_x}} \right\rangle \)</p>
+
+<p>We will need two additional orbitals to form covalent bonds
+among nearest-neighbor C atoms: These states should be orthogonal, so</p>
+
+<p class=eqn>\(\left\langle \theta \right.\left| {0^\circ } \right\rangle =
+\cfrac{1}{3} + \cfrac{2}{3} \cdot \cos \theta = 0\)</p>
+
+<p>Then \(\cos \theta = - \cfrac{1}{2}\) and \(\theta = \pm
+120^\circ \). The resulting \({\rm{2s}}{{\rm{p}}^{\rm{2}}}\) orbitals allow
+each C atom to share one of its valence electrons with each of its three
+neighboring C atoms on the graphene hexagonal lattice.</p>
+
+<img class=fig id="MolecOrb" src="images/image004.png" alt="MolecOrb">
+<li class="fig caption" id_ref="MolecOrb">Molecular orbitals.</li>
+
+<p>Three of the four valence electrons for each C atom are
+involved in bonding within the graphene sheet. The fourth valence electron can
+remain in orbitals derived from \({\rm{2}}{{\rm{p}}_{\rm{z}}}\) that contribute
+to conductivity.</p>
+
+<img class=fig id="Hybrid" src="images/image005.png" alt="Hybrid">
+<li class="fig caption" id_ref="Hybrid">Hybridization.</li>
+
+<p>Let's write the hamiltonian for a single-electron in
+graphene as</p>
+
+<p class=eqn>\(\hat H = \cfrac{{{{\hat p}^2}}}{{2m}} + U\left( {\bf{r}}
+\right)\) </p>
+
+<p>It is reasonable to assume that the potential energy
+involves a term for each C atom in the unit cell, whose positions are specified
+by the vectors \({{\bf{d}}_{\rm{A}}} = {\bf{0}}\) and \({{\bf{d}}_{\rm{B}}} =
+{a_0}{\bf{\hat x}}\):</p>
+
+<p class=eqn>\(U\left( {\bf{r}} \right) = \sum\nolimits_n {\left\{
+{{U_{\rm{C}}}\left[ {{\bf{r}} - \left( {{{\bf{r}}_n} + {{\bf{d}}_{\rm{A}}}}
+\right)} \right] + {U_{\rm{C}}}\left[ {{\bf{r}} - \left( {{{\bf{r}}_n} +
+{{\bf{d}}_{\rm{B}}}} \right)} \right]} \right\}} \)</p>
+
+<p>where the sum is over all units cells in the graphene,
+located at \({{\bf{r}}_n} = {u_n}{{\bf{a}}_1} + {v_n}{{\bf{a}}_2}\), with \(\left(
+{{u_n},{v_n}} \right) \in {\mathbb{Z}^2}\). We will choose as basis functions
+the \({\rm{2}}{{\rm{p}}_{\rm{z}}}\) orbitals centered on each of the C atoms
+within the unit cell:\({\phi _{\rm{C}}}\left[ {{\bf{r}} - \left( {{{\bf{r}}_n}
++ {{\bf{d}}_{\rm{A}}}} \right)} \right]\) and \({\phi _{\rm{C}}}\left[
+{{\bf{r}} - \left( {{{\bf{r}}_n} + {{\bf{d}}_{\rm{B}}}} \right)} \right]\). The
+state associated with each unit cell is </p>
+
+<p class=eqn>\(\left\{ \psi \right\} = \left( {\begin{array}{*{20}{c}}{{\psi
+_{n{\rm{A}}}}}\\{{\psi _{n{\rm{B}}}}}\end{array}} \right)\)</p>
+
+<p>and the wave function for the whole crystal is</p>
+
+<p class=eqn>\(\left\{ \psi \right\} = \left( {\begin{array}{*{20}{c}}{\left\{
+{{\psi _1}} \right\}}\\{\left\{ {{\psi _1}} \right\}}\\ \vdots \\{}\end{array}}
+\right)\)</p>
+
+<p>We want to solve the time-independent schrodinger equation:</p>
+
+<p class=eqn>\(\left[ H \right]\left\{ \psi \right\} = E \cdot \left\{ \psi
+\right\}\)</p>
+
+<p>We use the ansatz</p>
+
+<p class=eqn>\(\left\{ {{\psi _n}\left( {\bf{k}} \right)} \right\} = \left\{
+{{\psi _0}} \right\} \cdot {\rm{e}^{i{\bf{k}} \cdot {{\bf{r}}_n}}}\)</p>
+
+<p>We just need</p>
+
+<p class=eqn>\(\left\{ {{\psi _0}} \right\} = \left(
+{\begin{array}{*{20}{c}}{{\psi _{\rm{A}}}}\\{{\psi _{\rm{B}}}}\end{array}}
+\right)\)</p>
+
+<p>The ansatz turns this into</p>
+
+<p class=eqn>\(\left[ {h\left( {\bf{k}} \right)} \right] = \sum\nolimits_n
+{\left[ {{H_{0n}}} \right]} \cdot {\rm{e}^{i{\bf{k}} \cdot {{\bf{r}}_n}}}\)</p>
+
+<p>where \(\left[ {{H_{0n}}} \right]\) is the matrix coupling
+the basis states in unit cell 0 to those in unit cell \(n\).</p>
+
+<p class=eqn>\(\left[ {{H_{0n}}} \right] = \left(
+{\begin{array}{*{20}{c}}{\left\langle {0{\rm{A}}|\hat H|n{\rm{A}}}
+\right\rangle }&amp;{\left\langle {0{\rm{A}}|\hat H|n{\rm{B}}} \right\rangle
+}\\{\left\langle {0{\rm{B}}|\hat H|n{\rm{A}}} \right\rangle }&amp;{\left\langle
+{0{\rm{B}}|\hat H|n{\rm{B}}} \right\rangle }\end{array}} \right)\)</p>
+
+<p>We might as well simplify by relabeling \(\left| {n{\rm{A}}}
+\right\rangle \to \left| {\left( {{u_n},{v_n}} \right){\rm{A}}} \right\rangle
+\) and \(\left| {n{\rm{B}}} \right\rangle \to \left| {\left( {{u_n},{v_n}}
+\right){\rm{B}}} \right\rangle \). Also \(\left[ {{H_{0n}}} \right] \to \left[
+{{H_{\left( {{u_n},{v_n}} \right)}}} \right]\). We will need to know the
+self-energy term</p>
+
+<p class=eqn>\({E_0} = \left\langle {\left( {0,0} \right){\rm{A}}|\hat H|\left(
+{0,0} \right){\rm{A}}} \right\rangle = \left\langle {\left( {0,0}
+\right){\rm{B}}|\hat H|\left( {0,0} \right){\rm{B}}} \right\rangle \)</p>
+
+<p>The next important term involves coupling among nearest
+neighbors.</p>
+
+<p class=eqn>\(\begin{array}{c} - t = \left\langle {\left( {0,0}
+\right){\rm{A}}|\hat H|\left( {0,0} \right){\rm{B}}} \right\rangle \\ =
+\left\langle {\left( {0,0} \right){\rm{A}}|\hat H|\left( {\bar 1,0}
+\right){\rm{B}}} \right\rangle \\ = \left\langle {\left( {0,0}
+\right){\rm{A}}|\hat H|\left( {0,\bar 1} \right){\rm{B}}} \right\rangle \\ =
+\left\langle {\left( {0,0} \right){\rm{B}}|\hat H|\left( {1,0} \right){\rm{A}}}
+\right\rangle \\ = \left\langle {\left( {0,0} \right){\rm{B}}|\hat H|\left(
+{0,1} \right){\rm{A}}} \right\rangle \end{array}\)</p>
+
+<p>Various studies have found a value of approximately \(t =
+2.8{\rm{\;eV}}\). We can get a good sense of the electronic structure of
+graphene if we assume all higher-order terms (second nearest neighbors, and
+beyond) are negligible. We have</p>
+
+<p class=eqn>\( \left[ {{H_{\left( {0,0} \right)}}} \right] = \left(
+{\begin{array}{l}{{E_0}}{ - t}\\
+{ - t}{{E_0}}\end{array}}
+\right) \)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\left[ {{H_{\left( {\bar 1,0} \right)}}} \right] = \left[
+{{H_{\left( {0,\bar 1} \right)}}} \right] = \left(
+{\begin{array}{*{20}{c}}0&amp;{ - t}\\0&amp;0\end{array}} \right)\), \(\left[
+{{H_{\left( {1,0} \right)}}} \right] = \left[ {{H_{\left( {0,1} \right)}}}
+\right] = \left( {\begin{array}{*{20}{c}}0&amp;0\\{ - t}&amp;0\end{array}}
+\right)\)</p>
+
+<p>Combining</p>
+
+<p class=eqn>\(\begin{array}{c}\left[ {h\left( {\bf{k}} \right)} \right] =
+\left[ {{H_{\left( {0,0} \right)}}} \right] + \left[ {{H_{\left( {1,0}
+\right)}}} \right] \cdot {\rm{e}^{i{\bf{k}} \cdot {{\bf{a}}_1}}} + \left[
+{{H_{\left( {0,1} \right)}}} \right] \cdot {\rm{e}^{i{\bf{k}} \cdot
+{{\bf{a}}_2}}}\\ + \left[ {{H_{\left( {\bar 1,0} \right)}}} \right] \cdot
+{\rm{e}^{ - i{\bf{k}} \cdot {{\bf{a}}_1}}} + \left[ {{H_{\left( {0,\bar 1}
+\right)}}} \right] \cdot {\rm{e}^{ - i{\bf{k}} \cdot
+{{\bf{a}}_2}}}\end{array}\)</p>
+
+<p>Defining \({h_0}\left( {\bf{k}} \right) = - t \cdot \left(
+{1 + {\rm{e}^{ - i{\bf{k}} \cdot {{\bf{a}}_1}}} + {\rm{e}^{ - i{\bf{k}}
+\cdot {{\bf{a}}_2}}}} \right)\), this gives</p>
+
+<p class=eqn>\(\left[ {h\left( {\bf{k}} \right)} \right] = \left(
+{\begin{array}{*{20}{c}}{{E_0}}&amp;{{h_0}\left( {\bf{k}}
+\right)}\\{h_0^*\left( {\bf{k}} \right)}&amp;{{E_0}}\end{array}} \right)\)</p>
+
+<p>Now we solve the eigenvalue problem</p>
+
+<p class=eqn>\(\left[ {h\left( {\bf{k}} \right)} \right] \cdot \left\{ {{\psi
+_0}} \right\} = E\left( {\bf{k}} \right) \cdot \left\{ {{\psi _0}} \right\}\)</p>
+
+<p>Use \(\det \left( {\left[ {h\left( {\bf{k}} \right)} \right]
+- E\left( {\bf{k}} \right) \cdot \left[ I \right]} \right) = 0\), or</p>
+
+<p class=eqn>\(\det \left( {\begin{array}{*{20}{c}}{{E_0} - E\left( {\bf{k}}
+\right)}&amp;{{h_0}\left( {\bf{k}} \right)}\\{h_0^*\left( {\bf{k}}
+\right)}&amp;{{E_0} - E\left( {\bf{k}} \right)}\end{array}} \right) = 0\)</p>
+
+<p>The two eigenvalues for each wavevector \({\bf{k}}\)
+describe the two electronic bands</p>
+
+<p class=eqn>\({E_ \pm }\left( {\bf{k}} \right) = {E_0} \pm \left| {{h_0}\left(
+{\bf{k}} \right)} \right| = {E_0} \pm t \cdot \left| {1 + {\rm{e}^{ -
+i{\bf{k}} \cdot {{\bf{a}}_1}}} + {\rm{e}^{ - i{\bf{k}} \cdot {{\bf{a}}_2}}}}
+\right|\)</p>
+
+<p>One might be inclined to write \({\bf{k}} = {k_x}{\bf{\hat
+x}} + {k_y}{\bf{\hat y}}\). Then</p>
+
+<p class=eqn>\({h_0}\left( {{k_x},{k_y}} \right) = - t \cdot \left[ {1 +
+{\rm{e}^{ - i\left( {a{k_x} + b{k_y}} \right)}} + {\rm{e}^{ - i\left(
+{a{k_x} - b{k_y}} \right)}}} \right] = - t \cdot \left[ {1 + 2{\rm{e}^{ -
+ia{k_{}}}} \cdot \cos \left( {b{k_y}} \right)} \right]\)</p>
+
+<p>The magnitude is</p>
+
+<p class=eqn>\(\left| {{h_0}\left( {{k_x},{k_y}} \right)} \right| = t \cdot
+\sqrt {1 + 4\cos \left( {{k_x}a} \right)\cos \left( {{k_y}b} \right) + 4{{\cos
+}^2}\left( {{k_y}b} \right)} \)</p>
+
+<p>It is often more useful to write \({\bf{k}} = u{{\bf{b}}_1}
++ v{{\bf{b}}_2}\), where \({{\bf{a}}_i} \cdot {{\bf{b}}_j} = 2\pi {\delta
+_{i,j}}\). We can find these vectors by inverting the 2-D direct lattice
+vectors. In matrix form:</p>
+
+<p class=eqn>\(\left[ {\rm{A}} \right] = \left(
+{\begin{array}{*{20}{c}}{{{\bf{a}}_1}}&amp;{{{\bf{a}}_2}}\end{array}} \right) =
+\left( {\begin{array}{*{20}{c}}a&amp;a\\b&amp;{ - b}\end{array}} \right)\) </p>
+
+<p>The inverse is</p>
+
+<p class=eqn>\({\left[ {\rm{A}} \right]^{ - 1}} = \cfrac{1}{2}\left(
+{\begin{array}{*{20}{c}}{{1 / a}}&amp;{{1 / b}}\\{{1 / a}}&amp;{ - {1 /
+b}}\end{array}} \right)\)</p>
+
+<p>The reciprocal lattice basis vectors are given by</p>
+
+<p class=eqn>\(\left[ {\rm{B}} \right] = 2\pi {\left( {{{\left[ {\rm{A}}
+\right]}^{ - 1}}} \right)^T} = \left( {\begin{array}{*{20}{c}}{{\pi /
+a}}&amp;{{\pi / a}}\\{{\pi / b}}&amp;{{{ - \pi } / b}}\end{array}} \right) =
+\left( {\begin{array}{*{20}{c}}{{{\bf{b}}_1}}&amp;{{{\bf{b}}_2}}\end{array}}
+\right)\)</p>
+
+<p>So \({{\bf{b}}_1} = \left( {{\pi / a}} \right){\bf{\hat x}}
++ \left( {{\pi / b}} \right){\bf{\hat y}}\) and \({{\bf{b}}_2} = \left( {{\pi
+/ a}} \right){\bf{\hat x}} - \left( {{\pi / b}} \right){\bf{\hat y}}\). Now \({\bf{k}}
+\cdot {{\bf{a}}_1} = 2\pi u\) and \({\bf{k}} \cdot {{\bf{a}}_2} = 2\pi v\),
+which gives</p>
+
+<p class=eqn>\({h_0}\left( {u,v} \right) = - t \cdot \left( {1 + {\rm{e}^{
+- 2\pi iu}} + {\rm{e}^{ - 2\pi iv}}} \right)\)</p>
+
+<p>and the magnitude is</p>
+
+<p class=eqn>\(\left| {{h_0}\left( {u,v} \right)} \right| = t \cdot \sqrt {3 +
+2\cos \left( {2\pi u} \right) + 2\cos \left( {2\pi v} \right) + 2\cos \left[
+{2\pi \left( {u - v} \right)} \right]} \)</p>
+
+<p>The separation between the two bands at some point in
+reciprocal space is \(2\left| {{h_0}\left( {u,v} \right)} \right|\). The
+maximum band separation of \(6t\) occurs at reciprocal-lattice points, where
+both \(u\) and \(v\) are integers. The band separation is zero at the Fermi
+points, with coordinates \(\left( {{u_0},{v_0}} \right)\). These often have a
+dominant effect on the conducting properties of graphene. We must have \({\rm{e}^{
+- 2\pi i{u_0}}} + {\rm{e}^{ - 2\pi i{v_0}}} = - 1\), so \(\rm{cos}\left(
+{2\pi {u_0}} \right) + \cos \left( {2\pi {v_0}} \right) = - 1\) and \(\rm{sin}\left(
+{2\pi {u_0}} \right) + \rm{sin}\left( {2\pi {v_0}} \right) = 0\). Then \({u_0}
+= p \pm {1 / 3}\) (\(p \in \mathbb{Z}\)) and \({v_0} = - {u_0} + p'\) (\(p'
+\in \mathbb{Z}\)), so \({v_0} = - \left( {p \pm {1 / 3}} \right) + p' = q \mp
+{1 / 3}\) (\(q \in \mathbb{Z}\)). The Fermi points coordinates are then \(\left(
+{p \pm {1 / 3},q \mp {1 / 3}} \right)\). The first Brillouin-zone boundary is a
+regular hexagon with Fermi points at each of the six corners. It is useful at
+this point to form a contour plot of \({{\left| {{h_0}\left( {u,v} \right)}
+\right|} / t}\).</p>
+
+<img class=fig id="FirstBZ" src="images/image006.png" alt="FirstBZ">
+<li class="fig caption" id_ref="Hybrid">First Brillouin zone.</li>
+
+<p>Consider the region near any Fermi point, with coordinates \(\left(
+{{u_0} + \delta u,{v_0} + \delta v} \right)\). We have</p>
+
+<p class=eqn>\(\begin{array}{c}{h_0}\left( {\delta u,\delta v} \right) = - t
+\cdot \left( {1 + {\rm{e}^{ - 2\pi i\left( {{u_0} + \delta u} \right)}} +
+{\rm{e}^{ - 2\pi i\left( {{v_0} + \delta v} \right)}}} \right)\\ = - t
+\cdot \left( {1 + {\rm{e}^{ - 2\pi i\left( {p \pm {1 / 3}} \right)}} \cdot
+{\rm{e}^{ - 2\pi i \cdot \delta u}} + {\rm{e}^{ - 2\pi i\left( {q \mp {1
+/ 3}} \right)}} \cdot {\rm{e}^{ - 2\pi i \cdot \delta v}}}
+\right)\\{h_0}\left( {\delta u,\delta v} \right) = - t \cdot \left[ {1 -
+\cfrac{1}{2} \cdot \left( {{\rm{e}^{ - 2\pi i \cdot \delta u}} +
+{\rm{e}^{ - 2\pi i \cdot \delta v}}} \right) \mp i\cfrac{{\sqrt 3 }}{2}
+\cdot \left( {{\rm{e}^{ - 2\pi i \cdot \delta u}} - {\rm{e}^{ - 2\pi i
+\cdot \delta v}}} \right)} \right]\end{array}\)</p>
+
+<p>Now let's assume \(\left( {\delta u,\delta v} \right)\) is
+small. To first order</p>
+
+<p class=eqn>\({h_0}\left( {\delta u,\delta v} \right) \approx - \pi t \cdot
+\left( { \pm \sqrt 3 \left( {\delta v - \delta u} \right) + i\left( {\delta u +
+\delta v} \right)} \right)\)</p>
+
+<p>Notice that \(\delta {k_x} = \pi {{\left( {\delta u + \delta
+v} \right)} / a}\) and \(\delta {k_y} = \pi {{\left( {\delta u - \delta v}
+\right)} / b}\). So</p>
+
+<p class=eqn>\({h_0}\left( {\delta {k_x},\delta {k_y}} \right) = - t \cdot
+\left( { \mp \sqrt 3 \cdot \delta {k_y} \cdot b + i \cdot \delta {k_x} \cdot
+a} \right) = - \cfrac{{3t{a_0}}}{2} \cdot \left( { \mp \delta {k_y} + i \cdot
+\delta {k_x}} \right)\)</p>
+
+<p>The magnitude is</p>
+
+<p class=eqn>\(\left| {{h_0}\left( {\delta {k_x},\delta {k_y}} \right)} \right|
+= \cfrac{{3t{a_0}}}{2} \cdot \sqrt {\delta {k_y}^2 + \delta {k_x}^2} \)</p>
+
+<p>There is rotational symmetry in the vicinity of the Fermi
+point. Writing the radius in reciprocal space as\(\delta {k_r} = \sqrt {\delta
+{k_y}^2 + \delta {k_x}^2} \), we have</p>
+
+<p class=eqn>\(\left| {{h_0}\left( {\delta {k_r}} \right)} \right| = \cfrac{{3t{a_0}}}{2}
+\cdot \delta {k_r}\)</p>
+
+<p>So the bands near these points vary as</p>
+
+<p class=eqn>\({E_ \pm }\left( {\delta {k_r}} \right) = {E_0} \pm
+\cfrac{{3t{a_0}}}{2} \cdot \delta {k_r}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Graphene: DOS</span></li>
+
+<p>We saw that the number of states in a sheet of area \(S\)
+having wavevector shorter than \({k_r}\) increases with wave vector as</p>
+
+<p class=eqn>\(\cfrac{1}{S}\cfrac{{dN}}{{dk}} = \cfrac{{{k_r}}}{{2\pi }}\)</p>
+
+<p>For graphene, at a short distance \(\delta {k_r}\) from a
+Fermi point (setting \({E_0} = 0\))</p>
+
+<p class=eqn>\({E_ \pm }\left( {\delta {k_r}} \right) = \pm ta \cdot \delta
+{k_r}\)</p>
+
+<p>The DOS is \(D\left( E \right) = \left| {{{dN} / {dE}}}
+\right|\), so</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{S} = \cfrac{{\left| E
+\right|}}{{2\pi {t^2}{a^2}}}\)</p>
+
+<p>as sketched below.</p>
+
+<img class=fig id="DOS" src="images/image007.png" alt="DOS">
+<li class="fig caption" id_ref="DOS">Density of states.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Carbon nanotubes</span></li>
+
+<p>A graphene sheet can be rolled into a carbon nanotube (CNT) along
+some roll-up vector \({\bf{c}} = m{{\bf{a}}_1} + n{{\bf{a}}_2}\), where \(\left(
+{m,n} \right) \in {\mathbb{Z}^2}\). We can write</p>
+
+<p class=eqn>\({\bf{c}} = \left( {m + n} \right)a{\bf{\hat x}} + \left( {m - n}
+\right)b{\bf{\hat y}}\)</p>
+
+<p>The circumference of the nanotube is then</p>
+
+<p class=eqn>\(c = \sqrt {{{\left( {m + n} \right)}^2}{a^2} + {{\left( {m - n}
+\right)}^2}{b^2}} = \sqrt 3 {a_0}\sqrt {{m^2} + {n^2} + mn} \)</p>
+
+<p>Assuming a uniform, cylindrical shape, the diameter is \(d =
+{c / \pi }\).</p>
+
+<img class=fig id="Rollup" src="images/image008.png" alt="Rollup">
+<li class="fig caption" id_ref="Rollup">Carbon nanotubes.</li>
+
+<p>Consider the wavefunction we used for an infinite graphene
+sheet. It must be single-valued, so its value in the unit cell located at \({{\bf{r}}_n}
+= {\bf{c}}\) must equal that at \({\bf{0}}\) (since they are the same unit
+cell.) This gives</p>
+
+<p class=eqn>\(\left\{ {{\psi _{m,n}}\left( {\bf{k}} \right)} \right\} =
+\left\{ {{\psi _0}} \right\} \cdot {\rm{e}^{i{\bf{k}} \cdot {\bf{c}}}} =
+\left\{ {{\psi _0}} \right\}\)</p>
+
+<p>We then have \({\bf{k}} \cdot {\bf{c}} = 2\pi \ell \), where
+the index \(\ell \in \mathbb{Z}\) specifies a subband. Recalling that \({\bf{k}}
+= u{{\bf{b}}_1} + v{{\bf{b}}_2}\), we can see that all wavevectors on this
+subband must satisfy \(mu + nv = \ell \), which specifies a line through the
+reciprocal lattice. The possible subbands, and thus the electrical properties,
+will depend on \(\left( {m,n} \right)\). It is useful to establish a coordinate
+system aligned with the CNT axis: \({\bf{k}} = {k_ \bot }{{\bf{\hat e}}_ \bot }
++ {k_{||}}{{\bf{\hat e}}_{||}}\). Then unit vector along the roll-up vector is</p>
+
+<p class=eqn>\({{\bf{\hat e}}_ \bot } = {{\bf{c}} / c} = \cfrac{{\left( {m + n}
+\right)a{\bf{\hat x}} + \left( {m - n} \right)b{\bf{\hat y}}}}{{\pi d}}\)</p>
+
+<p>We can specify a Fermi point as \({{\bf{k}}_0} = {k_{ \bot
+0}}{{\bf{\hat e}}_ \bot } + {k_{||0}}{{\bf{\hat e}}_{||}}\).</p>
+
+<p class=eqn>\({k_{ \bot 0}} = {{\bf{k}}_0} \cdot {{\bf{\hat e}}_ \bot } =
+\cfrac{{\left( {m + n} \right){k_{x0}}a + \left( {m - n}
+\right){k_{y0}}b}}{{\pi d}}\)</p>
+
+<p>Noting that \({k_x} = {{\pi \left( {u + v} \right)} / a}\)
+and \({k_y} = {{\pi \left( {u - v} \right)} / b}\)</p>
+
+<p class=eqn>\({k_{ \bot 0}} = \cfrac{1}{d}\left[ {\left( {m + n} \right) \cdot
+\left( {p + q} \right) + \left( {m - n} \right) \cdot \left( {p - q \pm
+\cfrac{2}{3}} \right)} \right]\)</p>
+
+<p>In the vicinity of a Fermi point at, we can write \({k_ \bot
+} = {k_{ \bot 0}} + \delta {k_ \bot }\). From the local rotational symmetry, we
+have</p>
+
+<p class=eqn>\(\left| {{h_0}\left( {\delta {k_ \bot },\delta {k_{||}}} \right)}
+\right| = \cfrac{{3t{a_0}}}{2} \cdot \sqrt {\delta {k_ \bot }^2 + \delta
+{k_{||}}^2} \)</p>
+
+<p>For the CNT, \({\bf{k}} \cdot {\bf{c}} = \pi {k_ \bot }d\),
+so for a particular subband \({k_ \bot } = {{2\ell } / d}\), whereas \({k_{||}}\)
+is unrestricted. Now</p>
+
+<p class=eqn>\(\delta {k_ \bot } = \cfrac{{2\ell - \left( {m + n} \right)
+\cdot \left( {p + q} \right) + \left( {m - n} \right) \cdot \left( {p - q \pm
+\cfrac{2}{3}} \right)}}{d}\)</p>
+
+<p>The minimum band separation for a particular subband will
+always occur where \(\delta {k_{||}} = 0\). Then</p>
+
+<p class=eqn>\(\left| {{h_0}} \right| = \cfrac{{3t{a_0}}}{{2d}} \cdot \left|
+{2\ell - \left( {m + n} \right) \cdot \left( {p + q} \right) + \left( {m - n}
+\right) \cdot \left( {p - q \pm \cfrac{2}{3}} \right)} \right|\)</p>
+
+<p>Rearranging</p>
+
+<p class=eqn>\(\left| {{h_0}} \right| = \cfrac{{t{a_0}}}{d} \cdot \left|
+{3\left( {\ell - mq - np} \right) \pm \left( {m - n} \right)} \right|\)</p>
+
+<p>We can thus compute the bandgap for a particular CNT with roll-up
+indices \(\left( {m,n} \right)\) as \({E_{\rm{g}}} = 2\left| {{h_0}} \right|\),
+evaluated using the combination of integers \(\left( {\ell ,p,q} \right)\) that
+minimize \(\left| {{h_0}} \right|\). Note that \(\ell \) can be any integer, so
+\(s = \ell - mq - np\) can, likewise, be any integer. Therefore, we are
+looking for the minimum of \(\left| {3s \pm \left( {m - n} \right)} \right|\). Clearly
+\(\left| {3\left( { - s} \right) + \left( {m - n} \right)} \right| = \left| {3s
+- \left( {m - n} \right)} \right|\), so subbands arising from \( \pm s\) give
+the same \({E_{\rm{g}}}\), (though they may correspond to different subands \(\ell
+\).) Note that, for any \(\left( {m,n} \right)\), of the three numbers \(m - n
+- 1\),\(m - n\), and \(m - n + 1\), exactly one will be divisible by 3, so
+either \(m - n\) is equal to 3 times some integer \(s\), or it is one different
+from \(3s\). Combining the factors \(t = 2.8{\rm{ eV}}\) and \({a_0} =
+0.142{\rm{ nm}}\), we conclude that, for any CNT</p>
+
+<p class=eqn>\({E_{\rm{g}}} = \left\{ \begin{array}{l}\cfrac{{0.80{\rm{\;eV}}
+\cdot {\rm{nm}}}}{d}, &amp; &amp; m - n \ne 3s\\0, &amp; &amp; &amp; m - n =
+3s\end{array} \right.\)</p>
+
+<p>The first type, which has a non-zero bandgap, can be
+considered semiconducting. The second type, with no bandgap, is metallic. </p>
+
+<p>Whereas, the graphene sheet has sixfold rotational symmetry
+about a point in the center of each open hexagon, each atom is at a site of
+threefold symmetry. This leaves the structure unchanged under a 120° rotation.
+We can write a pair of roll-up indices \(\left( {m,n} \right)\) as a vector \(\left\{
+\rm{X} \right\}\). Given the basis matrix \(\left[ \rm{A} \right]\), the
+roll-up vector is \({\bf{c}} = \left[ \rm{A} \right] \cdot \left\{ \rm{X}
+\right\}\). A rotation about the origin is affected by a matrix \(\left[
+\rm{R} \right]\), such that \({\bf{c'}} = \left[ \rm{R} \right] \cdot
+{\bf{c}} = \left[ \rm{A} \right] \cdot \left\{ {\rm{X'}} \right\}\).Then</p>
+
+<p class=eqn>\(\left\{ {\rm{X'}} \right\} = \left[ {{\rm{A}^{ - 1}}}
+\right] \cdot \left[ \rm{R} \right] \cdot \left[ \rm{A} \right] \cdot
+\left\{ \rm{X} \right\}\)</p>
+
+<p>To rotate by ±120°, we use</p>
+
+<p class=eqn>\(\left[ {\rm{R} \pm } \right] = \left(
+{\begin{array}{*{20}{c}}{ - {\textstyle{1 \over 2}}}&amp;{ \mp
+{\textstyle{{\sqrt 3 } \over 2}}}\\{ \pm {\textstyle{{\sqrt 3 } \over
+2}}}&amp;{ - {\textstyle{1 \over 2}}}\end{array}} \right)\)</p>
+
+<p>For clarity, write \(\left( {m,n} \right) = \left( {i,j}
+\right)\). Then the the following three sets of roll-up vectors are equivalent:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}m\\n\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}i\\j\end{array}} \right)\), \(\left(
+{\begin{array}{*{20}{c}}m\\n\end{array}} \right) = \left( {\begin{array}{*{20}{c}}0&amp;1\\{
+- 1}&amp;{ - 1}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}i\\j\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}j\\{ - i - j}\end{array}} \right)\), and \(\left(
+{\begin{array}{*{20}{c}}m\\n\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{ - 1}&amp;{ - 1}\\1&amp;0\end{array}} \right) \cdot
+\left( {\begin{array}{*{20}{c}}i\\j\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{ - i - j}\\i\end{array}} \right)\)</p>
+
+<p>Since the CNT is not physically changed by reversing the
+direction of \({\bf{c}}\), flipping the overall sign on \(\left( {m,n} \right)\)
+also has no tangible effect.</p>
+
+<p>Consider a CNTs with \(m = n\). We can write the roll-up
+indices as \(\left( {i,i} \right)\). The subband \(\ell = 0\) will contain the
+Fermi points at \( \pm \left( {{1 / 3}, - {1 / 3}} \right)\), so the CNT will
+always be metallic. (To check this, notice that \(m - n = i - i = 0 = 3 \times
+0\).) This is known as an <i>armchair</i> CNT. From the discussion above, this CNT
+is equivalent to those with indices \(\left( {i, - 2i} \right)\) and \(\left( {
+- 2i,i} \right)\), which are also armchair CNTs, satisfying the conditions \(m
+= - 2n\) and \(2m = - n\), respectively. In summary, armchair CNTs have
+indices with \(m = n\), \(m = - 2n\), or \(2m = - n\).</p>
+
+<p>CNTs with indices \(\left( {i,0} \right)\), \(\left( {0, -
+i} \right)\), and \(\left( {i, - i} \right)\) are equivalent, and are called <i>zig-zag</i>
+CNTs. We can say that zig-zag CNTs have either \(m = 0\), \(n = 0\), or \(m =
+- n\). In the last case, the rule becomes \(2m = 3s\). Regardless of the orientation,
+one out of three possible zig-zag CNTs is metallic, whereas the other two are
+semiconducting. This may not correspond to the actual abundances of each during
+synthesis, however.</p>
+
+<img class=fig id="ArmchairZigZag" src="images/image009.png" alt="ArmchairZigZag">
+<li class="fig caption" id_ref="ArmchairZigZag">Types of carbon nanotubes.</li>
+
+<p>If we focus on the Fermi point at \(\left( {{1 / 3}, - {1 /
+3}} \right)\) (i.e., \(p = q = 0\)), the quantity determining bandgap becomes \(\left|
+{3\ell \pm \left( {m - n} \right)} \right|\). This leaves the bandgap formula unchanged;,
+with \(3\ell \) substituted for \(3s\). We can always find some index \(\ell \)
+for a subband that determines bandgap by passing closest to this Fermi point.
+If \(m - n = 3\ell \), then the CNT is metallic and \(\ell = {{\left( {m - n}
+\right)} / 3}\). Otherwise, we need to determine which of the two possibilities
+\(\ell = {{\left( {m - n \pm 1} \right)} / 3}\) returns an integer index.</p>
+
+<img class=fig id="Subbands" src="images/image010.png" alt="Subbands">
+<li class="fig caption" id_ref="Subbands">Subbands.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>CNT: DOS</span></li>
+
+<p>Consider a rectangular sheet of graphene, with dimensions \(c
+\times L\), that could be rolled into a large CNT. The area is \(S = L \cdot c
+= \pi Ld\). Then the DOS per unit length (of this carbon macrotube) is</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{L} = \cfrac{d}{{2\pi {t^2}{a^2}}}
+\cdot \left| E \right|\)</p>
+
+<p>In the vicinity of \(\left( {{1 / 3}, - {1 / 3}} \right)\),
+we have \(\delta {k_ \bot } = {{2\left[ {\ell - {{\left( {m - n} \right)} /
+3}} \right]} / d}\), so</p>
+
+<p class=eqn>\(\delta {k_r} = \sqrt {\delta {k_{||}}^2 + {{\left(
+{\cfrac{2}{d}} \right)}^2}{{\left( {\ell - \cfrac{{m - n}}{3}} \right)}^2}} \)</p>
+
+<p>For a particular subband \(\ell \), this gives</p>
+
+<p class=eqn>\({E_ \pm }\left( {\delta {k_{||}}} \right) = \pm ta \cdot \sqrt
+{\delta {k_{||}}^2 + {{\left( {\cfrac{2}{d}} \right)}^2}{{\left( {\ell -
+\cfrac{{m - n}}{3}} \right)}^2}} \)</p>
+
+<p>The incremental difference in parallel wavevector is</p>
+
+<p class=eqn>\(\delta {k_{||}} = \cfrac{1}{{ta}} \cdot \sqrt {{E^2} - {E_\ell
+}^2} \)</p>
+
+<p>where</p>
+
+<p class=eqn>\({E_\ell } = \cfrac{{2ta}}{d} \cdot \left| {\ell - \cfrac{{m -
+n}}{3}} \right|\)</p>
+
+<p>The DOS for a single subband \(\ell \) can be found using</p>
+
+<p class=eqn>\(\cfrac{1}{L}\cfrac{{d{N_\ell }}}{{dE}} = \cfrac{1}{L} \cdot
+\cfrac{{d{N_\ell }}}{{d\left( {\delta {k_{||}}} \right)}} \cdot \cfrac{{d\left(
+{\delta {k_{||}}} \right)}}{{dE}}\)</p>
+
+<p>Applying periodic boundary conditions along the CNT axis</p>
+
+<p class=eqn>\(\cfrac{1}{L}\cfrac{{d{N_\ell }}}{{d\left( {\delta {k_{||}}}
+\right)}} = \cfrac{1}{\pi }\)</p>
+
+<p>From the dispersion relation</p>
+
+<p class=eqn>\(\cfrac{{d\left( {\delta {k_{||}}} \right)}}{{dE}} =
+\cfrac{1}{{ta}} \cdot \cfrac{E}{{\sqrt {{E^2} - {E_\ell }^2} }}\)</p>
+
+<p>We get</p>
+
+<p class=eqn>\(\cfrac{{{D_\ell }\left( E \right)}}{L} = \cfrac{1}{{\pi ta}}
+\cdot \cfrac{{\left| E \right|}}{{\sqrt {{E^2} - {E_\ell }^2} }}\theta \left(
+{E - {E_\ell }} \right)\)</p>
+
+<p>We can include contributions from all subbands, giving</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{L} = \cfrac{1}{{\pi ta}} \cdot
+\sum\nolimits_\ell {\cfrac{{\left| E \right|}}{{\sqrt {{E^2} - {E_\ell }^2}
+}}\theta \left( {E - {E_\ell }} \right)} \)</p>
+
+<p>The resulting DOS is a very discontinuous DOS, with a spike
+each time \(E\) exceeds an addition subband edge \({E_\ell }\). </p>
+
+<p>Consider the limit as the CNT becomes macroscopic. The
+subbands become very close together as \(d\) becomes larger. Notice that \({{d{E_\ell
+}} / {d\ell }} = {{2ta} / d}\), so \(d\ell = \left( {{d / {2ta}}} \right)
+\cdot d{E_\ell }\). Changing the sum to an integral gives</p>
+
+<p class=eqn>\(\begin{array}{c}\cfrac{{D\left( E \right)}}{L} \to
+\cfrac{1}{{\pi ta}} \cdot \int_{\ell = - \infty }^\infty {d\ell \cdot
+\cfrac{{\left| E \right|}}{{\sqrt {{E^2} - {E_\ell }^2} }}\theta \left( {E -
+{E_\ell }} \right)} \\ = \cfrac{{d \cdot \left| E \right|}}{{2{t^2}{a^2}}}
+\cdot \cfrac{1}{\pi } \cdot \left[ {\int_{{E_\ell } = - E}^E {d\ell \cdot
+\cfrac{{d{E_\ell }}}{{\sqrt {{E^2} - {E_\ell }^2} }}} } \right]\end{array}\)</p>
+
+<p>Define a right triangle, such that \(\cos \theta = {{\sqrt
+{{E^2} - {E_\ell }^2} } / E}\) and \(\sin \theta = {{{E_\ell }} / E}\). </p>
+
+<img class=fig id="EVect" src="images/image011.png" alt="EVect">
+<li class="fig caption" id_ref="EVect">Energy components</li>
+
+<p>Then \({E_\ell } = E \cdot \sin \theta \) and \(d{E_\ell } =
+E \cdot \cos \theta \cdot d\theta \), giving</p>
+
+<p class=eqn>\(\cfrac{1}{{\sqrt {{E^2} - {E_\ell }^2} }} = \cfrac{1}{{E \cdot
+\cos \theta }}\)</p>
+
+<p>Our integral is simply</p>
+
+<p class=eqn>\(\int_{{E_\ell } = - E}^E {d\ell \cdot \cfrac{{d{E_\ell
+}}}{{\sqrt {{E^2} - {E_\ell }^2} }}} = \int_{\theta = - {\pi / 2}}^{{\pi /
+2}} {d\theta } = \pi \)</p>
+
+<p>Finally we have</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{L} = \cfrac{{d \cdot \left| E
+\right|}}{{2{t^2}{a^2}}}\)</p>
+
+<p>which matches the result for the graphene sheet, as
+expected. The graphene DOS gives the overall slope for the CNT DOS, which shows
+spikes at each subband-edge energy.</p>
+
+<img class=fig id="Dispersion" src="images/image012.png" alt="Dispersion">
+<li class="fig caption" id_ref="Dispersion">CNT dispersion.</li>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>>

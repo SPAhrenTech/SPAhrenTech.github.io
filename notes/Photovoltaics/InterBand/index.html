@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "InterBand");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Intermediate (impurity) band solar cells (IBSCs) (I)</span></li>
+
+<p>Concept first proposed by A. Luque and A. Martí in 1997.
+Establish an additional electronic band within the band gap of a semiconductor.
+Usual optical absorption between conduction band (CB) and valence band (VB)
+augmented by additional transitions between intermediate band (IB) and CB or VB.
+Preserve output voltage of a single-junction device, while increasing
+photocurrent by carrier generation via sub-bandgap absorption. Maximum
+theoretical efficiency ~63%, (higher than two-junction tandem)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (II)</span></li>
+
+<p>The equilibrium band diagram for an IBSC is shown below</p>
+
+<img class=fig src="images/image001.png">
+
+<p>We use a generic labeling scheme, with \({E_{CV}}\gt {E_{IV}}\gt {E_{CI}}\).
+The IB provides pathways for current generation via sub-bandgap light. The
+equilibrium Fermi level should reside near the center of the IB to enable it to
+both accept electrons from the VB and donate electrons to the CB.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (III)</span></li>
+
+<p>Luque and Marti calculated the maximum efficiency as shown below</p>
+
+<img class=fig src="images/image002.png">
+
+<p>The optimal efficiency occurs when the IB is not near the center
+of the gap. Ideally, the conventional bandgap is \({E_{CV}} \approx 1.9\;\rm{eV}\) 
+and the IB is positioned within the gap at 0.7 eV from either edge.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (IV)</span></li>
+
+<p>Under illumination, the carrier population in the IB must remain
+independent of n in the CB and p in the VB. Otherwise the IB would provide an
+undesirable recombination path. Therefore, a quasi-Fermi level EFi must be
+established that is separate from EFc for the CB and EFv for the VB. Current
+should be collected only as electrons from the CB and holes from the VB. No
+current should be collected directly from the IB, as this will reduce the
+output voltage. The IB must be electrically isolated from the external
+contacts.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (V)</span></li>
+
+<p>A possible implementation of the IBSC is a p/i/n structure</p>
+
+<img class=fig src="images/image003.gif">
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (VI)</span></li>
+
+<p>The analysis is simplified if we assume light can only be
+absorbed by the highest available transition, which is called photon
+selectivity. We assume</p>
+
+<p class=eqn>\(\begin{array}{l}h\nu &amp;lt;{E_L} \to {\rm{not
+absorbed}}\\{E_L} \le h\nu &amp;lt;{E_H} \to {\rm{absorbed by }}{E_L}\\{E_H}
+\le h\nu &amp;lt;{E_G} \to {\rm{ absorbed by }}{E_H}\\{E_G} \le h\nu \to
+{\rm{absorbed by }}{E_G}\end{array}\)</p>
+
+<p>These conditions are ensured by finite widths of the CB, VB, and
+IB [Green, 2006]. To find the photocurrents, let's assume full concentration</p>
+
+<p class=eqn>\(\begin{array}{l}{J_{G,photo}} = q \cdot N\left( {{E_G},\infty
+,{T_s},0} \right)\\{J_{H,photo}} = q \cdot N\left( {{E_H},{E_G},{T_s},0}
+\right)\\{J_{L,photo}} = q \cdot N\left( {{E_L},{E_H},{T_s},0}
+\right)\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (VII)</span></li>
+
+<p>We have a separate quasi-Fermi level for each band. The chemical
+potentials are</p>
+
+<p class=eqn>\(\begin{array}{l}{\mu _{CV}} = {E_{Fc}} - {E_{Fv}}\\{\mu _{IV}} =
+{E_{Fi}} - {E_{Fv}}\\{\mu _{CI}} = {E_{Fc}} - {E_{Fi}}\end{array}\)</p>
+
+<p>These satisfy \(qV = {\mu _{CV}} = {\mu _{CI}} + {\mu _{IV}}\). Detailed
+balance dictates that radiative emission also occurs between these bands. If
+radiation is the only current-loss mechanism, and emission is also selective,
+the diode currents are approximately</p>
+
+<p class=eqn>\(\begin{array}{l}{J_G} = qN\left( {{E_G},\infty ,{T_c},{\mu _G}}
+\right) \approx {J_{G,0}} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right)\\{J_H}
+= qN\left( {{E_H},{E_G},{T_c},{\mu _H}} \right) \approx {J_{H,0}} \cdot \left(
+{{e^{{{q{\mu _H}} / {kT}}}} - 1} \right)\\{J_L} = qN\left(
+{{E_L},{E_H},{T_c},{\mu _L}} \right) \approx {J_{L,0}} \cdot \left(
+{{e^{{{q{\mu _L}} / {kT}}}} - 1} \right)\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (VIII)</span></li>
+
+<p>The net result with these assumptions can be described by an
+equivalent circuit containing three solar cells</p>
+
+<img class=fig src="images/image004.png" alt="eq_circuit.png">
+
+<p>We can see the immediate advantage is that the current-matching
+condition for a tandem is removed.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (IX)</span></li>
+
+<p>Based on the diagram above, we can describe the IBSC using a
+series combination of IV and CI (tandem) cells in parallel with the CV cell.
+For the CV cell, say</p>
+
+<p class=eqn>\(J_1^{}\left( V \right) = J_1^{\left( {ph} \right)} - J_1^{\left(
+0 \right)} \cdot \left( {{e^{{{qV} / {{n_1}kT}}}} - 1} \right)\)</p>
+
+<p>For the IV and CI cells, we can use the tandem result</p>
+
+<p class=eqn>\({J_2}\left( V \right) = J_2^{\left( {net} \right)} \pm \sqrt
+{{{\left( {\cfrac{{\delta J_2^{\left( {net} \right)}}}{2}} \right)}^2} +
+{{\left( {J_2^{\left( 0 \right)}} \right)}^2} \cdot {e^{{{qV} / {nkT}}}}} \)</p>
+
+<p>Define </p>
+
+<p class=eqn>\(\begin{array}{l}J_{IV}^{\left( {net} \right)} = J_{IV}^{\left(
+{ph} \right)} + J_{IV}^{\left( 0 \right)}\\J_{CI}^{\left( {net} \right)} =
+J_{CI}^{\left( {ph} \right)} + J_{CI}^{\left( 0 \right)}\end{array}\)</p>
+
+<p class=eqn>\(J_2^{\left( {net} \right)} = \cfrac{{J_{IV}^{\left( {net}
+\right)} + J_{CI}^{\left( {net} \right)}}}{2}\)</p>
+
+<p class=eqn>\(\delta J_2^{\left( {net} \right)} = J_{IV}^{\left( {net}
+\right)} - J_{CI}^{\left( {net} \right)}\)</p>
+
+<p class=eqn>\(J_2^{\left( 0 \right)} = \sqrt {J_A^{\left( 0 \right)} \cdot
+J_B^{\left( 0 \right)}} \)</p>
+
+<p>The net current is</p>
+
+<p class=eqn>\(J\left( V \right) = J_1^{}\left( V \right) + J_2^{}\left( V
+\right)\)</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (X)</span></li>
+
+<p>The IB should be decoupled from the CB and VB via phonon
+scattering, therefore is must be narrow. It should be half-filled with carriers
+(i.e., metallic). It should also have comparable density of states to the CB
+and VB edges to accommodate interband transitions. Some structures that may
+satisfy these conditions are discussed below.</p>
+
+<p>Deep-level impurities are essentially randomly distributed
+foreign atoms (dopants), which are easily introduced. But such impurities do
+not typically have a periodic arrangement, so coupling among them does give
+rise to a well-defined band. The resulting impurity band can enhance
+recombination losses.</p>
+
+<p>Self-assembled quantum dots are periodic arrangement of closely
+spaced nanostructures that can provide narrow, mid-gap band. The Fermi level
+within this band can be adjusted by doping. But it is difficult to control
+their size, shape, and spacing and actual epitaxial QD structures synthesized
+by S-K growth more closely resemble periodic islands.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (XI)</span></li>
+
+<p>Experimental approaches used \(\delta \) doping to introduce
+dopants only within the QD layers. Say \({N_{QD}}\) is the number of dots/unit
+volume. The number of levels introduced is then 2 \({N_{QD}}\), due to spin
+degeneracy.</p>
+
+<img class=fig src="images/image006.jpg" alt="PRL_v97_p247701_Page_2_Image_0001.jpg">
+
+<p>Incorporating one dopant atom per QD causes the IB to be half
+full, placing the Fermi level in the center of the IB.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (XII)</span></li>
+
+<p>Epitaxial growth of quantum-dot (QD) arrays is most often
+performed in Stranski-Krastanov (S-K) mode. Nucleation of the QDs is driven by
+strain. leading to approximately truncated pyramid shape.</p>
+
+<img class=fig src="images/image007.png">
+
+<p>To acheive the necessary optical density, multiple layers of QDs
+are needed.</p>
+
+<img class=fig src="images/image008.png" alt=QDarr.png>
+
+<p>The strain field extend across adjacent QD layers, allowing them
+to align vertically and form a band.</p>
+
+<img class=fig src="images/image009.png">
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (XIII)</span></li>
+
+<p>Epitaxial QDs can often be aligned laterally [Mano et al. J.
+Appl. Phys., 97 014304 (2005)].</p>
+
+<img class=fig src="images/image010.png">
+
+<p>An idealized QD superlattice band structure is depicted below.</p>
+
+<img class=fig src="images/image011.png">
+
+<p>Though simple analysis is often based on bulk band offsets, it
+has been shown that the actual band alignment is affected by coherency strain
+[Dahal et al. Prog. in PV., 18 233 (2010)].</p>
+
+<img class=fig src="images/image012.jpg" alt="QD_bands_strained.JPG">
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (XIV)</span></li>
+
+<p>Ideal electronic structure has no VB offsets, and no CB offsets
+between WL and barrier.</p>
+
+<img class=fig src="images/image013.png" alt=EgProf.png>
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs (XV)</span></li>
+
+<p>The impurity-band implementation has been studied with ZnTe:O.
+Spectroscope and electrical measurements show evidence of the impurity band [W.
+Wang et al., APL 95, 011103 (2009)].</p>
+
+<img class=fig src="images/image014.png">
+
+<p>The device implementation is depicted below.</p>
+
+<img class=fig src="images/image015.png">
+
+<!--sec-->
+<li class=sec><span class=sec>IBSCs: conclusion</span></li>
+
+<p>IB solar cells provide three distinct band gaps for the
+collection of light, allowing higher quantum efficiency, in principle.
+Idealized operation gives same output voltage as a single-gap device. Periodic
+QD arrays, particularly in III-Vs, are prime candidates for IB formation. Rapid
+improvements in the synthesis of epitaxial QD arrays complement the development
+of 3rd - generation PV devices. Photocurrent generation from sub-bandgap light
+is observed in experiment. No significant efficiency improvements have been
+demonstrated. Skepticism remains whether IB can exist without enhancing
+recombination and/or limiting photovoltage.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The equivalent circuit of intermediate-band solar cell
+  		consists of a two-junction series-connected tandem cell (cells A and B) in
+  		parallel with a conventional, single-junction solar cell (cell C). </li>
+  	<p class=prob1> \(J_{\rm{photo}}^{\left( {\rm{A}} \right)} = 37\;\rm{mA} / {\rm{cm}}^2\), \(J_{\rm{0}}^{\left(
+  		{\rm{A}} \right)} = 8.0 \times {10^{- 7}}\;{\rm{mA} / {\rm{cm}}^2}\)</p>
+  	<p class=prob1>\(J_{{\rm{photo}}}^{\left( {\rm{B}} \right)} =
+  		45\;{\rm{mA} / {\rm{cm}}^2} \), \(J_{\rm{0}}^{\left(
+  		{\rm{B}} \right)} = 7.0 \times {10^{ - 6}}\;{{\rm{mA}} / {{\rm{cm}}^2}}\)</p>
+  	<p class=prob1> \(J_{{\rm{photo}}}^{\left( {\rm{C}} \right)} =
+  		180\;{\rm{mA} / {{\rm{cm}}^2}}\), \(J_{\rm{0}}^{\left(
+  		{\rm{C}} \right)} = 2.0 \times {10^{- 10}}\;{\rm{mA} /{\rm{cm}}^2}\)</p>
+  	<p class=prob1>The series-connected portion can be treated using the analysis
+  		of a two-junction tandem.</p>
+  	<p class=prob1>Assume ideality factors of \({n^{\left( {\rm{A}} \right)}} =
+  		{n^{\left( {\rm{B}} \right)}} = {n^{\left( {\rm{C}} \right)}} = 1\).</p>
+  	<p class=prob1>If the complete device is operated with an output voltage of \(V
+  		= 0.65\;V\), find:</p>
+		<ol class=prob1a>
+			<li class=prob1a>the total output current density</li>
+			<li class=prob1a>the total output power density.</li>
+		</ol>
+</ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

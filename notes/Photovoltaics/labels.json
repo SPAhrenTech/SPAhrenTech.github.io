@@ -1,0 +1,20 @@
+{
+    "series": "",
+    "edition": "Photovoltaics",
+    "copyright": "© 2024 SPAhrenTech.com",
+    "chapters": {
+        "Basics": "Basics",
+        "SolarSpec": "Solar Spectum",
+        "Semicon": "Semiconductor",
+        "Transport": "Transport",
+        "Recomb": "Recombination",
+        "Homojunc": "Homojunctions",
+        "Multijunc": "Multijunctions",
+        "BulkHeterojun": "Bulk Heterojunction",
+        "QuantConf": "Quantum Confinement",
+        "InterBand": "Intermediate Bands",
+        "HotCarr": "Hot Carriers",
+        "MultiExc": "Multiple Excitons",
+        "OpticalConv": "Optical Conversion"
+    }
+}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {      
+            await addChapLabels("../labels.json", "KikuchiDiff","../../..");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Changes in diffraction angle</span></li>
+
+<p>We often see diffraction peaks from reflections whose planes
+are not at the precise Bragg condition. So it seems like the scattering angle
+for those peaks may be a little off from what we expect using Bragg’s law. Let’s
+call the actual diffraction angle $\alpha$. At the Bragg condition, it should be $\alpha  = 2{\theta _B}$ (<a class="fig link" href="#ChangeDiffAngle"></a>)</p>
+
+<img class=fig id="ChangeDiffAngle" src="images/image000.jpg" alt="ChangeDiffAngle">
+<li class="fig caption" id_ref="ChangeDiffAngle">The angles of diffracted beams
+change only slightly as the sample is tilted.</li>
+
+<p>Even if we are not at the Bragg condition, the scattering is
+elastic, so we find that:</p>
+
+<p class=eqn>\(
+\begin{array}{l}
+k = \left| {{\bf{k + g + }}{{\bf{s}}_g}} \right|\\
+\cancel{k^2} = \cancel{k^2} + 2{\bf{k}} \cdot \left( {{\bf{g + }}{{\bf{s}}_g}} \right) + {\left( {{\bf{g + }}{{\bf{s}}_g}} \right)^2}\\
+2{\bf{k}} \cdot \left( {{\bf{g + }}{{\bf{s}}_g}} \right) =  - {\left( {{\bf{g + }}{{\bf{s}}_g}} \right)^2}
+\end{array}
+\)</p>
+
+<p>We can find specify the angle $\alpha$ between the incident
+and scattered beams as follows:</p>
+
+<p class=eqn>\(
+{\bf{k}} \cdot \left( {{\bf{k + g + }}{{\bf{s}}_g}} \right) = {k^2}\cos \alpha  = {k^2} + {\bf{k}} \cdot \left( {{\bf{g + }}{{\bf{s}}_{\bf{g}}}} \right)
+\)</p>
+
+<p>Now solve for $\alpha$:</p>
+
+<p class=eqn>\(
+\begin{array}{c}
+{k^2} \cdot \left( {1 - \cos \alpha } \right) =  - {\bf{k}} \cdot \left( {{\bf{g + }}{{\bf{s}}_{\bf{g}}}} \right)\\
+{k^2} \cdot {\sin ^2}\left( {{\alpha  \mathord{\left/
+{\vphantom {\alpha  2}} \right.
+} 2}} \right) = \frac{1}{2}{\left( {{\bf{g + }}{{\bf{s}}_{\bf{g}}}} \right)^2}
+\end{array}
+\)</p>
+
+<p>We are usually concerned with ZOLZ
+reflections, with ${\bf{g}} \bot {\bf{s}}$:</p>
+
+<p class=eqn>\(\begin{array}{c}
+\sin \left( {{\alpha  \mathord{\left/
+ {\vphantom {\alpha  2}} \right.
+ } 2}} \right) = \frac{1}{{2k}}\sqrt {{g^2}{\bf{ + }}2\cancel{{{\bf{g}} \cdot {{\bf{s}}_{\bf{g}}}}} + {s_{\bf{g}}}^2} \\
+\alpha  = 2 \cdot {\sin ^{ - 1}}\left[ {\frac{g}{{2k}}\sqrt {1 + {{\left( {\frac{{{s_{\bf{g}}}}}{g}} \right)}^2}} } \right]
+\end{array}\)</p>
+
+<p>When  , we get Bragg’s law</p>
+
+<p class=eqn>\(
+\begin{array}{c}
+\sin \left( {{\alpha  \mathord{\left/
+ {\vphantom {\alpha  2}} \right.
+ } 2}} \right) = \frac{1}{{2k}}\sqrt {{g^2}{\bf{ + }}2\cancel{{{\bf{g}} \cdot {{\bf{s}}_{\bf{g}}}}} + {s_{\bf{g}}}^2} \\
+\alpha  = 2 \cdot {\sin ^{ - 1}}\left[ {\frac{g}{{2k}}\sqrt {1 + {{\left( {\frac{{{s_{\bf{g}}}}}{g}} \right)}^2}} } \right]
+\end{array}
+\)</p>
+
+<p>Away from the Bragg condition, we have</p>
+
+<p class=eqn>\(
+\begin{array}{c}
+\sin \left( {{\alpha  \mathord{\left/
+ {\vphantom {\alpha  2}} \right.
+ } 2}} \right) = \frac{1}{{2k}}\sqrt {{g^2}{\bf{ + }}2\cancel{{{\bf{g}} \cdot {{\bf{s}}_{\bf{g}}}}} + {s_{\bf{g}}}^2} \\
+\alpha  = 2 \cdot {\sin ^{ - 1}}\left[ {\frac{g}{{2k}}\sqrt {1 + {{\left( {\frac{{{s_{\bf{g}}}}}{g}} \right)}^2}} } \right]
+\end{array}
+\)</p>
+
+<p>In TEM, the scattering angles are quite small, so we just
+keep the lowest-order correction:</p>
+
+<p class=eqn>\(
+\begin{array}{c}
+\sin \left( {{\alpha  \mathord{\left/
+ {\vphantom {\alpha  2}} \right.
+ } 2}} \right) = \frac{1}{{2k}}\sqrt {{g^2}{\bf{ + }}2\cancel{{{\bf{g}} \cdot {{\bf{s}}_{\bf{g}}}}} + {s_{\bf{g}}}^2} \\
+\alpha  = 2 \cdot {\sin ^{ - 1}}\left[ {\frac{g}{{2k}}\sqrt {1 + {{\left( {\frac{{{s_{\bf{g}}}}}{g}} \right)}^2}} } \right]
+\end{array}
+\)</p>
+
+<p>This is a very small correction. Say we have a small beam
+tilt of  $\phi$. A previous result gives</p>
+
+<p class=eqn>\(
+{s_g} \approx g \cdot \phi  - \frac{{{g^2}}}{{2k}}
+\)</p>
+
+<p>So the correction is about</p>
+
+<p class=eqn>\(
+\alpha  - 2{\theta _B} \approx {\theta _B} \cdot {\left( {\phi  - {\theta _B}} \right)^2}
+\)</p>
+
+<li class=sec><span class=sec>Incoherent, diffuse scattering</span></li>
+
+<p>Elastic scattering can occur in any direction, though most
+of the scattering (of any type) is forward. We can see this from a simple
+calculation of the differential scattering cross-section of an atom using the Rutherford
+model (<a class="fig link" href="#DiffuseScatt"></a>):</p>
+
+<img class=fig id="DiffuseScatt" src="images/image001.png" alt="DiffuseScatt">
+<li class="fig caption" id_ref="DiffuseScatt">Diffuse scattering is strongest in the forward direction.</li>
+
+<p>But even if the scattering is elastic, the coherence of an
+electron <i>w.r.t.</i> the incident beam decreases with
+every scattering event, because some energy gets transferred to the specimen.
+After multiple scattering events, our incident beam is accompanied by a diffuse
+“plume” of incoherent electrons. These still have close to the same energy as
+the incident beam, but they have lost their coherence. We can imaging this
+source of incoherent electrons radiating outward from every point in the
+specimen, but concentrated in the forward direction.</p>
+
+<li class=sec><span class=sec>Kossel cones</span></li>
+
+<p>Since the diffusely scattered electrons are propagating in
+every direction (but mostly forward), some of them will be at an angle $\theta _B$ <i>w.r.t.</i>
+a particular set of diffracting planes. The diffraction off these planes will
+also be at angle ${\theta _B}$ from the planes. But
+there is not just one pair of incident/scattered wave rays at from the plane, but
+rather a whole cone of such rays. We can picture the cone with one of the
+planes (it doesn’t matter which one if we are far from the specimen) at its
+apex, oriented with the normal to the plane along its axis. In fact, there is
+another cone on the opposite side of the plane that also describes all possible
+pairs of incident/scattered wave vectors that are possible paths for Bragg
+scattering. These two cones are called Kossel cones 
+(<a class="fig link" href="#KosselCones"></a>). We might call the one
+extending in one direction the $g$ Kossel cone and the opposite one the $\bar g$
+Kossel cone. The angle between them is $2{\theta _B}$.</p>
+
+<img class=fig id="KosselCones" src="images/image002.jpg" alt="KosselCones">
+<li class="fig caption" id_ref="KosselCones">Kossel cones for a given set of diffraction planes.</li>
+
+<li class=sec><span class=sec>Kossel cone construction</span></li>
+
+<p>Say the diffraction planes has $x = y = 0$, and the cone apex is at $z=-L$. The cones make an angle 
+ w.r.t. the Bragg plane, so they satisfy</p>
+
+<p class=eqn>\(
+\frac{x}{{\tan {\theta _B}}} =  \pm \sqrt {{y^2} + {{\left( {z + L} \right)}^2}}
+\)</p>
+
+<p>Consider the intersection of the cones with a horizontal
+plane below the specimen at  . The trace is</p>
+
+<p class=eqn>\(
+x =  \pm \tan {\theta _B}\sqrt {{y^2} + {L^2}}
+\)</p>
+
+<p>This described hyperbolas in the + and - directions. If we
+are very close to the origin (small angles), expansion to lowest order gives:</p>
+
+<p class=eqn>\(
+x \approx  \pm L \cdot \tan {\theta _B} \cdot \left( {1 + \frac{{{y^2}}}{{2{L^2}}}} \right)
+\)</p>
+
+<p>This describes parabolas extending in opposite directions (<a class="fig link" href="#ConeTraces"></a>).
+If  is small, they are
+just lines at  . We can think of  as the camera length.
+This describes where the traces of the cones in the diffraction pattern.</p>
+
+<img class=fig id="ConeTraces" src="images/image003.png" alt="ConeTraces">
+<li class="fig caption" id_ref="ConeTraces">Traces of Kossel cones in a diffraction pattern.</li>
+
+<p>One thing to notice is that the Kossel cones tilt with the
+sample. We are not very concerned with the incident beam direction at this
+point, except to say that the diffuse scattering is strongest in the forward
+direction.</p>
+
+<li class=sec><span class=sec>Kikuchi diffraction</span></li>
+
+<p>The diffusely scattered electrons can diffract off of Bragg
+planes and contribute to diffraction patterns. This requires more than one
+scattering event (<a class="fig link" href="#KikDiffAngles"></a>): 1) incoherent, diffuse, elastic scattering (which may involve
+multiple scattering events, and is strongest in the forward direction), followed
+by 2) coherent, elastic scattering (only one scattering event needed).</p>
+
+<img class=fig id="KikDiffAngles" src="images/image004.png" alt="KikuchiDiffAngles">
+<li class="fig caption" id_ref="KikDiffAngles">Kikuchi diffraction angles.</li>
+
+<p>Say a set of planes is oriented at the Bragg condition <i>w.r.t.</i> the incident beam. In addition to the diffraction
+spot from these planes, we also expect the diffuse electrons propagating in the
+forward direction to Bragg diffraction from these planes. Since these are distributed
+on the Kossel cone, the scattered intensity should form a bright line segment
+passing through the diffracted spot. This is called the “excess” Kikuchi line.
+The original, forward direction will have lost the contribution from those
+diffuse electrons, so there will be a dark “defect” (or “deficient”) Kikuchi
+line passing through <i>0</i>. The region in
+between these lines is called the Kikuchi “band”. We can always think of the Kikuchi
+band is rotating with the sample. The projection of the Bragg planes is in the
+middle of the band, halfway between the excess and defect Kikuchi lines .</p>
+
+<li class=sec><span class=sec>Example: Si&lt;111&gt;</span></li>
+
+<p>Kikuchi bands can be seen in the selected-area diffraction
+pattern below (<a class="fig link" href="#ExampleSi111"></a>) taken from a Si crystal on a &lt;111&gt; zone axis. The most
+prominent are the {220} Kikuchi bands.</p>
+
+<img class=fig id="ExampleSi111" src="images/image005.png" alt="ExampleSi111">
+<li class="fig caption" id_ref="ExampleSi111">Example of Kikuchi bands in Si&lt;111&gt;.</li>
+
+<li class=sec><span class=sec>Kikuchi bands</span></li>
+
+<p>We saw that diffraction spots move with the direct beam,
+whereas Kikuchi bands move with the sample. (Even though the diffraction spots
+don’t move with sample tilt, they do change intensity.) When we are at the
+Bragg condition for reflection <i>g</i> (<a class="fig link" href="#KikuchiBands"></a>),
+there <i>g</i> Kossel cone traces out the
+excess Kikuchi line, and the  Kossel cone traces out
+the defect Kikuchi line. But the excess/defect assignment is fungible; when we
+rotate the sample to the Bragg condition for reflection , the  Kossel cone traces out
+the excess Kikuchi line and the <i>g</i>
+Kossel cone traces out the defect Kikuchi line. On axis, the excess/defect
+distinction is lost. We still see a Kikuchi band of width  that is symmetrical.</p>
+
+<img class=fig id="KikuchiBands" src="images/image006.png" alt="KikuchiBands">
+<li class="fig caption" id_ref="KikuchiBands">Measuring Kikuchi bands in Si&lt;111&gt;.</li>
+
+<li class=sec><span class=sec>Tracking a Kikuchi band</span></li>
+
+<p>The Kikuchi bands are especially useful when we need to
+orient a specimen precisely on a particular zone axis, or reorient from one
+zone to another (<a class="fig link" href="#TraceKikBands"></a>). The Kikuchi bands always run perpendicular to the  vector they are
+associated with. If we find a  vector that is shared
+by the two zones, we can follow its Kikuchi band like a highway leading between
+the zones. If we lose track if where the band is, we can just tilt the sample
+slightly to reach the Bragg condition for <i>g</i>.
+Then, the excess and defect lines will be very clearly visibly and the search
+can be resumed.</p>
+
+<img class=fig id="TraceKikBands" src="images/image007.png" alt="TraceKikBands">
+<li class="fig caption" id_ref="TraceKikBands">Tracking Kikuchi bands in Si&lt;111&gt;.</li>
+
+<p>Note that, whereas we can see Kikuchi bands in selected-area
+diffraction patterns, they are even stronger in convergent-beam diffraction
+patterns, which we will discuss shortly. Some examples here use a convergent
+beam, rather than a parallel beam.</p>
+
+<li class=sec><span class=sec>Kikuchi map: <i>fcc</i></span></li>
+
+<p>The Kikuchi bands connect various directions, like straight
+highways looping around the surface of a globe, similar to lines of longitude,
+although not all pass through the poles. We could plot them in various
+projections. Usually we pick one reference zone axis and show the bands
+connecting that axis to other major zone axes (<a class="fig link" href="#KikuchiMap"></a>). 
+A Kikuchi map for an <i>fcc</i> 
+crystal is shown below. The [001] zone is the starting
+point. We can connect from there to the [011] zone that is 45° away by
+following the 200 (or 400) Kikuchi band. (Notice that, according to the Weiss
+zone law, 200 resides on both zones.). Or we could find the [101] zone,
+instead, by tilting 45° about an axis 90° from the first one, following the 020
+(or 040) band to the [101] zone axis. The [111] zone is 54.7° from the [001]
+zone, following the  band. </p>
+
+<img class=fig id="KikuchiMap" src="images/image008.jpg" alt="KikuchiMap">
+<li class="fig caption" id_ref="KikuchiMap">Kikuchi map for an fcc crystal.</li>
+
+<p>If we look at this map carefully, we see that the $02\bar 2$ band must connect the
+[111] zone to the [011] zone. Also, the $20\bar 2$ band connects [111] to
+the [101] zone. But these bands don’t seem to point in the right directions on
+this map, because we had to distort some of the angles on the directional
+sphere to plot them on a single map. </p>
+
+<li class=sec><span class=sec>Orienting on the zone axis with Kikuchi lines</span></li>
+
+<p>Say we are near a low-index zone axis and want to tilt the
+specimen so that the beam is parallel to the zone axis (<a class="fig link" href="#OrientKikuchi"></a>). We will see diffraction
+spots, including the direct beam, at roughly fixed positions, regardless of the
+sample tilt. But the Kikuchi lines will move with the sample tilt. The actual
+location of the zone axis is where the Kikuchi bands intersect, not where the
+direct beam is. As we tilt the sample, the Kikuchi bands will move with it, so
+we can observe both the zone axis location and the beam direction, bringing
+them into alignment.</p>
+
+<img class=fig id="OrientKikuchi" src="images/image009.png" alt="OrientKikuchi">
+<li class="fig caption" id_ref="OrientKikuchi">Orienting on a zone axis using Kikuchi lines.</li>
+
+<li class=sec><span class=sec>Measuring <i>s</i><sub>g<o:p></o:p></sub></span></li>
+
+<p>We said the excess Kikuchi line passes through the
+reflection at the Bragg condition ( ). On the zone axis (<a class="fig link" href="#Measure_sg"></a>)
+, the excess line is just the
+<i>g</i> line, passing halfway between <i>g</i> and <i '>0</i>, 
+and the reciprocal-lattice point <i>g</i> is outside the Ewald sphere 
+(). </p>
+
+<img class=fig id="Measure_sg" src="images/image010.png" alt="Measure_sg">
+<li class="fig caption" id_ref="Measure_sg">Measuring s<sub>g</sub> using Kikuchi lines.</li>
+
+<p>Apparently, if the <i>g</i>
+line passes on the other side of the g reflection, then ${s_{\bf{g}}} > 0$ (<a class="fig link" href="#KikuchCoord"></a>). In other words, the position of the 
+<i>g</i> line relative to the <i>g</i>
+reflection provides a way to measure ${s_{\bf{g}}}$.</p>
+
+<img class=fig id="KikuchCoord" src="images/image011.png" alt="KikuchCoord">
+<li class="fig caption" id_ref="KikuchCoord">Kikuchi coordinate system.</li>
+
+<p>For small tilt angles, the relationship is linear. If the g line is offset from the reflection by
+a reciprocal-space distance $x$, the tilt from the zone axis is:</p>
+
+<p class=eqn>\(
+\phi  = {\theta _B} \cdot \left( {\frac{{2x}}{g} + 1} \right) = \frac{g}{{2k}} \cdot \left( {\frac{{2x}}{g} + 1} \right) = \frac{x}{k} + \frac{g}{{2k}}
+\)</p>
+
+<p class>For small angles, the excitation error varies as</p>
+
+<p class=eqn>\(
+s \approx g\phi  - \frac{{{g^2}}}{{2k}}
+\)</p>
+
+<p>Using the value of  above, we get:</p>
+
+<p class=eqn>\(
+s = g \cdot \left( {\frac{x}{k} + \cancel{{\frac{g}{{2k}}}}} \right) - \cancel{{\frac{{{g^2}}}{{2k}}}} = \frac{{gx}}{k}
+\)</p>
+
+<p>Not surprisingly, the excitation error is proportional to $x$. We could write it as:</p>
+
+<p class=eqn>\(
+s \approx 2{\theta _B} \cdot x
+\)</p>
+
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>A selected-area diffraction pattern is acquired at 200 KeV from
+ a cubic crystal with $a=0.29\ \rm{nm}$ oriented such that the 422 (excess) Kikuchi line passes
+ at a radial distance $x =  - 0.098{\rm{ n}}{{\rm{m}}^{{\rm{ - 1}}}}$, where the negative
+ value indicates a position inside the 422 reflection.</li>
+<ol class=prob1a>
+<li class=prob1a> Estimate the excitation error of this reflection.</li>
+<li class=prob1a> Determine the minimum change in tilt angle (in rad) from this initial orientation needed
+ to obtain a two-beam condition for this reflection.
+ (Use $\Delta \phi  = {\phi _f} - \phi $, where ${\phi _f} = {g \mathord{\left/
+ {\vphantom {g {2k}}} \right.
+ } {2k}}$.)</li>
+</ol><!--prob1a--->
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--"fig caption"--->
+</ol><!--notessec--->
+</ul><!--noteschap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

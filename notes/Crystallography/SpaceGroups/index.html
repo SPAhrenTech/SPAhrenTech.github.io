@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "SpaceGroups");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Space lattices</span></li>
+
+<p>Lattice points are all equivalent by translational symmetry. We
+start with a <i>primitive</i> lattice, having points at \({{\bf{r}}_{uvw}} =
+u{\bf{a}} + v{\bf{b}} + w{\bf{c}}\), where \(\left( {u,v,w} \right) \in
+\mathbb{Z}\). So lattice points exist at (0,0,0) and all equivalent positions.
+If we have a lattice point at \(\left( {x,y,z} \right)\), then we also have a
+lattice point at \(\left( {x + u,y + v,z + w} \right)\).</p>
+
+<p>Suppose two lattice points exist at \(\left( {{x_1},{y_1},{z_1}}
+\right)\) and \(\left( {{x_2},{y_2},{z_2}} \right)\). If \(\left( {x,y,z}
+\right)\) is a lattice point, then \(\left( {x,y,z} \right) + \left( {{x_2} -
+{x_1},{y_2} - {y_1},{z_2} - {z_1}} \right)\) is also a lattice point. But this
+does not imply that for all\(\left( {x,y,z} \right)\) representing lattice
+points, the values of \(\left( {x,y,z} \right)\) are integers. In particular,
+it is often useful to represent some of them by half integers.</p>
+
+<p>A primitive cell has lattice points at \(\left( {0,0,0} \right)\).
+Centered cells have additional lattice points.</p>
+
+<p>An A-centered cell also has points at \(\left( {0,{\textstyle{1
+\over 2}},{\textstyle{1 \over 2}}} \right)\). (Center of the A face.)</p>
+
+<p>A B-centered cell also has points at \(\left( {{\textstyle{1
+\over 2}},0,{\textstyle{1 \over 2}}} \right)\). (Center of the B face.)</p>
+
+<p>A C-centered cell also has points at \(\left( {{\textstyle{1
+\over 2}},{\textstyle{1 \over 2}},0} \right)\). (Center of the C face.)</p>
+
+<p>An F (face)-centered cell also has points at \(\left(
+{0,{\textstyle{1 \over 2}},{\textstyle{1 \over 2}}} \right)\), \(\left(
+{{\textstyle{1 \over 2}},0,{\textstyle{1 \over 2}}} \right)\), \(\left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},0} \right)\). (Centers of all
+three faces.)</p>
+
+<p>An I (body)-centered cell also has points at \(\left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},{\textstyle{1 \over 2}}}
+\right)\). (Center point of the unit cell.)</p>
+
+<img class=fig src="images/image001.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Observations</span></li>
+
+<p>I. Suppose a cell is both A- and B-centered. Then lattice points
+exist at </p>
+
+<p class=eqn>\({P_1}\): \(\left( {0,0,0} \right)\), \({P_2}\): \(\left(
+{0,{\textstyle{1 \over 2}},{\textstyle{1 \over 2}}} \right)\), and \({P_3}\): \(\left(
+{{\textstyle{1 \over 2}},0,{\textstyle{1 \over 2}}} \right)\)</p>
+
+<p>and equivalent positions. \({P_1}\) and \({P_2}\) form a <i>lattice
+row</i>. \({P_3}\) must lie on a parallel lattice row. So we must also have a
+point at</p>
+
+<p class=eqn>\({P_4} = {P_3} + \left( {{P_2} - {P_1}} \right) = \left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},1} \right) \to \left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},0} \right)\) </p>
+
+<p>[We can always translate back to the the range \(\left( {0 \le
+x\lt1,0 \le y\lt1,0 \le z\lt1} \right)\).] \({P_4}\) is a C-centered lattice
+point, so the lattice is F-centered. In general, a lattice may be either A-,
+B-, C-, or F-centered, but it cannot more than one of these types of centering
+simultaneously.</p>
+
+<p>II. Suppose a cell is both I- and F-centered. Lattice points
+exist at </p>
+
+<p class=eqn>\({P_1}\): \(\left( {0,0,0} \right)\), \({P_2}\): \(\left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},{\textstyle{1 \over 2}}}
+\right)\), \({P_3}\): \(\left( {0,{\textstyle{1 \over 2}},{\textstyle{1 \over
+2}}} \right)\), \({P_4}\): \(\left( {{\textstyle{1 \over 2}},0,{\textstyle{1
+\over 2}}} \right)\), \({P_5}\): \(\left( {{\textstyle{1 \over
+2}},{\textstyle{1 \over 2}},0} \right)\)</p>
+
+<p>and equivalent positions. \({P_2}\) and \({P_3}\) form a lattice
+row. \({P_1}\) must lie on a parallel lattice row, so we also have a point at </p>
+
+<p class=eqn>\({P_6} = {P_1} + \left( {{P_2} - {P_3}} \right) = \left(
+{{\textstyle{1 \over 2}},0,0} \right)\) </p>
+
+<p>Likewise, we have points at </p>
+
+<p class=eqn>\({P_7} = {P_1} + \left( {{P_2} - {P_4}} \right) = \left(
+{0,{\textstyle{1 \over 2}},0} \right)\) and \({P_8} = {P_1} + \left( {{P_2} -
+{P_5}} \right) = \left( {0,0,{\textstyle{1 \over 2}}} \right)\)</p>
+
+<p>These points can be described by a smaller P lattice with lattice
+vectors</p>
+
+<p class=eqn>\({\bf{a'}} = {{\bf{a}} / 2}\), \({\bf{b'}} = {{\bf{b}} / 2}\), \({\bf{c'}}
+= {{\bf{c}} / 2}\)</p>
+
+<p>So a lattice cannot be both F- and I- centered.</p>
+
+<p>III. Suppose a cell is both I- and C-centered.</p>
+
+<p>Lattice points exist at </p>
+
+<p class=eqn>\({P_1}\): \(\left( {0,0,0} \right)\), \({P_2}\): \(\left(
+{{\textstyle{1 \over 2}},{\textstyle{1 \over 2}},{\textstyle{1 \over 2}}}
+\right)\), \({P_3}\): \(\left( {{\textstyle{1 \over 2}},{\textstyle{1 \over
+2}},0} \right)\)</p>
+
+<p>and equivalent positions. \({P_2}\) and \({P_3}\) form a lattice
+row.\({P_1}\) must lie on a parallel lattice row, so we also have a point at </p>
+
+<p class=eqn>\({P_4} = {P_1} + \left( {{P_2} - {P_3}} \right) = \left(
+{0,0,{\textstyle{1 \over 2}}} \right)\)</p>
+
+<p>These points can be described by a smaller C-centered lattice
+with vectors</p>
+
+<p class=eqn>\({\bf{a'}} = {\bf{a}}\), \({\bf{b'}} = {\bf{b}}\), \({\bf{c'}} =
+{{\bf{c}} / 2}\)</p>
+
+<p>So a lattice cannot be both I- and C- centered.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Seven crystal systems</span></li>
+
+<p>We can classify the unit-cell geometries by the point groups with
+which they are compatible.</p>
+
+<p>1. Triclinic</p>
+
+<p>Compatible with point groups 1 and \(\bar 1\). The unit cell may
+have at most center of symmetry (inversion center). The lattice parameter
+ratios \(a:b:c\)and angles \(\alpha ,\beta ,\gamma \) are unrestricted.</p>
+
+<img class=fig src="images/image002.png">
+
+<p>2. Monoclinic</p>
+
+<p>Compatible with point groups 2, m, and \({2 / {\rm{m}}}\). The
+lattice parameter ratios \(a:b:c\) and \(\beta \) are unrestricted, with \(\alpha
+= \gamma = 90^\circ \).</p>
+
+<img class=fig src="images/image003.png">
+
+<p>3. Orthorhombic</p>
+
+<p>Compatible with point groups 222, mm2, and mmm. The lattice
+parameter ratios \(a:b:c\) are unrestricted, with \(\alpha = \beta = \gamma
+= 90^\circ \).</p>
+
+<img class=fig src="images/image004.png">
+
+<p>4. Tetragonal</p>
+
+<p>Compatible with point groups 4, \(\bar 4\), \({4 / {\rm{m}}}\),
+422, 4mm, \(\bar 42{\rm{m}}\), and \({4 / {{\rm{mmm}}}}\). The lattice
+parameters ratio \(a:c\) is unrestricted, with \(a = b\) and \(\alpha = \beta
+= \gamma = 90^\circ \).</p>
+
+<img class=fig src="images/image005.png">
+
+<p>5. Cubic</p>
+
+<p>Compatible with point groups 23, \({\rm{m}}\bar 3\), 432, \(\bar
+43{\rm{m}}\), and \({\rm{m\bar 3m}}\). The lattice parameters satisfy \(a = b =
+c\), with \(\alpha = \beta = \gamma = 90^\circ \).</p>
+
+<img class=fig src="images/image006.png">
+
+<p>6. Hexagonal</p>
+
+<p>Compatible with point groups 6, \(\bar 6\), \({6 / {\rm{m}}}\),
+622, 6mm, \(\bar 62{\rm{m}}\), \({6 / {{\rm{mmm}}}}\). The lattice parameters
+ratio \(a:c\) is unrestricted, with , \(\alpha = \beta = 90^\circ \), and \(\gamma
+= 120^\circ \). The 6 or \(\bar 6\) is along \({\bf{c}}\). We sometimes define
+a fourth in-plane axis \({\bf{d}} = - \left( {{\bf{a}} + {\bf{b}}} \right)\),
+which is symmetric w.r.t. \({\bf{a}}\) and \({\bf{b}}\).</p>
+
+<p class=fig>\(a = b\)<img id="Picture 20"
+src="images/image007.png"></p>
+
+<p>7. Trigonal</p>
+
+<p>Compatible with point groups 3, \(\bar 3\), 32, 3m, and \(\bar
+3{\rm{m}}\). There are two types of trigonal crystal structures: primitive and
+rhombohedral. All trigonal crystals can be described by hexagonal unit cells,
+but lack the six-fold symmetry. However, the rhombohedral variety can also be
+described by a unit cell with lattice parameters that satisfy \(a = b = c\), and
+with \(\alpha = \beta = \gamma \ne 90^\circ \), like a cube that is
+distorted along its body diagonal.</p>
+
+<img class=fig src="images/image008.png">
+
+<p>A rhombohedral unit cell can be converted to an hexagonal unit
+cell using</p>
+
+<p class=MsoNormal>\({\bf{a'}} = {\bf{a}} - {\bf{b}}\) , \({\bf{b'}} = {\bf{b}}
+- {\bf{c}}\), (\({\bf{d'}} = {\bf{c}} - {\bf{a}}\)), and \({\bf{c'}} = {\bf{a +
+b + c}}\)</p>
+
+<p>Hexagonal and trigonal crystals are sometimes considered to
+comprise a single crystal system. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bravais lattices</span></li>
+
+<p>1. Triclinic</p>
+
+<p>A triclinic lattice can always be described by a P cell. (There
+is no advantage to using a centered cell.)</p>
+
+<p>2. Monoclinic</p>
+
+<p>Suppose we have an C-centered monoclinic cell. This cannot be
+described by a P cell without changing the symmetry (e.g., \({\bf{a'}} =
+{{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}\), \({\bf{b'}} = {{\left( { -
+{\bf{a}} + {\bf{b}}} \right)} / 2}\)). The assignments of \({\bf{a}}\) and \({\bf{c}}\)
+are arbitrary, so we have no need for both A- and C- centering. We will only
+use C-centered monoclinic here.</p>
+
+<p>Suppose a monoclinic cell is B-centered. The lengths of a and c
+and the angle beta are arbitrary, so we can always pick a smaller, P cell
+(e.g., \({\bf{a'}} = {\bf{a}}\), \({\bf{b'}} = {\bf{b}}\), \({\bf{c'}} =
+{{\left( {{\bf{a + c}}} \right)} / 2}\) ). Thus, there is no need to have a
+B-centered monoclinic cell.</p>
+
+<p>Suppose a monoclinic cell is I-centered. We can choose the basis \({\bf{a'}}
+= {{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}\), \({\bf{b'}} = {\bf{b}}\), \({\bf{c'}}
+= {\bf{c}}\), which is C-centered. So an I monoclinic cell can always be
+represented by a C monoclinic cell. Thus we have no need for I-centered
+monoclinic. </p>
+
+<p>Suppose a monoclinic cell is F-centered. We can always pick a
+smaller, C-centered cell (e.g., \({\bf{a'}} = {\bf{a}}\), \({\bf{b'}} =
+{\bf{b}}\), \({\bf{c'}} = {{\left( {{\bf{a + c}}} \right)} / 2}\) ). Thus,
+there is no need to have a F-centered monoclinic cell.</p>
+
+<p>The only types of monoclinic cells are P and C.</p>
+
+<p>3. Orthorhombic</p>
+
+<p>An I-centered orthorhombic cell is not interchangeable with a P
+orthorhombic cell.</p>
+
+<p>An I-centered orthorhombic cell is not interchangeable with a
+C-centered orthorhombic cell.</p>
+
+<p>An F-centered orthorhombic cell is not interchangeable with a P
+orthorhombic cell.</p>
+
+<p>Suppose an orthorhombic cell is F-centered. A smaller, C-centered
+cell, defined by \({\bf{a'}} = {{\left( {{\bf{a}} - {\bf{b}}} \right)} / 2}\), \({\bf{b'}}
+= {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}\), \({\bf{c'}} = {\bf{c}}\), is
+not orthorhombic. So we cannot change an F-centered orthorhombic cell to a
+C-centered orthorhombic cell.</p>
+
+<img class=fig src="images/image009.png">
+
+<p>An orthorhombic cell can be P, C, F, or I.</p>
+
+<p>4. Tetragonal</p>
+
+<p>Because of the four-fold symmetry, an A-centered tetragonal cell
+must also be B-centered. Therefore, it must also be an F-centered cell. </p>
+
+<p>Consider an F-centered tetragonal cell. The smaller cell \({\bf{a'}}
+= {{\left( {{\bf{a}} - {\bf{b}}} \right)} / 2}\), \({\bf{b'}} = {{\left(
+{{\bf{a}} + {\bf{b}}} \right)} / 2}\), \({\bf{c'}} = {\bf{c}}\) is I-centered
+tetragonal. So an F-centered tetragonal can be represented by an I-centered
+tetragonal.</p>
+
+<p>An I-centered tetragonal cannot be transformed into a P
+tetragonal. So we have only P and I tetragonal cells.</p>
+
+<img class=fig src="images/image010.png">
+
+<p>5. Cubic</p>
+
+<p>The threefold symmetry along the diagonal of a cube ensures that
+the three adjacent faces of the cube are symmetry equivalent. So we cannot have
+A-, B-, or C-centering, but we can have F-centered cubic, which cannot be
+transformed to a P cubic cell. The I-centered cubic cell is also not
+interchangeable with a P cubic. So cubic P, F, and I cells represent unique
+Bravais lattice types.</p>
+
+<p>6. Hexagonal</p>
+
+<p>The only type of hexagonal Bravais lattice is P. Consider a
+C-centered hexagonal lattice. Additional lattice points are needed to preserve
+the six-fold symmetry about c. So we can define a P hexagonal cell with lattice
+vectors \({\bf{a'}} = {{\bf{a}} / 2}\), \({\bf{b'}} = {{\bf{b}} / 2}\), \({\bf{c'}}
+= {\bf{c}}\).</p>
+
+<p>Likewise, an I-centered hexagonal lattice requires additional
+lattice points, which form a P hexagonal cell with lattice vectors\({\bf{a'}} =
+{{\bf{a}} / 2}\), \({\bf{b'}} = {{\bf{b}} / 2}\), \({\bf{c'}} = {{\bf{c}} / 2}\).
+The same reasoning applies for an F-centered cell.</p>
+
+<img class=fig src="images/image011.png">
+
+<p>7. Trigonal (rhombohedral)</p>
+
+<p>As for a cube, the threefold symmetry among the diagonal of a
+rhombohedron ensures that we cannot have A-, B-, or C-centering. If we try
+F-centering, we can define a P trigonal cell with basis vectors\({\bf{a'}} =
+{{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}\), \({\bf{b'}} = {{\left(
+{{\bf{a}} + {\bf{c}}} \right)} / 2}\), \({\bf{c'}} = {{\left( {{\bf{a + b}}}
+\right)} / 2}\). For an I-centered trigonal cell, we can find a P trigonal cell
+with basis vectors \({\bf{a'}} = {{\left( { - {\bf{a}} + {\bf{b}} + {\bf{c}}}
+\right)} / 2}\), \({\bf{b'}} = {{\left( {{\bf{a}} - {\bf{b}} + {\bf{c}}} \right)}
+/ 2}\), \({\bf{c'}} = {{\left( {{\bf{a + b}} - {\bf{c}}} \right)} / 2}\). So
+trigonal only occurs as a P cell. Oddly, the trigonal P cell is referred to as
+an R cell.</p>
+
+<p>How many Bravais lattices did we find?</p>
+
+<p>Triclinic - P (1)</p>
+
+<p>Monoclinic - P, C (2)</p>
+
+<p>Orthorhombic - P, C, I , F (4)</p>
+
+<p>Tetragonal - P, I (2)</p>
+
+<p>Cubic - P, F, I (3)</p>
+
+<p>Hexagonal - P (1)</p>
+
+<p>Trigonal - R (1)</p>
+
+<p>Total: 14 Bravais lattices</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Representing fcc and bcc with rhombohedral unit cells</span></li>
+
+<p>We saw that an trigonal unit cell could be referenced by a
+larger, hexagonal unit cell for convenience. Conversely, it is sometimes
+convenient to refer fcc and bcc unit cells to smaller rhombohedral unit cells.</p>
+
+<p>For fcc, write</p>
+
+<p class=eqn>\({\bf{a'}} = {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}\), \({\bf{b'}}
+= {{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}\), \({\bf{c'}} = {{\left(
+{{\bf{a}} + {\bf{b}}} \right)} / 2}\)</p>
+
+<p>We find a rhombohedral lattice parameter that of \({a_R} = a' =
+b' = c' = {a / {\sqrt 2 }}\) , corresponding to the nearest-neighbor distance.
+The rhombohedral angle satisfies \({\bf{a'}} \cdot {\bf{b'}} = \left( {{{{a^2}}
+/ 2}} \right) \cdot \cos \alpha = {{{a^2}} / 4}\), \(\cos \alpha = {1 / 2}\),
+so \(\alpha = 60^\circ \).</p>
+
+<p>For bcc, write</p>
+
+<p class=eqn>\({\bf{a'}} = {{\left( { - {\bf{a}} + {\bf{b}} + {\bf{c}}}
+\right)} / 2}\), \({\bf{b'}} = {{\left( {{\bf{a}} - {\bf{b}} + {\bf{c}}}
+\right)} / 2}\), \({\bf{c'}} = {{\left( {{\bf{a}} + {\bf{b}} - {\bf{c}}}
+\right)} / 2}\)</p>
+
+<p>Here we find \({a_R} = a' = b' = c' = \left( {{{\sqrt 3 } / 2}}
+\right) \cdot a\), again corresponding to the nearest-neighbor distance. The
+rhombohedral angle has \({\bf{a'}} \cdot {\bf{b'}} = \left( {{{3{a^2}} / 4}}
+\right) \cdot \cos \alpha = - {{{a^2}} / 4}\), \(\cos \alpha = - {1 / 3}\),
+so \(\alpha = 109.5^\circ \).</p>
+
+<img class=fig src="images/image012.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Glide planes</span></li>
+
+<p>A glide plane exists when a reflection across the plane, combined
+with a translation parallel to the plane, leaves the crystal unchanged.</p>
+
+<img class=fig src="images/image013.png" alt=glide.png>
+
+<p>Say the translation vector associated with glide is \({\bf{t}}\).
+If we apply the glide operation twice, the total translation is \(2{\bf{t}} =
+p{\bf{T}}\) , where \(p\) is an integer and \({\bf{T}}\) is a translational
+symmetry lattice vector for the crystal. So \({\bf{t}} = \left( {{p / 2}}
+\right) \cdot {\bf{T}}\), i.e., a half integer times \({\bf{T}}\). If \(p = 0\),
+the operation is just a reflection, and the glide plane is really a mirror
+plane. If \(p = 1\), we have a glide plane with translation vector \({\bf{t}} =
+{{\bf{T}} / 2}\). If \(p = 2\), we have \({\bf{t}} = {\bf{T}}\), which is the
+same as \({\bf{t}} = {\bf{0}}\), by translational symmetry. By that reasoning, \(p
+= 3\) is the same as \(p = 1\). So glide planes always involve translations by \({{\bf{T}}
+/ 2}\), where \({\bf{T}}\) is a translational symmetry vector perpendicular to
+the glide plane.</p>
+
+<p>The existence of a glide plane is indicated in a manner similar
+to a mirror plane, but with additional variations to show the direction of
+glide. If the glide plane is perpendicular to the page, the translation may be
+either parallel, perpendicular, or oblique, that is along the diagonal of the
+unit cell.</p>
+
+<img class=fig src="images/image014.png">
+
+<p>A glide plane parallel to the page is indicated by a modified
+mirror symbol, with an arrowhead indicating the translation direction.</p>
+
+<img class=fig src="images/image015.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Screw axes</span></li>
+
+<p>We saw that a 2-D “net” of lattice points can be compatible with N=2,
+3, 4, or 6 rotational symmetry points. Likewise, a 3-D lattice can be
+compatible N=2, 3, 4, or 6 rotational symmetry axes <i>iff</i>: 1) the N axis is
+perpendicular to a lattice net compatible with the rotational symmetry axes and
+2) the N axis is parallel to a lattice row. Let&apos;s say the lattice row parallel
+to the axes has period \({\bf{T}}\). </p>
+
+<p>We know \({N^N} = 1\); that is <i>N</i> applications of the <i>N</i>-fold
+rotation returns the crystal to its original orientation. We define a
+rototranslation \({N_p}\) as an N combined with a translation <b>t</b>. The
+rotation and translation must commute: \({\bf{r'}} = N \cdot {\bf{r}} +
+{\bf{t}} = N \cdot \left( {{\bf{r}} + {\bf{t}}} \right)\). This implies that \(N
+\cdot {\bf{t}} = {\bf{t}}\), so \({\bf{t}}\) is parallel to the N axis. If we
+apply \({N_p}\) <i>N</i> times, we must have \(N \cdot {\bf{t}} = p \cdot
+{\bf{T}}\), so \({\bf{t}} = \left( {{p / N}} \right) \cdot {\bf{T}}\). If \(p =
+0\) , the transformation is just a rotation; likewise for \(p = N\). But <i>p </i>=
+1,…, <i>N</i>-1 describe \({N_p}\) screw axes. Applying \({N_p}\) <i>m</i>
+times is equivalent to a translation of \({\bf{t}} = \left( {{{mp} / N}}
+\right) \cdot {\bf{T}}\) and a rotation by \({N^m}\). </p>
+
+<p>Consider an object with a \({3_1}\) screw axis. \({\bf{t}} =
+\left( {{1 / 3}} \right) \cdot {\bf{T}}\). A rotation by 120° about the axis,
+combined with a translation by \(\left( {{1 / 3}} \right) \cdot {\bf{T}}\)
+along the axis, leaves the object unchanged. The crystal is periodic, so a
+second application produces a net rotation of 240° and a net translation of \(\left(
+{{2 / 3}} \right) \cdot {\bf{T}}\). A third application produces a full 360°
+rotation and a translation of \({\bf{T}}\), which maps onto the original
+object. So there are always three copies of an object or molecule with the unit
+cell if the crystal contains a \({3_1}\) screw axis.</p>
+
+<img class=fig src="images/image016.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space groups</span></li>
+
+<p>A space group is generated by combining a point-group symmetry
+with a compatible Bravais lattice. We also allow replacements of 1) rotation
+axes by screw axes and 2) mirror planes by glide planes. Space groups without
+screw axes or glide planes are called <i>symmorphic</i>. The international
+tables show the symmetry elements and general positions for a unit cell in each
+space group. </p>
+
+<p>We will distinguish the space groups by their symmetry
+transformations. The property of interest is often the electron concentration,
+which we can indicate as \(\rho \left( {\bf{r}} \right)\), but it could be
+another property that is also bears all the space group. Any particular
+symmetry operation can be expressed in a general form, </p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {\rm{{\rm M}}
+\cdot {\bf{r}} + {\bf{t}}} \right)\)</p>
+
+<p>where \(M\) is one of the types of isometric transformation
+matrices we have encountered and \({\bf{t}}\) is a vector. It often is helpful
+to reformulate a symmetry operation in a more directly interpretable form:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {\rm{{\rm M}}
+\cdot {\bf{r}} + {\bf{t}}} \right) = \rho \left[ {\rm{{\rm M}} \cdot \left(
+{{\bf{r}} - {{\bf{r}}_0}} \right) + {{\bf{r}}_0} + {{\bf{t}}_0}} \right]\)</p>
+
+<p>This clearly indicates that there is a symmetry element located
+at \({{\bf{r}}_0}\) and a translational component of the operation \({{\bf{t}}_0}\).
+These must satisfy \({\bf{t}} = \left( {\rm{{\rm I}} - \rm{{\rm M}}}
+\right) \cdot {{\bf{r}}_0} + {{\bf{t}}_0}\). Of course, we can always add or
+subtract any full lattice of the crystal to either \({{\bf{r}}_0}\) or \({{\bf{t}}_0}\),
+so they should always point to locations within the unit cell. Also, the only
+relevant types of symmetry operations having translational components that are
+shorter than a full lattice vector are screw axes and glide planes. The
+translational component of a screw axis is also parallel to the axis itself,
+and that of a glide plane is always parallel to the plane itself, so \({{\bf{t}}_0}\)
+will always have satisfy the condition \(\rm{{\rm M}} \cdot {{\bf{t}}_0} =
+{{\bf{t}}_0}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with no symmetry</span></li>
+
+<p>The most simple - and least interesting - is the triclinic space
+group P1, which has been assigned number 1 (No. 1) in the list of 230 space groups.
+It has no symmetry elements and only one occurrence of a particular object
+(molecule) placed at an arbitrary position within the the unit cell. (The
+object itself must have no symmetry.) The symmetry elements (of which there are
+none) are shown in “elevations” of the unit cell viewed along the \({\bf{a}}\),
+\({\bf{b}}\), and \({\bf{c}}\) axes, respectively. For each elevation, the
+other two axes are oblique to the plane of the projection, so they are labeled
+as \({a_p}\), \({b_p}\), and \({c_p}\). The general-position diagram is usually
+shown in the lower right and divided into quadrants for reasons we will soon
+see.</p>
+
+<img class=fig src="images/image017.png">
+
+<p>All space groups have two types of symmetry, which we could label
+0 and 1:</p>
+
+<p class=eqn>0: \(\rho \left( {\bf{r}} \right) = \rho \left( {{\bf{r}} + {\bf{T}}}
+\right)\)//translational symmetry, \({\bf{T}} = {{\bf{r}}_{uvw}}\) </p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\)//identity</p>
+
+<p>These are useful for identifying the positions shown in the
+general-position diagram. In the case of P1, the three elements shown outside
+the unit-cell can be associated with transformation 0. The one inside the unit
+cell is associated with transformation 1. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with an inversion center</span></li>
+
+<p>The only other triclinic space group, P\(\bar 1\), No. 2, has an
+inversion center, which we want to place at the origin whenever possible, for
+reasons that will be clear later.</p>
+
+<img class=fig src="images/image018.png">
+
+<p>The inversion center at (0,0,0) is reproduced at (1,0,0),
+(0,1,0), and (0,0,1) by translation symmetry. We can indicate this additional symmetry
+element algebraically by</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( { - {\bf{r}}}
+\right)\) //\(\bar 1\)@\({\bf{0}}\)</p>
+
+<p>There are now two molecules shown within the unit cell. The one
+just added must be the enantiomer of the first. Combining transformations 2 and
+0:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( { - {\bf{r}} +
+{\bf{T}}} \right)\) //\(\bar 1\)@\({{\left( {u{\bf{a}} + v{\bf{b}} + w{\bf{c}}}
+\right)} / 2}\)</p>
+
+<p>It is useful to write this in the more directly interpretable
+form \(\rho \left( {\bf{r}} \right) = \rho \left[ {M \cdot \left( {{\bf{r}} -
+{{\bf{r}}_0}} \right) + {{\bf{r}}_0} + {\bf{t}}} \right]\). In this case, \(M
+= - I\), \({{\bf{r}}_0} = {{\bf{T}} / 2}\), and \({\bf{t}} = {\bf{0}}\). which
+gives.</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ { - \left[ {{\bf{r}}
+- {{\left( {u{\bf{a}} + v{\bf{b}} + w{\bf{c}}} \right)} / 2}} \right] +
+{{\left( {u{\bf{a}} + v{\bf{b}} + w{\bf{c}}} \right)} / 2}} \right\}\) //\(\bar
+1\)@\({{\left( {u{\bf{a}} + v{\bf{b}} + w{\bf{c}}} \right)} / 2}\)</p>
+
+<p>This implies the existence of seven additional inversion centers
+within the unit cell:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ { - \left( {{\bf{r}}
+- {{\bf{a}} / 2}} \right) + {{\bf{a}} / 2}} \right]\) //\(\bar 1\) @ \({{\bf{a}}
+/ 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ { - \left( {{\bf{r}}
+- {{\bf{b}} / 2}} \right) + {{\bf{b}} / 2}} \right]\) //\(\bar 1\) @ \({{\bf{b}}
+/ 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ { - \left( {{\bf{r}}
+- {{\bf{c}} / 2}} \right) + {{\bf{c}} / 2}} \right]\) //\(\bar 1\) @ \({{\bf{c}}
+/ 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ { - \left[ {{\bf{r}}
+- {{\left( {{\bf{a + b}}} \right)} / 2}} \right] + {{\left( {{\bf{a + b}}}
+\right)} / 2}} \right\}\) //\(\bar 1\) @ \({{\left( {{\bf{a + b}}} \right)} /
+2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ { - \left[ {{\bf{r}}
+- {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right] + {{\left( {{\bf{b}} +
+{\bf{c}}} \right)} / 2}} \right\}\) //\(\bar 1\) @ \({{\left( {{\bf{b}} +
+{\bf{c}}} \right)} / 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ { - \left[ {{\bf{r}}
+- {{\left( {{\bf{a + c}}} \right)} / 2}} \right] + {{\left( {{\bf{a + c}}}
+\right)} / 2}} \right\}\) //\(\bar 1\) @ \({{\left( {{\bf{a + c}}} \right)} /
+2}\), and</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ { - \left[ {{\bf{r}}
+- {{\left( {{\bf{a + b + c}}} \right)} / 2}} \right] - {{\left( {{\bf{a + b +
+c}}} \right)} / 2}} \right\}\) //\(\bar 1\) @ \({{\left( {{\bf{a + b + c}}}
+\right)} / 2}\)</p>
+
+<p>The space group has inversion centers at the origin and all ½
+positions in the unit cell. Note that the some of the inversion centers relate
+the original molecule to enantiomers at various locations outside the unit
+cell. In fact, only the original molecule and the enantiomer generated by
+inversion through \({{\left( {{\bf{a + b + c}}} \right)} / 2}\) are centered
+within the unit cell boundary. Thus, only two general positions appear within
+the unit cell.</p>
+
+<p>We can see why the additional inversion centers exist by
+examining a simple sinusoidal function, such as a cosine. The cosine is both
+even, meaning that \(\cos \left( x \right) = \cos \left( { - x} \right)\), and
+periodic, such that \(\cos \left( x \right) = \cos \left( {x + 2\pi n} \right)\),
+where \(n \in \mathbb{Z}\). So \(\cos \left( x \right) = \cos \left( { - x +
+2\pi n} \right) = \cos \left[ { - \left( {x - \pi n} \right) + \pi n} \right]\).
+The last form describes inversion about any point \(x = \pi n\) including those
+at half the period.</p>
+
+<img class=fig src="images/image019.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with a binary, proper axis</span></li>
+
+<p>The monoclinic crystal system was identified as being compatible
+with a single binary axis, which we will generally consider to be the b axis.
+This can be a two-fold rotation or screw axis, the normal to a mirror or glide
+plane, or some combination. For clarity, the axis or plane should always
+coincide with the b axis, or the a-c plane, respectively. </p>
+
+<p>If the only additional symmetry imposed is a 2-axis then, in
+addition to symmetries 0 and 1, we have </p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot
+{\bf{r}}} \right)\)//\({2_b}\) @ \({\bf{0}}\)</p>
+
+<p>We will develop the notation more later but, for the moment,
+suffice it to say that \({\bf{b}} = b{\bf{\hat y}}\), i.e.,\({2_b} = {2_y}\), </p>
+
+<p class=eqn>\({2_b} = \left( {\begin{array}{*{20}{c}}{ -
+1}& 0& 0\\0& 1& 0\\0& 0& { - 1}\end{array}} \right)\)</p>
+
+<p>Therefore </p>
+
+<p class=eqn>\({2_b} \cdot {\bf{a}} = - {\bf{a}}\), \({2_b} \cdot {\bf{b}} =
+{\bf{b}}\), \({2_b} \cdot {\bf{c}} = - {\bf{c}}\)</p>
+
+<p>When we combine symmetries 0 and 2, using various translations \({\bf{T}}\),
+we find three additional symmetry elements within the unit cell</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot {\bf{r}}
++ {\bf{a}}} \right) = \rho \left[ {{2_b} \cdot \left( {{\bf{r}} - {{\bf{a}} /
+2}} \right) + {{\bf{a}} / 2}} \right]\)//\({2_b}\) @ \({{\bf{a}} / 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot {\bf{r}}
++ {\bf{c}}} \right) = \rho \left[ {{2_b} \cdot \left( {{\bf{r}} - {{\bf{c}} /
+2}} \right) + {{\bf{c}} / 2}} \right]\)//\({2_b}\) @ \({{\bf{c}} / 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot {\bf{r}}
++ \left( {{\bf{a}} + {\bf{c}}} \right)} \right] = \rho \left\{ {{2_b} \cdot
+\left[ {{\bf{r}} - {{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}} \right] +
+{{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}} \right\}\)//\({2_b}\) @ \({{\left(
+{{\bf{a}} + {\bf{c}}} \right)} / 2}\)</p>
+
+<p>We have described the symmetry of the space group P2.</p>
+
+<img class=fig src="images/image020.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with a mirror plane</span></li>
+
+<p>Instead of a twofold-rotation axis \({2_b}\), we can have a
+twofold-rotoinversion axis \({\bar 2_b} = {m_b}\), which passes through the
+origin. </p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_b} \cdot
+{\bf{r}}} \right)\)//\({m_b}\) @ \({\bf{0}}\)</p>
+
+<p>Using \({m_b} = {m_z}\), we have</p>
+
+<p class=eqn>\({m_b} = \left( {\begin{array}{*{20}{c}}1& 0& 0\\0& { -
+1}& 0\\0& 0& 1\end{array}} \right)\) </p>
+
+<p>In this case, </p>
+
+<p class=eqn>\({m_b} \cdot {\bf{a}} = {\bf{a}}\), \({m_b} \cdot {\bf{b}} = -
+{\bf{b}}\), \({m_b} \cdot {\bf{c}} = {\bf{c}}\)</p>
+
+<p>Again combining 0 and 2 gives</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{m_b} \cdot {\bf{r}}
++ {\bf{b}}} \right) = \rho \left[ {{m_b} \cdot \left( {{\bf{r}} - {{\bf{b}} /
+2}} \right) + {{\bf{b}} / 2}} \right]\)//\({m_b}\) @ \({{\bf{b}} / 2}\)</p>
+
+<p>The mirror plane at \({{\bf{b}} / 2}\) relates the original molecule
+and its enantiomer within the unit cell.</p>
+
+<img class=fig src="images/image021.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with C-centered lattice and binary, proper axis</span></li>
+
+<p>A monoclinic lattice has a single, binary axis, but it can also
+be centered on one of the two faces normal to that axis. We have chosen to
+label the centered face C. Let&apos;s consider the case when a two-fold rotation
+coincides with the b axis.</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot
+{\bf{r}}} \right)\)//\({2_b}\) @ \({\bf{0}}\)</p>
+
+<p>Centering introduces another type of translational symmetry
+operation:</p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} +
+{{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\) //C centering</p>
+
+<p>Combining symmetries 2 and 3 gives:</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot
+{\bf{r}} + {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right] = \rho \left[
+{{2_b} \cdot \left( {{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / {4 +
+{{\bf{b}} / 2}}}} \right]\) //\({2_{1b}}\) @\({{\bf{a}} / 4}\)</p>
+
+<p>Symmetry 4 represents a binary screw axis oriented parallel to
+the b axis, but passing through \({{\bf{a}} / 4}\). Just like the \({2_b}\)
+axis, the \({2_{1b}}\) axis is replicated every half-integer times \({\bf{a}}\)
+and/or \({\bf{c}}\):</p>
+
+<img class=fig src="images/image022.png">
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot \left(
+{{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / {4 + {{\bf{b}} / {2 +
+{\bf{a}}}}}}} \right] = \rho \left[ {{2_b} \cdot \left( {{\bf{r}} - {{3{\bf{a}}}
+/ 4}} \right) + {{3{\bf{a}}} / {4 + {{\bf{b}} / 2}}}} \right]\) //\({2_{1b}}\)
+@\({{3{\bf{a}}} / 4}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot \left(
+{{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / {4 + {{\bf{b}} / {2 + {\bf{c}}}}}}}
+\right] = \rho \left\{ {{2_b} \cdot \left[ {{\bf{r}} - \left( {{{\bf{a}} / {4 +
+{{\bf{c}} / 2}}}} \right)} \right] + {{\left( {{{\bf{a}} / {4 + {{\bf{c}} /
+2}}}} \right) + {\bf{b}}} / 2}} \right\}\)//\({2_{1b}}\)@\({{\bf{a}} / 4} +
+{{\bf{c}} / 2}\)</p>
+
+<p>...and so on.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal, binary, intersecting proper axes</span></li>
+
+<p>The identifying characteristic of orthorhombic crystals is the
+presence of binary axes parallel to each of the three orthogonal basis vectors.
+If any two are proper symmetry axes, that is, either a 2 or a \({2_1}\), the
+third must also be a proper symmetry axis. There are four distinct combinations
+of 2s and \({2_1}\)s that can coexist, though we can permute these among the
+three lattice vectors in several ways.</p>
+
+<p>First, assume we have two intersecting 2s, one parallel to \({\bf{a}}\)
+and the other parallel to \({\bf{b}}\). We will pick the point of intersection to
+be the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_a} \cdot
+{\bf{r}}} \right)\) //\({2_a}\) @\({\bf{0}}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot
+{\bf{r}}} \right)\) //\({2_b}\) @\({\bf{0}}\) </p>
+
+<p> Combining 2 and 3:</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_a} \cdot
+\left( {{2_b} \cdot {\bf{r}}} \right)} \right] = \rho \left( {{2_c} \cdot
+{\bf{r}}} \right)\) //\({2_c}\) @\({\bf{0}}\) </p>
+
+<p>A third, orthogonal 2 must intersect both axes at the origin.
+This gives rise to the space group P222.</p>
+
+<img class=fig src="images/image023.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal, binary, non-intersecting proper axes</span></li>
+
+<p>Let&apos;s instead assume the 2s do not intersect. In that case, we
+can have one pass through the origin and the other should be displaced by \({1
+/ 4}\) of a basis vector from the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_a} \cdot
+{\bf{r}}} \right)\) //\({2_a}\) @\({\bf{0}}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot \left(
+{{\bf{r}} - {{\bf{c}} / 4}} \right) + {{\bf{c}} / 4}} \right]\) //\({2_b}\) @\({{\bf{c}}
+/ 4}\) </p>
+
+<p>Having identified 3, we can expand the expression to obtain the
+general form</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{2_b} \cdot {\bf{r}}
++ {{\bf{c}} / 2}} \right)\)</p>
+
+<p>Combining with 2:</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot \left(
+{{2_a} \cdot {\bf{r}}} \right) + {{\bf{c}} / 2}} \right] = \rho \left( {{2_c}
+\cdot {\bf{r}} + {{\bf{c}} / 2}} \right)\) //\({2_{1c}}\) @\({\bf{0}}\) </p>
+
+<p>The third axis has a \({2_1}\) passing through the origin. This \({2_1}\)
+both of the non-intersecting, orthogonal 2s. This is the basis for the space
+group \(P{222_1}\).</p>
+
+<img class=fig src="images/image024.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal, binary, intersecting screw axes</span></li>
+
+<p>Now consider intersecting \({2_1}\)s. We will pick them to both be
+offset from the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_a} \cdot
+\left( {{\bf{r}} - {{\bf{b}} / 4}} \right) + {{\bf{b}} / 4} + {{\bf{a}} / 2}}
+\right]\) //\({2_{1a}}\) @\({{\bf{b}} / 4}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / 4} + {{\bf{b}} / 2}}
+\right]\) //\({2_{1b}}\) @\({{\bf{a}} / 4}\) </p>
+
+<p>In the general forms, 2 and 3 become</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_a} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\)</p>
+
+<p>Combining:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left\{ {{2_b} \cdot \left[
+{{2_a} \cdot {\bf{r}} + {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right] +
+{{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right\}\) </p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot
+{\bf{r}}} \right)\) //\({2_c}\) @\({\bf{0}}\)</p>
+
+<img class=fig src="images/image025.png">
+
+<p>We don&apos;t expect a \({2_{1c}}\), because neither 2 nor 3 contains
+any translation along \({\bf{c}}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal, binary, nonintersecting screw axes</span></li>
+
+<p>The only other unique combination involves non-intersecting \({2_1}\)s:</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_a} \cdot
+\left( {{\bf{r}} - {{\bf{b}} / 4}} \right) + {{\bf{b}} / 4} + {{\bf{a}} / 2}}
+\right]\) //\({2_{1a}}\) @\({{\bf{b}} / 4}\)</p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot
+\left( {{\bf{r}} - {{\bf{c}} / 4}} \right) + {{\bf{c}} / 4} + {{\bf{b}} / 2}}
+\right]\) //\({2_{1b}}\) @\({{\bf{c}} / 4}\) </p>
+
+<p>The general forms of 2 and 3 are</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_a} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_b} \cdot {\bf{r}}
++ {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right]\)</p>
+
+<p>Combining 2 and 3:</p>
+
+<p class=eqn>\(\begin{array}{c}\rho \left( {\bf{r}} \right) = \rho \left\{
+{{2_b} \cdot \left[ {{2_a} \cdot {\bf{r}} + {{\left( {{\bf{a}} + {\bf{b}}}
+\right)} / 2}} \right] + {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}}
+\right\}\\ = \rho \left( {{2_c} \cdot {\bf{r}} - {{\bf{a}} / 2} + {{\bf{c}} /
+2}} \right) = \rho \left[ {{2_c} \cdot {\bf{r}} + {{\left( {{\bf{a}} +
+{\bf{c}}} \right)} / 2}} \right]\end{array}\) </p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_c} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / {4 + {{\bf{c}} / 2}}}}
+\right]\) //\({2_{1c}}\) @\({{\bf{a}} / 4}\) </p>
+
+<img class=fig src="images/image026.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Summary of orthogonal, binary, proper axes</span></li>
+
+<p>The various combinations can be summarized in a table. Examples
+of each of the four distinct pairs are highlighted. </p>
+
+<li class="tbl caption" id_ref="TblOrthoBinaryProp">Orthogonal, binary, proper axes.</li>
+<table class=tbl id="TblOrthoBinaryProp">
+<tr>
+    <th></th>
+  	<th style="text-align:left;border-bottom:1px solid black">\({2_b}@{\bf{0}}\)</th>
+  	<th style="text-align:left;border-bottom:1px solid black">\({2_{1b}}@{{\bf{a}} / 4}\)</th>
+  	<th style="text-align:left;border-bottom:1px solid black">\({2_{1b}}@{{\bf{c}} / 4}\)</th>
+</tr>
+<tr style="text-align:left">
+	<td style="text-align:left;border-right:1px solid black">\({2_a}@{\bf{0}}\)</td>
+	<td style='background:yellow;text-align:left'>\({2_c}@{\bf{0}}\)</td>
+	<td style="text-align:left">\({2_c}@{{\bf{a}} / 4}\)</td>
+	<td style="text-align:left">\({2_{1c}}@{{\bf{b}} / 4}\)</td>
+</tr>
+<tr style="text-align:left">
+	<td style="text-align:left;border-right:1px solid black">\({2_a}@{{\bf{c}} / 4}\)</td>
+	<td style='background:yellow;text-align:left'>\({2_{1c}}@{\bf{0}}\)</td>
+	<td style="text-align:left">\({2_{1c}}@{{\left( {{\bf{a + b}}} \right)} / 4}\)</td>
+	<td style="text-align:left">\({2_c}@{{\bf{b}} / 4}\)</td>
+</tr>
+<tr style="text-align:left">
+	<td style="text-align:left;border-right:1px solid black">\({2_{1a}}@{{\bf{b}} / 4}\)</td>
+	<td style="text-align:left">\({2_c}@{{\left( {{\bf{a + b}}} \right)} / 4}\)</td>
+	<td style='background:yellow;text-align:left'>\({2_c}@{\bf{0}}\)</td>
+	<td style='background:yellow;text-align:left'>\({2_{1c}}@{{\bf{a}} / 4}\)</td>
+</tr>
+</table>
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal mirror planes</span></li>
+
+<p>We can make 2 rotation axes into \(\bar 2\) rotoinversion axes,
+which correspond to <i>m</i>s passing perpendicular to the axes and passing
+through the inversion point. Starting with the groups having three proper axes,
+if we make one of the axes improper, then another axis must also be improper.
+For example, we can change the \({2_a}\) into an \({m_a}\) and the \({2_b}\)
+into an \({m_b}\).</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_a} \cdot
+{\bf{r}}} \right)\) //\({m_a}\) @\({\bf{0}}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_b} \cdot
+{\bf{r}}} \right)\) //\({m_b}\) @\({\bf{0}}\) </p>
+
+<p>We know that reflections across intersecting planes correspond to
+a rotation of twice the angle between the planes about the axis of
+intersection. </p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot \left(
+{{m_b} \cdot {\bf{r}}} \right)} \right]\)</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot
+{\bf{r}}} \right)\) //\({2_c}\) @\({\bf{0}}\) </p>
+
+<img class=fig src="images/image027.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal mirror and glide planes (I)</span></li>
+
+<p>Any of the mirror planes could instead be a glide plane. There
+are three possible translation vectors for each glide plane in this system. For
+example, a glide plane normal to \({\bf{a}}\) could involve translation of \({{\bf{b}}
+/ 2}\), \({{\bf{c}} / 2}\), or \({{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}\),
+We refer to these as \({b_a}\), \({c_a}\), and \({n_a}\), respectively.</p>
+
+<p>Consider the substitution of \({m_b}\) in the preceding case with
+\({a_b}\). We will judiciously place the \({m_a}\) at \({{\bf{a}} / 4}\).</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 4}} \right) + {{\bf{a}} / 4}} \right]\) //\({m_a}\)
+@\({{\bf{a}} / 4}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_b} \cdot
+{\bf{r}} + {{\bf{a}} / 2}} \right)\) //\({a_b}\) @\({\bf{0}}\) </p>
+
+<p>In its general form, 2 becomes</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{m_a} \cdot {\bf{r}}
++ {{\bf{a}} / 2}} \right)\)</p>
+
+<p>Combining</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot \left(
+{{m_a} \cdot {\bf{r}} + {{\bf{a}} / 2}} \right) + {{\bf{a}} / 2}} \right]\)</p>
+
+<p>This becomes</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot
+{\bf{r}}} \right)\) //\({2_c}\) @\({\bf{0}}\) </p>
+
+<img class=fig src="images/image028.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal mirror and glide planes (II)</span></li>
+
+<p>Now let&apos;s use a \({c_b}\), instead of an \({a_b}\), and place the
+\({m_a}\) at the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_a} \cdot
+{\bf{r}}} \right)\) //\({m_a}\) @\({\bf{0}}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_b} \cdot
+{\bf{r}} + {{\bf{c}} / 2}} \right)\) //\({c_b}\) @\({\bf{0}}\) </p>
+
+<p>Combining</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot \left(
+{{m_a} \cdot {\bf{r}}} \right) + {{\bf{c}} / 2}} \right]\)</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot
+{\bf{r}} + {{\bf{c}} / 2}} \right)\)//\({2_{1c}}\) @\({\bf{0}}\)</p>
+
+<img class=fig src="images/image029.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with orthogonal mirror and glide planes (III)</span></li>
+
+<p>Next we will use a diagonal glide plane \({n_b}\), with \({m_a}\)
+at the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot
+{\bf{r}}} \right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{m_a} \cdot
+{\bf{r}}} \right)\) //\({m_a}\) @\({\bf{0}}\) </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot
+{\bf{r}} + {{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}} \right]\) //\({n_b}\)
+@\({\bf{0}}\) </p>
+
+<p>Combining</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_b} \cdot
+\left( {{m_a} \cdot {\bf{r}}} \right) + {{\left( {{\bf{a}} + {\bf{c}}} \right)}
+/ 2}} \right] = \rho \left[ {{2_c} \cdot {\bf{r}} + {{\left( {{\bf{a}} +
+{\bf{c}}} \right)} / 2}} \right]\)</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{2_c} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 4}} \right) + {{{{\bf{a}} / 4} + {\bf{c}}} / 2}}
+\right]\)//\({2_{1c}}\) @\({{\bf{a}} / 4}\) </p>
+
+<img class=fig src="images/image030.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Double glide planes</span></li>
+
+<p>Centered lattices are compatible with configurations of glide
+planes that were not discussed previously. For example, consider a C-centered
+lattice, which will have the following symmetry operations</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) //identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} +
+{{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\) //C centering</p>
+
+<p>If the c-axis is compatible with binary symmetry elements, we can
+include an \({a_c}\) glide plane at \({{\bf{c}} / 4}\), i.e.,</p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_c} \cdot
+\left( {{\bf{r}} - {{\bf{c}} / 4}} \right) + {{\bf{c}} / 4} + {{\bf{a}} / 2}}
+\right]\) //\({a_c}\) @\({{\bf{c}} / 4}\) </p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_c} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}} \right]\)</p>
+
+<p>Combining 2 and 3 gives</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_c} \cdot {\bf{r}}
++ {{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right]\)</p>
+
+<p>which becomes</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_c} \cdot
+\left( {{\bf{r}} - {{\bf{c}} / 4}} \right) + {{\bf{c}} / 4} + {{\bf{b}} / 2}}
+\right]\) //\({b_c}\) @\({{\bf{a}} / 4}\) </p>
+
+<p>Therefore, the plane at \({{\bf{c}} / 4}\)is both an \({a_c}\)
+and a \({b_c}\),which is called a <i>double</i> glide plane. It can be
+referred to as an \({e_c}\) @\({{\bf{c}} / 4}\), although there is not much
+benefit to this notation. When viewed parallel to the glide plane, double glide
+is indicated by alternating dashes and multiple dots. Viewed normal to the
+plane, it is indicated by a mirror symbol with arrowheads on both ends. Note
+that space groups containing double glide planes will have additional symmetry
+elements that are not shown here.</p>
+
+<img class=fig src="images/image031.png">
+
+<p>Double glide arises when the glide plane is parallel to a
+centered net of lattice points, when the glide translation does not correspond
+to the translation for centering. This occurs in some F- or C-centered
+orthorhombic, I-centered tetragonal, and F- and I-centered cubic lattices.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diamond glide planes</span></li>
+
+<p>Let&apos;s again start with a C-centered lattice</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}}
+\right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} +
+{{\left( {{\bf{a}} + {\bf{b}}} \right)} / 2}} \right]\) //C centering</p>
+
+<p>If the a axis is compatible with binary symmetry elements, we can
+consider a new type of glide plane in with translation in the diagonal direction,
+but with a translation vector of \({{\left( {{\bf{b}} + {\bf{c}}} \right)} /
+4}\), which has only half the length of the conventional diagonal glide plane.
+Let&apos;s assume the glide plane is positioned at \({{\bf{a}} / 8}\), and refer to
+it by the notation \({d_{a + }}\), for reasons that will be clear shortly.</p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 8}} \right) + {{\bf{a}} / 8} + {{\left(
+{{\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\) //\(d_{a + }^{\left( +
+\right)}\) @\({{\bf{a}} / 8}\) </p>
+
+<p>which reduces to</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + {\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\)</p>
+
+<p>Combining 2 and 3 gives</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot {\bf{r}}
++ {{\left( {3{\bf{a}} + 3{\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\)</p>
+
+<p>which corresponds to</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot
+\left( {{\bf{r}} - {{3{\bf{a}}} / 8}} \right) + 3{{\bf{a}} / 8} + {{\left( { -
+{\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\) //\(d_{a - }^{\left( +
+\right)}\) @\({{3{\bf{a}}} / 8}\)</p>
+
+<p>We have labeled these as \(d_{a + }^{\left( + \right)}\) and \(d_{a
+- }^{\left( + \right)}\) to indicate that we are not done yet. Combining 3
+and 4 gives</p>
+
+<p class=eqn>5: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} +
+{{\left( {{\bf{a}} + {\bf{c}}} \right)} / 2}} \right]\) //A centering</p>
+
+<p>The lattice must also be B centered. Combining 2 and 5 gives</p>
+
+<p class=eqn>6: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{\bf{r}} +
+{{\left( {{\bf{b}} + {\bf{c}}} \right)} / 2}} \right]\) //B centering</p>
+
+<p>So we have an F-centered lattice. Combining 3 and 6 gives</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot {\bf{r}}
++ {{\left( {{\bf{a}} + 3{\bf{b}} + 3{\bf{c}}} \right)} / 4}} \right]\)</p>
+
+<p class=eqn>7: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot
+\left( {{\bf{r}} - {{\bf{a}} / 8}} \right) + {{\bf{a}} / 8} - {{\left(
+{{\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\) //\(d_{a + }^{\left( -
+\right)}\) @\({{\bf{a}} / 8}\) </p>
+
+<p>Next, 3 and 5 give</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot {\bf{r}}
++ {{\left( {3{\bf{a}} + {\bf{b}} + 3{\bf{c}}} \right)} / 4}} \right]\)</p>
+
+<p class=eqn>8: \(\rho \left( {\bf{r}} \right) = \rho \left[ {{m_a} \cdot
+\left( {{\bf{r}} - {{3{\bf{a}}} / 8}} \right) + 3{{\bf{a}} / 8} - {{\left( { -
+{\bf{b}} + {\bf{c}}} \right)} / 4}} \right]\) //\(d_{a - }^{\left( -
+\right)}\) @\({{3{\bf{a}}} / 8}\)</p>
+
+<p>Each of these <i>diamond</i> glide planes represents two opposite
+glide translation components within the same plane, i.e., \(d_{a + }^{\left(
++ \right)}\) and \(d_{a + }^{\left( - \right)}\). They are each accompanied
+by another diamond glide plane displaced by one-quarter of the unit cell that
+has translation along the other available diagonal direction. </p>
+
+<p>When viewed parallel to the plane, diamond glide planes are
+indicated by alternating dots/dashes with an arrowhead superimposed on the
+line. In a normal projection, a double mirror symbol is used in which each
+right angle has an attached diagonal arrow showing the translation direction.
+Note that space groups with diamond glide planes will necessarily contain
+additional symmetry elements not shown here.</p>
+
+<img class=fig src="images/image032.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Triple rotation about triangle vertices</span></li>
+
+<p>Consider sequential reflections across the edges of a planar
+triangle with vertices A, B, and C, and with interior angles \(\alpha \), \(\beta
+\), and \(\gamma \). If we start at a point P and reflect twice across each
+edge in sequence, P is mapped back onto P itself. As in our discussion of
+rotations about intersecting axes, we can write the full transformation as</p>
+
+<p class=eqn>\(I = {m_{AB}} \cdot {m_{AB}} \cdot {m_{BC}} \cdot {m_{BC}} \cdot
+{m_{CA}} \cdot {m_{CA}}\) </p>
+
+<p>The second and third term can be interpreted as \({m_{AB}} \cdot
+{m_{BC}} = {R_B}\left( {2\beta } \right)\), because reflecting across a pair of
+planes is equivalent to a rotation about their intersection by twice the angle
+between the planes. Likewise \({m_{BC}} \cdot {m_{CA}} = {R_C}\left( {2\gamma }
+\right)\). Then \({m_{CA}} \cdot {m_{AB}} = {R_B}\left( {2\beta } \right) \cdot
+{R_C}\left( {2\gamma } \right) = {R_A}\left( {2\alpha } \right)\). A, B, and C
+are the vertices of a triangle, so the interior angles satisfy \(\alpha +
+\beta + \gamma = \pi \). So a rotation by \(2\beta \) about B, followed by a
+rotation by \(2\gamma \) about C, is equivalent to a rotation by \(2\alpha =
+2\left( {\pi - \beta - \gamma } \right)\) about the point A, which is
+uniquely specified by the positions of B and C and the angles \(\beta \) and \(\gamma
+\).The rotations \({R_A}\left( {2\alpha } \right)\), \({R_B}\left( {2\beta }
+\right)\), and \({R_C}\left( {2\gamma } \right)\) may be symmetry operations of
+an object. This is called the Silvester theorem.</p>
+
+<img class=fig src="images/image033.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Space group with four-fold proper axis</span></li>
+
+<p>The next crystal system to consider is tetragonal, which always
+has a single axis (c) with four-fold symmetry. We should choose for the 4 to
+pass through the origin.</p>
+
+<p class=eqn>1: \(\rho \left( {\bf{r}} \right) = \rho \left( {1 \cdot
+{\bf{r}}} \right)\) // identity</p>
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{4_c} \cdot
+{\bf{r}}} \right)\) //\({4_c}\) @\({\bf{0}}\)</p>
+
+<p>Of course, 1= \({4_c}^0\)and \({4_c}\)=\({4_c}^1\), but \({4_c}^2\)
+and \({4_c}^3\)are also unique symmetry rotations about the origin. But we know
+that \({4^2} = 2\), so two-fold symmetry about this axis is ensured without
+specifying it. </p>
+
+<p class=eqn>3: \(\rho \left( {\bf{r}} \right) = \rho \left( {{4_c}^2
+\cdot {\bf{r}}} \right) = \rho \left( {{2_c} \cdot {\bf{r}}} \right)\) //\({2_c}\)
+@\({\bf{0}}\)</p>
+
+<p>Also \({4_c}^3 = {4_c}^{ - 1}\), and the inverse of any symmetry
+operation in the group must also be a member of the group:</p>
+
+<p class=eqn>4: \(\rho \left( {\bf{r}} \right) = \rho \left( {{4_c}^3 \cdot
+{\bf{r}}} \right)\) //\({4_c}^3\) @\({\bf{0}}\)</p>
+
+<p>Other symmetry axes also show up within the unit cell. As before,
+we can immediately conclude that we have 2 (or 4) axes located at every half
+lattice vector from the origin. For example,</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot {\bf{r}}
++ {\bf{a}}} \right) = \rho \left[ {{2_c} \cdot \left( {{\bf{r}} - {{\bf{a}} /
+2}} \right) + {{\bf{a}} / 2}} \right]\) //\({2_c}\) @ \({{\bf{a}} / 2}\)</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}} \right) = \rho \left( {{2_c} \cdot {\bf{r}}
++ {\bf{b}}} \right) = \rho \left[ {{2_c} \cdot \left( {{\bf{r}} - {{\bf{b}} /
+2}} \right) + {{\bf{b}} / 2}} \right]\) //\({2_c}\) @ \({{\bf{b}} / 2}\)</p>
+
+<p>Let&apos;s use the Silvester theorem to find another symmetry axis.
+The \({4_c}\)@\({\bf{0}}\) (point A) transformation can be accomplished by
+reflecting across a line through the origin that passes through \({{\left(
+{{\bf{a}} + {\bf{b}}} \right)} / 2}\) (\({P_1} \to P\)), then reflecting across
+the b axis (\(P \to {P_2}\)). Since the angle between these lines is 45°, the
+double reflection is equivalent to a CCW 90° rotation about \({\bf{0}}\). Next,
+we reflect back across the b axis (\({P_2} \to P\)), then reflect across the
+line parallel to a that passes through \({{\bf{b}} / 2}\) (\(P \to {P_3}\)).
+These two lines are perpendicular, so the double reflection gives a CCW rotation
+of 180° about \({{\bf{b}} / 2}\), which is equivalent to the \({2_c}\)@\({{\bf{b}}
+/ 2}\)(point B) axis that we established above.</p>
+
+<img class=fig src="images/image034.png">
+
+<p>The combined transformation\({P_1} \to {P_3}\) could be achieved
+by just the first and last reflections, and these lines of reflection are
+180°-45°-90° = 45° apart, so the double reflection is the same as a CW 90°
+rotation about their intersection, i.e., \({4_c}\) @\({{\left( {{\bf{a}} +
+{\bf{b}}} \right)} / 2}\) (point C). Explicitly</p>
+
+<p class=eqn>\(\begin{array}{l}{m_{BC}} \cdot {m_{CA}}
+	&= \left( {{m_{BC}} \cdot {m_{AB}}} \right) \cdot \left( {{m_{AB}} \cdot {m_{CA}}} \right)\\
+	&= {R_{B,180^\circ }} \cdot {R_{A,90^\circ }}\\{m_{BC}} \cdot {m_{CA}}
+	&= {R_{C, -90^\circ }}\end{array}\)</p>
+
+<p>We already know that there must be a \({4_c}\) through every
+lattice point, and the trick above showed that there is a \({4_c}\)passing
+through the center of every unit cell, too. Filling out the rest of the
+space-group diagrams for a tetragonal unit cell viewed down the c axis, we can
+depict the space group P4. </p>
+
+<img class=fig src="images/image035.png">
+
+<p class=eqn>2: \(\rho \left( {\bf{r}} \right) = \rho \left( {{4_c} \cdot
+{\bf{r}}} \right)\) //\({4_c}\) @\({\bf{0}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Direct-basis matrix</span></li>
+
+<p>We previously wrote a vector in terms of its components in
+cartesian coordinates as</p>
+
+<p class=eqn>\({\bf{r}} = {\rm{A}^T} \cdot \rm{X} = x{\bf{\hat x}} +
+y{\bf{\hat y}} + z{\bf{\hat z}}\)</p>
+
+<p>where the direct-basis matrix and the column vector are </p>
+
+<p class=eqn>\({A^T} = \left( {\begin{array}{*{20}{c}}{{\bf{\hat
+x}}}& {{\bf{\hat y}}}& {{\bf{\hat z}}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}1& 0& 0\\0& 1& 0\\0& 0& 1\end{array}}
+\right) = I\)</p>
+
+<p>The notation indicates that the columns of \({A^T}\) contain the
+basis vectors, which in this case are unit vectors along the cartesian axes, as
+measured with respect to the cartesian axes, themselves. This means that rows
+1, 2, and 3 of \({A^T}\) contain the dot products of each of the basis vectors
+with \({\bf{\hat x}}\), \({\bf{\hat y}}\), and \({\bf{\hat z}}\), respectively.
+As we saw previously, the Cartesian coordinates of the vector \({\bf{r}}\) can
+be contained in a column vector \(\rm{X} = {\left(
+{\begin{array}{*{20}{c}}x& y& z\end{array}} \right)^T}\).</p>
+
+<p>We can instead pick basis vectors that correspond to the unit
+cell of the crystal under consideration, which may also be measured with
+respect to the cartesian axes.</p>
+
+<p class=eqn>\({A^T} = \left(
+{\begin{array}{*{20}{c}}{\bf{a}}& {\bf{b}}& {\bf{c}}\end{array}} \right)
+= \left(
+{\begin{array}{*{20}{c}}{{a_x}}& {{b_x}}& {{c_x}}\\{{a_y}}& {{b_y}}& {{c_y}}\\{{a_z}}& {{b_z}}& {{c_z}}\end{array}}
+\right)\)</p>
+
+<p>This allows a vector to be expressed by a set of fractional
+indices wrt the unit cell. </p>
+
+<p class=eqn>\({\bf{r}} = {A^T} \cdot X = x{\bf{a}} + y{\bf{b}} + z{\bf{c}}\)</p>
+
+<p>The constituent basis vectors are sometimes called the
+direct-basis vectors, and the matrix A is called the direct-basis matrix (or
+just the basis matrix.) One advantage of this arrangement is that we know each
+component of \(X\) can be restricted to the range \(0 \le x\lt1\) to span a
+unit cell. The determinant of A is</p>
+
+<p class=eqn>\( \det\left( A \right) = {a_x} \cdot \left( {{b_y} \cdot {c_z} -
+{b_z} \cdot {c_y}} \right) - {a_y} \cdot \left( {{b_x} \cdot {c_z} - {b_z}
+\cdot {c_y}} \right) + {a_z} \cdot \left( {{b_x} \cdot {c_y} - {b_y} \cdot
+{c_x}} \right)\)</p>
+
+<p>Consider the cross-product \({\bf{b}} \times {\bf{c}}\):</p>
+
+<p class=eqn>\({\bf{b}} \times {\bf{c}} = \left|
+{\begin{array}{*{20}{c}}{{\bf{\hat x}}}& {{\bf{\hat y}}}& {{\bf{\hat
+z}}}\\{{b_x}}& {{b_y}}& {{b_z}}\\{{c_x}}& {{c_y}}& {{c_z}}\end{array}}
+\right| = \left( {{b_y} \cdot {c_z} - {b_z} \cdot {c_y}} \right) \cdot
+{\bf{\hat x}} - \left( {{b_x} \cdot {c_z} - {b_z} \cdot {c_y}} \right) \cdot
+{\bf{\hat y}} + \left( {{b_x} \cdot {c_y} - {b_y} \cdot {c_x}} \right) \cdot
+{\bf{\hat z}}\)</p>
+
+<p>We can see that \( \det\left( A \right) = {\bf{a}} \cdot \left(
+{{\bf{b}} \times {\bf{c}}} \right) = V\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reciprocal-basis matrix</span></li>
+
+<p>The inverse of A satisfies \({A^{ - 1}} \cdot A\rm{ = }A \cdot
+{A^{ - 1}} = I\). Let&apos;s write \({A^{ - 1}} = \left(
+{\begin{array}{*{20}{c}}{{{\bf{a}}^*}}& {{{\bf{b}}^*}}& {{{\bf{c}}^*}}\end{array}}
+\right)\), where \({{\bf{a}}^*}\), \({{\bf{b}}^*}\), and \({{\bf{c}}^*}\) are
+vectors that will need to be identified. We can think of the product as</p>
+
+<p class=eqn>\(A \cdot {A^{ - 1}} = \left(
+{\begin{array}{*{20}{c}}{{{\bf{a}}^T}}\\{{{\bf{b}}^T}}\\{{{\bf{c}}^T}}\end{array}}
+\right) \cdot \left(
+{\begin{array}{*{20}{c}}{{{\bf{a}}^*}}& {{{\bf{b}}^*}}& {{{\bf{c}}^*}}\end{array}}
+\right) = \left( {\begin{array}{*{20}{c}}{{\bf{a}} \cdot
+{{\bf{a}}^*}}& {{\bf{a}} \cdot {{\bf{b}}^*}}& {{\bf{a}} \cdot
+{{\bf{c}}^*}}\\{{\bf{b}} \cdot {{\bf{a}}^*}}& {{\bf{b}} \cdot
+{{\bf{b}}^*}}& {{\bf{b}} \cdot {{\bf{c}}^*}}\\{{\bf{c}} \cdot {{\bf{a}}^*}}& {{\bf{c}}
+\cdot {{\bf{b}}^*}}& {{\bf{c}} \cdot {{\bf{c}}^*}}\end{array}} \right)\)</p>
+
+<p>Clearly \({\bf{a}} \cdot {{\bf{a}}^*} = {\bf{b}} \cdot
+{{\bf{b}}^*} = {\bf{c}} \cdot {{\bf{c}}^*} = 1\) and \({\bf{a}} \cdot
+{{\bf{b}}^*} = {\bf{a}} \cdot {{\bf{c}}^*} = {\bf{b}} \cdot {{\bf{a}}^*} =
+{\bf{b}} \cdot {{\bf{c}}^*} = {\bf{c}} \cdot {{\bf{a}}^*} = {\bf{c}} \cdot
+{{\bf{b}}^*} = 0\). To keep on the same footing as the direct basis \(A\), we
+will identify a <i>reciprocal-basis matrix</i> \({A^*} = {\left( {{A^{ - 1}}}
+\right)^T}\). If we combine any two of the three modifications to A – inverse (\({A^{
+- 1}}\)), transpose (\({A^T}\)), or reciprocal (\({A^*}\)) – we will get the
+third:</p>
+
+<p class=eqn>\({\left( {{\rm{A}^*}} \right)^{ - 1}} = {\rm{A}^T}\), \({\left( {{\rm{A}^{ -
+1}}} \right)^T} = {\rm{A}^*}\), \({\left( {{\rm{A}^*}} \right)^T} = {\rm{A}^{ - 1}}\)</p>
+
+<p>Just as for the direct basis, a reciprocal-lattice vector, which
+I will call \({{\bf{r}}^*}\), can be expressed in terms of its components wrt \({A^*}\),
+using a column vector \({\rm{X}^*} = {\left(
+{\begin{array}{*{20}{c}}{{x^*}}& {{y^*}}& {{z^*}}\end{array}} \right)^T}\).</p>
+
+<p class=eqn>\({{\bf{r}}^*} = {\left( {{{\rm{A}}^*}} \right)^T} \cdot
+{\rm{X}^*} = {x^*}{{\bf{a}}^*} + {y^*}{{\bf{b}}^*} + {z^*}{{\bf{c}}^*}\)</p>
+
+<p>The asterisks are bit cumbersome, but are there for consistency
+at this stage.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Reciprocal-lattice basis vectors</span></li>
+
+<p>We showed that \(\det\left( A \right) = V\). In general, \(\det\left(
+A \right) = \det\left( {{A^T}} \right)\). Notice that </p>
+
+<p class=eqn>\( \det\left( {{{\left( {{A^*}} \right)}^T} \cdot A} \right)
+	= \det\left( {{{\left( {{A^*}} \right)}^T} \cdot A} \right) 
+	= \det\left( {{{\left({{A^*}} \right)}^T}} \right) \cdot \det\left( A \right)
+	= V \cdot \det\left({{{\left( {{A^*}} \right)}^T}} \right)
+	= \det\left( {{A^{ - 1}} \cdot A} \right)
+	= \det \left( I \right) = 1\)
+</p>
+
+<p>So </p>
+
+<p class=eqn>\( \det\left( {{{\left( {{A^*}} \right)}^T}} \right) = \det\left(
+	{{A^*}} \right) = {1 / V} = {V^*}\)</p>
+
+<p>We know a bit about the orientations of \({{\bf{a}}^*}\), \({{\bf{b}}^*}\),
+and \({{\bf{c}}^*}\). For example, \({{\bf{a}}^*}\)is perpendicular to both \({\bf{b}}\)
+and<br>
+\({\bf{c}}\), so \({{\bf{a}}^*} = p \cdot \left( {{\bf{b}} \times {\bf{c}}}
+\right)\), where \(p\) is an unknown coefficient. But \({\bf{a}} \cdot
+{{\bf{a}}^*} = p \cdot \left[ {{\bf{a}} \cdot \left( {{\bf{b}} \times {\bf{c}}}
+\right)} \right] = p \cdot V = 1\), so \(p = {1 / V}\) </p>
+
+<p class=eqn>\({{\bf{a}}^*} = \cfrac{{{\bf{b}} \times {\bf{c}}}}{V}\), \({{\bf{b}}^*}
+= \cfrac{{{\bf{c}} \times {\bf{a}}}}{V}\), \({{\bf{c}}^*} = \cfrac{{{\bf{a}}
+\times {\bf{b}}}}{V}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Symmetry transformations in the matrix representation</span></li>
+
+<p>Consider a lattice vector \({\bf{r}} = {A^T} \cdot X =
+u{{\bf{a}}_1} + v{{\bf{a}}_2} + w{{\bf{a}}_3}\), where \(u,v,w \in \mathbb{Z}\).
+If the transformation of \({\bf{r}}\) under some symmetry operation returns \({\bf{r'}}
+= M \cdot {\bf{r}}\), we know that \({\bf{r'}}\) must also be a lattice
+vector, corresponding to integer indices, i.e., \({\bf{r'}} = {A^T} \cdot X' =
+u'{{\bf{a}}_1} + v'{{\bf{a}}_2} + w'{{\bf{a}}_3}\), where \(u',v',w' \in
+\mathbb{Z}\). We can write the transformation in terms of the column vectors as
+</p>
+
+<p class=eqn>\({{\rm{A}}^T} \cdot X' = M \cdot {{\rm{A}}^T} \cdot X\)</p>
+
+<p>so that</p>
+
+<p class=eqn>\(X' = {\left( {{{\rm{A}}^T}} \right)^{ - 1}} \cdot \rm{M}
+\cdot {{\rm{A}}^T} \cdot \rm{X} = \rm{R} \cdot \rm{X}\)</p>
+
+<p>If both \(\rm{X'}\) and \(\rm{X}\) contain only integers,
+the matrix must also contain only integers. </p>
+
+<p>Now let the symmetry operation contain a translation component,
+so that \({\bf{r'}} = \rm{M} \cdot {\bf{r}} + {\bf{t}}\). We can write \({\bf{t}}
+= {A^T} \cdot T\), which gives \(\rm{X' = R} \cdot \rm{X + T}\). [Notice
+that \({\left( {{A^T}} \right)^{ - 1}}{\rm{ = }}{{\rm{A}}^*}\), so \(T = {A^*}
+\cdot {\bf{t}}\).] After regrouping terms in the form \({\bf{r'}} = \rm{M}
+\cdot \left( {{\bf{r}} - {{\bf{r}}_0}} \right) + {{\bf{r}}_0} + {{\bf{t}}_0}\)
+to more easily identify the symmetry operation, the corresponding column vector
+can be grouped likewise, giving \(\rm{X' = R} \cdot \left( {\rm{X -
+}{\rm{X}_\rm{0}}} \right)\rm{ + }{\rm{X}_\rm{0}}\rm{ +
+}{\rm{T}_\rm{0}}\).</p>
+
+<p>Let&apos;s think of \(\rho \left( {\bf{r}} \right)\) as a function of
+the three Cartesian components of \({\bf{r}}\) , i.e. \(\rho \left( {\bf{r}}
+\right) = {\rho _{\bf{r}}}\left( {{r_x},{r_y},{r_z}} \right)\). These
+components can be seen to be related linearly to the the crystallographic
+components of the column vector \(X\) by considering </p>
+
+<p class=eqn>\({\bf{r}} = \left( {\begin{array}{*{20}{c}}{\bf{x}}& {{\bf{\hat
+y}}}& {{\bf{\hat z}}}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{r_x}}\\{{r_y}}\\{{r_z}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\bf{a}}& {\bf{b}}& {\bf{c}}\end{array}} \right)
+\cdot \left( {\begin{array}{*{20}{c}}x\\y\\z\end{array}} \right)\)</p>
+
+<p>So we could equally well write our function in terms of these
+components: \(\rho \left( {\bf{r}} \right) = {\rho _\rm{X}}\left( {x,y,z}
+\right)\). The precise form of the function will be altered a bit, but the
+information content is the same. If we know that \({\rho _{\bf{r}}}\left(
+{{{r'}_x},{{r'}_y},{{r'}_z}} \right) = {\rho _{\bf{r}}}\left(
+{{r_x},{r_y},{r_z}} \right)\left[ { = \rho \left( {\bf{r}} \right)} \right]\),
+then we must also have \({\rho _\rm{X}}\left( {x',y',z'} \right) = {\rho
+_\rm{X}}\left( {x,y,z} \right)\left[ { = \rho \left( {\bf{r}} \right)}
+\right]\). If \({\bf{r'}} = \rm{M} \cdot {\bf{r}} + {\bf{t}}\), then \(\rm{X'}
+= \rm{R} \cdot \rm{X} + \rm{T}\), where \({\rm{R}} = {{\rm{A}}^*}
+\cdot {\rm{M}} \cdot {{\rm{A}}^T}\) and \(\rm{T} = {{\rm{M}}^*} \cdot
+{\bf{t}}\). We might as well just refer to \({\rho _{\bf{r}}}\left(
+{{r_x},{r_y},{r_z}} \right)\) as \({\rho _{\bf{r}}}\left( {\bf{r}} \right)\),
+and \({\rho _\rm{X}}\left( {x,y,z} \right)\) as \({\rho _\rm{X}}\left(
+\rm{X} \right)\), so the symmetry operation </p>
+
+<p class=eqn>\({\rho _{\bf{r}}}\left( {\bf{r}} \right) = {\rho _{\bf{r}}}\left(
+{M \cdot {\bf{r}} + {\bf{t}}} \right)\)</p>
+
+<p>is equivalent to </p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left( {\rm{R} \cdot
+\rm{X} + \rm{T}} \right)\)</p>
+
+<p>As long as we recognize the argument of the function, we can just
+use \(\rho \left( {\bf{r}} \right)\) and \(\rho \left( \rm{X} \right)\)interchangeably.</p>
+
+<p>Notice that </p>
+
+<p class=eqn>\({\bf{a}} = {A^T} \cdot \left(
+{\begin{array}{*{20}{c}}1\\0\\0\end{array}} \right)\), \({\bf{b}} = {A^T} \cdot
+\left( {\begin{array}{*{20}{c}}0\\1\\0\end{array}} \right)\), \({\bf{c}} = {A^T}
+\cdot \left( {\begin{array}{*{20}{c}}0\\0\\1\end{array}} \right)\)</p>
+
+<p>When working in the \(\rm{X}\) representation, it is useful
+to define</p>
+
+<p class=eqn>\(A = \left( {\begin{array}{*{20}{c}}1\\0\\0\end{array}} \right)\)
+, \(B = \left( {\begin{array}{*{20}{c}}0\\1\\0\end{array}} \right)\), \(C =
+\left( {\begin{array}{*{20}{c}}0\\0\\1\end{array}} \right)\)</p>
+
+<p>I am using italicized characters for these three column vectors
+to avoid confusion, if possible.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Identifying a transformation in matrix form</span></li>
+
+<p>Let&apos;s say we are given a symmetry relationship \(\rho \left(
+\rm{X} \right) = \rho \left( {\rm{R} \cdot \rm{X} + \rm{T}}
+\right)\), where</p>
+
+<p class=eqn>\(\rm{R} = \left(
+{\begin{array}{*{20}{c}}1& 0& 0\\0& 1& 0\\0& 0& { -
+1}\end{array}} \right)\), \(\rm{T} = \cfrac{1}{2}\left( {\begin{array}{*{20}{c}}1\\1\\1\end{array}}
+\right)\)</p>
+
+<p>Let&apos;s first identify the transformation that R represents. Notice
+that</p>
+
+<p class=eqn>\({\rm{ }}\)\(\begin{array}{c}\det \left( \rm{R} \right) = \det
+\left( {{\rm{A}^*}} \right) \cdot \det \left( \rm{R} \right) \cdot \det
+\left( {{\rm{A}^T}} \right)\\ = \cfrac{1}{v} \cdot \det \left( \rm{M}
+\right) \cdot v = \det \left( \rm{M} \right)\end{array}\)</p>
+
+<p>Also</p>
+
+<p class=eqn>\(\begin{array}{c}Tr\left( \rm{R} \right) = Tr\left( {{A^*}
+\cdot \rm{M} \cdot {A^T}} \right)\\\sum\nolimits_j^{} {{R_{jj}}} =
+\sum\nolimits_{jk\ell } {{{\left( {{A^*}} \right)}_{jk}} \cdot {M_{k\ell }}
+\cdot {{\left( {{A^T}} \right)}_{\ell j}}} \\ = \sum\nolimits_{jk\ell }
+{{{\left( {{A^{ - 1}}} \right)}_{kj}} \cdot {M_{k\ell }} \cdot {A_{j\ell }}} =
+\sum\nolimits_{k\ell } {{{\left( {{A^{ - 1}} \cdot A} \right)}_{k\ell }} \cdot
+{M_{k\ell }}} \\ = \sum\nolimits_{k\ell } {{\delta _{k\ell }} \cdot {M_{k\ell
+}}} = \sum\nolimits_k {{M_{kk}}} \end{array}\)</p>
+
+<p>So all the same rules we found for identifying M can be used for
+R. In this case \(\det \left( R \right) = - 1\) and \(Tr\left( R \right) = 1\),
+so \(R\) is an \(m\) (reflection). Now find the orientation of the rotation
+axis of \( - R\), using<br>
+\( - R \cdot S = S\), where \(S = {\left(
+{\begin{array}{*{20}{c}}{{s_x}}& {{s_y}}& {{s_z}}\end{array}} \right)^T}\)
+. This gives</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{ - {s_x}}\\{ -
+{s_y}}\\{{s_z}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{s_x}}\\{{s_y}}\\{{s_z}}\end{array}} \right)\)</p>
+
+<p>So \(\rm{S} = {\left(
+{\begin{array}{*{20}{c}}0& 0& {{s_z}}\end{array}} \right)^T}\). This is
+the z axis, so \( - \rm{R}\) is \({2_c}\) and \(\rm{R} = {m_c}\). Write \({\rm{T}_0}
+= {\left(
+{\begin{array}{*{20}{c}}{{t_{0x}}}& {{t_{0y}}}& {{t_{0z}}}\end{array}}
+\right)^T}\) and apply \(\rm{R} \cdot {\rm{T}_0} = {\rm{T}_0}\)</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{t_{0x}}}\\{{t_{0y}}}\\{ -
+{t_{0z}}}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{t_{0x}}}\\{{t_{0y}}}\\{{t_{0z}}}\end{array}} \right)\)</p>
+
+<p>So \({\rm{T}_0} = {\left( {\begin{array}{*{20}{c}}{{t_{0x}}}& {{t_{0y}}}& 0\end{array}}
+\right)^T}\). The symmetry element can be found using \(\rm{R} \cdot
+{\rm{X}_0} = {\rm{X}_0} - \left( {\rm{T} - {\rm{T}_0}} \right)\),
+where\({\rm{X}_0} = {\left(
+{\begin{array}{*{20}{c}}{{x_0}}& {{y_0}}& {{z_0}}\end{array}} \right)^T}\).
+Since \(\rm{R} = {m_c}\), we can write \({\rm{X}_0} = {\left(
+{\begin{array}{*{20}{c}}0& 0& {{z_0}}\end{array}} \right)^T}\), because
+the coordinates parallel to the plane don&apos;t affect its position. Now</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}0\\0\\{ - {z_0}}\end{array}}
+\right) = \left( {\begin{array}{*{20}{c}}0\\0\\{{z_0}}\end{array}} \right) -
+\left( {\begin{array}{*{20}{c}}{{\textstyle{1 \over 2}} -
+{t_{0x}}}\\{{\textstyle{1 \over 2}} - {t_{0y}}}\\{{\textstyle{1 \over
+2}}}\end{array}} \right)\)</p>
+
+<p>This indicates that \({{\rm{T}}_0} = {\left(
+{\begin{array}{*{20}{c}}{{\textstyle{1 \over 2}}}& {{\textstyle{1 \over
+2}}}& 0\end{array}} \right)^T} = {{\left( {A + B} \right)} / 2}\) and \({\rm{X}_0}
+= {\left( {\begin{array}{*{20}{c}}0& 0& {{\textstyle{1 \over
+4}}}\end{array}} \right)^T} = {C / 4}\). Putting it all together</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left[ {{m_c} \cdot \left(
+{\rm{X} - {C / 4}} \right) + {C / 4} + {{\left( {A + B} \right)} / 2}}
+\right]\) //\({n_c}\)@\({C / 4}\) </p>
+
+<p>It is a diagonal glide plane at \({C / 4}\) , or \({{\bf{c}} /
+4}\), if you prefer. It is implied in the problem that the basis we are working
+in is compatible with this transformation. We may need more information for
+some transformations. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Unit-cell volume</span></li>
+
+<p>The unit-cell volume was found to be \(v = {\bf{a}} \cdot \left(
+{{\bf{b}} \times {\bf{c}}} \right)\). Equivalently, \(v = \left( {{\bf{a}}
+\times {\bf{b}}} \right) \cdot {\bf{c}}\). Let&apos;s find an expression for \(v\) in
+terms of the unit-cell parameters \(a,b,c\), and \(\alpha ,\beta ,\gamma \). We
+can place the basis vectors \({\bf{a}}\) and \({\bf{b}}\) in the x-y plane with
+\({\bf{a}} = a{\bf{\hat x}}\) and \({\bf{b}} = b\left( {\cos \gamma \cdot
+{\bf{\hat x}} + \sin \gamma \cdot {\bf{\hat y}}} \right)\), which gives \({\bf{a}}
+\times {\bf{b}} = ab \cdot \sin \gamma \cdot {\bf{\hat z}}\) and ensures \({\bf{a}}
+\cdot {\bf{b}} = ab \cdot \cos \gamma \). Writing \({\bf{c}} = {c_x}{\bf{\hat
+x}} + {c_y}{\bf{\hat y}} + {c_z}{\bf{\hat z}}\), we require \({\bf{a}} \cdot
+{\bf{c}} = ac \cdot \cos \beta \) and \({\bf{b}} \cdot {\bf{c}} = bc \cdot \cos
+\alpha \). The first gives</p>
+
+<p class=eqn>\({\bf{a}} \cdot {\bf{c}} = a{c_x} = ac \cdot \cos \beta \) →\({c_x}
+= c \cdot \cos \beta \)</p>
+
+<p>The second gives</p>
+
+<p class=eqn>\({\bf{b}} \cdot {\bf{c}} = bc \cdot \cos \alpha = b{c_x}\cos
+\gamma + b{c_y}\sin \gamma \) →\({c_y} = c \cdot \left( {\cfrac{{\cos \alpha
+- \cos \beta \cdot \cos \gamma }}{{\sin \gamma }}} \right)\)</p>
+
+<p>The third component is</p>
+
+<p class=eqn>\(\begin{array}{l}{c_z} 
+	&= \sqrt {{c^2} - {c_x}^2 - {c_y}^2} = c
+			\cdot \sqrt {1 - {{\cos }^2}\beta - {{\left( {\cfrac{{\cos \alpha - \cos
+	\beta \cdot \cos \gamma }}{{\sin \gamma }}} \right)}^2}} \\
+	&= \cfrac{c}{{\sin
+		\gamma }} \cdot \sqrt {{{\sin }^2}\beta \cdot {{\sin }^2}\gamma - {{\left(
+		{\cos \alpha - \cos \beta \cdot \cos \gamma } \right)}^2}} \\
+	&= \cfrac{c}{{\sin \gamma }} \cdot \sqrt {\left( {1 - {{\cos }^2}\beta } \right)
+		\cdot \left( {1 - {{\cos }^2}\gamma } \right) - {{\cos }^2}\beta \cdot {{\cos
+		}^2}\gamma - {{\cos }^2}\alpha + 2\cos \alpha \cdot \cos \beta \cdot \cos
+		\gamma } \\
+{c_z}
+	&= \cfrac{c}{{\sin \gamma }} \cdot \sqrt {1 - {{\cos
+		}^2}\alpha - {{\cos }^2}\beta - {{\cos }^2}\gamma + 2\cos \alpha \cdot \cos
+		\beta \cdot \cos \gamma }
+\end{array}\)</p>
+
+<p>Finally,</p>
+
+<p class=eqn>\(\begin{array}{l}v 
+	&= \left( {{\bf{a}} \times {\bf{b}}} \right)
+		\cdot {\bf{c}}\\
+	&= \left( {ab \cdot \sin \gamma \cdot {\bf{\hat z}}} \right)
+		\cdot \left( {{c_x}{\bf{\hat x}} + {c_y}{\bf{\hat y}} + {c_z}{\bf{\hat z}}}
+		\right)\\
+	&= ab{c_z} \cdot \sin \gamma \\
+v 
+	&= abc \cdot \sqrt {1 - {{\cos
+		}^2}\alpha - {{\cos }^2}\beta - {{\cos }^2}\gamma + 2\cos \alpha \cdot \cos
+		\beta \cdot \cos \gamma }
+\end{array}\)</p>
+
+<img class=fig src="images/image036.jpg" alt="unit_cell">
+
+<!--sec-->
+<li class=sec><span class=sec>Rhombohedral crystals have three-fold screw axes</span></li>
+
+<p>The unit cell of a trigonal crystal can can always be described
+using a primitive hexagonal unit cell, but some can also be described by a
+rhombohedral unit cell, which introduces additional symmetry. Consider such a
+crystal, with the 3 axis along the diagonal of the unit cell. We have</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left( {3 \cdot \rm{X}}
+\right)\) //\(3\)@\(0\) </p>
+
+<p>(No subscripts are needed here, because the three-fold axis is
+unique.) We could try to derive the correct form of the rotation matrix 3 in
+cartesian coordinates, but its effect is to cyclically interchange the
+rhombohedral coordinates such that \(3 \cdot {\left(
+{\begin{array}{*{20}{c}}x& y& z\end{array}} \right)^T} = {\left(
+{\begin{array}{*{20}{c}}z& x& y\end{array}} \right)^T}\) , so it must
+have the form</p>
+
+<p class=eqn>\(3 = \left(
+{\begin{array}{*{20}{c}}0& 0& 1\\1& 0& 0\\0& 1& 0\end{array}}
+\right)\)</p>
+
+<p>Let&apos;s combine this rotation with a translation along \({{\bf{a}}_R}\),
+using \({A_R} = {\left( {\begin{array}{*{20}{c}}1& 0& 0\end{array}}
+\right)^T}\):</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left( {3 \cdot \rm{X +
+}{A_R}} \right)\) </p>
+
+<p>Obviously there is a 3 axis through every lattice point, but
+let&apos;s reorganize this as a \({3_N}\) screw axis:</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left[ {3 \cdot \left(
+{\rm{X - }{\rm{X}_0}} \right)\rm{ + }{\rm{X}_0} \pm {{\left( {{A_R}
++ {B_R} + {C_R}} \right)} / 3}} \right]\)</p>
+
+<p>Writing the location of the axis as \({\rm{X}_0} = {\left(
+{\begin{array}{*{20}{c}}{{x_0}}& {{y_0}}& {{z_0}}\end{array}} \right)^T}\),
+we can always specify the axis by the point where it intersects the horizontal
+plane (normal to [111]), by using \({x_0} + {y_0} + {z_0} = 0\). A bit of
+algebra shows that the (+) sign is the correction choice, and translating \({\rm{X}_0}\)to
+a location within the unit cell gives \({\rm{X}_0} = {{\left( {{A_R} -
+{C_R}} \right)} / 3}\), [or we could use \({\rm{X}_0} = {{\left( {{A_R} +
+2{C_R}} \right)} / 3}\)], giving</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left\{ {3 \cdot \left[
+{\rm{X} - {{\left( {{A_R} - {C_R}} \right)} / 3}} \right]\rm{ + }{{\left(
+{{A_R} - {C_R}} \right)} / 3} + {{\left( {{A_R} + {B_R} + {C_R}} \right)} / 3}}
+\right\}\) //\({3_1}\) @\({{\left( {{A_R} - {C_R}} \right)} / 3}\)</p>
+
+<p>Starting instead with \(\rho \left( \rm{X} \right) = \rho
+\left( {{3^2} \cdot \rm{X + }{A_R}} \right)\) reveals that</p>
+
+<p class=eqn>\(\rho \left( \rm{X} \right) = \rho \left\{ {{3^2} \cdot \left[
+{\rm{X} - {{\left( {{A_R} - {B_R}} \right)} / 3}} \right]{{ - B} / 3} +
+{{\left( {{A_R} + {B_R} + {C_R}} \right)} / 3}} \right\}\) //\({3_2}\) @\({{\left(
+{{A_R} - {B_R}} \right)} / 3}\)</p>
+
+<p>The point is that trigonal crystals with rhombohedral (R) unit
+cells contain three-fold screw symmetry axes, whereas trigonal crystals with
+primitive (P) unit cells do not.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>Each of the diagrams below showing space-group symmetry
+  		elements is incomplete.</li>
+		<ol class=prob1ai>
+  			<li class=prob1ai>Graphically indicate the missing symmetry elements;</li>
+  			<li class=prob1ai>Complete the corresponding general-position diagram.</li>
+		</ol>
+	<ol class=prob1a>
+  		<li class=prob1a>
+  		<img class=fig src="images/image037.png"></li><br>
+  		<li class=prob1a>
+  		<img class=fig src="images/image038.png"></li>
+	</ol>
+
+ 	<li class=prob1>The transformation matrix and translation vector
+  		associated with a symmetry operation of the type</li>
+  	<p class=eqn>\(\rho \left( X \right) = \rho \left( {R \cdot X + T} \right)\)</p>
+  	<p class=prob1>are shown below. Rearrange each of them into the form</p>
+  	<p class=eqn>\(\rho \left( X \right) = \rho \left[ {R \cdot \left( {X -
+  		{X_0}} \right) + {X_0} + {T_0}} \right]\)</p>
+  	<p class=prob1>Identify the specific type of transformation represented by \(R\),
+  		the location of the symmetry element containing \({X_0}\), and the
+  		translation component \({T_0}\), if any, (where \(R \cdot {T_0} = {T_0}\)).</p>
+	<ol class=prob1a>
+  		<li class=prob1a>\(R = \left( {\begin{array}{l}
+			{ -1}& 0& 0\\
+			0& { - 1}& 0\\
+			0& 0& { - 1}
+			\end{array}} \right)\),
+  			\(T = \left( {\begin{array}{l}0\\0\\0\end{array}} \right)\)</li>
+		<li class=prob1a>\(R = \left( {\begin{array}{l}
+			1& 0& 0\\
+			0& { -1}& 0\\
+			0& 0& 1\end{array}} \right)\),
+			\(T = \left( {\begin{array}{l}0\\0\\{{\textstyle{1
+  			\over 2}}}\end{array}} \right)\)</li><br>
+		<li class=prob1a>\(R = \left( {\begin{array}{l}{ -
+  			1}& 0& 0\\0& { - 1}& 0\\0& 0& 1\end{array}} \right)\), \(T
+  			= \left( {\begin{array}{*{20}{c}}0\\{{\textstyle{1 \over 2}}}\\{{\textstyle{1
+  			\over 2}}}\end{array}} \right)\)</li>
+		<li class=prob1a>\(R = \left(
+  			{\begin{array}{l}{ -1}& 0& 0\\
+			0& 1& 0\\0& 0& 1\end{array}} \right)\), \(T =
+  			\left( {\begin{array}{*{20}{c}}{{\textstyle{1 \over 2}}}\\{{\textstyle{1
+  			\over 2}}}\\{{\textstyle{1 \over 2}}}\end{array}} \right)\)</li>
+  		<li class=prob1a>\(R = \left( {\begin{array}{*{20}{c}}1& 0& 0\\0& {
+  			- 1}& 0\\0& 0& 1\end{array}} \right)\), \(T = \left(
+  			{\begin{array}{l}0\\{{\textstyle{1 \over 2}}}\\0\end{array}} \right)\)</li>
+  		<li class=prob1a>\(R = \left( {\begin{array}{*{20}{c}}0& { -
+  			1}& 0\\1& 0& 0\\0& 0& 1\end{array}} \right)\), \(T = \left(
+  			{\begin{array}{l}{{\textstyle{1 \over 2}}}\\0\\0\end{array}} \right)\)</li>
+  	</ol>
+</ol>
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

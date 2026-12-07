@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "ScattDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap></span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering/Wave Terminology</span></li>
+
+<p>A few terms show up throughout the discussion of electron
+microscopy:</p>
+
+<p>First, what do we mean by the terms <i>elastic</i> and <i>inelastic</i>?
+These are both related to the collisions of particles, particularly in
+comparing the kinetic energy before and after the collision. If the total of
+the kinetic energy of all particles involved in the collision is unchanged, the
+collision is elastic. If not, it is inelastic. It is almost guaranteed, though,
+that if all of the particles move freely of each other before and after the
+collision, the number of particles doesn&apos;t change, and their identities don&apos;t
+change (e.g. two electrons in, two electrons out) that the collision is
+elastic. If the products of the collision are different than the entities fed
+into it, the collision will be inelastic.</p>
+
+<p>The terms <i>coherent</i> and <i>incoherent</i> describe wave
+properties. They refer to the phase relationships (differences) among different
+waves (or different parts of the same wave, if you will.) Coherent indicates
+that there is a constant and well-defined phase relationship. Incoherent means
+there is no distinct phase relationship, i.e., the phase difference is random.</p>
+
+<p>The above terms are often related to the scattering angle, such
+as for a less massive particle, like an an electron, scattering off of a more
+massive target, like an atom, which is usually assumed to be initially at rest.
+The scattering angle describes the change of direction, that is the angle
+between the initial and final directions of propagation. If this angle is less
+than 90° <i>forward</i> scattering occurred. Greater than 90°, <i>back</i>
+scattering occurred.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Coherent Scattering</span></li>
+
+<p>We can say a bit more about coherent scattering of electrons,
+since we established that wavelength is a function of kinetic energy. First of
+all, we don&apos;t have to require that the initial and scattered parts of the wave
+have exactly the same phase (zero phase shift, in-phase), only that the
+relative phase shift caused by scattering is constant. But we do require that
+the scattering is elastic. If the scattering is inelastic, the energy of the
+electron after scattering will almost never equal its energy before scattering;
+usually it will be less, because some energy was transferred to the target
+atom. If the scattering is elastic, the energy is unchanged, so the momentum is
+unchanged, so the wavelength is unchanged, so the scattered wave is coherent.
+So we often say “coherent” scattering, when we really mean “elastic”
+scattering, because elastically scattered waves remain coherent with respect to
+the incident wave, whereas inelastically scattered waves are incoherent with
+respect to the incident wave (<a class="fig link" href="#CoherentScatt"></a>).</p>
+
+<img class=fig id="CoherentScatt" src="images/image001.jpg" alt="CoherentScatt">
+<li class="fig caption" id_ref="CoherentScatt">Coherent scattering.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Coherent vs. Incoherent Solids</span></li>
+
+<p class>The terms
+coherent and incoherent do show up in other contexts involving materials
+characterization, though (<a class="fig link" href="#CoherentSolid"></a>). 
+For example, a solid with long-range order, which we
+call a crystal, is sometimes called a coherent solid. A solid with no
+long-range order (though it almost certainly has short-range order, due to its
+atomic nature), also known as an amorphous solid, is sometimes called an
+incoherent solid. Even here, though, the origins of the terminology can be
+traced back to scattering experiments. </span></p>
+
+<img class=fig id="CoherentSolid" src="images/image002.jpg" alt="CoherentSolid">
+<li class="fig caption" id_ref="CoherentSolid">Coherent scattering.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering Cross-Section</span></li>
+
+<p>If we are
+throwing darts at a dart board, the board has a certain target area. Smaller
+portions of the target, like the bulls-eye, are harder to hit, so they count
+for more points. We might go so far as to say that, after many, completely
+random throws at the dart board, the number of hits in a given area of the
+board is proportional to the size of the area.</span></p>
+
+<p>In our
+discussion, this is analogous to directing a parallel beam of electrons at an
+atom. We could assume the atom is a hard sphere, so its has a circular
+cross-section when project onto a plane normal to the beam direction. Now, even
+if the atom is not a sphere, its size as a target can be described by a
+cross-sectional area, called the scattering cross-section \({\sigma _0}\)  
+(<a class="fig link" href="#ScattCrossSec"></a>). 
+The units of scattering cross
+section are barns, where \(1{\text{ b}} = {10^{-24}}{\text{ cm}^{2}}\)</p>
+
+<img class=fig id="ScattCrossSec" src="images/image003.jpg" alt="ScattCrossSec">
+<li class="fig caption" id_ref="ScattCrossSec">Coherent scattering.</li>
+
+<p>More realistically, we have a thin foil of material contain many scatterers (atoms).
+Let&apos;s say there are n scatters per unit volume. If our foil has thickness <i>dz</i>,
+the number of scatters is </span>\(N = n \cdot area \cdot \Delta z\). If the slice is <i>very</i>
+thin, the fraction of the beam scattered is then \({{N \cdot {\sigma
+_0}} / {area}} = n \cdot {\sigma _0} \cdot \Delta z\). In other words, the intensity decreases by</p>
+
+<p class=eqn>\(dI = - n \cdot {\sigma _0} \cdot I \cdot dz\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Mean Free Path</span></li>
+
+<p>We can write a differential equation with separated variables:</p>
+
+<p class=eqn>\(\cfrac{{dI}}{I} = - \mu \cdot dz\)</p>
+
+<p>The attenuation constant is </span>\(\mu = n \cdot {\sigma _0}\)</p>
+
+<p>If the material contains only a single element:</p>
+
+<p class=eqn>\(n = \cfrac{{{N_{\rm{A}}} \cdot \rho }}{M}\)</p>
+
+<p>where \({N_{\rm{A}}}\) is Avogadro&apos;s number, \(\rho\) is the mass density, and \(M\) 
+is the molar atomic mass. Now</p>
+
+<p class=eqn>\(\mu = \cfrac{{{N_{\rm{A}}} \cdot \rho \cdot {\sigma _0}}}{M}\)</p>
+
+<p>Integrating over the foil thickness \(T\):</p>
+
+<p class=eqn>\(\int_{I' = {I_0}}^I
+{\cfrac{{dI'}}{{I'}}} = - \mu \cdot \int_{z = 0}^T {dz} \)</p>
+
+<p>This gives a decaying exponential</p>
+
+<p class=eqn>\(I\left( T \right) = {I_0} \cdot {\rm{e}^{ - \mu \cdot T}}\)</p>
+
+<p>The mean free path is a characteristic length for scattering</span></p>
+
+<p class=eqn>\(\Lambda = \cfrac{1}{\mu }\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Interpreting Cross-Section</span></li>
+
+<p>Scattering cross-sections are linked to the prob1ability of scattering off some particular
+type of scattering center, such as atoms. The scattering may be a physical area
+of the target times a probability for scattering (<a class="fig link" href="#InterpCrossSec"></a>). 
+So a target with physical
+area <i>a</i> and prob1ability for scattering <i>P</i>=1 would have the same
+scattering cross section as a target with area 4<i>a</i> and prob1ability for
+scattering <i>P</i>=0.25. In both cases, \(\sigma = 1 \cdot a = \left(
+{0.25} \right) \cdot \left( {4a} \right) = a\).</p>
+
+<img class=fig id="InterpCrossSec" src="images/image004.png" alt="InterpCrossSec">
+<li class="fig caption" id_ref="InterpCrossSec">Interpretation of scattering cross-section.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Units: Solid Angle</span></li>
+
+<p>In 2-D, angles map onto arc segments of a circle. In 3-D, we use solid angles  
+(<a class="fig link" href="#SolidAng"></a>) that map
+onto the surface of a sphere. A solid angle \(\Omega\) is defined given by the area of
+the surface area of the enclosing sphere it subtends, divided by the
+radius-squared of the sphere, and expressed in units of steradians (sr):</p>
+
+<p class=eqn>\(\Omega = \cfrac{{\Delta A}}{{{r^2}}}\)</p>
+
+<p>The surface area of a sphere is </span>\(4\pi {r^2}\),
+so </span>\(0 \le \Omega \le 4\pi {\text{ sr}}\).
+In some contexts, the conversion is made \({\text{1 sq. deg.}} = {\left(
+{{\pi / {180}}} \right)^2}{\text{ sr}}\),
+but we won&apos;t use that in this class. <b>Use sr!</b></p>
+
+<img class=fig id="SolidAng" src="images/image005.jpg" alt="SolidAng">
+<li class="fig caption" id_ref="SolidAng">Solid angle.</li>
+
+<p>Solid angle has several uses in our discussion, such as when we wish to resolve the
+cross-section for scattering into different directions.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering from Single Slit (Narrow)</span></li>
+
+<p>Huygens&apos; Principle provides a useful insight into wave propagation: <i>Every point on a
+wave front acts as a source of secondary, spherical “wavelets”.</i> When
+picturing a plane wave - one that moves uniformly in one direction, extending
+everywhere in space - we often draw parallel lines, called “wave fronts”,
+evenly spaced by the wavelength \(\lambda \). Here we take these to represent the maxima of a
+real-valued wave function (though, in fact, the intensity has half of this
+wavelength spacing.)</p>
+
+<p>Huygens says that there is a spherical wave (which we picture as a circle in 2-D)
+radiating outward from every point on these parallel lines (<a class="fig link" href="#Huygens"></a>). With a little
+thought, this can be seen to result in the propagation of the wave in the
+direction normal to the wave fronts, as we would expect for a plane wave. For a
+full description, it is important to know that the amplitude of the wavelets is
+largest in the forward direction and vanishes in the backward direction. But,
+we will be mainly concerned with forward scattering in the discussion of TEM,
+so this amplitude (obliquity) factor is not important now.</p>
+
+<img class=fig id="Huygens" src="images/image006.jpg" alt="Huygens">
+<li class="fig caption" id_ref="Huygens">Huygens' Principle.</li>
+
+<p>We just
+use wavelets to explain something we already knew: that plane waves propagate
+in one direction with parallel wave fronts. But now imagine the plane wave
+incident on a screen with a very small aperture, or slit. (We will talk about a
+slit running out of the page for now, which is easier to draw and analyze.) The
+slit is so small, it selects out only one wavelet from each wave front. So on
+the back side of the screen, a spherical wave emerges (<a class="fig link" href="#Diffraction"></a>). 
+This is the result of
+scattering off of a single, narrow slit. The deviation of the plane wave from
+its initial, straight-line path is called <i>diffraction</i>.</p>
+
+<img class=fig id="Diffraction" src="images/image007.jpg" alt="Diffraction">
+<li class="fig caption" id_ref="Diffraction">Diffraction.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Two Slit Interference Pattern (Narrow)</span></li>
+
+<p>A screen
+with two, narrow, parallel slits will produce two spherical waves. Since these
+originate from the same incident wave, they will be coherent with one another,
+meaning we must add their amplitudes, rather than their intensities. (More on
+this in Ch. 3). The resulting intensity at any point on the back of the screen
+will depend on the path length difference to that point from each of the slits 
+(<a class="fig link" href="#TwoSlitInterf"></a>).
+Far from the screen, this is called the far-field, or Fraunhofer, diffraction
+pattern.</p>
+
+<p>Specifically, if the slits are separated by a distance<i> d</i>, 
+the intensity at some angle (\theta\) from the initial
+propagation direction is approximately:</p>
+
+<p class=eqn>\(I\left( \theta \right) = {I_0} \cdot {\cos ^2}
+\left( {\cfrac{{\pi \cdot d \cdot \sin \theta }}{\lambda }}\right)\)</p>
+
+<p>Essentially, the two slits are coherent sources, and the resulting intensity is their
+interference pattern. (There is a nice  
+<a href="http://www.phy.ntnu.edu.tw/ntnujava/index.php?topic=15">java applet</a> for this.</p>
+
+<img class=fig id="TwoSlitInterf" src="images/image008.jpg" alt="TwoSlitInterf">
+<li class="fig caption" id_ref="TwoSlitInterf">Two-slit interference.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Single-Slit Diffraction</span></li>
+
+<p>We had assumed that each slit was very narrow, much smaller than the wavelength. Let&apos;s
+call the slit-width \(w\),
+where \(w \ll \lambda \). As \(w\) gets a little
+bigger, more wavelets are allowed through each slit, and the scattered wave is
+no longer perfectly spherical (or circular, in 2-D). With a single slit of
+finite width, the diffracted intensity has the form (<a class="fig link" href="#SingleSlitDiff"></a>):</p>
+
+<p class=eqn>\(I\left( \theta \right) = {I_0}
+\cdot {\rm{sin}}{{\rm{c}}^2}\left( {\cfrac{{\pi \cdot w \cdot \sin \theta
+}}{\lambda }} \right)\),
+where \({\rm{sinc}}\left( x \right) \equiv \cfrac{{\sin x}}{x}\)</p>
+
+<img class=fig id="SingleSlitDiff" src="images/image009.jpg" alt="SingleSlitDiff">
+<li class="fig caption" id_ref="SingleSlitDiff">Single-slit diffraction.</li>
+
+<p>This gives
+a bright central maximum, with intensity fringes on either side, which drop off
+in intensity as the angle increases Notice that if \(\lambda \ll w\), most of the intensity occurs at
+small angles, where </span>\(\sin \theta \approx \theta \).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Two-Slit Superposition</span></li>
+
+<p>We now
+consider two closely spaced, incoherent sources, separated by a distance \(\delta\), but with the same
+wavelength \(\lambda \) (<a class="fig link" href="#TwoSlitSuper"></a>).
+In reality, this implies some other imperfections in the sources, so there must
+be other wavelengths present, but we ignore that for now. We want to project
+onto a screen the diffraction patterns from these two sources generated by a
+single slit of width \(w\)
+at a very large distance \(L\)
+from the sources. The semi-angle of collection \(\beta \) refers to half the angular width
+of the slit when viewed from the sources. The semi-angle between the sources \(\phi\) is half the angular
+separation of the sources when viewed from the slit. The distance is large, so
+the angles must be small:</p>
+
+<p class=eqn>\(\beta \approx \cfrac{w}{{2L}}\), \(\phi \approx
+\cfrac{\delta }{{2L}}\)</p>
+
+<img class=fig id="TwoSlitSuper" src="images/image010.jpg" alt="TwoSlitSuper">
+<li class="fig caption" id_ref="TwoSlitSuper">Two-slit superposition.</li>
+
+<p>Since we are ignoring interference, we just add the intensities of the two separate
+diffraction patterns.</p>
+
+<p class=eqn>\(I\left( \theta \right) = {I_0}
+\cdot {\rm{sin}}{{\rm{c}}^2}\left[ {\cfrac{{\pi \cdot w \cdot \left( {\theta
+- \phi } \right)}}{\lambda }} \right] + {I_0} \cdot
+{\rm{sin}}{{\rm{c}}^2}\left[ {\cfrac{{\pi \cdot w \cdot \left( {\theta + \phi
+} \right)}}{\lambda }} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Rayleigh Criterion</span></li>
+
+<p>Rayleigh came up with a rule-of-thumb for resolution (<a class="fig link" href="#Rayleigh"></a>): the two sources (objects) are just
+resolvable if the central maximum from one falls outside the first minimum of
+the other.</p>
+
+<img class=fig id="Rayleigh" src="images/image011.jpg" alt="Rayleigh">
+<img class=fig src="images/image012.jpg" alt="Rayleigh">
+<li class="fig caption" id_ref="Rayleigh">Rayleigh criterion.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Resolution: Rayleigh Criterion for Slits</span></li>
+
+<p>We can
+apply this criterion to our two-slit superposition intensity. The angle \({\theta
+_0}\) of the maximum for
+source 1 must satisfy:</p>
+
+<p class=eqn>\({\rm{sin}}{{\rm{c}}^2}\left[
+{\cfrac{{\pi w\left( {{\theta _0} - {\phi _{\min }}} \right)}}{\lambda }}
+\right] = 1{\rm{ }}\)</p>
+
+<p>If \({\theta_0}\) is also a minimum for source 2:</p>
+
+<p class=eqn>\({\rm{sin}}{{\rm{c}}^2}\left[
+{\cfrac{{\pi w\left( {{\theta _0} + {\phi _{\min }}} \right)}}{\lambda }}
+\right] = 0\)</p>
+
+<p>Using the central maximum of 1 and the first minimum of 2, we find: </p>
+
+<p class=eqn>\(\cfrac{{w\left( {{\theta _0} -
+{\phi _{\min }}} \right)}}{\lambda } = 0{\rm{ }}\) and \(\cfrac{{w\left( {{\theta _0} + {\phi
+_{\min }}} \right)}}{\lambda } = 1\)</p>
+
+<p>So we can find the minimum angular separation for resolution:</p>
+
+<p class=eqn>\(\cfrac{{2w{\phi _{\min
+}}}}{\lambda } = 1 \Rightarrow {\phi _{\min }} = \cfrac{\lambda }{{2w}}\)</p>
+
+<p>The minimum spatial separation (<a class="fig link" href="#ResImage"></a>) is:</p>
+
+<p class=eqn>\({\phi _{\min }} =
+\cfrac{{{\delta _{\min }}}}{{2L}} \Rightarrow {\delta _{\min }} =
+\cfrac{{L\lambda }}{w}\)</p>
+
+<p>In terms of angles:</p>
+
+<p class=eqn>\({\delta _{\min }} =
+\cfrac{\lambda }{{2\beta }} = \left( {0.5} \right)\cfrac{\lambda }{\beta }\)</p>
+
+<img class=fig id="ResImage" src="images/image013.png" alt="ResImage">
+<li class="fig caption" id_ref="ResImage">Intensity at the Rayleigh limit.</li>
+
+<p>The result for circular apertures (rather than slits) is more common and widely
+applicable:</p>
+
+<p class=eqn>\({\delta _{\min }} = \left(
+{0.61} \right)\cfrac{\lambda }{\beta }\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Modified Resolution Threshold for Slits</span></p>
+
+<p>Taking the
+premise a step further, for the sake of conversation, we could define the
+resolution threshold based on the minimum separation at which an intensity
+minimum appears in the projected pattern (<a class="fig link" href="#ModResCrit"></a>). We would need to solve for the
+minimum separation for which the curvature of \(I\left( \theta \right)\) at 
+\(\theta = 0\) is zero. This can be done
+computationally, with the result for slits:</p>
+
+<p class=eqn>\(\delta _{\min }^* = \left(
+{0.41} \right)\cfrac{\lambda }{\beta }\)</p>
+
+<img class=fig id="ModResCrit" src="images/image014.png" alt="ModResCrit">
+<li class="fig caption" id_ref="ModResCrit">Modified resolution criterion.</li>
+
+<p>Notice
+that this criterion gives slightly better resolution (smaller \({\delta
+_{\min }}\)) than the Rayleigh criterion.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Two-Slit Interference with Diffraction</span></li>
+
+<p>To estimate resolution, we assumed the sources were incoherent. If, in fact, they
+are coherent, we will have interference between the slits, giving the intensity
+profile:</p>
+
+<p class=eqn>\(I\left( \theta \right) = {I_0}
+\cdot {\cos ^2}\left( {\cfrac{{\pi \cdot d \cdot \sin \theta }}{\lambda }}
+\right) \cdot {\rm{sin}}{{\rm{c}}^2}\left( {\cfrac{{\pi \cdot w \cdot \sin
+\theta }}{\lambda }} \right)\)
+</p>
+
+<p>Now there
+are two oscillations present (<a class="fig link" href="#TwoSlitIntDiff"></a>). (We can assume \(w\lt d\)). A low-frequency oscillation
+corresponding to the \(\rm{sin}{\rm{c}^2}\)
+function results from the slit width. A higher frequency \({\cos ^2}\) oscillation results from the
+interference.</p>
+
+<img class=fig id="TwoSlitIntDiff" src="images/image015.jpg" alt="TwoSlitIntDiff">
+<li class="fig caption" id_ref="TwoSlitIntDiff">Two-slit interference pattern with diffraction.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Beam/Imaging Angle</span></li>
+
+<p>We have
+already seen how various angles affect the scattered intensity. We will try to
+stick with certain definitions (<a class="fig link" href="#BeamImgAng"></a>):</p>
+
+<p class=eqn>\(\alpha \): beam-convergence semi-angle</p>
+
+<p class=eqn>\(\beta \): collection semi-angle</p>
+
+<p class=eqn>\(\theta \): scattering angle</p>
+
+<img class=fig id="BeamImgAng" src="images/image016.jpg" alt="BeamImgAng">
+<li class="fig caption" id_ref="BeamImgAng">Two-slit interference pattern with diffraction.</li>
+
+<p>The angle
+of beam convergence is especially important when we are trying to illuminate an
+area on the specimen with a small probe. The angle for collection is adjusted
+with apertures or detectors to control the type and amount of image contrast,
+and has major influence on resolution (as we have seen). This is a consequence
+of the various influences on scattering into different ranges of scattering
+angle. The scattered signal will contain different information depending on which
+portion of the signal is detected.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Electron diffraction patterns</span></li>
+
+<p>In this
+course, we will most often discuss diffraction patterns as 2-D distribution of
+scattered intensity observed far from the sample (Fraunhofer diffraction).
+There are many variants of the basic electron diffraction methods, but most
+will analyze will be either 1) selected-area electron diffraction patterns, or
+2) convergent-beam electron diffraction patterns (<a class="fig link" href="#DiffPatterns"></a>). Selected-area diffraction
+uses a nearly parallel electron beam. Patterns from single crystals show
+strong, sharp spots, corresponding to long-range order. These are actually
+intensity peaks, but tend to look like white circles, because the tops of the
+peaks are clipped when adjusting the image brightness/contrast. Polycrystalline
+materials show many fainter, sharp spots, located within well-defined rings.
+The spots form continuous rings as the crystallite size gets smaller and the
+number of crystals contributing gets bigger. Amorphous materials give rise to
+diffuse rings, which indicate the presence of short-range order.</p>
+
+<p>The main
+feature of convergent-beam patterns from single crystals is diffraction disks,
+rather than spots. The disks usually contain many intensity oscillations and
+extra features, which can be described by dynamical diffraction theory.
+Compared to selected-area patterns, these patterns are generated from very
+small sample volumes. Convergent-beam patterns from small crystals, such as
+nanoparticles, look similar to those from larger, single crystals, except the
+some of the dynamical information may be lost. Convergent-beam patterns from
+amorphous materials are not often used to study the materials themselves, but
+are often displayed as a way to align the microscope, since the material is
+assumed to be isotropic.</p>
+
+<img class=fig id="DiffPatterns" src="images/image017.png" alt="DiffPatterns">
+<li class="fig caption" id_ref="DiffPatterns">Two-slit interference pattern with diffraction.</li>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+  	<li class=prob1>Find the solid angle \(\Omega \) (in sr) subtended by a
+		solid arc of surface area \(A = 46\;\rm{cm}^2\) with radius
+		of curvature \(R = 4.3\;{\rm{cm}}\).</li>
+<div class=prob></div>
+  	<li class=prob1>The interference pattern at small angles from two narrow
+		slits using a parallel electron beam of wavelength \(\lambda = 0.64\;\rm{nm}\) 
+		shows an angular splitting between fringes of \(\Delta \theta =
+		9.4\;\rm{mrad}\).</li>
+<div class=prob></div>
+	<li class=prob1>Find the slit separation <i>d</i> (in nm). (Note that this is
+		not an application of Bragg&apos;s law.)</li>
+<div class=prob></div>
+	<li class=prob1>A beam of electrons (with unspecified energy) is
+  		partially transmitted through a thin Ti foil.</li>
+		<ol class=prob1a>
+			<li class=prob1a>From a reliable source, find the
+				mass density (at room temp.) and molar mass of this element.</p>
+			<li class=prob1a>Calculate the density of atoms \(n\)
+				(in \({{{\rm{atoms}}} / {{\rm{c}}{{\rm{m}}^{\rm{3}}}}}\), or just \({\rm{c}}{{\rm{m}}^{
+				- 3}}\)).</li>
+			<li class=prob1a>For a foil of thickness \(T = 72\;\rm{nm}\), the transmitted electron beam 
+				has 43% of the incident-beam
+				intensity. Determine the mean free path length \(\Lambda \) (in nm) for
+				scattering in In (at this energy).</li>
+			<li class=prob1a>Determine the total atomic
+				scattering cross section \({\sigma _0}\) for an atom at this energy. Use
+				appropriate units.</li>
+		</ol>
+</ol>
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

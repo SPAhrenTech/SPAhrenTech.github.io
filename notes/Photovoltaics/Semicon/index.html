@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Semicon");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<p>We assumed that adjustment of carrier concentrations to
+their equilibrium values could be characterized by a lifetime. We need to
+identify the relevant recombination processes to identify the influences on
+lifetime. Three distinct bulk recombination mechanisms are identified in the
+following sections.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Silicon</span></li>
+
+<p>The material most widely associated with photovoltaics is
+silicon, and its well-established properties are often the reference from which
+those of other PV materials are drawn. Silicon is a group-IV, tetravalent
+metalloid, inert, grey solid, with a high melting point (1400 ºC), a chemical
+analog to carbon. The four valence electrons of both Si and C make these
+elements compatible with tetrahedral coordination.by arrangement in the diamond
+structure. </p>
+
+<img class=fig src="images/image001.png">
+
+<p>Pure Si has the diamond crystal structure of carbon, comprised
+of two interpenetrating face-centered cubic (fcc) lattices, with cubic lattice
+parameter \(a = 0.54{\rm{ nm}}\), both
+occupied by Si atoms, but separated by \({1 /
+4}\) the cube diagonal. Tetrahedral bonds associate each atom in a
+sublattice to the four nearest neighbors in the other sublattice.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Tetrahedral bonding</span></li>
+
+<p>Building from the core of a neon atom, a pair of spin-opposite
+electrons are first added to the 3s level, followed by two electrons in the 3p
+levels, which are spin aligned, according to Hund's rule. </p>
+
+<img class=fig src="images/image002.png">
+
+<p><a name="_Toc142104114">Hybridization by linear combination of
+the 3s/3p atomic orbitals can be used to form four molecular orbitals with
+minimal overlap that can be associated with a tetrahedron inscribed in a cube. </a>Whereas
+the hybridized levels have higher energy for isolated atoms, they result in an
+overall reduction in energy in the solid by forming tetrahedral bonds.</p>
+
+<img class=fig src="images/image003.png" alt=orbitals.png>
+
+<p>The MO wave functions are constructed from linear combinations of
+these four orbitals equally weighted. </p>
+
+<p class=eqn>\(\psi = \cfrac{1}{2}{\psi
+_s} \pm \cfrac{1}{2}{\psi _{{p_x}}} \pm \cfrac{1}{2}{\psi _{{p_y}}} \pm
+\cfrac{1}{2}{\psi _{{p_z}}}\)</p>
+
+<p>From the eight distinct possibilities
+generated from the various sign combinations, four can be selected to form a tetrahedral
+arrangement around any particular atom.</a></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Origin of bandgap</span></li>
+
+<p>Isolated molecules typically have a highest-occupied molecular
+orbital (HOMO) and a lower-unoccupied molecular orbital (LUMO)<a
+name="_Toc142104116">. When a pair of such molecules interact closely, the MOs
+hybridized further. The energy levels repel each other, so there will be a
+somewhat smaller difference between the empty and filled orbitals. If we
+imagine repeating this process with an infinitely large number of molecules,
+the HOMO and LUMO will form continuous bands, called the valence band (VB) and
+conduction band (CB). separated by the bandgap energy \({E_g}\). </a></p>
+
+<img class=fig src="images/image004.png">
+
+<p>A bandgap exists when the density of states \(D\left( E \right)\) in material is zero over
+some energy range. The bandgap is particularly important when states below the
+gap are primarily filled with electrons and those above the gap are primarily
+empty. We often categorize materials by their \({E_g}\).</p>
+
+<p> insulator: \({E_{\rm{g}}}
+\gg kT\), \({E_{\rm{g}}}\gt  3\text{
+eV}\) </p>
+
+<p> semiconductor: \(0.5{\rm{
+eV}}\lt {E_{\rm{g}}}\lt 3\;{\rm{eV}}\) </p>
+
+<p> semi-metal: \(0\lt {E_{\rm{g}}}\lt 0.5\;{\rm{eV}}\) </p>
+
+<p> metal: no \({E_g}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bloch&apos; theorem</span></li>
+
+<p>Alternatively, one can construct the bands from continuous wave
+functions that span the entire solid, similar to the free electronic states. A
+useful formulation uses Bloch waves, in which the electron wave functions
+appear as the product of plane waves with so-called Bloch functions,. </p>
+
+<p class=eqn>\(\psi \left( {\bf{r}} \right) =
+u\left( {\bf{r}} \right) \cdot {\rm{e}^{2\pi i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>The Bloch functions have the periodicity of the crystal:</p>
+
+<p class=eqn>\(u\left( {{\bf{r}} + {\bf{R}}}
+\right) = u\left( {\bf{r}} \right)\)</p>
+
+<p>where \({\bf{R}} = {n_1} \cdot
+{{\bf{a}}_1} + {n_2} \cdot {{\bf{a}}_2} + {n_3} \cdot {{\bf{a}}_3}\) is
+a direct lattice vector of the crystal. Then </p>
+
+<p class=eqn>\(\psi \left( {{\bf{r}} +
+{\bf{R}}} \right) = u\left( {{\bf{r}} + {\bf{R}}} \right) \cdot
+{\rm{e}^{2\pi i{\bf{k}} \cdot \left( {{\bf{r}} + {\bf{R}}} \right)}} =
+{\rm{e}^{2\pi i{\bf{k}} \cdot {\bf{R}}}} \cdot \psi \left( {\bf{r}} \right)\)</p>
+
+<p>The only effect of translation by a lattice vector is a change in
+phase of the electron wave function.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>1-D sinusoidal potential</span></li>
+
+<p>The allowed electronic energies are the eigenvalues corresponding
+to solutions of the Schrodinger equation. In 1-D:</p>
+
+<p class=eqn>\(\left[ { - \cfrac{{{\hbar
+^2}}}{{2m}}\cfrac{{{d^2}}}{{d{x^2}}} + qV\left( x \right)} \right]\psi \left( x
+\right) = E \cdot \psi \left( x \right)\)</p>
+
+<p>The solutions can be written as:</p>
+
+<p class=eqn>\(\psi \left( x \right) = b\left(
+x \right) \cdot {{\rm{e}}^{2\pi ikx}}\)</p>
+
+<p>where the \(b\left( x \right)\)
+are the Bloch functions. Their periodicity allows us to write them as Fourier
+series:</p>
+
+<p class=eqn>\(b\left( x \right) =
+\sum\nolimits_n {{b_n}{{\rm{e}}^{{{2\pi inx} / a}}}} \) </p>
+
+<p>For example, consider the potential:</p>
+
+<p class=eqn>\(qV\left( x \right) = -
+\cfrac{1}{2}{U_0} \cdot \left[ {1 + \cos \left( {{{2\pi x} / a}} \right)}
+\right]\) </p>
+
+<p>For simplicity, the average potential is zero in this case.</p>
+
+<img class=fig src="images/image005.png">
+
+<p>The computational solution of the Schrodinger equation consists
+of continuous bands. The dispersion relation \(E\left(
+k \right)\) contains all of the information about which energy levels
+are present in the crystal. We generally translate the wavenumbers back into
+the 1<sup>st</sup> Brillouin zone, which extends from \({{ - \pi } / a} \le k \le {\pi / a}\).</p>
+
+<img class=fig src="images/image006.png">
+
+<p>Notice that there are gaps between the bands with energies below
+the barrier height (\(E\lt 0\)).
+Above the barrier, there are no gaps between the bands.</p>
+
+<p>The optoelectronic properties of semiconductors arise from more
+than just the distinction by bandgap. Electrical conductivity in semiconductors can be dramatically influenced by 
+doping, temperature,
+and illumination. These variations are exploited to
+enable control of electrical conduction for numerous electronic applications.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>1-D sinusoidal potential: wave functions</span></li>
+
+<p>We have a continuous spectrum of energy levels in the solid. The
+corresponding Bloch waves are, in general, complex, but it might be helpful to
+plot the intensity (magnitude squared) for a few simple cases.</p>
+
+<img class=fig src="images/image007.png">
+
+<p>Notice that, for the bound states (\(E\lt 0\)) , the wave function has its
+maxima centered in the well regions, whereas for continuum states (\(E\gt 0\)), the wave function can have
+its maxima in the barrier regions.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Band structure</span></li>
+
+<p>Bandgap is only one parameter describing the rather complex
+electronic structure of semiconductors. Semiconductor bandgaps are either
+direct or indirect, which refers to the alignment in crystal momentum space of
+the VB maximum and the CB minimum. For a direct-gap semiconductor, these are
+aligned in wave vector; for an indirect-gap semiconductor they are not aligned.
+The implication is that no change in crystal momentum is required for
+electronic transitions between the VB and CB. Thus, the transition may
+represent only a change in energy of an electron. That change in energy can
+occur by the absorption or emission of a photon which, as a massless particle,
+has negligible momentum. An indirect transition, on the other hand, requires
+concomitant momentum change, generally by the emission or absorption of a
+phonon. Sophisticated theoretical methods exist to compute the electronic bandstructures
+of crystalline solids, but a qualitative sense of the bandgap arises from a
+basic quantum mechanical description.</p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Electrons and holes</span></li>
+
+<p>A semiconductor has a large number of primarily filled states in
+its VB separated by energy \({E_g}\)
+from a large number of primarily empty states in its CB. An electron in a CB state
+can be considered an essentially free particle, which can carry electrical
+current through the crystal by virtue of its velocity and charge.
+Correspondingly, the absence an electron (negative charge) in the CB represents
+an imbalance in the net flow of charge in some direction (left). This is
+equivalent to the motion of a hole (positive charge) in the opposite direction
+(right). In the nomenclature of semiconductor, CB electrons and VB holes are
+collectively considered charge carriers, with equal significance and validity.</p>
+
+<img class=fig src="images/image009.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Fermi-Dirac distribution</span></li>
+
+<p>We saw that the prob1ability for occupation of an electron state
+in thermal equilibrium is given by the fermi function</p>
+
+<p class=eqn>\(f\left( {E - {E_F}} \right) =
+\cfrac{1}{{{{\rm{e}}^{{{\left( {E - {E_F}} \right)} / {kT}}}} + 1}}\)</p>
+
+<p>The equilibrium chemical potential is referred to in electronic
+materials as the fermi level \({E_F}\). The
+occupation prob1ability for an electron decreases from 50% as the energy of the
+state exceeds \({E_F}\). However, \({E_F}\) often lies within the bandgap, where
+\(D\left( E \right)\) of a pure
+semiconductor is zero. At absolute zero temperature (\(0{\rm{ K}}\)), one expects the CB to be
+completely empty and the VB completely full. But at finite temperatures, the
+prob1ability of thermally generated electrons in the CB and holes in the VB is
+non-zero.</p>
+
+<img class=fig src="images/image010.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Carrier concentrations</span></li>
+
+<p>As for photons, the number of electrons per unit volume, per unit
+energy, are determined by the electronic density of states \(D\left( E \right)\) and the Fermi function.</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dE}} = {{D\left( E
+\right) \cdot f\left( {E - {E_{\rm{F}}}} \right)} / V}\)</p>
+
+<p>Again we use the number of states in a 3-D box with linear
+dimension \(L\) having wavenumber in the
+range from 0 to \(k\):</p>
+
+<p class=eqn>\(N\left( k \right) = \cfrac{{2
+\cdot \left( {\cfrac{4}{3}\pi {k^3}} \right)}}{{\left( {\cfrac{1}{{{L^3}}}}
+\right)}} = \cfrac{8}{3}\pi {k^3}{L^3}\) </p>
+
+<p>Based on a qualitative understanding of the band structure,
+assuming the semiconductor has a direct gap at the gamma point, we can write
+the dispersion relations near the band edges as:</p>
+
+<p class=eqn>\({E_{{\rm{CB}}}}\left( k \right)
+\approx {E_{\rm{C}}} + \cfrac{{{h^2}{k^2}}}{{2{m_{\rm{C}}}}}\) and \({E_{{\rm{VB}}}}\left( k \right) \approx {E_{\rm{V}}}
+- \cfrac{{{h^2}{k^2}}}{{2{m_{\rm{V}}}}}\) </p>
+
+<img class=fig src="images/image011.png">
+
+<p>where the denominators contain the CB and VB effective masses,
+which can be evaluated using:</p>
+
+<p class=eqn>\(\cfrac{1}{{{m_{\rm{C}}}}} =
+{\left. {\cfrac{1}{{{h^2}}}\cfrac{{{d^2}}}{{d{k^2}}}{E_{{\rm{CB}}}}\left( k
+\right)} \right|_{k = 0}}\) and \(\cfrac{1}{{{m_{\rm{V}}}}}
+= {\left. { - \cfrac{1}{{{h^2}}}\cfrac{{{d^2}}}{{d{k^2}}}{E_{{\rm{VB}}}}\left(
+k \right)} \right|_{k = 0}}\) </p>
+
+<p>Solving for \(k\left( E \right)\),
+we have:</p>
+
+<p class=eqn>\(k = \cfrac{{\sqrt {2{m_C}} }}{h}
+\cdot \sqrt {E - {E_{\rm{C}}}} \) and \(k
+= \cfrac{{\sqrt {2{m_{\rm{v}}}} }}{h} \cdot \sqrt {{E_{\rm{V}}} - E} \)</p>
+
+<p>Using the degeneracy \(g = 2\)
+for spin, the number of states above the CB band edge with energy \(E \ge {E_{\rm{C}}}\) is given by:</p>
+
+<p class=eqn>\({N_{\rm{C}}}\left( E \right) =
+\cfrac{{8{{\left( {2{m_{\rm{C}}}} \right)}^{{3 / 2}}}\pi {L^3}}}{{3{h^3}}}
+\cdot {\left( {E - {E_{\rm{C}}}} \right)^{{3 / 2}}}\) </p>
+
+<p>so, the CB DOS is found using:</p>
+
+<p class=eqn>\({D_{\rm{C}}}\left( E \right) =
+\cfrac{{d{N_{\rm{C}}}}}{{dE}} = \cfrac{{2{{\left( {2{m_{\rm{C}}}} \right)}^{{3
+/ 2}}}\pi g{L^3}}}{{{h^3}}} \cdot {\left( {E - {E_{\rm{C}}}} \right)^{{1 /
+2}}}\)</p>
+
+<p>The same approach is applied to the VB to the find the number of
+states \(E \le {E_{{\rm{V}}0}}\).
+Dividing by volume gives the density of states in the CB and VB are:</p>
+
+<p class=eqn>\({g_{\rm{C}}}\left( E \right) =
+\cfrac{{{D_{\rm{C}}}\left( E \right)}}{{{L^3}}} = 4\pi {\left( {\cfrac{{2{m_{\rm{C}}}}}{{{h^2}}}}
+\right)^{{3 / 2}}} \cdot {\left( {E - {E_{\rm{C}}}} \right)^{{1 / 2}}}\)</p>
+
+<p class=eqn>\({g_{\rm{V}}}\left( E \right) =
+\cfrac{{{D_{\rm{V}}}\left( E \right)}}{{{L^3}}} = 4\pi {\left(
+{\cfrac{{2{m_{\rm{V}}}}}{{{h^2}}}} \right)^{{3 / 2}}} \cdot {\left(
+{{E_{\rm{V}}} - E} \right)^{{1 / 2}}}\) </p>
+
+<p>Notice that</p>
+
+<p class=eqn>\(1 -
+\cfrac{1}{{{{\rm{e}}^{{{\left( {E - {E_F}} \right)} / {kT}}}} + 1}} =
+\cfrac{1}{{{{\rm{e}}^{{{\left( {{E_F} - E} \right)} / {kT}}}} + 1}}\)</p>
+
+<p>so</p>
+
+<p class=eqn>\(1 - f\left( {E - {E_{\rm{F}}}}
+\right) = f\left( {{E_{\rm{F}}} - E} \right)\)</p>
+
+<p>The concentrations per unit energy of electrons in the CB and
+holes in the VB are then:</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dE}} =
+{{{D_{\rm{C}}}\left( E \right) \cdot f\left( {E - {E_{\rm{F}}}} \right)} / V} =
+{g_{\rm{C}}}\left( E \right) \cdot f\left( {E - {E_{\rm{F}}}} \right) = 4\pi
+{\left( {\cfrac{{2{m_{\rm{C}}}}}{{{h^2}}}} \right)^{{3 / 2}}}{\left( {E -
+{E_{\rm{C}}}} \right)^{{1 / 2}}} \cdot \cfrac{1}{{{e^{{{\left( {E -
+{E_{\rm{F}}}} \right)} / {kT}}}} + 1}}\)</p>
+
+<p class=eqn>\(\cfrac{{dp}}{{dE}} =
+{{{D_{\rm{V}}}\left( E \right) \cdot \left[ {1 - f\left( {E - {E_{\rm{F}}}}
+\right)} \right]} / V} = {g_{\rm{V}}}\left( E \right) \cdot f\left(
+{{E_{\rm{F}}} - E} \right) = 4\pi {\left( {\cfrac{{2{m_{\rm{V}}}}}{{{h^2}}}}
+\right)^{{3 / 2}}}{\left( {{E_{\rm{V}}} - E} \right)^{{1 / 2}}} \cdot
+\cfrac{1}{{{e^{{{\left( {{E_{\rm{F}}} - E} \right)} / {kT}}}} + 1}}\)</p>
+
+<p>Within the parabolic-band approximation, we can plot these
+concentrations as functions of energy for different values of \({E_{\rm{F}}}\). For a pure semiconductor the
+fermi level is usually near the center of the gap, and the material is called <i>intrinsic</i>.
+A shift downward of \({E_{\rm{F}}}\)
+increases \(p\), but decreases \(n\), and the material is called p-type. A
+shift upward of \({E_{\rm{F}}}\)
+increase\(n\) and decreases \(p\); the material is called n-type.</p>
+
+<img class=fig src="images/image012.png">
+
+<p>We are often less concerned with the details of the carrier
+concentrations within the CB and VB than with the total concentrations within
+the bands, regardless of energy. In the case of the CB,</p>
+
+<p class=eqn>\(n = \int_{E =
+{E_{\rm{C}}}}^\infty {\cfrac{{dn}}{{dE}} \cdot dE} = 4\pi {\left(
+{\cfrac{{2{m_{\rm{C}}}}}{{{h^2}}}} \right)^{{3 / 2}}}\int_{E = {E_C}}^\infty
+{{{\left( {E - {E_{\rm{C}}}} \right)}^{{1 / 2}}} \cdot \cfrac{1}{{{e^{{{\left(
+{E - {E_{\rm{F}}}} \right)} / {kT}}}} + 1}} \cdot dE} \) </p>
+
+<p>Likewise, in the VB</p>
+
+<p class=eqn>\(p = \int_{E = - \infty
+}^{{E_{\rm{V}}}} {\cfrac{{dp}}{{dE}} \cdot dE} = 4\pi {\left(
+{\cfrac{{2{m_{\rm{V}}}}}{{{h^2}}}} \right)^{{3 / 2}}}\int_{E = - \infty
+}^{{E_{\rm{V}}}} { \cdot {{\left( {{E_{\rm{V}}} - E} \right)}^{{1 / 2}}} \cdot
+\cfrac{1}{{{{\rm{e}}^{{{\left( {{E_{\rm{F}}} - E} \right)} / {kT}}}} + 1}}
+\cdot dE} \)</p>
+
+<p>We now evaluate the CB integral. Substituting</p>
+
+<p class=eqn>\(x = {\left( {\cfrac{{E -
+{E_{\rm{C}}}}}{{kT}}} \right)^{{1 / 2}}}\)</p>
+
+<p>then \(E = {E_{\rm{C}}} + kT \cdot {x^2}\), so \(dE = 2kTx \cdot dx\). We have</p>
+
+<p class=eqn>\(n = 8\pi {\left(
+{\cfrac{{2{m_{\rm{C}}}kT}}{{{h^2}}}} \right)^{{3 / 2}}} \cdot \int_{x =
+0}^\infty {\cfrac{{{x^2} \cdot dx}}{{{e^{{{\left( {{E_{\rm{C}}} -
+{E_{\rm{F}}}} \right)} / {kT}}}} \cdot {{\rm{e}}^{{x^2}}} + 1}}} \)</p>
+
+<p>Now consider the <i>non-degenerate</i> case (\({E_{\rm{C}}} - {E_{\rm{F}}} \gg kT\)). This
+gives</p>
+
+<p class=eqn>\(\cfrac{1}{{{e^{{{\left(
+{{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}} \cdot {{\rm{e}}^{{x^2}}} +
+1}} \approx {{\rm{e}}^{{{ - \left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}}
+\cdot {{\rm{e}}^{ - {x^2}}}\)</p>
+
+<p>The integral is now simply</p>
+
+<p class=eqn>\({{\rm{e}}^{{{ - \left(
+{{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}} \cdot \int_{x = 0}^\infty
+{{x^2} \cdot {{\rm{e}}^{ - {x^2}}} \cdot dx} = {{\rm{e}}^{{{ - \left(
+{{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}} \cdot \cfrac{{\sqrt \pi
+}}{4}\) </p>
+
+<p>giving:</p>
+
+<p class=eqn>\(n = 2{\left( {\cfrac{{2\pi
+{m_{\rm{C}}}kT}}{{{h^2}}}} \right)^{{3 / 2}}} \cdot {{\rm{e}}^{{{ - \left(
+{{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}}\) </p>
+
+<p>We define the ”effective” CB density of states:</p>
+
+<p class=eqn>\({N_{\rm{C}}} = 2{\left(
+{\cfrac{{2\pi {m_{\rm{C}}}kT}}{{{h^2}}}} \right)^{{3 / 2}}}\)</p>
+
+<p>This gives a simple expression in the non-degenerate case for the
+total concentration of CB electrons: </p>
+
+<p class=eqn>\(n = {N_{\rm{C}}} \cdot
+{{\rm{e}}^{{{ - \left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right)} / {kT}}}}\)</p>
+
+<p>In the general case, this becomes</p>
+
+<p class=eqn>\(n = {N_{\rm{C}}} \cdot \Im
+\left( {\cfrac{{{E_{\rm{C}}} - {E_{\rm{F}}}}}{{kT}}} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\Im \left( y \right) = \cfrac{4}{{\sqrt
+\pi }}\int_{x = 0}^\infty {\cfrac{{{x^2} \cdot dx}}{{{e^y} \cdot
+{\rm{e}^{{x^2}}} + 1}}} \) </p>
+
+<p>We can repeat the preceding for the VB. Here we use</p>
+
+<p class=eqn>\(x = {\left(
+{\cfrac{{{E_{\rm{V}}} - {E_{\rm{C}}}}}{{kT}}} \right)^{{1 / 2}}}\)</p>
+
+<p>Using the fact that the integrand is an even function, this gives</p>
+
+<p class=eqn>\(p = 8\pi {\left(
+{\cfrac{{2{m_{\rm{V}}}kT}}{{{h^2}}}} \right)^{{3 / 2}}} \cdot \int_{x =
+0}^\infty {\cfrac{{{x^2} \cdot dx}}{{{e^{{{\left( {{E_{\rm{F}}} -
+{E_{\rm{V}}}} \right)} / {kT}}}} \cdot {{\rm{e}}^{{x^2}}} + 1}}} \)</p>
+
+<p>In the <i>non-degenerate</i> case (\({E_{\rm{F}}} - {E_{\rm{V}}} \gg kT\))</p>
+
+<p class=eqn>\(\cfrac{1}{{{e^{{{\left(
+{{E_{\rm{F}}} - {E_{\rm{V}}}} \right)} / {kT}}}} \cdot {{\rm{e}}^{{x^2}}} +
+1}} \approx {{\rm{e}}^{{{ - \left( {{E_{\rm{F}}} - {E_{\rm{V}}}} \right)} / {kT}}}}
+\cdot {{\rm{e}}^{{x^2}}}\)</p>
+
+<p>The total concentration of VB holes in the non-degenerate case is</p>
+
+<p class=eqn>\(p = {N_{\rm{V}}} \cdot
+{{\rm{e}}^{{{ - \left( {{E_{\rm{F}}} - {E_{\rm{V}}}} \right)} / {kT}}}}\)
+</p>
+
+<p>using the ”effective” VB density of states:</p>
+
+<p class=eqn>\({N_{\rm{V}}} = 2{\left(
+{\cfrac{{2\pi {m_{\rm{V}}}kT}}{{{h^2}}}} \right)^{{3 / 2}}}\)</p>
+
+<p>In the general case, this becomes</p>
+
+<p class=eqn>\(p = {N_{\rm{V}}} \cdot \Im
+\left( {\cfrac{{{E_{\rm{F}}} - {E_{\rm{V}}}}}{{kT}}} \right)\)</p>
+
+<p>It is sometimes useful to keep track of a reference “effective” DOS:</p>
+
+<p class=eqn>\({N_0} = 2{\left( {\cfrac{{2\pi
+{m_0}kT}}{{{h^2}}}} \right)^{{3 / 2}}} = 2.5 \times {10^{19}}{\rm{
+c}}{{\rm{m}}^{ - 3}}\)</p>
+
+<p>(evaluated at \(kT = 0.0259\;{\rm{eV}}\)). Then</p>
+
+<p class=eqn>\({N_{\rm{C}}} = {\left(
+{\cfrac{{{m_{\rm{C}}}}}{{{m_0}}}} \right)^{{3 / 2}}} \cdot {N_0}\) and \({N_{\rm{V}}} = {\left(
+{\cfrac{{{m_{\rm{V}}}}}{{{m_0}}}} \right)^{{3 / 2}}} \cdot {N_0}\)</p>
+
+<p>In the non-degenerate case, we used the fact that the Fermi
+function reduces to the (simpler) Boltzmann function is sufficient when the
+occupation prob1ability is low. In the degenerate case, the occupation function\(\Im \left( x \right)\) should be used to
+find the total concentration of carriers in a parabolic band.</p>
+
+<img class=fig src="images/image013.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Semiconductors</span></li>
+
+<p>For non-degenerate semiconductors, only need to know the position
+of the fermi with respect to the band edges to find the carrier concentrations.
+This allows us to draw a simplified energy diagram that refers only to band-edge
+energies, showing energy vs. position.</p>
+
+<img class=fig src="images/image014.png">
+
+<p>Using the non-degenerate forms, it is evident that the product of
+<i>n</i> and <i>p</i> is a constant for a given semiconductor in equilibrium,
+regardless of the individual concentrations:</p>
+
+<p class=eqn>\(n \cdot p = {N_{\rm{C}}} \cdot
+{N_{\rm{V}}} \cdot {e^{ - {{\left( {E{}_{\rm{C}} - {E_{\rm{V}}}} \right)} /
+{kT}}}} = {N_{\rm{C}}} \cdot {N_{\rm{V}}} \cdot {e^{ - {{{E_{\rm{g}}}} /
+{kT}}}} = {n_i}^2\)</p>
+
+<p class=eqn>→\({n_i} = \sqrt {{N_{\rm{C}}}
+\cdot {N_{\rm{V}}}} \cdot {e^{ - {{{E_{\rm{g}}}} / {2kT}}}}\)</p>
+
+<p>The quantity \({n_i}\) is
+the intrinsic carrier concentration, which is the concentration of electrons in
+CB and holes in VB, respectively, of a pure semiconductor in equilibrium. It leads
+to the alternative forms:</p>
+
+<p class=eqn>\(n = {n_i} \cdot {{\rm{e}}^{{{\left( {{E_{\rm{F}}} - {E_i}} \right)} / {kT}}}}\), 
+    \(p = {n_i} \cdot {{\rm{e}}^{{{\left( {{E_i} -
+    {E_{\rm{F}}}} \right)} / {kT}}}}\)</p>
+
+<p>which refer to the intrinsic energy, i.e., the Fermi level of the
+intrinsic (pure) semiconductor:</p>
+
+<p class=eqn>\({E_i} = \cfrac{{{E_{\rm{C}}} +
+{E_{\rm{V}}}}}{2} - \cfrac{{kT}}{2} \cdot \ln \left(
+{\cfrac{{{N_{\rm{C}}}}}{{{N_{\rm{V}}}}}} \right) = \cfrac{{{E_{\rm{C}}} +
+{E_{\rm{V}}}}}{2} - \cfrac{{3kT}}{4} \cdot \ln \left(
+{\cfrac{{{m_{\rm{C}}}}}{{{m_{\rm{V}}}}}} \right)\) </p>
+
+<p>Notice that if \({m_{\rm{C}}} =
+{m_{\rm{V}}}\), then \({E_i}\) is
+exactly in the center of the gap. In this case, if \({E_{\rm{F}}} = {E_i}\), then \(n = p = {n_i}\) (i.e., the material is
+intrinsic). </p>
+
+<p>It should be noted that the CB electrons are not truly free; they
+remain bound to the solid to maintain net charge neutrality. So<span
+style='color:black'>mewhere above the CB edge is the vacuum level \({E_{{\rm{vac}}}}\),
+above which an electron is free of the solid:</p>
+
+<img class=fig src="images/image015.png">
+
+<p>As in metals, the minimum energy to free an electron with energy \({E_F}\) is the work function \({\Phi _w}\). For a semiconductor, \({\Phi _w}\) is not a constant, but depends
+on the carrier concentration. A more useful, constant quantity is the energy to
+free an electron from the CB edge, called the electron affinity \(\chi \):</p>
+
+<p class=eqn>\(\chi = {E_{{\rm{vac}}}} -
+{E_{\rm{C}}} = {E_{{\rm{vac}}}} - {E_{\rm{V}}} + {E_g}\) </p>
+
+<p>Using</p>
+
+<p class=eqn>\({E_{\rm{C}}} - {E_{\rm{F}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{C}}}}}{n}} \right)\) </p>
+
+<p class=eqn>\({E_{\rm{F}}} - {E_{\rm{V}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{V}}}}}{p}} \right)\) </p>
+
+<p>In semiconductors, \({\Phi _w}\)
+depends on doping. </p>
+
+<p class=eqn>\({\Phi _w} = {E_{{\rm{vac}}}} -
+{E_{\rm{F}}} = \chi + kT \cdot \ln \left( {\cfrac{{{N_{\rm{C}}}}}{n}} \right)
+= \chi - kT \cdot \ln \left( {\cfrac{{{N_{\rm{V}}}}}{p}} \right) - {E_g}\)
+</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Semiconductor: Doping</span></li>
+
+<p>When substituting B/P, called
+electron acceptors/donors, in pure Si, the dopant atom
+has one missing/extra valence electron: </p>
+
+<img class=fig src="images/image016.png">
+
+<p>The dopant atom easily ionizes, by either accepting an electron
+(B) from the VB, or donating an electron (P) into the CB, leaving the ionized
+cores stationary in the lattice.</p>
+
+<p>The Bohr model allows estimation of the ionization energy of a
+dopant. The effect of screening within the solid is incorporated into the
+Coulomb potential by substituting the permittivity \({\varepsilon _0}\) of free space with the
+permittivity \(\varepsilon \) for the
+material. The usual Bohr radius is then modified accordingly:</p>
+
+<p class=eqn>\({a_0} = \cfrac{{4\pi
+{\varepsilon _0}{\hbar ^2}}}{{{m_0}{e^2}}} \to {a_0}^* = \cfrac{{4\pi
+\varepsilon {\hbar ^2}}}{{m{e^2}}}\) </p>
+
+<p>where\(m\) is the
+effective mass of the charge carrier. Recall that the ionization energy of H is
+the Rydberg.</p>
+
+<p class=eqn>\(1{\rm{ Ryd}} = \cfrac{{{\hbar
+^2}}}{{2{m_0} \cdot {a_0}^2}} = 13.6{\rm{ eV}}\)</p>
+
+<p>The ionization energy of the dopant atom can then be written as:</p>
+
+<p class=eqn>\({V_n} = \cfrac{{{\hbar ^2}}}{{2m
+\cdot {{\left( {{a_0}^*} \right)}^2}}} = \left( {\cfrac{m}{{{m_0}}}} \right)
+\cdot {\left( {\cfrac{{{\varepsilon _0}}}{\varepsilon }} \right)^2} \cdot
+\left( {1{\rm{ Ryd}}} \right)\) </p>
+
+<p>The positions of the ionized dopant levels can be added to the
+electron energy diagram. Electron donors levels are shown at \({E_{\rm{D}}} = {E_{\rm{C}}} - {V_n}\) ,
+slightly below the conduction band. Acceptor levels are shown at \({E_{\rm{A}}} = {E_{\rm{V}}} + {V_p}\),
+slightly above the valence band. We can adopt the notation shown below to
+indicate whether a particular level is occupied. A donor level is unoccupied
+when it is ionized (it has donated an electron to the CB), leaving a
+concentration of \(N_{\rm{D}}^{\left( +
+\right)}\) ionized donors. An acceptor level is occupied when it is
+ionized (it has accepted an electron from the VB), leaving a concentration of \(N_{\rm{A}}^{\left( - \right)}\) ionized
+acceptors.</p>
+
+<img class=fig src="images/image017.png">
+
+<p>Dopant atoms contribute to the electron and hole concentrations
+by ionization. Dopant levels indicated on the energy diagram convey the electron
+energies when the dopant atoms are neutral. This is the case, for example, at \(T = 0{\rm{ K}}\), when only a single dopant
+species is present. </p>
+
+<img class=fig src="images/image018.png">
+
+<p>The carrier concentration in a doped semiconductor depends on
+various factors. With a single, shallow dopant, at 300 K, is often sufficient
+to start by assuming all shallow acceptors/donors are ionized, i.e., 
+\({E_{\rm{D}}} - {E_{\rm{F}}} \gg kT\), \(f\left( {{E_{\rm{D}}} - {E_{\rm{F}}}} \right)
+\approx 0\). For a material doped with \({N_{\rm{D}}}\)
+donors, this corresponds to \(n = {N_{\rm{D}}}\)
+and \(p = {{{n_i}^2} / {{N_{\rm{D}}}}}\).
+The offset of the Fermi level from the CB edge is then:</p>
+
+<p class=eqn>\({E_{\rm{C}}} - {E_{\rm{F}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{C}}}}}{{{N_{\rm{D}}}}}} \right)\) </p>
+
+<p>For an acceptor concentration of \({N_{\rm{A}}}\),
+we usually start by assuming \(p =
+{N_{\rm{A}}}\) and \(n = {{{n_i}^2} /
+{{N_{\rm{A}}}}}\). The energy separation of Fermi level from the VB edge
+is then </p>
+
+<p class=eqn>\({E_{\rm{F}}} - {E_{\rm{V}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{V}}}}}{{{N_{\rm{A}}}}}} \right)\)</p>
+
+<p>A diagram showing several ionization levels of impurities in Si
+is shown below [B. G. Streetman, Solid State Electronic Devices, 3rd Ed., Prentice
+Hall (1990)]. The most useful levels are doping are those close to the CB and
+VB edges. These are called <i>shallow</i> donors and acceptors. Those near the
+middle of the gap are called <i>deep levels</i> and generally act as
+recombination centers. </p>
+
+<img class=fig src="images/image019.png">
+
+<p>We assumed the dopant levels were fully ionized, that is the
+ionization energy is essentially zero. This gives \(N_{\rm{D}}^{\left( + \right)} = {N_{\rm{D}}}\),
+so \(n = {N_{\rm{D}}}\). Then find \({E_{\rm{F}}}\) using</p>
+
+<p class=eqn>\({E_{\rm{C}}} - {E_{\rm{F}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{C}}}}}{n}} \right)\)</p>
+
+<p>It is sometime necessary to check this assumption. The separation
+of the donor level from \({E_{\rm{F}}}\)is
+given by:</p>
+
+<p class=eqn>\({E_{\rm{D}}} - {E_{\rm{F}}} =
+\left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right) - \left( {{E_{\rm{C}}} -
+{E_{\rm{D}}}} \right) = \left( {{E_{\rm{C}}} - {E_{\rm{F}}}} \right) - {V_n}\)
+</p>
+
+<p>The fraction of donor states not ionized is then</p>
+
+<p class=eqn>\(f\left( {{E_{\rm{D}}} -
+{E_{\rm{F}}}} \right) = \cfrac{1}{{{\text{e}^{{{\left( {{E_{\rm{D}}} -
+{E_{\rm{F}}}} \right)} / {kT}}}} + 1}}\)</p>
+
+<p>The concentration of ionized donors gives a corrected estimate of
+\(n\) is then:</p>
+
+<p class=eqn>\(n = N_{\rm{D}}^{\left( +
+\right)} = {N_{\rm{D}}} \cdot \left[ {1 - f\left( {{E_{\rm{D}}} - {E_{\rm{F}}}}
+\right)} \right]\) </p>
+
+<p>We can now compute a corrected \({E_{\rm{F}}}\)</p>
+
+<p class=eqn>\({E_{\rm{C}}} - {E_{\rm{F}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{C}}}}}{n}} \right)\)</p>
+
+<p>This process is iterated to convergence.</p>
+
+<p>Similarly, for a material doped with \({N_{\rm{A}}}\)
+acceptors, we can start by assuming \({E_{\rm{F}}}
+- {E_{\rm{A}}} \gg kT\), \(f\left( {{E_{\rm{A}}} - {E_{\rm{F}}}} \right)
+\approx 1\), giving \(p = {N_{\rm{A}}}\). Applying </p>
+
+<p class=eqn>\({E_{\rm{F}}} - {E_{\rm{V}}} = kT
+\cdot \ln \left( {\cfrac{{{N_{\rm{V}}}}}{p}} \right)\) </p>
+
+<p>Then</p>
+
+<p class=eqn>\({E_{\rm{F}}} - {E_{\rm{A}}} =
+\left( {{E_{\rm{F}}} - {E_{\rm{V}}}} \right) - \left( {{E_{\rm{A}}} -
+{E_{\rm{V}}}} \right) = \left( {{E_{\rm{F}}} - {E_{\rm{V}}}} \right) -
+{V_{\rm{A}}}\) </p>
+
+<p>Using the revised the fraction \(f\left(
+{{E_{\rm{F}}} - {E_{\rm{A}}}} \right)\) of acceptors that are not
+ionized, we obtain a corrected estimate of \(p\):</p>
+
+<p class=eqn>\(p = {N_{\rm{A}}} \cdot f\left(
+{{E_{\rm{A}}} - {E_{\rm{F}}}} \right)\) </p>
+
+<p>As before, we iterate to convergence.</p>
+
+<p>Consider the example of Si with P at \({N_{\rm{D}}} = 2 \times {10^{16}}{\rm{
+c}}{{\rm{m}}^{ - 3}}\). The ionization energy
+is approximately \({V_n} = 0.044{\rm{
+}}\text{eV}\), and the electron
+effective mass is \({{{m_C}} / {{m_0}}} = 1.1\).
+Then \({N_{\rm{C}}} = 2.9 \times {10^{19}}{\rm{
+c}}{{\rm{m}}^{ - 3}}\). A first estimate, assuming complete ionization (\(n = {N_{\rm{D}}}\)), gives \({E_C} - {E_F} = 0.188{\rm{ eV}}\). Then</p>
+
+<p class=eqn>\({E_{\rm{D}}} - {E_{\rm{F}}} =
+\left( {0.188{\rm{ eV}}} \right) - \left( {0.044{\rm{ eV}}} \right) =
+0.144{\rm{ eV}}\).</p>
+
+<p>So the ionized fraction is reduced from 100% to \(f\left( {{E_{\rm{D}}} - {E_{\rm{F}}}} \right) =
+99.6\% \). Now our best estimate is \(n
+= 1.99 \times {10^{16}}{\rm{ c}}{{\rm{m}}^{ - 3}}\). Further iteration
+has practically no improvement, so our initial assumption is quite valid.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Charge density</span></li>
+
+<p>The total charge density in a region includes not only the mobile
+CB electrons and VB holes, but also the ionized dopants fixed within the
+lattice. Assuming single ionization of donors and acceptors, the charge density
+becomes:</p>
+
+<p class=eqn>\(\rho \left( x \right) = p\left(
+x \right) - n\left( x \right) + N_{\rm{D}}^{\left( + \right)}\left( x \right)
+- N_{\rm{A}}^{\left( - \right)}\left( x \right)\) </p>
+
+<p>We expect charge neutrality (\(\rho
+= 0\)) in a uniformly doped region, with no external influence, so: </p>
+
+<p class=eqn>\(n + N_a^{\left( - \right)} = p
++ N_d^{\left( + \right)}\)</p>
+
+<p>The densities must satisfy: </p>
+
+<p class=eqn>\(n = {n_i} \cdot {e^{{{\left(
+{{E_{\rm{F}}} - {E_i}} \right)} / {kT}}}}\), and \(p = {n_i} \cdot {e^{{{\left( {{E_i} - {E_{\rm{F}}}}
+\right)} / {kT}}}}\) </p>
+
+<p>The ionized dopant concentrations are</p>
+
+<p class=eqn>\(N_{\rm{A}}^{\left( - \right)}
+= {N_{\rm{A}}} \cdot \left[ {1 - f\left( {{E_{\rm{F}}} - {E_{\rm{A}}}} \right)}
+\right]\), \(N_{\rm{D}}^{\left( +
+\right)} = {N_{\rm{D}}} \cdot \left[ {1 - f\left( {{E_{\rm{D}}} - {E_{\rm{F}}}}
+\right)} \right]\) </p>
+
+<p>To find \({E_{\rm{F}}}\),
+we can apply a simple algorithm: </p>
+
+<p class=eqn>If \(n + N_{\rm{A}}^{\left( -
+\right)}\gt p + N_{\rm{D}}^{\left( + \right)}\), increase \({E_{\rm{F}}}\) </p>
+
+<p class=eqn>If \(n + N_{\rm{A}}^{\left( -
+\right)}\lt p + N_{\rm{D}}^{\left( + \right)}\), decrease \({E_{\rm{F}}}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Charge Neutrality</span></li>
+
+<p>If \({N_{\rm{A}}} = 0\)
+and \({N_{\rm{D}}} \gg {n_i}\), then \({N_{\rm{D}}} \approx {N_{\rm{D}}}^{\left( +
+\right)}\) </p>
+
+<p class=eqn>\(n = {N_{\rm{D}}} + p \approx
+{N_{\rm{D}}}\), \(p \approx \cfrac{{{n_i}^2}}{{{N_{\rm{D}}}}}\)</p>
+
+<p><i>Co-doping</i> is when both acceptors and donors are present in
+the same region. If \({N_{\rm{D}}} -
+{N_{\rm{A}}} = \Delta n \gg {n_i}\), we can
+still assume full ionization: \({N_{\rm{D}}}^{\left(
++ \right)} = {N_{\rm{D}}}\) , \({N_a}^{\left(
+- \right)} = {N_a}\) However, \({N_{\rm{A}}}\)
+of the donated electrons serve to ionize (fill) the acceptor levels: Now </p>
+
+<p class=eqn>\(n \approx \Delta n\), \(p \approx \cfrac{{{n_i}^2}}{{\Delta n}} \ll \Delta n\)</p>
+
+<p>This is called <i>compensation</i>. For example, assume \({N_{\rm{D}}} = 8 \times {10^{16}}\;
+    {\rm{cm}}^{ - 3}\) and \({N_{\rm{A}}}
+    = 2 \times {10^{16}}\;{\rm{cm}}^{-3}\). So \(n \approx {N_{\rm{D}}} - {N_{\rm{A}}} = 6 \times
+    {10^{16}}\;{\rm{cm}}^{-3}\).</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The semiconductor GaAs has the following parameters (all values at 
+        \(T = 300{\rm{ K}}\)):</li>
+    <p class=prob1>\({E_g} = 1.42\;{\rm{eV}}\) — bandgap</p>
+    <p class=prob1>\({{{m_{\rm{C}}}} / {{m_0}}} =0.067\) — electron effective mass</p>
+    <p class=prob1>\({{{m_{\rm{V}}}} / {{m_0}}} =0.48\) — hole effective mass</p>
+    <ol class=prob1a>
+        <li class=prob1a>Consider the undoped (intrinsic) material. Find:</li>
+        <ol class=prob1ai>
+            <li class=prob1ai>\({N_{\rm{C}}}\) — conduction-band effective DOS</li>
+            <li class=prob1ai>\({N_{\rm{V}}}\) — valence-band effective DOS</li>
+            <li class=prob1ai>\({n_i}\) — intrinsic carrier concentration</li>
+            <li class=prob1ai>\({E_i} - {E_{\rm{V}}}\) — separation of the intrinsic level from the
+                valence-band edge</li>
+        </ol>
+    <li class=prob1a>Assume the material is doped with \({N_{\rm{D}}} = 4.0 \times
+        {10^{16}}\;{\rm{cm}}^{ - 3}\) donors (e.g., S). The donor ionization energy is 
+        \({V_n} = 0.050\;{\rm{eV}}\). The acceptor concentration is zero. Find</li>
+        <ol class=prob1ai>
+            <li class=prob1ai>\({E_{\rm{F}}} - {E_{\rm{V}}}\) — separation of the Fermi level from the
+                valence-band edge</li>
+            <li class=prob1ai>\(n\) — electron concentration</li>
+            <li class=prob1ai>\(p\) — hole concentration</li>
+            <li class=prob1ai>\({{{N_{\rm{D}}}^{\left( + \right)}} /
+                {{N_{\rm{D}}}}}\) — fraction of ionized donors</li>
+        </ol>
+    <li class=prob1a>Assume the donor concentration is zero, but the material is doped with 
+        \({N_{\rm{A}}} = 2.0 \times {10^{16}}\;{\rm{cm}}^{ - 3}\) acceptors (e.g.,
+        Zn). The acceptor ionization energy is \({V_p} = 0.080\;{\rm{eV}}\). Find</li>
+        <ol class=prob1ai>
+            <li class=prob1ai>\({E_{\rm{F}}} - {E_{\rm{V}}}\) — separation of the Fermi level from the
+                valence-band edge</li>
+            <li class=prob1ai>\(n\) — electron concentration</li>
+            <li class=prob1ai>\(p\) — hole concentration</li>
+            <li class=prob1ai>\({{{N_{\rm{A}}}^{\left( - \right)}} /
+                {{N_{\rm{A}}}}}\) — fraction of ionized acceptors</li>
+        </ol>
+    <li class=prob1a>Assume the donor concentration is \({N_{\rm{D}}} = 
+        4.0 \times {10}^{16}\;{\rm{cm}}^{-3}\) (\({V_n} = 0.050\;{\rm{eV}}\)) and the acceptor concentration is 
+        \({N_{\rm{A}}} = 2.0 \times {10}^{16}\;{\rm{cm}}^{ - 3}\) (\({V_p} = 0.080\;{\rm{eV}}\)). Find</li>
+        <ol class=prob1ai>
+            <li class=prob1ai>\({E_{\rm{F}}} - {E_{\rm{V}}}\) — separation of the Fermi level from the
+                valence-band edge</li>
+            <li class=prob1ai>\(n\) — electron concentration</li>
+            <li class=prob1ai>\(p\) — hole concentration</li>
+            <li class=prob1ai>\({{{N_{\rm{D}}}^{\left( + \right)}} /
+                {{N_{\rm{D}}}}}\) — fraction of ionized donors</li>
+            <li class=prob1ai>\({{{N_{\rm{A}}}^{\left( - \right)}} /
+                {{N_{\rm{A}}}}}\) — fraction of ionized acceptors</li>
+        </ol>
+    </ol>
+ </div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

@@ -1,0 +1,15 @@
+{
+    "series": "",
+    "edition": "Crystallography",
+    "copyright": "© 2024 SPAhrenTech.com",
+    "chapters": {
+        "TransSymm": "Transformations and Symmetry",
+        "PointGroups": "Point Groups",
+        "SpaceGroups": "Space Groups",
+        "XRayDiff": "X-Ray Diffraction",
+        "StrucFac": "Structure Factors",
+        "Patterson": "Patterson",
+        "DirectMethods": "Direct Methods",
+        "ElectronDiff": "Electron Diffraction"
+     }
+}

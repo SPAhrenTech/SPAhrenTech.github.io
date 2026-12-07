@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {      
+            await addChapLabels("../labels.json", "TEM","../../..");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>What is TEM?</span></li>
+
+<p>TEM can stand for either <u>t</u>ransmission <u>e</u>lectron
+<u>m</u>icroscope (an instrument) or <u>t</u>ransmission <u>e</u>lectron <u>m</u>icroscopy
+(a technique). We will use both meanings in this course. </p>
+
+<p>First of all, why would we choose to use electrons instead
+of light to image nanomaterials? Electrons require high-vacuum conditions to
+propagate freely, and cannot be readily focused by our eyes. Visible light can
+travel through air, as well as many transparent liquids and solids, and can be
+easily imaged by human eyes.</p>
+
+<p>What are electrons? We most often think of electrons as
+negatively charged, fundamental particles. They move quite freely inside
+conductors; that motion is the basis for all of our electrical power and
+electronic devices. They are very light, but not massless. But all particles
+also have a wave aspect, which implies a wavelength and frequency. </p>
+
+<p>Light can be thought of as electromagnetic waves, which have
+a wavelength and frequency, and which, when in a vacuum, propagate at the speed
+of light, not surprisingly. But light may be equivalently described as massless
+particles: photons. </p>
+
+<p>1) Shorter wavelength: The wavelengths of both electrons and
+photons depend on their energy, but, since electrons have mass, while photons
+do not have mass, the wavelength of an electron is always less than that of a
+photon with the same energy. We will see that the imaging resolution of a
+microscope is highly dependent on the wavelength of the illuminating radiation
+(electrons or photons), due to diffraction effects, with shorter wavelengths
+resulting in higher resolving power (resolution of smaller features). In a
+vacuum, the wavelengths of both electrons and photons decrease with increasing
+energy. With electrons, we can achieve much higher energies, and a broader
+range of energies, without significantly altering our imaging system. Visible
+light only spans wavelengths from roughly 400-700 nm, and though nearly perfect
+refracting or reflecting lenses are available in this range, the same designs
+are not effective for much shorter wavelengths. These shorter E-M light waves,
+such as X-rays, having wavelengths less than 10 nm, require specialized lenses,
+which may use diffraction to focus, and the quality of these has greatly
+improved in recent decades. But X-ray microscopes require high-brightness
+sources, such as synchrotrons, which are much less compact than electron
+microscope, and may be best suited to biological imaging, due to the challenges
+in preserving living tissue in the vacuum of an electron microscope column.</p>
+
+<p>The quality of lenses must also be considered, and electron
+lenses cannot be made with nearly the perfection of visible-light lenses. The
+Rayleigh criterion is often uses to estimate the resolving power of a lens</p>
+
+<p class=eqn>\(\delta \approx \lambda / {2\sin \beta }\)</p>
+
+<p>where \(\delta \) is the smallest resolvable feature size, \(\lambda
+\) is the wavelength and \(\beta \)
+is the semi-angle of collection by the lens. Due to aberrations in electron
+lenses (which we will discuss), TEMs are generally limited to quite small
+values of \(\beta \), but the much shorter
+wavelengths still merit this compromise. For example, at 200 KeV (units to be
+discussed later), an electron has a wavelength of only 0.0025 nm.
+Unfortunately, the best resolution of a TEM operated at 200 KeV is not much
+less than 0.10 nm, but that is still much better than the best resolution of
+any current optical (or even X-ray) microscope.</p>
+
+<p>2) Control of wavelength: Wavelength depends on energy, and
+for electrons, the energy results from acceleration through an electrical
+potential (voltage). Variable electrical power supplies are relatively common
+(although the voltages needed for TEM are exceptionally high.) With a good
+voltage source, our electron energy can not only be adjusted to meet certain
+conditions, but can also transfer the same energy to all of the beam electrons,
+so the electron beam is very nearly monochromatic. For visible light,
+monochromatic illumination requires either a filter or grating from a broad
+spectrum source, which reject the unwanted energies, or a laser, which usually
+has a fixed wavelength.</p>
+
+<p>3) Smaller probe sizes: The minimum size to which a beam can
+be focused by a lens to form a small probe is closely related to the resolving
+power of the lens. These two configurations are, in fact, related by a
+principle of reciprocity, with \(\delta \)
+now representing the minimum probe size. In scanning electron microscopy, as
+well as scanning TEM, we often wish to generate one or more forms of signal by
+illuminating the smallest possible sample volume with a focused probe. Thus,
+shorter wavelengths again give the advantage to high-energy electrons over
+light for imaging nanomaterials.</p>
+
+<p>4) Interaction with core electrons: Different types of
+radiation (e.g., electrons, photons, neutrons, He ions) all interact with
+matter in different ways, and certainly all have their advantages and
+disadvantages towards their use for imaging. But both electrons and X-ray
+photons are ionizing radiation, causing core electrons to be ejected from
+atoms. One outcome of ionization is X-ray fluorescence. The characteristic
+X-ray spectra of atoms are well known, so identification of the constituent
+elements is possible by detection of the X-rays when a specimen is exposed to
+the microscope beam, providing a method for chemically sensitive detection of
+most of the elements on the periodic table.</p>
+
+<li class=sec><span class=sec>A brief history of microscopy &amp; diffraction (I)</span></li>
+<p>Invention of the earliest simple optical microscope is
+credited to van Leeuwenhoek in the 1670s (<a class="fig link" href="#History1"></a>). He built a stage that allowed
+positioning a sample with respect to a single glass lens, similar to a
+magnifying glass. Shortly thereafter, Hooke built the first compound
+microscope, which reduces the strain on the eye for focusing. Optical
+microscopes developed substantially over the next two centuries, and by the
+late 1800s, Airy, Rayleigh, and Abbe had all developed theoretical models for
+optical microscopy and limitations on the best achievable resolution, which was
+realized to be limited by the wavelength of light. In the early 20<sup>th</sup>
+century, J. J. Thomson realized that electrons were charged particles. He
+accelerated them through an electrical potential and deflected them in a
+magnetic field, which allowed measurement of their charge-to-mass ratio. Von
+Laue and the Braggs won Nobel prizes in 1914 and 1915, respectively, for
+discovering X-ray diffraction and realizing that this provided both evidence of
+crystal structure in materials and a means to determine that structure.</p>
+
+<img class=fig id="History1" src="images/image001.png" alt="History1">
+<li class="fig caption" id_ref="History1">Early microscope technology and contributing scientists.</li>
+
+<li class=sec><span class=sec>A brief history of microscopy &amp; diffraction (II)</span></li>
+<p>In the 1920s, de Broglie (<a class="fig link" href="#History2"></a>) proposed that not only light, but
+also electrons and all matter and energy have both a wave and a particle
+nature. Shortly thereafter, G. P. Thomson, and separately Davisson and Germer,
+observed the diffraction of electrons from crystals, which proved wave/particle
+duality. But, in contrast to X rays, which do not have electrical charge,
+electrons undergo many scattering events when interacting with crystals. Bethe
+developed one of the first theories of dynamical electron diffraction to explain
+the propagation of a high-energy electron through a crystal. </p>
+
+<p>It was the charge of the electrons that inspired engineers
+to consider forming images with electrons. They realized that it was possible
+to focus the electrons with either electric or magnetic fields. Busch, Ruska,
+Knoll, and Rudenberg are credited with much of the early technology that
+emerged in the 1930s and 40s that enabled electron microscopy. It was then that
+electron microscopy and its application to materials began to flourish. Scientists
+such as Cowely, Howie, Spence, Tanaka, Hirsch, and Gjønnes are credited with contributions in the
+following decades towards the development of electron diffraction and imaging
+techniques that form the basis for modern transmission electron microscopy.</p>
+
+<img class=fig id="History2" src="images/image002.png" alt="History2">
+<li class="fig caption" id_ref="History2">Contributors to modern electron imaging and diffraction.</li>
+
+<li class=sec><span class=sec>Electron microscopy facilities</span></li>
+<p>There are a number of high-end user facilities throughout
+the U.S. that provide access to cutting-edge or highly specialized, as well as
+routine, electron microscopy analysis. Some notable examples are listed below:</p>
+
+<p><u>National Laboratories:</u></p>
+<p><a href="http://www.anl.gov/cnm/group/electron-microscopy-center">Electron Microscopy Center</a>
+at Argonne National Laboratory, now part of the Center for Nanoscale Materials.</p>
+
+<p><a href="https://www.bnl.gov/cfn/facilities/microscopy.php">Electron Microscopy Facility</a>
+in the Center for Functional Nanomaterials at Brookhaven National Laboratory </p>
+
+<p><a href="http://foundry.lbl.gov/facilities/ncem/">National Center for Electron Microscopy</a>
+within the Molecular Foundry at Lawrence Berkeley National Laboratory</p>
+
+<p><u>Universities:</u></p>
+<p><a href=https://asu.corefacilities.org/service_center/show_external/3195/john-m-cowley-center-for-high-resolution-electron-microscopy-chrem">
+Center for High-Resolution Electron Microscopy</a> at Arizona State University</p>
+
+<p><a href="http://www.lehigh.edu/nano/emf_facility.html">Center for Advanced Materials and Nanotechnology</a>
+at Lehigh University</p>
+
+<p><a href="http://bio3d.colorado.edu/">Boulder Laboratory for 3-D Electron Microscopy of Cells</a>
+ at University of Colorado, Boulder</p>
+
+<li class=sec><span class=sec>Commercial TEM models and manufacturers</span></li>
+<p>Four companies have made commercially available TEMs
+and S/TEMs in recent decades (<a class="fig link" href="#TEM_Models"></a>): <a href="hitachi-hta.com">Hitachi</a>, 
+<a href="http://www.jeol.com/">JEOL</a>, <a href="www.fei.com">FEI</a> (now ThermoScientific),
+and Zeiss (which seems to have discontinued selling TEMs). RCA, Seimens, and Philips were all early providers of commercial
+TEMs.  <a href="http://www.nion.com/index.html">Nion</a> manufactures dedicated STEMs. </p>
+
+<img class=fig id="TEM_Models" src="images/image003.png" alt="TEM models">
+<li class="fig caption" id_ref="TEM_Models">Some (relatively) recent TEM models.</li>
+
+<li class=sec><span class=sec>Evolution of commercial TEMs</span></li>
+<p>Some early TEM models used permanent magnets, rather than
+electromagnets, for focusing, or were were inverted with respect to current,
+top-down models, having the electron source below the viewing screen (<a class="fig link" href="#OlderModels"></a>).
+Electon-sensitive film was used for several decades as the primary means of
+recording images. Modern TEMs have digital control and digital cameras, most
+often using CCD or CMOS sensors, with incident electrons converted to light on
+a phosphor, then back into electrons for readout. The increase to accelerating
+potentials exceeding 100 KV has required higher vacuums, both for generating
+the beam and preserving the specimen.</p>
+
+<img class=fig id="OlderModels" src="images/image004.png" alt="OlderModels">
+<li class="fig caption" id_ref="OlderModels">TEM designs through the years.</li>
+
+<li class=sec><span class=sec>Imaging and presentation software</span></li>
+<p>Digital image capture and presentation requires software to
+control and readout the camera, archive the images, and transform them for
+presentation. Most image recording software is camera specific and proprietary,
+but some very useful software for these purposes is now free for manipulating
+saved images in common formats (e.g., TIFF). <a href="www.gatan.com/products/tem-analysis/gatan-microscopy-suite-software">
+Digital Micrograph</a> (Gatan) and <a href="imagej.nih.gov/ij/">ImageJ</a>
+(NIH) both allow image capture from various cameras.
+Digital Micrograph is available in a free offline version, with a powerful
+scripting language for image-related computations. ImageJ is free, and plug-ins
+are available for a range of common tasks. Photoshop, and its freeware
+counterpart, <a href="https://www.gimp.org/">GIMP</a>, both provide for image processing, with some features for
+annotation. Illustrator also has a freeware counterpart, <a href="https://inkscape.org/">Inkscape</a>, and both
+provide a range of tools to annotate figures that can be exported into final
+documents or presentations.</p>
+
+<li class=sec><span class=sec>Higher voltage/energy</span></li>
+<p>It seems reasonable, upon first thought, that shorter
+wavelengths allow for higher resolution images. We will see later that the
+diffraction-limited resolvable feature size is smaller, and lens aberrations
+are less severe, when higher energy electrons are used. But is it always better
+to have a higher voltage/higher energy electron microscope? We can penetrate
+through a thicker specimen with a higher energy beam. But, on the other hand,
+if we are trying to image the surface of a thick specimen, we may not want the
+beam to penetrate below the sample surface, because this will generate a larger
+interaction volume and ultimately reduce the image resolution, so a lower
+voltage may be better. With more energy per electron, images will be more
+intense, but then there is less image contrast. Diffraction patterns scale as
+inverse wavelength, so with a higher energy, there will be more diffraction
+features present, but those features will be more closely spaced, making it
+more difficult to isolate particular reflections, as is needed for dark-field
+imaging. High-energy electrons cause less charging of thin specimens, which can
+improve imaging, but can also alter crystal structure, and particularly affect
+biological samples. Lastly, higher energy requires a larger, more expensive and
+complex voltage source, a bigger/taller beam column, higher level of vacuum,
+and greater shielding from unwanted radiation.</p>
+
+<p>The distinction is sometimes made between high-voltage (1-3
+MV) and intermediate voltage (&lt;1 MV) TEMs. The most popular for laboratory
+use have maximum voltages of 200-400 KV. Higher resolutions require more ideal
+laboratory environmental conditions, such as vibration isolation, magnetic
+shielding, and specialized air control. The biggest resolution improvements in
+recent years have come from new types of aberration correctors, which replace
+conventional lenses with ideal lenses. Resolution improvements from continuing
+to higher energies are only incremental, and usually a particular need must
+exist to justify the higher-voltage instruments.</p>
+
+<li class=sec><span class=sec>Units: length</span></li>
+<p>Microscopes may be useful in imaging features as large as
+ants or insects, on the scale of 1 mm (1 mm=10<sup>-3</sup> m). A common
+reference is the width of a human hair, roughly 50-100 &mu;m (1 &mu;m=10<sup>-6</sup> m). Topographic features
+on a compact disk are on a scale of a few &mu;m,
+a few times larger than the wavelength of visible light (<a class="fig link" href="#UnitsLength"></a>). Viruses, such as
+influenza, are sub-micron, typically 100-200 nm (1 nm=10<sup>-9</sup> m).
+Nanoparticles and quantum dots are usually considered to be aggregates of
+matter smaller than about 100 nm. Carbon nanotubes are some of the most widely
+recognized nanomaterials, perhaps spurring much of the modern interest in
+nanoscience. Nanotubes range in diameter from slightly bigger than 1 nm to
+around 10 nm. The interplanar spacings in crystalline materials are usually
+smaller than 1 nm. A common unit of measure for crystal lattice spacings is
+angstroms (1 &#8491;=10<sup>-10</sup> m). The resolution of so-called “dumbbells” -
+individual atomic columns in crystal Si, having sub-Å spacing, is considered
+one of the showpieces of the most recent generation of high-resolution scanning
+TEMs, which use new detector geometries and aberration correctors to push the
+conventional resolution limitations.</p>
+
+<img class=fig id="UnitsLength" src="images/image005.png" alt="UnitsLength">
+<li class="fig caption" id_ref="UnitsLength">The different length scales we encounter.</li>
+
+<li class=sec><span class=sec>Units: angle</span></li>
+<p>A useful way to think of an angle is the ratio of the length
+of an arc segment of a circle to the radius of the circle (<a class="fig link" href="#UnitsAngle"></a>). With this
+definition, angles are automatically given in radians (rad). As a ratio,
+radians are essentially dimensionless units, so it is sometimes appropriate to
+omit the units when computing with rad. The circumference of a circle is \(2\pi r\), 
+so there are \(2\pi \) rad in a full complete circle. Since \(\pi \) is irrational 
+(\(\pi = 3.14159...\)) , we may be more
+familiar with angles measured in degrees (°). There are 360° in a circle (i.e.,
+\(360^\circ = 2\pi \;{\rm{ rad}}\)).
+Any number can be multiplied or divided by unity (1), so we convert using</p>
+
+<p class=eqn>\(1 = \cfrac{{180^\circ
+}}{{\pi {\rm{\;rad}}}} = 57.3\;\cfrac{{{\rm{deg}}}}{{{\rm{rad}}}}\)<p>
+
+<img class=fig id="UnitsAngle" src="images/image006.jpg" alt="angles">
+<li class="fig caption" id_ref="UnitsAngle">Degrees and radians for measuring angles.</li>
+
+<li class=sec><span class=sec>Small-angle approximation</span></li>
+<p>One context where radians are preferred to degrees is when
+the angles are very small, especially when trigonometric functions are
+involved. (This is often the case in TEM, where we said the semi-angle of
+collection by electron lenses is kept quite small, due to aberrations.) By
+definition, the sine of an angle inscribed in a right triangle is the length of
+the side opposite, \(y\), divided by the hypotenuse \(h\), i.e., \(\sin
+\theta = y/h\) If \(y\) is small, the side opposite
+is approximately an arc segment in a circle of radius \(h\). 
+Thus, the angle &mdash; in radians &mdash; is \(\theta \approx y/h\). So for small angles, \(\sin \theta \approx \theta \). Similarly
+reasoning gives \(\cos \theta \approx 1\)
+(or \(\cos \theta \approx 1 - {\theta ^2}/2\), if greater accuracy is needed.) To
+lowest order, we also have \(\tan \theta
+\approx \theta \) (<a class="fig link" href="#SmallAngle"></a>).</p>
+
+<img class=fig id="SmallAngle" src="images/image007.jpg" alt="small_angles">
+<li class="fig caption" id_ref="SmallAngle">Trigonometric functions at small angles.</li>
+
+<p>So what is a “typical” small angle? The distinction is a bit
+arbitrary, but a common threshold is 10 mrad (1 mrad =10<sup>-3</sup> rad).
+Don&apos;t believe me? Enter 0.01 into your calculator. Be sure you are in rad mode,
+and press “sin”. The result is \(\sin(0.010{\rm{ rad}}) = 0.0099998...\), so the approximation is quite
+adequate up to a few tens of mrad. For reference, you may know that the angle
+subtended by both the sun and moon, when viewed from the earth&apos;s surface is
+about \(0.50^\circ = 8.7{\rm{\;rad}}\);
+slightly less than 10 mrad, so, small by our standards.</p>
+
+<li class=sec><span class=sec>Physical constants and units</span></li>
+A few physical constants are needed to quantify electron diffraction pattern
+and image formation (<a class="tbl link" href="#PhysConst"></a>). The fundamental charge on an electron is denoted \(e\), the speed of light in a vacuum is \(c\), 
+Planck&apos;s constant &mdash; of purely
+quantum-mechanical origin &mdash; is \(h\), and the electron rest mass is \(m_0\).</p>
+
+<li class="tbl caption" id_ref="PhysConst">Physical constants relevant to TEM.</li>
+<table class=tbl id="PhysConst">
+<tr>
+  <th class=notes style="text-align:left;">quantity</th>
+  <th class=notes>symbol</th>
+  <th class=notes style="text-align:left;">value</th>
+ </tr>
+ <tr>
+  <td style="text-align:left;">elementary charge</td>
+  <td>\(e\)</td>
+  <td style="text-align:left;">\(e = 1.60 \times {10}^{-19}\text{ C}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">speed of light</td>
+  <td>\(c\)</td>
+  <td style="text-align:left;">\(c = 3.00 \times {10}^8 \text{ m/s}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">Planck&apos;s constant</td>
+  <td>\(h\)</td>
+  <td style="text-align:left;">\(h = 6.63 \times {10}^{-34}\text{ J/s}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">electron rest mass</td>
+  <td>\({m_0}\)</td>
+  <td style="text-align:left;">\({m_0} = 9.11 \times {10}^{-31}\rm{ kg}\)</td>
+ </tr>
+</table>
+
+<p>We have already assumed some knowledge of physical units. In the SI system,
+force is given in newtons (N), energy is given in joules (J), electric
+potential (voltage) in volts (V), electric current in amperes (A). But when
+discussing the energy of electrons or other charged particles, there is another
+important unit: the electron volt (eV). An electron at an electrical potential
+of 1 V has a potential energy of 1 eV (<a class="tbl link" href="#PhysUnits"></a>).</p>
+
+<li class="tbl caption" id_ref="PhysUnits">Physical units relevant to TEM.</li>
+<table class=tbl id="PhysUnits">
+ <tr>
+  <th class=notes style="text-align:left;">unit</th>
+  <th class=notes>symbol</th>
+  <th class=notes style="text-align:left;">definition</th>
+ </tr>
+ <tr>
+  <td style="text-align:left;">newton</td>
+  <td>N</td>
+  <td style="text-align:left;">\(1\;\rm{N} = 1 \rm{kg\cdot m/s^2}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">joule</td>
+  <td>J</td>
+  <td style="text-align:left;">\( 1\;\rm{J} = 1 \rm{N/m} \)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">volt</td>
+  <td>V</td>
+  <td style="text-align:left;">\(1\;\rm{V} = 1 \rm{J/C}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">ampere</td>
+  <td>A</td>
+  <td style="text-align:left;">\(1\;{\rm{A}}=1\rm{C/s}\)</td>
+ </tr>
+ <tr>
+  <td style="text-align:left;">electron volt
+  <td>eV</td>
+  <td style="text-align:left;">\(1\;\rm{eV} = 1.602 \times 10^{- 19}\rm{J}\)</td>
+ </tr>
+</table>
+</div>
+
+<p>There are some useful shortcuts that crop up. For example, we
+often encounter the product \(h \cdot c = {\rm{
+}}1240{\rm{ eV}} \cdot {\rm{nm}} = 1.24{\rm{ KeV}} \cdot {\rm{nm}}\). If
+we apply Einstein&apos;s energy-mass relationship to electrons, we will find \({m_0}{c^2} = 511{\rm{ KeV}}\).</p>
+
+<li class=sec><span class=sec>Electric potential</span></li>
+<p>One of the most common ways to generate a high-energy
+electron beam is by using a high-voltage power supply. Every point in space can
+be assigned a scalar (number) that gives its electric potential \(\Phi \). The electric field is the negative
+gradient of the electric potential: \( \vec{E} = - \vec{\nabla}  \Phi \). If we are only interested in a one-dimensional line,
+(running down our microscope column), there is just one coordinate, <i>z</i>,
+and we have:</p>
+
+<p class=eqn>\({E_z} = -\cfrac{{d\Phi }}{{dz}}\)</p>
+
+<p>Only differences in electric potential are important, and
+indicate the presence of an electric field. So if we know the field at some
+point \(z = 0\), at some other \(z\) we have:</p>
+
+<p class=eqn>\(\Phi \left( z \right)
+= \Phi \left( 0 \right) - \int\limits_{z' = 0}^z {{E_z} \cdot dz'} \)</p>
+
+<p>Let&apos;s assign \(z = L\)
+as ground: \(\Phi \left( L \right) = 0\),
+and \(z = 0\) as some specified
+potential \( - V\): \(\Phi \left( 0 \right) = - V\). If we know
+the field is uniform between 0 and \(L\), we have a linearly varying
+potential in this region:</p>
+
+<p class=eqn>\(\Phi \left( z \right)
+= - V \cdot \left( {1 - \cfrac{z}{L}} \right)\) and \({E_z} = - \cfrac{V}{L}\)</p>
+
+<li class=sec><span class=sec>Potential energy</span></li>
+
+<p>A particle with charge \(q\) in a region with an electric
+field \( \vec{E} \) experiences a force \( \vec{F} = q\vec{E} \). The charge on one electron is \(q= -e\). 
+So in the preceding example:</p>
+
+<p class=eqn>\({F_z} = - e \cdot
+\left( { - \cfrac{V}{L}} \right) = \cfrac{{eV}}{L}\)</p>
+
+<p>To move an electron from \(z
+= L\) (ground) to \(z = 0\), we
+must do work by applying an opposite force in this region:</p>
+
+<p class=eqn>\(W = - \int
+{\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+F} \cdot
+d\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}} \over
+r} } = - \int_{z' = L}^0 {{F_z} \cdot dz'} = e \cdot V\)</p>
+
+<p>This work is stored in the configuration as additional
+potential energy with respect to ground (<a class="fig link" href="#PotenEnergy"></a>):</p>
+
+<p class=eqn>\(U\left( 0 \right) =
+U\left( L \right) + W\)</p>
+
+<img class=fig id="PotenEnergy" src="images/image008.png" alt="PotenEnergy">
+<li class="fig caption" id_ref="PotenEnergy">Potential energy in a uniform electric field.</li>
+
+<p>Let&apos;s say ground has no potential energy: \(U\left( L \right) = 0\). If the particle
+starts from rest at \(z = 0\), it
+initially has no kinetic energy <i>K,</i> so the potential energy at this point
+give its total energy everywhere:</p>
+
+<p class=eqn>\({E_{tot}} = e \cdot V
+= U\left( z \right) + K\left( z \right)\)</p>
+
+<p>As the electron accelerates down the column, the potential
+energy at \(z = 0\) is converted to kinetic
+energy (<a class="fig link" href="#TotalEnergy"></a>) at \(z = L\), i.e., \(U\left( 0 \right) \to K(L)\).</p>
+
+<img class=fig id="TotalEnergy" src="images/image009.png" alt="TotalEnergy">
+<li class="fig caption" id_ref="TotalEnergy">Potential energy becomes kinetic energy as an electron accelerates.</li>
+
+<li class=sec><span class=sec>Electron wavelength</span></li>
+<p>A moving particle has kinetic energy and momentum. One of
+the most important concepts of quantum mechanics is the connection between
+momentum and wavelength, as proposed by de Broglie:</p>
+
+<p class=eqn>\(p = \cfrac{h}{\lambda}\)</p>
+
+<p>This relation uniquely relates a wave property (wavelength)
+to a particle property (momentum), thereby implying wave-particle duality. But we are often 
+not so concerned with momentum; instead we want to
+know the wavelength of an electron moving with a particulate kinetic energy \(E\),
+since that is directly related to the accelerating potential (\(E = e \cdot V\)). We mentioned high- and
+intermediate-energy electron microscopes, where the energy is on the order of
+the electron rest-mass energy \({m_0}{c^2}\).
+This indicates that we need to consider relativistic effects. In particular,
+the kinetic energy of a moving electron must be added to its rest-mass energy
+to find the relativistic mass energy:</p>
+
+<p class=eqn>\(m{c^2} = E + {m_0}{c^2}\)</p>
+
+<p>Relativity also reveals that</p>
+
+<p class=eqn>\(m = \gamma {m_0}\)</p>
+
+<p>where \(\gamma \) is the Lorentz factor</p>
+
+<p class=eqn>\( \gamma = \cfrac{1}{\sqrt {\left( 1 - {v/c}^2 \right)} } \)</p>
+
+<p>Here \(v\) is the
+speed. We can relate speed to momentum using \(p
+= mv\) to establish a well-known relation in relatively:</p>
+
+<p class=eqn>\({\left( {m{c^2}}
+\right)^2} = {\left( {{m_0}{c^2}} \right)^2} + {\left( {pc} \right)^2}\)</p>
+
+<p>Now we use the de Broglie relation and substitute:</p>
+
+<p class=eqn>\(\lambda =
+\cfrac{h}{p} = \cfrac{{hc}}{{pc}} = \cfrac{{hc}}{{\sqrt {{{\left( {E +
+{m_0}{c^2}} \right)}^2} - {{\left( {{m_0}{c^2}} \right)}^2}} }}\) </p>
+
+<p>After a little algebra:</p>
+
+<p class=eqn>\(\lambda =
+\cfrac{{hc}}{{\sqrt {E \cdot \left( {E + 2{m_0}{c^2}} \right)} }}\)</p>
+
+<p>Use this form to calculate the electron wavelength in the TEM!</span></p>
+
+<li class=sec><span class=sec>Electron wavelength approximations</span></li>
+<p>At much lower energies ( \(E \ll 2{m_0}{c^2}\) ),
+we can approximate \(E + 2{m_0}{c^2} \approx 2{m_0}{c^2}\), so </p>
+
+<p class=eqn>\(\lambda \approx
+\cfrac{{hc}}{{\sqrt {E \cdot \left( {2{m_0}{c^2}} \right)} }} =
+\cfrac{h}{{\sqrt {2{m_0}E} }} = {\lambda _{nr}}\) </p>
+
+<p>Do NOT use this form to compute the wavelength of TEM electrons!</p>
+
+<p>This <i>non-relativistic</i> form will overestimate the wavelength
+at high energies. Notice that the two are related by:</p>
+
+<p class=eqn>\(\lambda =
+\cfrac{{{\lambda _{nr}}}}{{\sqrt {1 + \left( {\cfrac{E}{{2{m_0}{c^2}}}}
+\right)} }}\)</p>
+
+<p>so \(\lambda &lt;{\lambda _{nr}}\).</p>
+
+<p>Oddly, we sometimes do use the non-relativistic form, but
+substitute a corrected energy that gives the right wavelength.</p>
+
+<p class=eqn>\(\lambda =
+\cfrac{h}{{\sqrt {2m{E_{nr}}} }}\)</p>
+
+<p>This non-relativistic energy is defined as:</p>
+
+<p class=eqn>\({E_{nr}} \equiv \left(
+{\cfrac{{m + {m_0}}}{{2m}}} \right) \cdot E\)</p>
+
+<p>We know that \(m &gt;m_0\), so \(E_{nr}&lt; E\).</p>
+
+<p>In an <i>ultra-relativistic</i> condition (very high energies), we
+could assume \(E + 2{m_0}{c^2} \approx E\),
+so the the wavelength would be</p>
+
+<p class=eqn>\(\lambda = \cfrac{{hc}}{E}\) </p>
+
+<p>Again, this will overestimate the wavelength (<a class="fig link" href="#CompareVelocity"></a>).</p>
+
+<p>Do NOT use this form to calculate the wavelength of TEM electrons!</p>
+
+<img class=fig id="CompareVelocity" src="images/image010.png" alt="CompareVelocity">
+<li class="fig caption" id_ref="CompareVelocity">Electron wavelength vs energy using different calculation methods.</li>
+
+<li class=sec><span class=sec>Electron velocity</span></li>
+<p>The momentum depends mass times velocity:</p>
+
+<p class=eqn>\(p = mv\)</p>
+
+<p>Now we have everything needed to find the velocity as a
+function of energy:</p>
+
+<p class=eqn>\(\cfrac{v}{c} = \sqrt
+{1 - \cfrac{1}{{{{\left( {1 + \cfrac{E}{{{m_0}{c^2}}}} \right)}^2}}}} \)
+</p>
+
+<p>If you need to find the velocity of TEM electrons (which doesn't happen often) use this form.</p>
+
+<p>For a <i>non-relativistic</i> electron, we would simply have:</p>
+
+<p class=eqn>\(\cfrac{v}{c} \approx
+\sqrt {\cfrac{{2E}}{{{m_0}{c^2}}}} = \cfrac{{{v_{nr}}}}{c}\)</p>
+
+<p>Don't use this form to calculate the velocities of TEM electrons.</p>
+
+<p>The <i>ultra-relativistic</i> case, \( v/c = 1\), only applies to massless particles
+(photons). It would be a valid approximation only at very high energies \(E \gg {m_0}{c^2}\). while the
+non-relativistic case applies to massive particles at low energies \(E = {m_0}{c^2}\). In general, the velocity
+of an electron calculated by either of these approximations will exceed the
+actual velocity (<a class="fig link" href="#CompareVelocityE"></a>).</p>
+
+<img class=fig id="CompareVelocityE" src="images/image011.png" alt="CompareVelocityE">
+<li class="fig caption" id_ref="CompareVelocityE">Electron velocity vs. energy using different calculation methods.</li>
+
+<li class=sec><span class=sec>Group vs. phase velocity</span></li>
+<p>What we have found is the <i>group</i> velocity for an
+electron at particular energy. This is the value we would calculate if actually
+measured the time it took for one electron (a particle) to travel some
+distance.</p>
+
+<p>But the electron is also a wave, and we know its wavelength.
+A traveling wave must also have a frequency, \(f\).
+As for photons (used by Einstein to explain the photoelectric effect), the
+frequency for electrons is proportional to the total energy:</p>
+
+<p class=eqn>\(E + {m_0}{c^2} = hf\)</p>
+
+<p>The wavelength times the frequency gives the wave speed. We
+call this the <i>phase</i> velocity:</p>
+
+<p class=eqn>\({v_p} = \lambda f =
+\cfrac{1}{\sqrt {1 - {\left( \cfrac{1}{1 + (E /{m_0}{c^2})} \right)}^2}} \)</p>
+
+<p>Comparing phase and group velocities:</p>
+
+<p class=eqn>\( v_p/c = c/v \)</p>
+
+<p>The phase velocity for a moving electron is larger than the
+group velocity &mdash; even, surprisingly, larger than the speed of light &mdash; and
+decreases as the group velocity increases. So we have to keep in mind which one
+we are talking about.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>Are there any
+  advantages to using high-energy electrons instead of visible light to image
+  nanomaterials? Explain. (Do not duplicate verbatim text given here
+  or from other sources!)</li>
+
+<div class=prob></div>
+
+<li class=prob1>These questions
+  involve the wavelength \(\lambda\) of electrons accelerated to relativistic energy \(E\).</li>
+  <ol class=prob1a>
+    <li class=prob1a>Write a formula for \(\lambda\).</li><br>
+    <li class=prob1a>Compute \(\lambda \) (in nm) for the energies listed below:</li>
+    <ol class=prob1ai>
+      <li class=prob1ai style="display:inline;padding-right: 20px;">52 KeV</li>
+      <li class=prob1ai style="display:inline;padding-right: 20px;">8.5 \( \times 10^2\) KeV</li>
+      <li class=prob1ai style="display:inline;padding-right: 20px;">4.1 MeV</li>
+    </ol>
+	  <p class=prob1>Express your answers with appropriate significant figures.</p>
+  </ol>
+<div class=prob></div>
+
+<li class=prob1>Express the following lengths in units of nm:</li>
+  <ol class=prob1a>
+    <li class=prob1a>2.7 \( \times 10^{-6}\) in</li>
+    <li class=prob1a style="display:inline;padding-right: 20px;">0.142 &mu;m</li>
+    <li class=prob1a style="display:inline;padding-right: 20px;">68 &#8491;</li><br>
+    <li class=prob1a>the distance light travels in a vacuum in 0.56 fs. (1 fs = \(10^{-15}\) s)</li>
+</ol>
+</li>
+
+<div class=prob></div>
+
+ <li class=prob1>Find the angle \(\theta\) (in rad) subtended by an arc of length \(\ell = 0.80{\text{ mm}}\)
+ with radius of curvature \(R = 6.4{\text{ mm}}\).</p>
+  </li>
+</ol><!--prob1--->
+</div><!--notesprobs--->
+
+</ol><!--"fig caption"--->
+</ol><!--notessec--->
+</ul><!--noteschap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

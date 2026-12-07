@@ -1,0 +1,10 @@
+{
+    "series": "",
+    "edition": "Selected Topics",
+    "copyright": "© 2024 SPAhrenTech.com",
+    "chapters": {
+        "OrdStrucFac": "Structure Factors of CuPt-Ordered Semiconductors",
+        "StrainRelax": "Strain Relaxation in Epitaxial Semiconductors",
+        "DislocDensCalc": "Calculation of Dislocation Density from Images"
+    }
+}

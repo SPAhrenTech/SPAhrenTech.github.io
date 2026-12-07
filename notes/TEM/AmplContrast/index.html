@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "AmplContrast");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--section-->
+<li class=sec><span class=sec>Definition of contrast</span></li>
+
+<p>We can define contrast as the fractional change in
+intensity:</p>
+
+<p class=eqn>\({\rm{contrast}} \equiv \cfrac{{\Delta I}}{{\bar I}}\)</p>
+
+<p>This definition emphasizes the intensity difference between
+points relative to some average intensity. So if the feature can be imaged with
+the same intensity difference, but upon a lower background intensity, the contrast
+will be higher (<a class="fig link" href="#Contrast"></a>). This is usually a good rule of thumb, but it does depend on
+whether the background arises from noise or actual signal. If the background contains
+signal with little noise, we can usually subtract it out digitally.</p>
+
+<img class=fig id="Contrast" src="images/image001.png" alt="Contrast">
+<li class="fig caption" id_ref="Contrast">Contrast can depend on average intensity.</li>
+
+<p>Here is an example, if one is needed, of contrast
+differences (<a class="fig link" href="#CellNPs"></a>). It shows CdSe nanoparticles more-or-less adhering to a strand of
+cellulose, on a carbon support. The inorganic CdSe is easy to spot, because of
+the high contrast with respect to the carbon background. The cellulose, on the
+other hand, looks a lot like the carbon, on slightly darker, mainly due to the
+added thickness. The main contributions to contrast in this image can be
+attributed to so-called mass-thickness effects.</p>
+
+<img class=fig id="CellNPs" src="images/image002.png" alt="CellNPs">
+<li class="fig caption" id_ref="CellNPs">Cellulose decorated with CdSe NPs.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Mass-thickness contrast</span></li>
+
+<p>Mass-thickness is the primary contrast mechanism for
+amorphous or organic materials. It results from incoherent, elastic scattering.
+In our discussion of scattering cross-sections, we found that the intensity
+varied as</p>
+
+<p class=eqn>\(I\left( T \right) = {I_0}{\rm{e}^{ - \mu T}}\)</p>
+
+<p>where the attenuation coefficient is</p>
+
+<p class=eqn>\(\mu = \cfrac{{{N_{\rm{A}}} \cdot \rho \cdot {\sigma
+_0}}}{A}\)</p>
+
+<p>The product \(\mu T\) can be regrouped:</p>
+
+<p class=eqn>\(\mu T = \left( {\cfrac{{{N_{\rm{A}}}{\sigma _0}}}{A}}
+\right) \cdot \left( {\rho T} \right)\)</p>
+
+<p>We call the quantity \(\rho T\) the <i>mass thickness</i>
+(really mass per unit area, with units of \(\rm{g} /
+{{\rm{cm}}^2}\)). The ratio in front is not necessarily
+constant, but Avogadro&apos;s number \({N_{\rm{A}}}\) is constant, and we do roughly
+expect \({\sigma _0}\) to increase with \(A\).</p>
+
+<!--section-->
+<li class=sec><span class=sec>Theorem of reciprocity</span></li>
+
+<p>The theorists out there are looking for some deeper
+explanations. There is one that links TEM and STEM, called the theorem of
+reciprocity. When we draw a ray diagram (<a class="fig link" href="#Reciprocity"></a>), for example, for the TEM column, we
+could, in principle, reverse the direction of the rays, and imagine an exactly
+opposite situation, where electrons from a point in the image transmit back up
+the column, converge onto a point on the sample, then radiation back upward
+toward the electron source. In a sense, we do have that inverted ray diagram in
+STEM. But now it is the electron probe that converges on the sample. A STEM
+detector plays the role of the electron source. In fact, different
+configurations of on-axis BF or annular DF STEM detectors can be thought of as
+different condenser apertures that we might use in TEM, whereas the condenser
+aperture in STEM plays a similar role to the objective aperture in TEM.</p>
+
+<img class=fig id="Reciprocity" src="images/image003.jpg" alt="Reciprocity">
+<li class="fig caption" id_ref="Reciprocity">Reciprocity of TEM and STEM.</li>
+
+<p>If we follow the analogy, we find that the convergence angle
+\(\alpha \) in TEM replaces \(\beta \) in STEM, and \(\beta \) in TEM replaces \(\alpha
+\) in STEM, and vice versa:</p>
+
+<p class=eqn>\(\begin{array}{l}{\alpha _{{\rm{TEM}}}} \leftrightarrow
+{\beta _{{\rm{STEM}}}}\\{\beta _{{\rm{TEM}}}} \leftrightarrow {\alpha
+_{{\rm{STEM}}}}\end{array}\)</p>
+
+<p>In other words, if we are able to make these angles match,
+the STEM contrast would, in principle, be identical to the TEM contrast.</p>
+
+<!--section-->
+<li class=sec><span class=sec>STEM BF/ADF</span></li>
+
+<p>It should now be apparent that, in comparison to TEM, STEM
+relies more on different detector geometries to control contrast, rather than
+different objective apertures or beam tilt. The most common style are on-axis
+BF detectors and annular DF (ADF) detectors (<a class="fig link" href="#STEM_BF_ADF"></a>). 
+High-angle annular dark-field
+(HAADF) detectors have become increasingly popular, for reasons we will discuss
+in a moment.</p>
+
+<p>Ideally, the deflector lenses in the condenser system raster
+the beam in a zig-zag pattern over the area of interest. One or more detectors
+pick up a synchronized signal at each point in the scan to generate the image.</p>
+
+<img class=fig id="STEM_BF_ADF" src="images/image004.png" alt="STEM_BF_ADF">
+<li class="fig caption" id_ref="STEM_BF_ADF">STEM ray diagrams.</li>
+
+<p>Notice that we want the STEM detectors to see a diffraction
+pattern from the sample, not an image of the sample. If the shift compensation
+is adequate, (so that the beam does not tilt while being shifted by the
+deflector lenses), the diffraction pattern will stay centered on the optic
+axis, about which the STEM detectors are also centered, as the beam is rastered
+across the sample. But the diffraction pattern, which is basically a CBED
+pattern, will be characteristic of each point on the specimen.</p>
+
+<p>It is useful to have both TEM and STEM components be
+retractable to allow interchanging between various components along the optic
+axis. In fact, the component in the column may be only a phosphor that converts
+the electron signal into a light signal, which is then reflected off a mirror
+to an optical detector pointing towards radially inwards. This, we can switch
+between BF and ADF modes using the same detector, although the two signals
+cannot be detected simultaneously (<a class="fig link" href="#BF_ADF_Detector"></a>).</p>
+
+<img class=fig id="BF_ADF_Detector" src="images/image005.png" alt="BF_ADF_Detector">
+<li class="fig caption" id_ref="BF_ADF_Detector">A BF/ADF detector and ray diagrams.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Diffraction contrast</span></li>
+
+<p>For crystalline materials, especially at low to medium
+magnification, the most important type of contrast arises from diffraction.
+Diffraction contrast is a type of amplitude contrast that arises from coherent
+scattering. It is the contrast generated in BF and centered-DF modes discussed
+in an earlier chapter. Features like dislocations and defects, chemical
+interfaces, and structural phases can be selectively highlighted 
+(<a class="fig link" href="#DiffContrast"></a>)
+if one knows
+the correct diffraction conditions to use. A rule of thumb for presentation of
+diffraction-contrast images from single crystals is to always indicate the
+direction of the dominant <b>g</b>-vector affecting contrast, so that others
+can correctly interpret the active contrast mechanisms.</p>
+
+<img class=fig id="DiffContrast" src="images/image006.jpg" alt="DiffContrast">
+<li class="fig caption" id_ref="DiffContrast">Diffraction contrast in a semiconductor heterostructure.</li>
+
+<p>To highlight dislocations using a two-beam condition reveals
+information about the nature of the dislocations, particularly the direction of
+their Burger&apos;s vector \({\bf{b}}\), a fundamental measure of the type of
+dislocation. Roughly speaking, the dislocation is invisible if \({\bf{g}} \cdot
+{\bf{b}} = 0\) in either BF or DF images. In DF images, at a two-beam
+condition, the dislocation appears dark, because the planes in the vicinity of
+the dislocation are distorted, so that the Bragg condition as not locally satisfied.
+So then what do dislocations look like in a BF image using the same reflection
+g? Also dark. This is because the localized nature of the dislocation in direct
+space corresponds to a distributed range of scattering in reciprocal space. So
+the scattered electrons do not end up contributing to either <i>0</i> or <i>g</i>,
+but are rather spread into a continuous range of scattering angles in between
+the diffraction spots.</p>
+
+<p>Diffraction contrast is not always a good thing. For
+example, we may want to study a feature from different orientations to study
+its 3-D shape, as in tomography. But even slight changes in orientation from a
+crystalline sample can cause dramatic differences in contrast.</p>
+
+<p>Many SEMs are also capable of STEM (<a class="fig link" href="#STEM_In_SEM"></a>), 
+if they have the right detector.
+A STEM image of recrystallized Si, acquired on a Zeiss SEM, is shown below. The
+energies used in SEM are typically much smaller than those in TEM. But
+diffraction contrast still dominates the image, which features several twin
+boundaries, with good distinction among the different grain orientations.</p>
+
+<img class=fig id="STEM_In_SEM" src="images/image007.png" alt="STEM_In_SEM">
+<li class="fig caption" id_ref="STEM_In_SEM">STEM image obtained in an SEM.</li>
+
+<!--section-->
+<li class=sec><span class=sec><i>Z</i>-contrast imaging</span></li>
+
+<p>Z-contrast imaging refers to sensitivity to the atomic
+number of the constituent elements in a sample. The term is largely associated
+with HAADF detectors (<a class="fig link" href="#HAADF"></a>), which pick up the incoherent, elastically scattered
+electrons at high angles, typically tens of mrad. A major strength of HAADF is
+that it mostly removes diffraction contrast, while enhancing chemical (i.e., <i>Z</i>)
+contrast. To do this, it is best <i>not</i> to cool the sample. That&apos;s because
+coherent diffraction into high angles increases when a material is cool. You
+can think about it this way: Higher-order reflections correspond to smaller \(d\)
+spacings. The temperature is a measure of vibrations in the crystal. The
+amplitude of vibration increases with \(T\). At high \(T\), these small \(d\)
+spacings will be essentially averaged out, eliminating the coherent diffraction
+and revealing the incoherent signal.</p>
+
+<img class=fig id="HAADF" src="images/image008.jpg" alt="HAADF">
+<li class="fig caption" id_ref="HAADF"> An HAADF detector can be used for \(Z\)-contrast imaging.</li>
+
+<p>Take the Rutherford model, for illustrative purposes. The
+form factor was found to be:</p>
+
+<p>\({f_e}\left( \theta \right) = \cfrac{{{\lambda
+^2}Z{e^2}m}}{{8\pi {h^2}{\varepsilon _0}}} \cdot \left[ {\cfrac{1}{{{{\sin
+}^2}\left( {{\theta / 2}} \right) + {{\sin }^2}\left( {{{{\theta _0}} / 2}}
+\right)}}} \right]\)</p>
+
+<p>We see that at low angle, the screening dominates, giving</p>
+
+<p class=eqn>\({f_e}\left( \theta \right) \propto \cfrac{Z}{{{{\sin
+}^2}\left( {{{{\theta _0}} / 2}} \right)}}\)</p>
+
+<p>At high angle, the screening is negligible, giving</p>
+
+<p class=eqn>\({f_e}\left( \theta \right) \propto \cfrac{Z}{{{{\sin
+}^2}\left( {{\theta / 2}} \right)}}\)</p>
+
+<p>So does this prove anything? The \(Z\) dependence at high
+angle is fairly clear. We need to look at the low-angle form to compare.</p>
+
+<!--subsection-->
+<p class=subsec>Screening and atomic radius</p>
+
+<p>The size of the atom shows up in a simple model for the
+screened electrostatic potential. This is the parameter \({r_0}\) in the
+following</p>
+
+<p class=eqn>\(\varphi \left( r \right) = \cfrac{{Ze}}{{4\pi {\varepsilon
+_0}r}}{{\rm{e}}^{ - {r / {{r_0}}}}}\)</p>
+
+<p>We found that</p>
+
+<p class=eqn>\(4\pi \sin \left( {{{{\theta _0}} / 2}} \right) =
+\cfrac{\lambda }{{{r_0}}}\)</p>
+
+<p>If \(\lambda \ll {r_0}\), then assuming then \({\theta _0}
+\approx {\lambda / {2\pi {r_0}}}\). So the low-angle form factor varies as</p>
+
+<p class=eqn>\({f_e}\left( \theta \right) \propto Z \cdot {r_0}^2\)</p>
+
+<p>How does \({r_0}\) vary with <i>Z</i>? The Bohr model gives
+an orbital radius for an electron with principle quantum number \(n\) of \({n^2}
+\cdot {{{a_B}} / Z}\), in terms of the Bohr radius \({a_B} = 0.53{\rm{ nm}}\),
+but this neglects the screening effects that arise in multi-electron atoms.
+Realistically (<a class="fig link" href="#AtomSizes"></a>), screening is minimized within each electron shell, so the sizes
+of atoms do general decrease from right to left within a particular row of the
+periodic table, though there is an overall increase from top to bottom. The
+Thomas-Fermi model, which considers a statistical distribution of electron
+momentum, predicts that \({r_0} \approx {{{a_B}} / {{Z^{{1 / 3}}}}}\). Using
+this to estimate \({r_0}\), we find a low-angle form factor of</p>
+
+<p class=eqn>\({f_e}\left( \theta \right) \propto {Z^{{1 / 3}}}\)</p>
+
+<p>Regardless of the precise form, we expect a weaker, more ambiguous
+\(Z\) dependence of the STEM image contrast using low-angle, ADF imaging,
+compared to HAADF image. Combined with the coherent diffraction effects at
+low-angle, HAADF is superior for direct interpretation of chemical contrast.</p>
+
+<img class=fig id="AtomSizes" src="images/image009.png" alt="AtomSizes">
+<li class="fig caption" id_ref="AtomSizes">Estimations of atomic sizes for the elements.</li>
+
+<!--subsection-->
+<p class=subsec>HAADF examples</p>
+
+<p>A couple of examples showing STEM HAADF images are shown
+below. The first (<a class="fig link" href="#HAADF_NW"></a>) was acquired from InAs nanowires catalyzed with Au
+nanoparticles. The higher \(Z\) of the Au causes the catalysts to appear
+brighter than the InAs. In normal ADF, we would expect the relative brightness
+of the Au to depend on the crystal orientation.</p>
+
+<img class=fig id="HAADF_NW" src="images/image010.png" alt="HAADF_NW">
+<li class="fig caption" id_ref="HAADF_NW">An HAADF image of InAs nanowires with Au catalysts.</li>
+
+<p>The second example (<a class="fig link" href="#GaPAs_GaAs"></a>) is taken using a regular ADF detector,
+but shrinking the camera length as much as possible to increase the scattering
+angle for collected electrons. The image shows GaAs quantum dots in a GaPAs
+matrix. The contrast results from the higher \(Z\) of As compared to P.</p>
+
+<img class=fig id="GaPAs_GaAs" src="images/image011.png" alt="GaPAs_GaAs">
+<li class="fig caption" id_ref="GaPAs_GaAs">GaAs/GaPAs heterostructure imaged with a <q>poor-man&apos;s</q> HAADF.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Column approximation</span></li>
+
+<p>When describing the appearances of TEM images, we usually
+start by assuming the incident is a perfect plane wave moving directly downward
+along \(z\). Let&apos;s also say our foil has uniform thickness \(T\). After an
+electron enters the sample at some point on its top (entrance) surface, it
+begins to scatter out to different angles. Maybe significant scattering only
+contributes out to some angle \(\theta \). Then the electron while interact
+with a volume of material contained in a cone of semi-angle \(\theta \). After
+passing through the exit surface of the foil, the electron wave function
+remains distributed over this cone of scattering directions.</p>
+
+<p>A point on the bottom (exit) surface is exposed to
+scattering from any of the points on the top surface contained within the
+circle inscribed by an inverted cone of the same semi-angle \(\theta \). So if
+we want to precisely calculate the exit wave function at this point, we need to
+combine contributions from this entire cone. If the sample is perfectly
+uniform, this is easy, because scattering at any point is the same as that any
+other point. But if we are trying to predict how some small, localized feature
+will look, the calculation will be more complicated.</p>
+
+<p>How big is the region on the entrance surface that contributes
+to the wave function at some point on the exit surface? For small angles, its
+radius is \(\Delta x = T \cdot \theta \). Say the thickness is \(T = 100{\rm{
+nm}}\) and \(\theta = 10{\rm{ mrad}}\) (a typical small angle). Then points
+within a radius \(\Delta x = 1{\rm{ nm}}\) on the entrance surface influence a
+point on the exit surface (<a class="fig link" href="#ColApprox"></a>).</p>
+
+<img class=fig id="ColApprox" src="images/image012.png" alt="ColApprox">
+<li class="fig caption" id_ref="ColApprox">Column approximation.</li>
+
+<p>The column approximation assumes that the cone is actually a
+narrow cylinder. As long as the feature we are analyzing varies on a length
+scale larger than \(2\Delta x\), we can just compute the exit wave function
+point-by-point along the sample. Two adjacent cylinders separated by more than \(2\Delta
+x\) do not influence one another.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Example: Two-beam, dark-field image contrast</span></li>
+
+<p>If we are just trying to explain image features on a fairly
+coarse length scale (larger than \(\Delta x\)), the column approximation works
+just fine. For example, if we have a thin foil, and we want to calculate the
+image contrast near a two-beam condition, we can start with the diffracted
+intensity we already know:</p>
+
+<p class=eqn>\({I_{\bf{g}}} = {\left( {\cfrac{{\pi T}}{\xi }} \right)^2}
+\cdot {\rm{sin}}{{\rm{c}}^{\rm{2}}}\left( {\pi {s_{eff}}T} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({s_{eff}} \buildrel\textstyle.\over= \sqrt {{s^2} + \left(
+{\cfrac{1}{{{\xi ^2}}}} \right)} \)</p>
+
+<p>It is often that case that either \(s\), \(\xi \), or \(T\)
+are slowly varying across the field of view. This is a pretty good time to use
+the column approximation:</p>
+
+<p class=eqn>\({I_{\bf{g}}}\left( x \right) \approx {\left[ {\cfrac{{\pi
+T\left( x \right)}}{{\xi \left( x \right)}}} \right]^2} \cdot
+{\rm{sin}}{{\rm{c}}^{\rm{2}}}\left[ {\pi {s_{eff}}\left( x \right) \cdot
+T\left( x \right)} \right]\)</p>
+
+<p>where \(s\left( x \right)\), \(\xi \left( x \right)\), and \(T\left(
+x \right)\) are evaluated locally at \(x\), which is a lateral coordinate
+measured parallel to the image plane. </p>
+
+<p>Now, if there are variations along the beam direction, we
+will need to analyze those using from scratch, using theoretical methods, such
+as Bloch waves. But if the variations of interest are all lateral, the column
+approximations will suffice.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Thickness fringes &amp; bend contours</span></li>
+
+<p>Two common situations where the column and two-beam
+approximations combined give us a fairly complete description of the resulting
+image intensity are thickness fringes and bend contours (<a class="fig link" href="#ThickBend"></a>). 
+Say the extinction
+distance \(\xi \) is constant. Thickness fringes arise when we are at or near a
+two-beam condition and the thickness is varying. At precisely \(s = 0\), we
+expect the intensity to go through one full intensity oscillation for every
+change by \(\xi \) in thickness. In the kinematical picture (which is always a
+bit shaky near the Bragg condition) the center of the relrod, where it is
+intersected by the Ewald sphere, may be either an intensity minimum or maximum,
+depending on thickness.</p>
+
+<img class=fig id="ThickBend" src="images/image013.png" alt="ThickBend">
+<li class="fig caption" id_ref="ThickBend">Thickness and bending effects.</li>
+
+<p>If the foil is bent, it is the excitation error that varies
+from point to point. Now the whole relrod is higher or lower, and tilted one
+way or the other, depending on the local crystal orientation. So the point
+where the relrod intersects the Ewald sphere oscillates between light and dark
+across the field of view (<a class="fig link" href="#Intens_T_s"></a>).</p>
+
+<img class=fig id="Intens_T_s" src="images/image014.png" alt="Intens_T_s">
+<li class="fig caption" id_ref="Intens_T_s">Two-beam intensity as a function of thickness 
+and excitation error.</li>
+
+<p>Examples of thickness fringes and bend contours in a 220
+DF image of a silicon plan-view specimen are shown below 
+(<a class="fig link" href="#SiContours"></a>). Some additional sharp
+features appear to arise from HOLZ diffraction.</p>
+
+<img class=fig id="SiContours" src="images/image015.jpg" alt="SiContours">
+<li class="fig caption" id_ref="SiContours">Image contrast from a Si foil.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Planar defects: orientation and types</span></li>
+
+<p>Crystalline films often contain internal, 2-D interfaces
+separating two regions transformed with respect to one another, but with,
+otherwise, essentially, identical crystal structure. If the length scale of
+interest is large enough, the transformation relating the regions is usually
+isometric, meaning that distances and angles between equivalent points within
+the regions are unchanged. The interface represents a defect with respect to a
+perfect crystal. Locally, the interface is confined to a distinct 2-D plane.
+This may also be the case globally, so that the planar defect is truly confined
+to a plane over its entire extent. But there is a clear link to other types of
+2-D, interfacial defects, which may spread over a non-planar, 2-D manifold, or
+membrane, so we will discuss these in the context of planar defect, too.</p>
+
+<p>When observing these defects in TEM, we can expect two
+limiting cases (<a class="fig link" href="#TransLongPlan"></a>) for the local orientation of the planar defect: we may be
+viewing the defect either 1) parallel to its plane, which present transverse variations
+in the crystal potential w.r.t. the incident beam, or 2) perpendicular to its
+plane, in which case the variations are longitudinal.</p>
+
+<img class=fig id="TransLongPlan" src="images/image016.jpg" alt="TransLongPlan">
+<li class="fig caption" id_ref="TransLongPlan">Limiting orientations of a planar defect.</li>
+
+<p>What types of isometric transformations are we talking about
+here? One common case is a translation by a displacement vector \({\bf{R}}\).</p>
+
+<p class=eqn>\(\Phi '\left( {\bf{r}} \right) = \Phi \left( {{\bf{r}} -
+{\bf{R}}} \right)\)</p>
+
+<p>Another possibility is a rotation or reflection, represented
+by a matrix \(\rm{\tilde M}\).</p>
+
+<p class=eqn>\(\Phi '\left( {\bf{r}} \right) = \Phi \left( {\rm{\tilde
+M}{\bf{r}}} \right)\)</p>
+
+<p>In the immediate vicinity of the planar defect, the potential
+could be quite complicated. But just a few unit cells or more away from the
+interface, the separate crystals should nearly resume their ideal, transformed
+structures. That&apos;s usually good enough to determine the type of defect that
+separates them.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Translation: Influence on Fourier coefficients</span></li>
+
+<p>It is the change in crystal potential that influences the
+wave function of an electron propagating through the material that gives rise
+to any kind of image contrast or diffraction signature. Instead of \(\Phi
+\left( {\bf{r}} \right)\), electron diffraction mainly involves the structure function
+\(U\left( {\bf{r}} \right)\), or rather its Fourier components \({U_{\bf{g}}}\).
+For a translation, we expect</p>
+
+<p class=eqn>\(U'\left( {\bf{r}} \right) = U\left( {{\bf{r}} - {\bf{R}}}
+\right)\)</p>
+
+<p>Far from the defect, in the transformed region, we expect
+the crystal to be essentially perfect, so we can represent it by a Fourier
+series. For a translation, the RLVs needed are unchanged:</p>
+
+<p></p>
+
+<p class=eqn>\(U'\left( {\bf{r}} \right) = \sum\limits_{\bf{g}}
+{{U_{\bf{g}}}{{\rm{e}}^{2\pi i{\bf{g}} \cdot \left( {{\bf{r}} - {\bf{R}}}
+\right)}}} = \sum\limits_{\bf{g}} {\left( {{U_{\bf{g}}}{{\rm{e}}^{ - 2\pi
+i{\bf{g}} \cdot {\bf{R}}}}} \right){{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} =
+\sum\limits_{\bf{g}} {{{U'}_{\bf{g}}}{{\rm{e}}^{2\pi i{\bf{g}} \cdot
+{\bf{r}}}}} \)</p>
+
+<p>The only effect is a phase shift of some of the Fourier
+components:</p>
+
+<p class=eqn>\({U'_{\bf{g}}} = {U_{\bf{g}}}{{\rm{e}}^{ - 2\pi i{\bf{g}}
+\cdot {\bf{R}}}} = {U_{\bf{g}}}{{\rm{e}}^{i\alpha }}\)</p>
+
+<p>Notice that a component is only affected if \({\bf{g}} \cdot
+{\bf{R}} \ne 0\), that is, its RLV \({\bf{g}}\) has a component along \({\bf{R}}\).
+We can think of a general 2-D boundary (<a class="fig link" href="#OblPlanarDef"></a>), 
+which may have an oblique orientation
+w.r.t. the incident beam, across which the some particular Fourier component
+has changed phase. </p>
+
+<img class=fig id="OblPlanarDef" src="images/image017.jpg" alt="OblPlanarDef">
+<li class="fig caption" id_ref="OblPlanarDef">Planar defect in an oblique orientation.</li>
+
+<p>Different types of planar defects can give rise to various
+values of \(\alpha \). But a particularly easy case to analyze is when \(\alpha
+= \pi \) for some reflection, so \({U'_{\bf{g}}} = - {U_{\bf{g}}}\) . Though
+we assumed the transformation was a translation, the influence of a reflection
+or rotation on certain RLVs may be the same. In particular, we can associate
+this sign flip of certain Fourier components with antiphase boundaries (APBs).
+If we are only concerned with effect observed under a two-beam condition, a
+phase shift or change of sign of the active Fourier component may be all we
+need to analyze the diffraction and imaging effects.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Translation: influence on Bloch waves</span></li>
+
+<p>Let&apos;s say we have the situation above. We have solved for
+the Bloch waves above the defect and find:</p>
+
+<p class=eqn>\({\psi ^{\left( j \right)}}\left( {\bf{r}} \right) = \left[
+{\sum\nolimits_{\bf{g}} {C_{\bf{g}}^{\left( j \right)}{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} } \right] \cdot {{\rm{e}}^{2\pi i{{\bf{k}}^{\left( j
+\right)}} \cdot {\bf{r}}}}\)</p>
+
+<p>Now let&apos;s find the solution below the defect. It&apos;s going to
+be the same as that above, except for the translation of the
+crystal potential:</p>
+
+<p class=eqn>\(\begin{array}{l}
+{{\psi'}^{(j)}}\left({\bf{r}} \right)
+	&= {\psi ^{(j)}}\left( {{\bf{r}} - {\bf{R}}}\right)\\
+	&= \left[ {\sum\nolimits_{\bf{g}} {C_{\bf{g}}^{(j)}{{\rm{e}}^{2\pi i{\bf{g}}
+		\cdot \left( {{\bf{r}} - {\bf{R}}} \right)}}}} \right] \cdot
+		{{\rm{e}}^{2\pi i{{\bf{k}}^{(j)}} \cdot \left(
+		{{\bf{r}} - {\bf{R}}} \right)}}\\
+	&= \left[ {\sum\nolimits_{\bf{g}} {\left({C_{\bf{g}}^{(j)} \cdot
+		{{\rm{e}}^{ - 2\pi i\left[ {{\bf{g}} + {{\bf{k}}^{(j)}}} \right]
+		\cdot {\bf{R}}}}} \right) \cdot {{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} } \right]
+		\cdot {{\rm{e}}^{2\pi i{{\bf{k}}^{(j)}} \cdot {\bf{r}}}}\\
+{{\psi'}^{(j)}}\left({\bf{r}}\right)
+	&= \left[ {\sum\nolimits_{\bf{g}} {C'_{\bf{g}}}^{(j)} \cdot
+		{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \right] \cdot
+		{{\rm{e}}^{2\pi i{{\bf{k}}^{(j)}} \cdot {\bf{r}}}}
+\end{array}\)</p>
+
+<p>The factor \(\exp \left[ { - 2\pi i{{\bf{k}}^{\left( j
+\right)}} \cdot {\bf{R}}} \right]\) is common to every component of every Bloch
+wave, so we can just drop it and write</p>
+
+<p class=eqn>\( {C'_{\bf{g}}}^{(j)}
+	= C_{\bf{g}}^{\left( j\right)} \cdot {\rm{e}}^{-2\pi i{\bf{g}} \cdot {\bf{R}}} 
+	= C_{\bf{g}}^{\left(j\right)} \cdot {\rm{e}}^{i\alpha }
+ \)</p>
+
+<p>As for the crystal potential, the only difference is a phase
+shift of some Fourier components of the Bloch waves: those for which \({\bf{g}}
+\cdot {\bf{R}} \ne 0\).</p>
+
+<!--section-->
+<li class=sec><span class=sec>Scattering matrix (two-beam)</span></li>
+
+<p>I&apos;d like to predict the effects of a planar defect in
+oblique orientation in a two-beam condition, particularly the dark-field image
+contrast. If the defect only causes a phase shift in the Fourier coefficient of
+the active reflection g, we can start with our dynamical theory from before.
+Since we already know how to do that problem, let&apos;s boil it down to its basics.
+The two-beam result can be summarized in matrices as:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( z
+\right)}\\{{\Psi _{\bf{g}}}\left( z \right)}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{C_{\bf{0}}^{\left( 1 \right)}}&amp;{C_{\bf{0}}^{\left(
+2 \right)}}\\{C_{\bf{g}}^{\left( 1 \right)}}&amp;{C_{\bf{g}}^{\left( 2
+\right)}}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{{\rm{e}}^{2\pi i{\gamma ^{\left( 1
+\right)}}z}}}&amp;0\\0&amp;{{{\rm{e}}^{2\pi i{\gamma ^{\left( 2
+\right)}}z}}}\end{array}} \right) \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon
+^{\left( 1 \right)}}}\\{{\varepsilon ^{\left( 2 \right)}}}\end{array}} \right)
+= \rm{\tilde C} \cdot \tilde \Gamma \left( z \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{\varepsilon ^{\left( 1 \right)}}}\\{{\varepsilon
+^{\left( 2 \right)}}}\end{array}} \right)\)</p>
+
+<p>This gives us the diffracted amplitudes at some depth \(z\). We
+know that at the entrance surface:</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( 0
+\right)}\\{{\Psi _{\bf{g}}}\left( 0 \right)}\end{array}} \right) =
+\rm{\tilde C} \cdot \left( {\begin{array}{*{20}{c}}{{\varepsilon ^{\left( 1
+\right)}}}\\{{\varepsilon ^{\left( 2 \right)}}}\end{array}} \right)\)</p>
+
+<p>so we can find the excitation amplitudes using</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\varepsilon ^{\left( 1
+\right)}}}\\{{\varepsilon ^{\left( 2 \right)}}}\end{array}} \right) = {\left(
+{\rm{\tilde C}} \right)^{ - 1}} \cdot \left( {\begin{array}{*{20}{c}}{{\Psi
+_{\bf{0}}}\left( 0 \right)}\\{{\Psi _{\bf{g}}}\left( 0 \right)}\end{array}}
+\right)\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( z
+\right)}\\{{\Psi _{\bf{g}}}\left( z \right)}\end{array}} \right) =
+\rm{\tilde C} \cdot \tilde \Gamma \left( z \right) \cdot {\left(
+{\rm{\tilde C}} \right)^{ - 1}} \cdot \left( {\begin{array}{*{20}{c}}{{\Psi
+_{\bf{0}}}\left( 0 \right)}\\{{\Psi _{\bf{g}}}\left( 0 \right)}\end{array}}
+\right)\)</p>
+
+<p>Let&apos;s combine the product of matrices into one 2 x 2 matrix,
+called the scattering matrix: </p>
+
+<p class=eqn>\(\rm{\tilde P}(z) = \rm{\tilde C} \cdot \tilde \Gamma
+\left( z \right) \cdot {\rm{\tilde C}^{ - 1}}\) </p>
+
+<p>which gives</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( z
+\right)}\\{{\Psi _{\bf{g}}}\left( z \right)}\end{array}} \right) =
+\rm{\tilde P}(z) \cdot \left( {\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left(
+0 \right)}\\{{\Psi _{\bf{g}}}\left( 0 \right)}\end{array}} \right)\)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Propagation across a planar defect</span></li>
+
+<p>Below the planar defect (fault) we described previously, at
+a depth \(z = t\) from the entrance surface, we have</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( z
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( z \right)}\end{array}} \right) =
+\rm{\tilde C'} \cdot \tilde \Gamma '\left( {z - t} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{{\varepsilon '}^{\left( 1 \right)}}}\\{{{\varepsilon
+'}^{\left( 2 \right)}}}\end{array}} \right)\)</p>
+
+<p>Interestingly, the eigenvalues are the same as above the
+fault. It is only the Bloch-wave coefficients that have changed</p>
+
+<p class=eqn>\(\rm{\tilde C'} = \left(
+{\begin{array}{*{20}{c}}1&amp;0\\0&amp;{{{\rm{e}}^{ - i\alpha }}}\end{array}}
+\right) \cdot \rm{\tilde C}\)</p>
+
+<p>As before, we have</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( t
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( t \right)}\end{array}} \right) =
+\rm{\tilde C'} \cdot \left( {\begin{array}{*{20}{c}}{{{\varepsilon
+'}^{\left( 1 \right)}}}\\{{{\varepsilon '}^{\left( 2 \right)}}}\end{array}}
+\right)\)</p>
+
+<p>so</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\varepsilon '}^{\left( 1
+\right)}}}\\{{{\varepsilon '}^{\left( 2 \right)}}}\end{array}} \right) =
+{\left( {\rm{\tilde C'}} \right)^{ - 1}} \cdot \left(
+{\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( t \right)}\\{{{\Psi
+'}_{\bf{g}}}\left( t \right)}\end{array}} \right)\)</p>
+
+<p>The scattering matrix in this region is</p>
+
+<p class=eqn>\(\rm{\tilde P'}(z - t) = \rm{\tilde C'} \cdot \tilde
+\Gamma '\left( {z - t} \right) \cdot {\left( {\rm{\tilde C'}} \right)^{ -
+1}}\) </p>
+
+<p>which allows us to write</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( z
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( z \right)}\end{array}} \right) =
+\rm{\tilde P'}\left( {z - t} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( t \right)}\\{{{\Psi
+'}_{\bf{g}}}\left( t \right)}\end{array}} \right)\)</p>
+
+<p>The key ingredient is the boundary conditions at the planar
+defect. It is usually sufficient to only require that continuity of the wave
+function</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( t
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( t \right)}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( t \right)}\\{{\Psi
+_{\bf{g}}}\left( t \right)}\end{array}} \right)\)</p>
+
+<p>Now the wave function below the fault is</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( z
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( z \right)}\end{array}} \right) = \tilde
+P'\left( {z - t} \right) \cdot \tilde P(t) \cdot \left(
+{\begin{array}{*{20}{c}}{{\Psi _{\bf{0}}}\left( 0 \right)}\\{{\Psi
+_{\bf{g}}}\left( 0 \right)}\end{array}} \right)\)</p>
+
+<p>In fact, the boundary condition at the entrance surface of
+the foil also tells us that \({\Psi _{\bf{0}}}\left( 0 \right) = 1\) and \({\Psi
+_g}\left( 0 \right) = 0\), so life just gets easier and easier. At the exit
+surface of the foil (\(z = T\))</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( T
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( T \right)}\end{array}} \right) = \tilde
+P'\left( {T - t} \right) \cdot \tilde P(t) \cdot \left(
+{\begin{array}{*{20}{c}}1\\0\end{array}} \right)\)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Antiphase boundaries</span></li>
+
+<p>APBs are prob1ably the simplest type of planar defect,
+allowing us to test our understanding of how electrons propagate across such
+defects. Imagine a 1:1 alloy with random substitution of the two components on
+lattice sites. Now assume some ordering of these components, with the type of
+atom alternating periodically in some direction ( a superlattice). Ordering has
+also occurred in some other part of the crystal, but with the two atoms
+exchanged in the ordering sequence &mdash; a so-called antiphase domain. Where these
+two regions occur, we have an APB (<a class="fig link" href="#APB"></a>).</p>
+
+<img class=fig id="APB" src="images/image018.jpg" alt="APB">
+<li class="fig caption" id_ref="APB">Illustration of APB propagation during crystal growth.</li>
+
+<p>Say the structure factor for a superlattice reflection on
+one side of the boundary is \({F_{\bf{g}}} = {f_A} - {f_B}\). On the other
+side, it will be \({F'_{\bf{g}}} = {f_B} - {f_A} = - {F_{\bf{g}}}\).</p>
+
+<!--subsection-->
+<p class=subsec>Propagation across an APB</p>
+
+<p>The eigenvalue matrix can be written</p>
+
+<p class=eqn>\(\Gamma \left( z \right) = {{\rm{e}}^{{{\pi iwz} / \xi }}}
+\cdot \left( {\begin{array}{*{20}{c}}{{{\rm{e}}^{{{\pi i\sqrt {1 + {w^2}} z} /
+\xi }}}}&amp;0\\0&amp;{{{\rm{e}}^{{{ - \pi i\sqrt {1 + {w^2}} z} / \xi
+}}}}\end{array}} \right)\)</p>
+
+<p>in terms of \(w = {1 / {s\xi }}\). The Bloch-wave
+coefficients in a two-beam condition can be written</p>
+
+<p class=eqn>\(\rm{\tilde C} = \left( {\begin{array}{*{20}{c}}{\sin
+\left( {{\beta / 2}} \right)}&amp;{ - \cos \left( {{\beta / 2}}
+\right)}\\{\cos \left( {{\beta / 2}} \right)}&amp;{\sin \left( {{\beta / 2}}
+\right)}\end{array}} \right)\)</p>
+
+<p>where </p>
+
+<p class=eqn>\(\sin \left( \beta \right) = {1 / {\sqrt {1 + {w^2}} }}\)
+and \(\cos \left( \beta \right) = {w / {\sqrt {1 + {w^2}} }}\)</p>
+
+<p>We will need to find the scattering matrix</p>
+
+<p class=eqn>\(\rm{\tilde P}(z) = \rm{\tilde C} \cdot \tilde \Gamma
+\left( z \right) \cdot {\rm{\tilde C}^{ - 1}}\)</p>
+
+<p>Then, below the fault, we have</p>
+
+<p class=eqn>\(\rm{\tilde C'} = \left(
+{\begin{array}{*{20}{c}}1&amp;0\\0&amp;{ - 1}\end{array}} \right) \cdot
+\rm{\tilde C} = \left( {\begin{array}{*{20}{c}}{\sin \left( {{\beta / 2}}
+\right)}&amp;{ - \cos \left( {{\beta / 2}} \right)}\\{ - \cos \left( {{\beta
+/ 2}} \right)}&amp;{ - \sin \left( {{\beta / 2}} \right)}\end{array}} \right)\)</p>
+
+<p>Then we can find</p>
+
+<p class=eqn>\(\rm{\tilde P'}(z - t) = \rm{\tilde C'} \cdot \tilde
+\Gamma '\left( {z - t} \right) \cdot {\left( {\rm{\tilde C'}} \right)^{ -
+1}}\)</p>
+
+<p>Let&apos;s simplify some more by considering the strong beam case
+(\(s = 0\)). Now \({\gamma ^{\left( {1,2} \right)}} = \pm {1 / {2\xi }}\) </p>
+
+<p class=eqn>\(\Gamma \left( z \right) = \left(
+{\begin{array}{*{20}{c}}{{{\rm{e}}^{{{\pi iz} / \xi
+}}}}&amp;0\\0&amp;{{{\rm{e}}^{{{ - \pi iz} / \xi }}}}\end{array}} \right)\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\rm{\tilde C} = \cfrac{1}{{\sqrt 2 }}\left(
+{\begin{array}{*{20}{c}}1&amp;{ - 1}\\1&amp;1\end{array}} \right)\); \(\rm{\tilde
+C'} = \cfrac{1}{{\sqrt 2 }}\left( {\begin{array}{*{20}{c}}1&amp;{ - 1}\\{ -
+1}&amp;{ - 1}\end{array}} \right)\)</p>
+
+<p>Let&apos;s define \(a = {{\pi t} / \xi }\) and \(b = {{\pi T} /
+\xi }\). Now</p>
+
+<p class=eqn>\(\tilde \Gamma (t) = \left( {\begin{array}{*{20}{c}}{{{\rm{e}}^{ia}}}&amp;0\\0&amp;{{{\rm{e}}^{
+- ia}}}\end{array}} \right)\) and \(\tilde \Gamma (T - t) = \left(
+{\begin{array}{*{20}{c}}{{{\rm{e}}^{i\left( {b - a}
+\right)}}}&amp;0\\0&amp;{{{\rm{e}}^{ - i\left( {b - a} \right)}}}\end{array}}
+\right)\)</p>
+
+<p>First</p>
+
+<p class=eqn>\(\rm{\tilde P}(t) = \cfrac{1}{2}\left(
+{\begin{array}{*{20}{c}}1&amp;{ - 1}\\1&amp;1\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{{\rm{e}}^{ia}}}&amp;0\\0&amp;{{{\rm{e}}^{ -
+ia}}}\end{array}} \right) \cdot \left( {\begin{array}{*{20}{c}}1&amp;1\\{ -
+1}&amp;1\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\cos \left( a
+\right)}&amp;{i\sin \left( a \right)}\\{i\sin \left( a \right)}&amp;{\cos
+\left( a \right)}\end{array}} \right)\)</p>
+
+<p>Next</p>
+
+<p class=eqn>\(\rm{\tilde P'}(T - t) = \cfrac{1}{2}\left(
+{\begin{array}{*{20}{c}}1&amp;{ - 1}\\{ - 1}&amp;{ - 1}\end{array}} \right)
+\cdot \left( {\begin{array}{*{20}{c}}{{{\rm{e}}^{i\left( {b - a}
+\right)}}}&amp;0\\0&amp;{{{\rm{e}}^{ - i\left( {b - a} \right)}}}\end{array}}
+\right) \cdot \left( {\begin{array}{*{20}{c}}1&amp;{ - 1}\\{ - 1}&amp;{ -
+1}\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\cos \left( {b - a}
+\right)}&amp;{ - i\sin \left( {b - a} \right)}\\{ - i\sin \left( {b - a}
+\right)}&amp;{\cos \left( {b - a} \right)}\end{array}} \right)\)</p>
+
+<p>Now applying the boundary condition at the entrance surface:</p>
+
+<p class=eqn>\(\tilde P(t) \cdot \left(
+{\begin{array}{*{20}{c}}1\\0\end{array}} \right) = \left( {\begin{array}{*{20}{c}}{\cos
+\left( a \right)}\\{i\sin \left( a \right)}\end{array}} \right)\)</p>
+
+<p>Putting this all together</p>
+
+<p class=eqn>\(\tilde P(T - t) \cdot \tilde P(t) \cdot \left(
+{\begin{array}{*{20}{c}}1\\0\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\cos \left( {b - a} \right)}&amp;{ - i\sin \left( {b -
+a} \right)}\\{ - i\sin \left( {b - a} \right)}&amp;{\cos \left( {b - a}
+\right)}\end{array}} \right) \cdot \left( {\begin{array}{*{20}{c}}{\cos \left(
+a \right)}\\{i\sin \left( a \right)}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\cos \left( {2a - b} \right)}\\{i\sin \left( {2a - b}
+\right)}\end{array}} \right)\)</p>
+
+<p>We finally have</p>
+
+<p class=eqn>\(\left( {\begin{array}{*{20}{c}}{{{\Psi '}_{\bf{0}}}\left( T
+\right)}\\{{{\Psi '}_{\bf{g}}}\left( T \right)}\end{array}} \right) = \left(
+{\begin{array}{*{20}{c}}{\cos \left[ {{{\pi \left( {2t - T} \right)} / \xi }}
+\right]}\\{i\sin \left[ {{{\pi \left( {2t - T} \right)} / \xi }}
+\right]}\end{array}} \right)\)</p>
+
+<!--subsection-->
+<p class=subsec>Diffracted intensity near an APB</p>
+
+<p>We can look at this result (<a class="fig link" href="#APBTwoBeam"></a>) as a variation in intensity of
+the diffracted beam as the electron propagates through the foil. Above the APB,
+the diffracted intensity is</p>
+
+<p class=eqn>\({\left| {{\Psi _{\bf{g}}}\left( z \right)} \right|^2} =
+{\sin ^2}\left( {{{\pi z} / \xi }} \right)\)</p>
+
+<p>Below the APB, we have</p>
+
+<p class=eqn>\({\left| {{{\Psi '}_{\bf{g}}}\left( z \right)} \right|^2} =
+{\sin ^2}\left[ {{{\pi \left( {2t - z} \right)} / \xi }} \right]\)</p>
+
+<p>The derivative \({{d{I_{\bf{g}}}} / {dz}}\) reverses at the
+APB. If the APB is at \(t = {T / 2}\), the image intensity for the APB is
+always dark, regardless of \(T\).</p>
+
+<img class=fig id="APBTwoBeam" src="images/image019.jpg" alt="APBTwoBeam">
+<li class="fig caption" id_ref="APBTwoBeam">Influence of an APB on image contrast.</li>
+
+<!--subsection-->
+<p class=subsec>DF images of inclined APBs: influence of tilt</p>
+
+<p>If we set up a sample with APBs at the Bragg condition and
+using DF imaging with a reflection that is sensitive to the phase, the APBs do,
+indeed, appear dark with respect to the surrounding material. Tilting slightly
+away from the Bragg condition also gives some interesting image contrast 
+(<a class="fig link" href="#APB_Images"></a>).
+First, the contrast reverses, so the APBs appear bright on a dark background. A
+little more tilt causes the APB to show two bright fringes on a dark
+background.</p>
+
+<img class=fig id="APB_Images" src="images/image020.jpg" alt="APB_Images">
+<li class="fig caption" id_ref="APB_Images">Experimental DF images of APBs with varying tilt.</li>
+
+<!--subsection-->
+<p class=subsec>Inclined APBs: two-beam analysis</p>
+
+<p>The general two-beam case takes a bit more work. From the
+form of the eigenvalues</p>
+
+<p class=eqn>\({\gamma ^{\left( {1,2} \right)}} = {{\left( {w \pm \sqrt
+{{w^2} + 1} } \right)} / {2\xi }}\)</p>
+
+<p>we might guess that something interesting happens when \({w^2}
++ 1 = {N^2}\), where \(N\) is an integer. There is no need to work these out
+analytically every time; the problem is ideally suited for a computer 
+(<a class="fig link" href="#APB_Sim"></a>).</p>
+
+<img class=fig id="APB_Sim" src="images/image021.jpg" alt="APB_Sim">
+<li class="fig caption" id_ref="APB_Sim">Simulated DF images of APBs with varying tilt.</li>
+
+<p>The calculations match what was observed experimentally.</p>
+
+<!--section-->
+<p class=sec><span class=sec>Stacking faults in fcc crystals</span></li>
+
+<p>Stacking faults involve an extra or missing plane in the
+stacking sequence of a crystal. We saw that the {111} planes play a special
+role in fcc materials. Say we label the normal stacking sequence as ABCABCA… We
+can imagine removing a plane &ndash; C, for example &ndash; from the whole sample, or just
+a portion of the sample. Then the stacking sequence in that region is ABABCA…
+This is an intrinsic stacking fault (<a class="fig link" href="#IntExtSF"></a>).</p>
+
+<img class=fig id="IntExtSF" src="images/image022.png" alt="IntExtSF">
+<li class="fig caption" id_ref="IntExtSF">Intrinsic and extrinsic stacking faults.</li>
+
+<p>If, instead, we insert an extra plane in some region,
+ABCBABC…, then we have an extrinsic stacking fault.</p>
+
+<!--subsection-->
+<p class=subsec>Stacking fault geometry</p>
+
+<p>The linear boundaries of a stacking fault have some of the
+qualities of dislocations. But since we can&apos;t draw a Burger&apos;s circuit through a
+surrounding region of perfect material, they are called “partial” dislocations 
+(<a class="fig link" href="#ObliqueSF"></a>).</p>
+
+<img class=fig id="ObliqueSF" src="images/image023.jpg" alt="ObliqueSF">
+<li class="fig caption" id_ref="ObliqueSF">Geometry of a stacking fault.</li>
+
+<p>In [001]-oriented semiconductor films, the {111} planes are
+inclined from the interface. We can think the corresponding translation vector \({\bf{R}}\)
+for intrinsic and extrinsic stacking faults as being in opposite directions,
+though the choice will depend on whether we consider \(\bf{R}\) to be \({{\left\langle
+{111} \right\rangle } / 3}\) or \(2{{\left\langle {111} \right\rangle } / 3}\).</p>
+
+<!--subsection-->
+<p class=subsec>Stacking fault images</p>
+
+<p>To view stacking faults in TEM DF images (<a class="fig link" href="#SF_Images"></a>), 
+we need to use a
+RLV for which \({\bf{g}} \cdot {\bf{R}} \ne 0\). If we use a reflection having \({\bf{g}}
+\cdot {\bf{R}} = 0\), we may see that partial dislocations bordering the SF,
+but get no contrast from the SF itself. If we do have \({\bf{g}} \cdot {\bf{R}}
+\ne 0\), fringes become appear along the SF. The fringe spacing depends on the
+foil thickness.</p>
+
+<img class=fig id="SF_Images" src="images/image024.jpg" alt="SF_Images">
+<li class="fig caption" id_ref="SF_Images">Stacking fault images using different RLVs.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Twin boundaries in fcc crystals</span></li>
+
+<p>A common type of planar defect that arises in <i>fcc</i> crystals
+is twinning (<a class="fig link" href="#FCC_Twins"></a>). The stacking configuration of &lt;111&gt; planes in fcc is closely
+linked to [0001] stacking in hcp, because the energy difference is usually
+fairly small. Sometime, so-called “microtwins” form that just span a few unit
+cells in width. The twin domains will share {111} planes with the matrix
+regions.</p>
+
+<img class=fig id="FCC_Twins" src="images/image025.png" alt="FCC_Twins">
+<li class="fig caption" id_ref="FCC_Twins">An arrangement of twin domains in an <i>fcc</i> crystal.</li>
+
+<p>The signature of twins in <i>fcc</i> crystals is extra diffraction
+spots at \({{\left( {111} \right)} / 3}\) and equivalent positions 
+(<a class="fig link" href="#FCC_TwinData"></a>). These are
+especially evident on &lt;110&gt; zone axes, where two sets of {111}
+diffraction spots appear, which can each present transverse twin boundaries.
+Using the extra spots for DF imaging highlights domains of the twinned area,
+which may be embedded in matrix with a single, dominant orientation.</p>
+
+<img class=fig id="FCC_TwinData" src="images/image026.png" alt="FCC_TwinData">
+<li class="fig caption" id_ref="FCC_TwinData">TEM data from a twinned specimen.</li>
+
+<p>Start with the matrix spots in a [110] diffraction pattern
+of a zincblende (<i>fcc</i>) crystal (<a class="fig link" href="#TwinInitDP"></a>).</p>
+
+<img class=fig id="TwinInitDP" src="images/image027.jpg" alt="TwinInitDP">
+<li class="fig caption" id_ref="TwinInitDP">Initial [110] DP.</li>
+
+<p>In 2-D projection, a rotation by 180° about \(\left( {\bar
+111} \right)\) is equivalent to a reflection across \(\left( {1\bar 12}
+\right)\). Likewise, a rotation by 180° about \(\left( {1\bar 11} \right)\) is
+equivalent to a reflection across \(\left( {\bar 112} \right)\). A little
+bookkeeping shows that the extra spots combine with the original pattern at
+1/3{111} positions (<a class="fig link" href="#TwinDP_Calc"></a>).</p>
+
+<img class=fig id="TwinDP_Calc" src="images/image028.jpg" alt="TwinDP_Calc">
+<li class="fig caption" id_ref="TwinDP_Calc">Extra diffraction spots from twin domains.</li>
+
+<p>We don&apos;t immediately get all of the spots seen in the
+experimental pattern, though (<a class="fig link" href="#TwinDP_MixCalc"></a>). 
+Dynamical diffraction is needed to generate the
+entire pattern.</p>
+
+<img class=fig id="TwinDP_MixCalc" src="images/image029.jpg" alt="TwinDP_MixCalc">
+<li class="fig caption" id_ref="TwinDP_MixCalc">Combined patterns of twins.</li>
+
+<!--section-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+	<li class=prob1>A two-beam dark-field image of an antiphase
+		boundary using 200. KeV electrons shows a reversal from dark/light (\(w = 0\))
+		to light/dark (\(w = \sqrt 3 \)) contrast when the sample is tilted by 7.3
+		mrad from the Bragg condition.</li>
+	<p class=prob1>For the reflection used (\( g = 6.7 \; \rm{nm}^{-1} \)), determine:</p>
+	<ol class=prob1a>
+  		<li class=prob1a>the extinction distance \(\xi {}_{\bf{g}}\);</li>
+  		<li class=prob1a>the magnitude of the Fourier coefficient \(U{}_{\bf{g}}\)
+  		of the structure function.</li>
+	</ol><!--prob1a--->
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>
+

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "InelasticScatt");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Some inelastic scattering processes</span></li>
+
+<p>A vast range of inelastic scattering processes can occur
+during illumination of a specimen with a high-energy electron beam. In
+principle, many of these do occur all the time, but their impact on our data
+collection, whether beneficial, deleterious, or insignificant is also widely
+varied. As stated in the previous chapter, TEM diffraction and imaging mostly
+rely on elastically scattered electrons. But inelastic scattering gives rise to
+a broader range of signals that we can potentially make use of to better
+characterize our material. The main categories or these processes and some
+examples are listed below:</p>
+
+<p>1) <u>Collective excitations</u>: The transfer of energy
+from the beam to the sample, or even vice-versa, implies the generation or
+exchange of some type of excitation; a perturbation in the organization of
+constituent particles that make up a solid. When a single mode of excitation is
+involved, it can usually be identified as a discrete particle, in the
+quantum-mechanical sense. For example, a pure mode of oscillation in the
+electric field surrounding free electrons in a conductor is referred to as a
+“plasmon”. A small-amplitude vibration in the rigid lattice of a crystal can be
+identified as a “phonon”. The emission or absorption of these excitations in a material
+is sometimes detectable by slight shifts in energy or direction of the
+scattered beam, then related back to specimen properties.</p>
+
+<p>2) <u>X-ray emission</u>: The detection of characteristic X
+rays emitted from materials during illumination with other X rays or
+high-energy electrons is one of the most popular and convenient ways to determine
+their composition This occurs due to ionization of the specimen, followed by
+equilibration. X rays are also generated during illumination by high-energy
+electrons as a result of their acceleration called bremsstrahlung, or braking
+radiation.</p>
+
+<p>3) <u>Secondary-electron generation</u>: Illumination of
+nearly any material with high-energy electrons ejects loosely bound electrons
+from the surface of the material into the vacuum. Many of these secondary
+electrons can be released for a single incident electron. Depending on their
+energies, they can be classified as either slow (&lt; 50 eV) or fast (&gt; 50
+eV), and the abundant slow secondary electrons give the main contribution to
+most scanning electron microscopy images.</p>
+
+<p>Instead of characteristic X-ray emission, ionization can
+also result in Auger electron emission. These electrons carry information about
+the valence electronic structure of materials. But their low yield make them
+difficult to detect usually requiring ultra-high vacuum conditions, and other
+stringent requirements make the Auger electron spectroscopy technique
+challenging.</p>
+
+<p>4) <u>Electron-hole-pair generation</u>: Semiconductors are
+distinguished by an energy gap, which allows separate populations of electrons to
+coexist in different energy “bands”. Excitation by the electron beam excites
+carriers into the higher energy bands, which thermalize across the energy gap
+by emission of light, called luminescence, or cathodoluminescence, in this
+case. Spectroscopic study of this light is useful for characterizing these
+materials, but requires special optics fitted into the TEM column to detect the
+small amounts of light generated.</p>
+
+<p>5) <u>Beam damage</u>: Any form of permanent alteration of a
+specimen by the incident beam comprises inelastic scattering. Radiolysis is the
+breaking or alteration of bonds within a specimen. Knock-on damage is the
+displacement of atoms from their original sites within a material, such as into
+interstitial sites.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Head-on inelastic collision in 1-D</span></li>
+
+<p>We found the center-of-mass speed for a collision of a
+relatively light (mass <i>m</i>) electron moving with initial speed <i>v</i>
+towards a heavy (mass <i>M</i>) atom, which is free, but at rest. Momentum
+conservation requires the COM speed to be the same following the collision. If
+the electron becomes bound to the atom (which is then an ion) in the collision,
+the ion must continue in the same direction as the initial electron motion with
+\({v_f} = {v_{COM}}\) (<a class="fig link" href="#InelastCollHeadOn"></a>). So its kinetic energy is then given by</p>
+
+<p class=eqn>\({E_f} = \left( {\cfrac{m}{{m + M}}} \right) \cdot E\)</p>
+
+<p>We can see that this final kinetic energy \({E_f}\) is
+clearly less than the initial energy \(E\) (i.e., \({E_f}\lt E\)), so there is
+no doubt that the collision is inelastic. Of course, the ion continues in the
+same direction as the initial electron motion. So, in a sense, the electron
+(which is now part of the ion) is forward scattered. This is a general quality
+of inelastic scattering: Compared to elastic scattering, inelastic scattering
+increases the prob1ability that the incident particle is forward scattered,
+rather than back scattered.</p>
+
+<img class=fig id="InelastCollHeadOn" src="images/image001.png" alt="InelastCollHeadOn">
+<li class="fig caption" id_ref="InelastCollHeadOn">A head-on, inelastic collision in 1-D.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Inelastic scattering in 2-D</span></li>
+
+<p>In a more realistic, 2-D inelastic scattering event, the
+electron may remain free after scattering, but the atom will likely end up in
+some excited state (<a class="fig link" href="#InelastScatt2D"></a>). This excitation takes up part of the initial kinetic
+energy, so \(E\gt {E_{1f}} + {E_{2f}}\). Thus, the scattered electron wave will
+be incoherent with respect to the incident wave. Moreover, from the previous
+discussion in 1-D, we can say that the scattering is likely to be in the
+forward direction.</p>
+
+<img class=fig id="InelastScatt2D" src="images/image002.jpg" alt="InelastScatt2D">
+<li class="fig caption" id_ref="InelastScatt2D">A 2-D inelastic collision.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Outcomes of ionization</span></li>
+
+<p>The ionization of atoms in a specimen - or even elsewhere
+within the TEM column - is a frequent result of electron irradiation. Given an
+electron beam of sufficiently high energy, it is likely that the incident beam
+will penetrate well into an atom and eject an orbital electrons from a core
+level, leaving the atom in an ionized state (<a class="fig link" href="#Ionization"></a>). 
+The ejected electron will have
+received some energy from the beam, so it will escape with that energy, less
+the binding energy. The beam electron will have a corresponding reduction in
+its energy in this inelastic scattering process. Usually, these two electrons
+just contribute to diffuse background in an electron image and it may even be desirable
+to eliminate their contributions with an energy filter.</p>
+
+<img class=fig id="Ionization" src="images/image003.png">
+<li class="fig caption" id_ref="Ionization">Ionization processes.</li>
+
+<p>Meanwhile, an electron from a higher-energy level may fall
+into the vacated core level of the ion, releasing an X-ray photon. This X ray
+is likely to escape the specimen and can be detected to identify the element.
+These core transitions are relatively insensitive to the chemical environment
+of the atom, so characteristic X rays are very useful for elemental assay.
+Alternatively, the X ray could get absorbed by the specimen, ejecting a
+higher-energy electron, typically a valence electron. This is called an Auger
+process and the ejected electron is an Auger electron. Their spectra contain
+detailed information about chemical environments, but their detection is quite
+challenging, requiring ultra-high vacuum.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Characteristic X-rays: Moseley&apos;s law</span></li>
+
+<p>Moseley realized that the characteristic X rays energies
+were excellent for identifying all of the different elements on the periodic
+table (except H). The energies even fall into very nice patterns that indicate
+the proper order in which the elements should be sorted by atomic number <i>Z</i>.
+The basic trends can be explained with a simple model (<a class="fig link" href="#CharacXRay"></a>).</p>
+
+<img class=fig id="CharacXRay" src="images/image004.png">
+<li class="fig caption" id_ref="CharacXRay">Characteristic X-ray emission.</li>
+
+<p>Assuming H-like energy shells, the energies of an electron
+state can be written:</p>
+
+<p class=eqn>\({E_i} \approx - \cfrac{{{{\left( {Z - Z_{i,enc}^{}}
+\right)}^2}}}{{{n_i}^2}} \cdot {E_R}\),</p>
+
+<p>Imagining spherical orbits, we have \(Z_{i,enc}^{}\) electrons
+enclosed within the orbit of a level, which screen the electric charge of the
+nucleus. As in the Bohr model, the principal quantum number is \({n_i}\) and the
+energy\({E_R} = 13.6{\rm{ eV}}\) is called a Rydberg. For transitions between
+closely spaced levels \(i\) and <i>j</i>, in elements with with relatively
+large <i>Z</i>, we assume\(Z_{i,enc}^{} \approx Z_{j,enc}^{} = Z_{enc}^{}\). So
+the transition energy is:</p>
+
+<p>\(h\nu \approx {\left( {Z - Z_{enc}^{}} \right)^2} \cdot
+{E_R} \cdot \left( {\cfrac{1}{{{n_i}^2}} - \cfrac{1}{{{n_j}^2}}} \right)\)</p>
+
+<p>Changing to X-ray wavelength (\(\lambda = {c / f}\)) we
+sometimes see this written:</p>
+
+<p class=eqn>\(\lambda \approx \cfrac{{hc}}{{{{\left( {Z - Z_{enc}^{}}
+\right)}^2}\left( {\cfrac{1}{{{n_i}^2}} - \cfrac{1}{{{n_j}^2}}} \right) \cdot
+{E_R}}} = \cfrac{B}{{{{\left( {Z - C} \right)}^2}}}\) </p>
+
+<p>where \(B\) and \(C\) are constants. The precise
+transition energies and wavelengths are extensively tabulated (cf., <a
+href="http://physics.nist.gov/PhysRefData/XrayTrans/Html/search.html">http://physics.nist.gov/PhysRefData/XrayTrans/Html/search.html</a>).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Characteristic X rays: notation</span></li>
+
+<p>Speaking of characteristic X rays, let&apos;s look at the naming
+convention to distinguish the different transitions (<a class="tbl link" href="#TableXRayTrans"></a>). 
+Mathematically, core
+shells arise from principle quantum numbers, but these have been assigned
+letters, as follows:</p>
+
+<li class="tbl caption" id_ref="TableXRayTrans">Atomic orbital designations and transition labels.</li>
+<table class=tbl id="TableXRayTrans">
+<tr>
+    <th>\(n\)</th>
+    <th style="border-right:1px solid black">letter</th>
+    <th>\(\Delta n\)</th>
+    <th>character</th>
+ </tr>
+ <tr>
+ 	<td>1</td>
+  	<td style="border-right:1px solid black">K</td>
+  	<td>1</td>
+  	<td>\(\alpha\)</td>
+ </tr>
+ <tr>
+ 	<td>2</td>
+  	<td style="border-right:1px solid black">L</td>
+  	<td>2</td>
+  	<td>\(\beta\)</td>
+ </tr>
+ 	<td>3</td>
+  	<td style="border-right:1px solid black">M</td>
+  	<td>3</td>
+  	<td>\(\gamma\)</td>
+ </tr>
+</table>
+
+<p>The letter corresponds to the lower energy state, into which an electron falls 
+(<a class="fig link" href="#CharacXRayEDiag"></a>).
+The number of shells the transition spans, \(\Delta n = {n_j} - {n_i}\), is given
+a Greek character, which is listed after the letter above. So a L&rArr;K transition emits a K&alpha; 
+X ray; an M→K transition
+emits a K&beta; X ray, an M&rArr;L transition emits a K&gamma; X ray, and so on...</p>
+
+<img class=fig id="CharacXRayEDiag" src="images/image005.png" alt="CharacXRayEDiag">
+<li class="fig caption" id_ref="CharacXRayEDiag">Identifying characteristic X-ray designations.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Moseley&apos;s Law</span></li>
+
+<p>Moseley demonstrated this trend very clearly (<a class="fig link" href="#MoseleysLaw"></a>) [H. G. J.
+Moseley, Phil. Mag. (1913), p. 1024], plotting \(Z\) vs. \(\sqrt f \) for
+dozens of elements and fitting to a straight line (i.e., \(Z \propto \sqrt f +
+C\))</p>
+
+<img class=fig id="MoseleysLaw" src="images/image006.png" alt="MoseleysLaw">
+<li class="fig caption" id_ref="MoseleysLaw">The energies of characteristic X rays vary with
+atomic number according to Moseley's Law.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Bremsstrahlung spectra</span></li>
+
+<p>Bremsstrahlung X rays are emitted throughout the TEM column,
+because electrons “brake” whenever they interact with any part of the
+instrument or the specimen. In principle, the actual spectrum is fairly simple,
+as explained by Kramers. For an electron of any initial energy \(E\),
+subjected to acceleration, there is an equal prob1ability per unit energy of emission
+of a photon of any energy from 0 to \(E\). That is, the number of X-rays per
+unit energy is a boxcar function:</p>
+
+<p class=eqn>\(\cfrac{{dN}}{{d\left( {h\nu} \right)}} =
+\left\{\begin{array}{l}
+	{\rm{constant,}} & 0\lt h\nu \le E\\0, & E\lt h\nu
+\end{array} \right.\)</p>
+
+<p>After emitting an X ray, the electron&apos;s energy has dropped,
+so the spectrum for a subsequent emission is shifted to a corresponding lower
+energy. Thus, multiple scattering events shift the spectra to lower energies,
+whereas the amount of braking increases with <i>Z</i> of the target, so that:</p>
+
+<p class=eqn>\(I\left( {hv} \right) \propto Z \cdot \left(
+{\cfrac{E}{{hv}} - 1} \right)\) </p>
+
+<p>This would seem to blow up at low energies, but the
+lower-energy X rays are more easily absorbed by matter, so the intensity
+instead fades to zero at low energies, leaving a maximum bump somewhere in the
+middle of the spectrum (<a class="fig link" href="#BremsSpec"></a>). In an arbitrary system, the precise shape of this
+spectrum depends on several factors, so, if it is not of critical interest, it
+is often just modeled with a simple function and subtracted off.</p>
+
+<img class=fig id="BremsSpec" src="images/image007.png" alt="BremsSpec">
+<li class="fig caption" id_ref="BremsSpec">Bremsstrahlung spectrum and absorption.</li>
+
+<!--subsec-->
+<p class=subsec>Bremsstrahlung X rays: Direction of emission</span></li>
+
+<p>Electromagnetic theory provides a very accurate description
+of the directions in which braking radiation is emitted. The mechanism for radiation
+is the acceleration of charge, and at the high energies associated with X rays
+(tens of KeV), we should include relativity. Although the intensity is proportional
+to the magnitude of the acceleration <i>a</i> squared, the direction is
+distributed in all directions, but is concentrated in a conical plume extending
+in the direction of the velocity \(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over v} \) with an interior semi-angle \(\theta \) (<a class="fig link" href="#BremsDirec"></a>).</p>
+
+<img class=fig id="BremsDirec" src="images/image008.png" alt="BremsDirec">
+<li class="fig caption" id_ref="BremsDirec">Directional variation of bremsstrahlung.</li>
+
+<!--subsec-->
+<p class=subsec>Bremsstrahlung: Angular distribution</span></li>
+
+<p>Let&apos;s use \(\beta = {v / c}\) to specify the electron
+speed. The intensity varies with angle as</p>
+
+<p class=eqn>\(I\left( \theta \right) \propto \cfrac{{{a^2} \cdot {{\sin
+}^2}\theta }}{{{{\left( {1 - \beta \cdot \cos \theta } \right)}^5}}}\) </p>
+
+<p>So, at what angle from the direction of motion is the
+maximum intensity? Take </p>
+
+<p class=eqn>\({\left. {\cfrac{{dI}}{{d\theta }}} \right|_{{\theta _{\max
+}}}} = 0\) </p>
+
+<p>We find:</p>
+
+<p class=eqn>\({\theta _{\max }} = {\cos ^{ - 1}}\left[ {\cfrac{1}{{3\beta
+}}\left( {\sqrt {1 + 15{\beta ^2}} - 1} \right)} \right]\) </p>
+
+<p>The radiation becomes more concentrated in the forward
+direction as the velocity increases (<a class="fig link" href="#BremsAngDist"></a>).</p>
+
+<img class=fig id="BremsAngDist" src="images/image009.png" alt="BremsAngDist">
+<img class=fig src="images/image010.png">
+<li class="fig caption" id_ref="BremsAngDist">Variation of bremsstrahlung direction with \(v/c\).</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Auger spectra</span></li>
+
+<p>The analysis of Auger electrons requires very clean specimen
+surfaces and excellent vacuum conditions. The spectra do not have simple peaks from
+which we can read off energies and intensities. Instead, the features are
+usually brought out by differentiation (<a class="fig link" href="#AugeExamp"></a>).</p>
+
+<img class=fig id="AugeExamp" src="images/image011.png" alt="AugeExamp">
+<li class="fig caption" id_ref="AugeExamp">Examples of Auger spectra.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Characteristic X-ray spectra</span></li>
+
+<p>In comparison, characteristic X-ray spectra are extremely
+simple. The peaks are often clearly defined and extremely sharp; their widths
+are almost always limited by our detection method, rather than complexities of
+the emission process (<a class="fig link" href="#CharXRaySpectra"></a>). As stated before, the precise energies are quite well
+known. Even relative intensities for peaks from a single element are reasonably
+well known. Comparing the relative intensities among different elements is a tractable
+problem that will be discussed later in the course.</p>
+
+<img class=fig id="CharXRaySpectra" src="images/image012.png" alt="CharXRaySpectra">
+<li class="fig caption" id_ref="CharXRaySpectra">Typical characteristic X-ray spectrum.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Minimizing beam damage</span></li>
+
+<p>Inelastic scattering almost always gives rise to some amount
+of beam damage. The question is whether that amount is tolerable. How can we
+minimize the damage?:</p>
+
+<p>First and foremost, minimize the beam dose. The dose can be
+measured in various units, such as \({\rm{C} / {{\rm{m}^\rm{2}}}}\) or \({{{\rm{e}^
+- }} / {\rm{n}{\rm{m}^\rm{2}}}}\). We can keep track of the relative beam
+current using the “current density” indicator on most TEM models, then multiply
+by the exposure time. To minimize the dose, we should divert the beam from the
+region of interest when we are not acquiring data. This is often a built-in
+feature of TEM instruments, sometimes called “low-dose mode”, which allows the
+user to focus on one region, then shifts the beam to the region of interest to
+expose a film plate. It can be argued that scanning TEM reduces beam damage,
+because it acquires images in a serial, rather than parallel, fashion. So each
+point on the sample is only irradiated briefly during acquisition. On the other
+hand, the irradiation is quite intense at the scanned point, so the advantage
+is debatable.</p>
+
+<p>In some cases, operating at a higher KV reduces specimen
+heating, because less beam energy is transferred to the specimen, since most of
+the electrons are transmitted. On the other hand, operating at lower KV reduces
+local damage, such as knock-on damage, which can alter the atomic structure of
+a specimen.</p>
+
+<p>Cooling the specimen should reduce thermal effects, and also
+limits the desorption of volatile constituents. Coating the specimen with a
+conducting film, such as gold or amorphous carbon, prevents charging, by
+allowing a conducting path to reduce the accumulation of charge.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+	<li class=prob1>Briefly describe the following terms:</li>
+	<ol class=prob1a>
+		<li class=prob1a>bremsstrahlung X-rays</li>
+		<li class=prob1a>characteristic X-rays</li></br>
+		<li class=prob1a>Auger electrons</li>
+		<li class=prob1a>secondary electron</li>
+	</ol>
+</ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "ElectronConc");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Density of States</span></li>
+
+<p>The hamiltonian for a electron in an isotropic electronic
+band of a material depends on the band-edge energy of \({E_C}\) and an
+effective mass \({m_C}\)</p>
+
+<p class=eqn>\(\hat H = {E_C} + \cfrac{{{{\hat p}^2}}}{{2{m_C}}}\)</p>
+
+<p>In any number of dimensions, the dispersion relation is</p>
+
+<p class=eqn>\(E\left( k \right) = {E_C} + \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}}}\)</p>
+
+<p>The electronic band is described as &quot;parabolic&quot;. For
+a particular energy \(E \ge {E_C}\), the wavenumber can be either of two values:</p>
+
+<p class=eqn>\(k\left( E \right) = \pm \cfrac{{\sqrt {2{m_C}} }}{\hbar }\sqrt
+{E - {E_C}} \)</p>
+
+<p>Assuming \(k \ge 0\), the wavenumber changes with energy as</p>
+
+<p class=eqn>\(\cfrac{{dk}}{{dE}} = \cfrac{{\sqrt {{{{m_C}} / 2}} }}{\hbar
+}{\left( {E - {E_C}} \right)^{ - {1 / 2}}}\)</p>
+
+<img class=fig id="Parab" src="images/image001.png" alt="Parab">
+<li class="fig caption" id_ref="Parab">Finding DOS.</li>
+
+<p>Often, it is useful to know the number of states per unit
+energy, called the density of states (or DOS), \(D\). In any number of
+dimensions, we can use</p>
+
+<p class=eqn>\(D = \cfrac{{dk}}{{dE}} \cdot \cfrac{{dN}}{{dk}} = \cfrac{{\sqrt
+{{{{m_C}} / 2}} }}{\hbar }{\left( {E - {E_C}} \right)^{ - {1 / 2}}} \cdot
+\cfrac{{dN}}{{dk}}\)</p>
+
+<p>where \(N\) is the number of states having wavevector with
+length less than than \(k = \left| {\bf{k}} \right|\). This will depend on the
+number of macroscopic dimensions in which the electron is free. </p>
+
+<p class=sec>1-D case</p>
+
+<p>The eigenfunctions in any macroscopic dimensions are plane
+waves. So in 1-D</p>
+
+<p class=eqn>\({\phi _k}\left( x \right) = A \cdot {\rm{e}^{ikx}}\)</p>
+
+<p>where any real value of \(k\) is allowed. It is useful to
+assume periodic boundary conditions within a box of size L, so that the
+wavefunctions in the macroscopic dimension x satisfy</p>
+
+<p class=eqn>\({\phi _k}\left( {x + L} \right) = {\rm{e}^{ikL}} \cdot {\phi
+_k}\left( x \right) = {\phi _k}\left( x \right)\)</p>
+
+<p>We then have \({\rm{e}^{ikL}} = 1\), which tells us that \({k_n}
+= \left( {{{2\pi } / L}} \right) \cdot n\), with \(n \in \mathbb{Z}\). We can
+choose to normalize these wave functions over the size of the box, i.e.</p>
+
+<p class=eqn>\({\phi _n}\left( x \right) = \cfrac{1}{{\sqrt L }} \cdot
+{\rm{e}^{{{2\pi inx} / L}}}\)</p>
+
+<p>Apparently, the separation in reciprocal space between
+adjacent states is \(\Delta k = {k_{n + 1}} - {k_n} = {{2\pi } / L}\), so we
+have one state per \({{2\pi } / L}\) in reciprocal space.</p>
+
+<img class=fig id="CountStates" src="images/image002.png" alt="CountStates">
+<li class="fig caption" id_ref="CountStates">Counting states.</li>
+
+<p>In 1-D, the number of states for which \({k_n}\lt\left| k
+\right|\) is</p>
+
+<p class=eqn>\({N_{{\rm{1D}}}}\left( k \right) = \cfrac{{2\left| k
+\right|}}{{\cfrac{{2\pi }}{L}}} = \cfrac{{\left| k \right|L}}{\pi }\)</p>
+
+<p>The number of states per unit length with wavevector less
+than k is</p>
+
+<p class=eqn>\(\cfrac{{{N_{{\rm{1D}}}}\left( k \right)}}{L} = \cfrac{{\left| k
+\right|}}{\pi }\)</p>
+
+<p>Assuming \(k \ge 0\), the number of states per unit length
+of wave vector is</p>
+
+<p class=eqn>\(\cfrac{1}{L}\cfrac{{d{N_{{\rm{1D}}}}}}{{dk}} = \cfrac{1}{\pi }\)</p>
+
+<p>So the DOS per unit length is</p>
+
+<p class=eqn>\(\cfrac{{{D_{1D}}\left( E \right)}}{L} = \left\{
+\begin{array}{l}\cfrac{{\sqrt {{{{m_C}} / 2}} }}{{\pi \hbar }}{\left( {E -
+{E_C}} \right)^{ - {1 / 2}}}, &amp; {E_C} \le E\\0, &amp; &amp; &amp;
+E\lt{E_C}\end{array} \right.\)</p>
+
+<p>This can be simplified using the step function \(\Theta \);</p>
+
+<p class=eqn>\(\cfrac{{{D_{1D}}\left( E \right)}}{L} = \cfrac{{\sqrt {{{{m_C}}
+/ 2}} }}{{\pi \hbar }}{\left( {E - {E_C}} \right)^{ - {1 / 2}}} \cdot \Theta
+\left( {E - {E_C}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>2-D case</span></li>
+
+<p>In a 2-D box with area\(S = {L_x} \times {L_y}\) , the wave
+functions are</p>
+
+<p class=eqn>\({\phi _{{k_x},{k_y}}}\left( {x,y} \right) = \left(
+{\cfrac{1}{{\sqrt {{L_x}} }} \cdot {\rm{e}^{i{k_x}x}}} \right) \cdot \left(
+{\cfrac{1}{{\sqrt {{L_y}} }} \cdot {\rm{e}^{i{k_y}x}}} \right)\)</p>
+
+<p>The length squared of wave vector is \({k^2} = {k_x}^2 +
+{k_y}^2\), so the number of states within a circle about the origin of radius \(k\)
+is</p>
+
+<p class=eqn>\({N_{{\rm{2D}}}}\left( k \right) = \cfrac{{\pi {k^2}}}{{\left(
+{\cfrac{{2\pi }}{{{L_x}}}} \right) \cdot \left( {\cfrac{{2\pi }}{{{L_y}}}} \right)}}
+= \cfrac{{S{k^2}}}{{4\pi }}\)</p>
+
+<img class=fig id="CountStates2D" src="images/image003.png" alt="CountStates2D">
+<li class="fig caption" id_ref="CountStates2D">Counting states in 2-D.</li>
+
+<p>The rate of increase of the number of states per unit area
+with increasing wavevector is</p>
+
+<p class=eqn>\(\cfrac{1}{S}\cfrac{{d{N_{{\rm{2D}}}}}}{{dk}} = \cfrac{k}{{2\pi
+}}\)</p>
+
+<p>The DOS per unit area is</p>
+
+<p class=eqn>\(\cfrac{{{D_{2D}}\left( E \right)}}{S} = \cfrac{{{m_C}}}{{2\pi
+{\hbar ^2}}} \cdot \Theta \left( {E - {E_C}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>3-D case</span></li>
+
+<p>In a 3-D box with volume\(V = {L_x} \times {L_y} \times
+{L_z}\) , we can write the wavefunction as</p>
+
+<p class=eqn>\({\phi _{\bf{k}}}\left( {\bf{r}} \right) = \cfrac{1}{{\sqrt V }}
+\cdot {\rm{e}^{i{\bf{k}} \cdot {\bf{r}}}}\)</p>
+
+<p>The number of states inside a sphere of radius k is </p>
+
+<p class=eqn>\({N_{{\rm{3D}}}}\left( k \right) = \cfrac{{\cfrac{4}{3}\pi
+{k^3}}}{{\cfrac{{{{\left( {2\pi } \right)}^3}}}{V}}} = \cfrac{{V{k^3}}}{{6{\pi
+^2}}}\)</p>
+
+<p>The rate of increase of the number of states per unit volume
+with increasing wavevector is</p>
+
+<p class=eqn>\(\cfrac{1}{V}\cfrac{{d{N_{{\rm{3D}}}}}}{{dk}} =
+\cfrac{{{k^2}}}{{2{\pi ^2}}}\)</p>
+
+<p>The DOS per unit volume is</p>
+
+<p class=eqn>\(\cfrac{{{D_{3D}}\left( E \right)}}{V} = \cfrac{{\sqrt
+{{{{m_C}^3} / 2}} }}{{{\pi ^2}{\hbar ^3}}} \cdot \sqrt {E - {E_C}} \cdot
+\Theta \left( {E - {E_C}} \right)\)</p>
+
+<p class=notesheading>DOS for real-world nanostructures</p>
+
+<p>Real nanostructures exist in a 3-D world, so we will have quantum
+confinement in some dimensions and no confinement in others. We can describe
+these as follows.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum well</span></li>
+
+<p>In the real, 3-D world, a quantum well has one nanoscale
+dimension and two bulk dimensions. Assuming particle-in-a-box confinement in
+the z-direction only, the wavenumbers in that direction will be limited to
+discrete values. The dispersion relation within this subband is</p>
+
+<p class=eqn>\({E_{{n_z}}}\left( k \right) = {E_C} + \cfrac{{{\hbar
+^2}{k^2}}}{{2{m_C}}} + {n_z}^2 \cdot {\varepsilon _z}\)</p>
+
+<p>where \({n_z} \in {\mathbb{Z}^ + }\). We can apply the
+analysis of the 2-D case above to each subband. The DOS above the edge \({E_C}
++ {n_z}^2 \cdot {\varepsilon _z}\) of each subband is constant. For example</p>
+
+<p class=eqn>\(\cfrac{{{D_{{n_z}}}\left( E \right)}}{S} = \cfrac{{{m_C}}}{{2\pi
+{\hbar ^2}}} \cdot \Theta \left[ {E - \left( {{E_C} + {n_z}^2 \cdot
+{\varepsilon _z}} \right)} \right]\)</p>
+
+<p>So the total DOS for all subbands is</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{S} = \cfrac{{{m_C}}}{{2\pi {\hbar
+^2}}} \cdot \sum\nolimits_{{n_z}} {\Theta \left[ {E - \left( {{E_C} + {n_z}^2
+\cdot {\varepsilon _z}} \right)} \right]} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum wire</span></li>
+
+<p>A real quantum wire has two nanoscale dimensions and one
+bulk dimension. Assuming the cross-section of the wire is rectangular, the
+eigenvalue problem is separable in cartesian coordinates. We can have particle-in-a-box
+confinement in x and y directions, and 1-D dispersion in the z direction, so
+that the dispersion within a subband is</p>
+
+<p class=eqn>\({E_{{n_x},{n_y}}}\left( k \right) = {E_C} + \cfrac{{{\hbar
+^2}{k^2}}}{{2{m_C}}} + {\varepsilon _{{n_x},{n_y}}}\)</p>
+
+<p>We have defined \({\varepsilon _{{n_x},{n_y}}} = {n_x}^2
+\cdot {\varepsilon _x} + {n_y}^2 \cdot {\varepsilon _y}\) and \(\left(
+{{n_x},{n_y}} \right) \in {\left( {{\mathbb{Z}^ + }} \right)^2}\). The previous
+1-D analysis applies to each subband. So the total DOS per unit length of quantum
+wire is</p>
+
+<p class=eqn>\(\cfrac{{D\left( E \right)}}{L} = \cfrac{{\sqrt {{{{m_C}} / 2}}
+}}{{\pi \hbar }} \cdot \sum\nolimits_{{n_x},{n_y}} {{{\left[ {E - \left( {{E_C}
++ {\varepsilon _{{n_x},{n_y}}}} \right)} \right]}^{ - {1 / 2}}} \cdot \Theta
+\left[ {E - \left( {{E_C} + {\varepsilon _{{n_x},{n_y}}}} \right)} \right]} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum dot</span></li>
+
+<p>A quantum dot has confinement in all three nanoscale
+dimensions, with zero bulk dimensions. We would find solutions of the form</p>
+
+<p class=eqn>\({E_{{n_x},{n_y},{n_z}}} = {E_C} + {\varepsilon
+_{{n_x},{n_y},{n_z}}}\)</p>
+
+<p>where\(\left( {{n_x},{n_y},{n_z}} \right) \in {\left( {{\mathbb{Z}^
++ }} \right)^3}\). Since we have no macroscopic dimensions, there is no
+dispersion within these subbands, so that total DOS is</p>
+
+<p class=eqn>\(D\left( E \right) = \sum\nolimits_{{n_x},{n_y},{n_z}} {\delta
+\left[ {E - \left( {{E_C} + {\varepsilon _{{n_x},{n_y},{n_z}}}} \right)}
+\right]} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Electron Concentration</span></li>
+
+<p>To specify the electron concentration, we need to know not
+only the DOS, but the probability that each state is occupied, as given by the
+fermi function. This can be approached from a microscopic perspective if we
+know all of the energy eigenstates. Assume some set of quantum numbers \(\alpha
+\) specifies each eigenstate, which have wavefunctions \({\phi _\alpha }\left(
+{\bf{r}} \right)\) and energy eigenvalues \({\varepsilon _\alpha }\). Then</p>
+
+<p class=eqn>\(n\left( {\bf{r}} \right) = 2 \cdot \sum\nolimits_\alpha
+{{{\left| {{\phi _\alpha }\left( {\bf{r}} \right)} \right|}^2} \cdot
+{f_0}\left( {{\varepsilon _\alpha } - \mu } \right)} \) </p>
+
+<p>where the initial factor of 2 is for the possible spin
+states. We assume the energy eigenstates are formed from the electronic band
+described previously. If the region of interest is macroscopic in one or more
+dimensions, we can apply periodic boundary conditions and, the allowed energies
+form a continuous spectrum. But if the region is nanoscopic, we will impose
+infinite barriers at the boundaries, causing the spectrum to become discrete. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>3-D (bulk) material</span></li>
+
+<p>Since we have no nanoscale dimensions, we can apply periodic
+boundary conditions in all dimensions. Thus, there is no physical boundary, and
+the magnitude-squared of the wave function is constant </p>
+
+<p class=eqn>\({\left| {{\phi _\alpha }\left( {\bf{r}} \right)} \right|^2} =
+\cfrac{1}{V}\)</p>
+
+<p>We previously found the number of states per unit radius of
+wavevector, per unit volume, so the sum of states becomes an integral</p>
+
+<p class=eqn>\(\sum\nolimits_\alpha {} \to \int_{k = 0}^\infty {dk \cdot
+\left( {\cfrac{{d{N_{{\rm{3D}}}}}}{{dk}}} \right)} \)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(n = 2\int_{k = 0}^\infty {dk \cdot \left(
+{\cfrac{1}{V}\cfrac{{d{N_{{\rm{3D}}}}}}{{dk}}} \right) \cdot {f_0}\left( {{E_C}
++ \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}}} - \mu } \right)} \)</p>
+
+<p>Specifically</p>
+
+<p class=eqn>\(n = \cfrac{1}{{{\pi ^2}}} \cdot \int_{k = 0}^\infty {\cfrac{{dk
+\cdot {k^2}}}{{1 + {\rm{e}^{{{\left( {{E_C} - \mu } \right)} / {{k_B}T}}}}
+\cdot {\rm{e}^{{{{\hbar ^2}{k^2}} / {2{m_C}{k_B}T}}}}}}} \)</p>
+
+<p>Defining</p>
+
+<p class=eqn>\({y^2} = \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}{k_B}T}}\), so \({k^2}
+= \left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right) \cdot {y^2}\) and \(dk
+= {\left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right)^{{1 / 2}}} \cdot y\)</p>
+
+<p>We can write this as</p>
+
+<p class=eqn>\(n = 2 \cdot {N_C} \cdot \left[ {\cfrac{4}{{\sqrt \pi }} \cdot
+\int_{y = 0}^\infty {\cfrac{{dy \cdot {y^2}}}{{1 + {\rm{e}^{{{\left( {{E_C}
+- \mu } \right)} / {{k_B}T}}}} \cdot {\rm{e}^{{y^2}}}}}} } \right]\)</p>
+
+<p>We define the function</p>
+
+<p class=eqn>\({\Im _{{\rm{3D}}}}\left( x \right) = \cfrac{4}{{\sqrt \pi }}
+\cdot \int_{y = 0}^\infty {\cfrac{{dy \cdot {y^2}}}{{1 + {\rm{e}^x} \cdot
+{\rm{e}^{{y^2}}}}}} \)</p>
+
+<p>We have used the &quot;effective&quot; conduction-band DOS</p>
+
+<p class=eqn>\(2{N_{\rm{C}}} = 2 \cdot {\left( {\cfrac{{{m_C}}}{{{m_0}}}}
+\right)^{{3 / 2}}} \cdot {N_0}\)</p>
+
+<p>where, at \({k_B}T = 0.026{\rm{ eV}}\),</p>
+
+<p class=eqn>\(2{N_0} = 2{\left( {\cfrac{{{m_0}{k_B}T}}{{2\pi {\hbar ^2}}}}
+\right)^{{3 / 2}}} = 2.51 \times {10^{19}}{\rm{ c}}{{\rm{m}}^{ - 3}}\)</p>
+
+<p>One can condense further using</p>
+
+<p class=eqn>\(n = 2 \cdot {f_{3D}}\left( {{E_C} - \mu } \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({f_{3D}}\left( {{E_{\rm{C}}} - \mu } \right) = {N_C} \cdot {\Im
+_{{\rm{3D}}}}\left( {\cfrac{{{E_{\rm{C}}} - \mu }}{{{k_B}T}}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum well</span></li>
+
+<p>In this case, we will have only a z-dependence on the
+magnitude squared of the wave function</p>
+
+<p class=eqn>\({\left| {{\phi _\alpha }\left( {\bf{r}} \right)} \right|^2} =
+\cfrac{1}{S}{\left| {{\phi _{{n_z}}}\left( z \right)} \right|^2}\)</p>
+
+<p>We cannot eliminate the sum in \({n_z}\), but we can still
+replace the sums in x and y</p>
+
+<p class=eqn>\(\sum\nolimits_\alpha {} \to \sum\nolimits_{{n_z}} {\int_{k =
+0}^\infty {dk \cdot \left( {\cfrac{{d{N_{{\rm{2D}}}}}}{{dk}}} \right)} } \)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_z}} {{{\left| {{\phi _{{n_z}}}\left( z
+\right)} \right|}^2}\int_{k = 0}^\infty {dk \cdot \left(
+{\cfrac{1}{S}\cfrac{{d{N_{{\rm{2D}}}}}}{{dk}}} \right) \cdot {f_0}\left( {{E_C}
++ \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}}} + {\varepsilon _{{n_z}}} - \mu } \right)}
+} \)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(n = \cfrac{1}{\pi }\sum\nolimits_{{n_z}} {{{\left| {{\phi
+_{{n_z}}}\left( z \right)} \right|}^2} \cdot \int_{k = 0}^\infty {\cfrac{{dk
+\cdot k}}{{1 + {\rm{e}^{{{\left( {{E_C} + {\varepsilon _{{n_z}}} - \mu }
+\right)} / {{k_B}T}}}} \cdot {\rm{e}^{{{{\hbar ^2}{k^2}} /
+{2{m_C}{k_B}T}}}}}}} } \)</p>
+
+<p>Using</p>
+
+<p class=eqn>\({y^2} = \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}{k_B}T}}\), so \({k^2}
+= \left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right) \cdot {y^2}\) and \(k
+\cdot dk = \left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right) \cdot y \cdot
+dy\)</p>
+
+<p>We can write this as</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_z}} {{{\left| {{\phi _{{n_z}}}\left( z
+\right)} \right|}^2} \cdot {N_C}^{{2 / 3}} \cdot \left[ {2\int_{y = 0}^\infty
+{\cfrac{{dy \cdot y}}{{1 + {\rm{e}^{{{\left( {{E_C} + {\varepsilon _{{n_z}}}
+- \mu } \right)} / {{k_B}T}}}} \cdot {\rm{e}^{{y^2}}}}}} } \right]} \)</p>
+
+<p>using the same definition of \({N_C}\) as in the 3-D case. Now
+we can define</p>
+
+<p class=eqn>\(\begin{array}{c}{\Im _{{\rm{2D}}}}\left( x \right) = 2 \cdot
+\int_{y = 0}^\infty {\cfrac{{dy \cdot y}}{{1 + {\rm{e}^x} \cdot
+{\rm{e}^{{y^2}}}}}} \\ = 2 \cdot \int_{y = 0}^\infty {\cfrac{{dy \cdot y
+\cdot {\rm{e}^{ - {y^2}}}}}{{{\rm{e}^{ - {y^2}}} + {\rm{e}^x}}}} \\ =
+\left. { - \ln \left( {{\rm{e}^{ - {y^2}}} + {\rm{e}^x}} \right)}
+\right|_{y = 0}^\infty \\{\Im _{{\rm{2D}}}}\left( x \right) = \ln \left( {1 +
+{\rm{e}^{ - x}}} \right)\end{array}\)</p>
+
+<p>If we also define</p>
+
+<p class=eqn>\({f_{2D}}\left( {E - \mu } \right) = {N_C}^{{2 / 3}} \cdot {\Im
+_{{\rm{2D}}}}\left( {\cfrac{{E - \mu }}{{{k_B}T}}} \right)\)</p>
+
+<p>we can further condense to</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_z}} {{{\left| {{\phi _{{n_z}}}\left( z
+\right)} \right|}^2} \cdot {f_{2D}}\left( {{E_C} + {\varepsilon _{{n_z}}} - \mu
+} \right)} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum wire</span></li>
+
+<p>In this case, we will have both x and y-dependence on the
+magnitude squared of the wave function</p>
+
+<p class=eqn>\({\left| {{\phi _\alpha }\left( {\bf{r}} \right)} \right|^2} =
+\cfrac{1}{L}{\left| {{\phi _{{n_x},{n_y}}}\left( {x,y} \right)} \right|^2}\)</p>
+
+<p>We change the z sum to an integral</p>
+
+<p class=eqn>\(\sum\nolimits_\alpha {} \to \sum\nolimits_{{n_x},{n_y}}
+{\int_{k = 0}^\infty {dk \cdot \left( {\cfrac{{d{N_{{\rm{1D}}}}}}{{dk}}}
+\right)} } \)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_x},{n_y}} {{{\left| {{\phi
+_{{n_x},{n_y}}}\left( {x,y} \right)} \right|}^2}\int_{k = 0}^\infty {dk \cdot
+\left( {\cfrac{1}{L}\cfrac{{d{N_{{\rm{1D}}}}}}{{dk}}} \right) \cdot {f_0}\left(
+{{E_C} + \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}}} + {\varepsilon _{{n_x},{n_y}}} -
+\mu } \right)} } \)</p>
+
+<p>which becomes</p>
+
+<p class=eqn>\(n = \cfrac{2}{\pi }\sum\nolimits_{{n_x},{n_y}} {{{\left| {{\phi
+_{{n_x},{n_y}}}\left( {x,y} \right)} \right|}^2}\int_{k = 0}^\infty
+{\cfrac{{dk}}{{1 + {\rm{e}^{{{\left( {{E_C} + {\varepsilon _{{n_x},{n_y}}} -
+\mu } \right)} / {{k_B}T}}}} \cdot {\rm{e}^{{{{\hbar ^2}{k^2}} /
+{2{m_C}{k_B}T}}}}}}} } \)</p>
+
+<p>Using</p>
+
+<p class=eqn>\({y^2} = \cfrac{{{\hbar ^2}{k^2}}}{{2{m_C}{k_B}T}}\), so \({k^2}
+= \left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right) \cdot {y^2}\) and \(dk
+= {\left( {\cfrac{{2{m_C}{k_B}T}}{{{\hbar ^2}}}} \right)^{{1 / 2}}} \cdot dy\)</p>
+
+<p>we can write this as</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_x},{n_y}} {{{\left| {{\phi
+_{{n_x},{n_y}}}\left( {x,y} \right)} \right|}^2} \cdot {N_C}^{{1 / 3}} \cdot
+\left[ {\cfrac{2}{{\sqrt \pi }}\int_{y = 0}^\infty {\cfrac{{dy}}{{1 +
+{\rm{e}^{{{\left( {{E_C} + {\varepsilon _{{n_x},{n_y}}} - \mu } \right)} /
+{{k_B}T}}}} \cdot {\rm{e}^{{y^2}}}}}} } \right]} \)</p>
+
+<p>Let's define</p>
+
+<p class=eqn>\({\Im _{{\rm{1D}}}}\left( x \right) = \cfrac{2}{{\sqrt \pi
+}}\int_{y = 0}^\infty {\cfrac{{dy}}{{1 + {\rm{e}^x} \cdot
+{\rm{e}^{{y^2}}}}}} \)</p>
+
+<p>and</p>
+
+<p class=eqn>\({f_{1D}}\left( {E - \mu } \right) = {N_C}^{{1 / 3}} \cdot {\Im
+_{{\rm{1D}}}}\left( {\cfrac{{E - \mu }}{{{k_B}T}}} \right)\)</p>
+
+<p>Finally,</p>
+
+<p class=eqn>\(n = 2\sum\nolimits_{{n_x},{n_y}} {{{\left| {{\phi
+_{{n_x},{n_y}}}\left( {x,y} \right)} \right|}^2} \cdot {f_{{\rm{1D}}}}\left(
+{{E_C} + {\varepsilon _{{n_x},{n_y}}} - \mu } \right)} \)</p>
+
+<p>The functions \({f_0}\left( x \right)\) \({\Im
+_{{\rm{1D}}}}\left( x \right)\), \({\Im _{{\rm{2D}}}}\left( x \right)\), and \({\Im
+_{{\rm{3D}}}}\left( x \right)\) are plotted below. Whereas the fermi function
+is limited to the range \(0 \le {f_0} \le 1\), the functions we have defined
+have no upper limits.</p>
+
+<img class=fig id="DOSfncs" src="images/image004.png" alt="DOSfncs">
+<li class="fig caption" id_ref="DOSfncs">DOS functions.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum dot</span></li>
+
+<p>A quantum dot has confinement in all three nanoscale
+dimensions, with zero bulk dimensions. Assuming all faces of the box are
+rectangular, the eigenvalue problem is separable in cartesian coordinates, and
+we would find solutions \({\phi _{{n_x},{n_y},{n_z}}}\left( {\bf{r}} \right)\)
+for \(\left( {{n_x},{n_y},{n_z}} \right) \in {\left( {{\mathbb{Z}^ + }}
+\right)^3}\). The equilibrium electron concentration is</p>
+
+<p class=eqn>\(n\left( {\bf{r}} \right) = 2 \cdot
+\sum\nolimits_{{n_x},{n_y},{n_z}} {{{\left| {{\phi _{{n_x},{n_y},{n_z}}}\left(
+{\bf{r}} \right)} \right|}^2} \cdot {f_0}\left( {{E_C} + {\varepsilon
+_{{n_x},{n_y},{n_z}}} - \mu } \right)} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Non-degenerate cases</span></li>
+
+<p>The preceding analysis is sufficiently general that it would
+apply regardless of the relative position of the chemical potential with
+respect to the conduction-band edge. If the chemical potential lies close to
+the band edge or within the band, the electron concentration is called
+&quot;degenerate&quot;. In semiconductors, we usually have the situation where
+the chemical potential is well below the conduction band edge, such that \({E_C}
+- \mu \gg {k_B}T\). This case is called &quot;non-degenerate&quot;. For the
+functions defined above, this corresponds to the limit where \({\rm{e}^x}
+\cdot {\rm{e}^{{y^2}}} \gg 1\), so \(\rm{1 + }{\rm{e}^x} \cdot
+{\rm{e}^{{y^2}}} \approx {\rm{e}^x} \cdot {\rm{e}^{{y^2}}}\), which
+allows simplification of the expressions we obtained.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bulk material</span></li>
+
+<p>In the 3D case,</p>
+
+<p class=eqn>\({\Im _{{\rm{3D}}}}\left( x \right) \approx {\rm{e}^{ -
+x}}\cfrac{4}{{\sqrt \pi }} \cdot \int_{y = 0}^\infty {dy \cdot {y^2} \cdot
+{\rm{e}^{ - {y^2}}}} \)</p>
+
+<p>The integral is easily found as follows: Say we want to know</p>
+
+<p class=eqn>\({I_0} = \int_{y = 0}^\infty {dy \cdot {\rm{e}^{ - \alpha
+{y^2}}}} \)</p>
+
+<p>So</p>
+
+<p class=eqn>\(2{I_0} = \int_{y = - \infty }^\infty {dy \cdot {\rm{e}^{ -
+\alpha {y^2}}}} \)</p>
+
+<p>The square of this is</p>
+
+<p class=eqn>\(\begin{array}{c}{\left( {2{I_0}} \right)^2} = \left( {\int_{x =
+- \infty }^\infty {dx \cdot {\rm{e}^{ - \alpha {x^2}}}} } \right)\left(
+{\int_{y = - \infty }^\infty {dy \cdot {\rm{e}^{ - \alpha {y^2}}}} }
+\right)\\ = \int_{x = - \infty }^\infty {dx\int_{y = - \infty }^\infty {dy
+\cdot {\rm{e}^{ - \alpha \left( {{x^2} + {y^2}} \right)}}} } \end{array}\)</p>
+
+<p>We can switch to polar coordinates</p>
+
+<p class=eqn>\(\begin{array}{c}{\left( {2{I_0}} \right)^2} = \int_{\phi =
+0}^{2\pi } {d\phi \int_{r = 0}^\infty {dr \cdot r \cdot {\rm{e}^{ - \alpha
+{r^2}}}} } \\ = 2\pi \cdot \int_{r = 0}^\infty {dr \cdot r \cdot {\rm{e}^{
+- \alpha {r^2}}}} \\ = \left. { - \cfrac{\pi }{\alpha } \cdot {\rm{e}^{ -
+{r^2}}}} \right|_{r = 0}^\infty \\{\left( {2{I_0}} \right)^2} = \cfrac{\pi
+}{\alpha }\end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({I_0} = \cfrac{1}{2}\sqrt {\cfrac{\pi }{\alpha }} \)</p>
+
+<p>Now we want to find</p>
+
+<p class=eqn>\({I_2} = \int_{y = 0}^\infty {dy \cdot {y^2} \cdot {\rm{e}^{
+- \alpha {y^2}}}} \)</p>
+
+<p>We can observe that</p>
+
+<p class=eqn>\({I_2} = - \cfrac{\partial }{{\partial \alpha }}{I_0} =
+\cfrac{1}{4}\sqrt {\cfrac{\pi }{{{\alpha ^3}}}} \)</p>
+
+<p>For \({\Im _{{\rm{3D}}}}\left( x \right)\), we have \(\alpha
+= 1\), so \({\Im _{{\rm{3D}}}}\left( x \right) \approx {\rm{e}^{ - x}}\). In
+this limit</p>
+
+<p class=eqn>\(n = 2 \cdot {N_C} \cdot {\rm{e}^{{{ - \left( {{E_C} - \mu }
+\right)} / {{k_B}T}}}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum well</span></li>
+
+<p>The expression for the quantum well is easily simplified.
+For example, we can repeat the integral in this limit</p>
+
+<p class=eqn>\({\Im _{{\rm{2D}}}}\left( x \right) \approx {\rm{e}^{ - x}}
+\cdot 2 \cdot \int_{y = 0}^\infty {dy \cdot y \cdot {\rm{e}^{ - {y^2}}}} =
+{\rm{e}^{ - x}}\)</p>
+
+<p>Now we can write the electron concentration as</p>
+
+<p class=eqn>\(\begin{array}{c}n = 2\sum\nolimits_{{n_z}} {{{\left| {{\phi
+_{{n_z}}}\left( z \right)} \right|}^2} \cdot {N_C}^{{2 / 3}} \cdot {\rm{e}^{
+- {{\left( {{E_C} + {\varepsilon _{{n_z}}} - \mu } \right)} / {{k_B}T}}}}} \\ =
+2 \cdot {N_C}^{{2 / 3}} \cdot {\rm{e}^{ - {{\left( {{E_C} - \mu } \right)} /
+{{k_B}T}}}} \cdot \sum\nolimits_{{n_z}} {{{\left| {{\phi _{{n_z}}}\left( z
+\right)} \right|}^2} \cdot {\rm{e}^{ - {{{\varepsilon _{{n_z}}}} /
+{{k_B}T}}}}} \end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum wire</span></li>
+
+<p>In this case, we again have</p>
+
+<p class=eqn>\({\Im _{{\rm{1D}}}}\left( x \right) \approx {\rm{e}^{ - x}}
+\cdot \cfrac{2}{{\sqrt \pi }}\int_{y = 0}^\infty {dy \cdot {\rm{e}^{ -
+{y^2}}}} = {\rm{e}^{ - x}}\)</p>
+
+<p>leading to</p>
+
+<p class=eqn>\(\begin{array}{c}n = 2\sum\nolimits_{{n_x},{n_y}} {{{\left|
+{{\phi _{{n_x},{n_y}}}\left( {x,y} \right)} \right|}^2} \cdot {N_C}^{{1 / 3}}
+\cdot {\rm{e}^{ - {{\left( {{E_C} + {\varepsilon _{{n_x},{n_y}}} - \mu }
+\right)} / {{k_B}T}}}}} \\ = 2 \cdot {N_C}^{{1 / 3}} \cdot {\rm{e}^{ -
+{{\left( {{E_C} - \mu } \right)} / {{k_B}T}}}} \cdot
+\sum\nolimits_{{n_x},{n_y}} {{{\left| {{\phi _{{n_x},{n_y}}}\left( {x,y} \right)}
+\right|}^2} \cdot {\rm{e}^{ - {{{\varepsilon _{{n_x},{n_y}}}} / {{k_B}T}}}}}
+\end{array}\)</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "H2ion_molecule");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>An appropriate basis</span></li>
+
+<p>Molecular hydrogen is held together by covalent bonds. In
+fact, two hydrogen nuclei can remain bonded by a single electron in the \(\rm{H}_2^
++ \) molecular ion. The electron is shared by both protons, which are repelled
+from each other. </p>
+
+<img class=fig id="Basis" src="images/image001.png" alt="Basis">
+<li class="fig caption" id_ref="Basis">Basis states.</li>
+
+<p>The electron wave function can be solved exactly using
+elliptical coordinates, which are quite cumbersome. We will show that a stable
+solution (with positive binding energy) is formed by a linear combination of
+the ground-state orbitals associated with each proton separately. Our goal is
+to establish the use of convenient basis states from which we can construct an
+approximate solution to a related problem of interest.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Formulation</span></li>
+
+<p>The total energy relevant to the formation of the molecule
+includes the kinetic energy of the electron, the electrostatic potential energy
+between the electron and each proton, and the electrostatic repulsion between
+the protons. The hamiltonian is then</p>
+
+<p class=eqn>\(\hat H = \cfrac{{ - {\hbar ^2}}}{{2m}}{\nabla ^2} + {U_ -
+}\left( {\bf{r}} \right) + {U_ + }\left( {\bf{r}} \right) + \cfrac{{{q^2}}}{{4\pi
+{\varepsilon _0}R}}\)</p>
+
+<p>where</p>
+
+<p class=eqn>\({U_ \pm }\left( {\bf{r}} \right) = U\left( {\left| {{\bf{r}} \mp
+{{\bf{R}} / 2}} \right|} \right)\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(U\left( {\left| {\bf{r}} \right|} \right) = \cfrac{{ -
+{q^2}}}{{4\pi {\varepsilon _0}r}}\)</p>
+
+<p>We use the H-atom ground-state orbitals as our basis
+functions. If the atom is centered at the origin, the wave function is</p>
+
+<p class=eqn>\(\phi \left( {\bf{r}} \right) = \cfrac{1}{{\sqrt \pi \cdot
+{a_0}^{{3 / 2}}}}{\rm{e}^{ - {r / {{a_0}}}}}\)</p>
+
+<p>In the molecule, we have one orbital centered around each
+nucleus</p>
+
+<p class=eqn>\({\phi _ \pm }\left( {\bf{r}} \right) = \phi \left( {\left|
+{{\bf{r}} \mp {{\bf{R}} / 2}} \right|} \right)\)</p>
+
+<p>The hamiltonian for each isolated atom is</p>
+
+<p class=eqn>\({\hat H_ \pm } = \cfrac{{ - {\hbar ^2}}}{{2m}}{\nabla ^2} +
+U\left( {\left| {{\bf{r}} \mp {{\bf{R}} / 2}} \right|} \right)\)</p>
+
+<p>Our basis consists of eigenfunctions of these separate
+hamiltonians</p>
+
+<p class=eqn>\({\hat H_ \pm }{\phi _ \pm }\left( {\bf{r}} \right) = - {E_0}
+\cdot {\phi _ \pm }\left( {\bf{r}} \right)\)</p>
+
+<p>We will write the wave function for the molecule ion as</p>
+
+<p class=eqn>\(\psi \left( {\bf{r}} \right) = {c_ + }{\phi _ + }\left( {\bf{r}}
+\right) + {c_ - }{\phi _ - }\left( {\bf{r}} \right)\)</p>
+
+<p>This can be written in the \({\phi _ \pm }\) basis as</p>
+
+<p class=eqn>\(\left\{ \psi \right\} = \left( {\begin{array}{*{20}{c}}{{c_ +
+}}\\{{c_ - }}\end{array}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Basis functions</span></li>
+
+<p>Let's look at the representation of a state in particular
+basis. We have</p>
+
+<p class=eqn>\(\left. {|\psi } \right\rangle = \sum\nolimits_n {{c_n}\left.
+{|{\phi _n}} \right\rangle } \)</p>
+
+<p>Consider the expectation value</p>
+
+<p>\(E = \cfrac{{\left\langle {\psi |\hat H|\left. \psi
+\right\rangle } \right.}}{{\left\langle {\psi |\left. \psi \right\rangle }
+\right.}} = \cfrac{{\sum\nolimits_{m,n} {{c_m}^*{c_n}\left\langle {{\phi
+_m}|\hat H|\left. {{\phi _n}} \right\rangle } \right.} }}{{\sum\nolimits_{m,n}
+{{c_m}^*{c_n}\left\langle {{\phi _m}|\left. {{\phi _n}} \right\rangle }
+\right.} }}\)</p>
+
+<p>Identify the matrix elements in this basis: \({\left[ H
+\right]_{mn}} = \left\langle {{\phi _m}} \right.|\hat H\left. {|{\phi _n}}
+\right\rangle \) and \({\left[ S \right]_{mn}} = \left\langle {{\phi _m}}
+\right.\left. {|{\phi _n}} \right\rangle \).</p>
+
+<p class=eqn>\(E = \cfrac{{{{\left\{ \psi \right\}}^{\dagger} }\left[ H
+\right]\left\{ \psi \right\}}}{{{{\left\{ \psi \right\}}^{\dagger} }\left[ S
+\right]\left\{ \psi \right\}}}\)</p>
+
+<p>For a given \(\left[ H \right]\) and \(\left[ S \right]\),
+we can find the \(\left\{ \psi \right\}\) satisfying \(\left[ H \right] \cdot
+\left\{ \psi \right\} = E \cdot \left[ S \right] \cdot \left\{ \psi \right\}\).
+In this case, the expectation value is also the eigenvalue of \({\left[ S
+\right]^{ - 1}} \cdot \left[ H \right]\), i.e.,</p>
+
+<p class=eqn>\({\left[ S \right]^{ - 1}} \cdot \left[ H \right] \cdot \left\{
+\psi \right\} = E \cdot \left\{ \psi \right\}\)</p>
+
+<p>These wavefunctions and their energies are not the
+eigenfunctions and eigenvalues of the actual hamiltonian, but provide a useful
+orthonormal set constructed from our selected basis functions.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Normalization</span></li>
+
+<p>We can include a normalization constant in our wave function</p>
+
+<p class=eqn>\(\left. {|\psi } \right\rangle = \cfrac{1}{Z}\sum\nolimits_n
+{{c_n}\left. {|{\phi _n}} \right\rangle } \)</p>
+
+<p>If we want our wave function to be normalized, we need</p>
+
+<p class=eqn>\(1 = \left\langle \psi \right.\left. {|\psi } \right\rangle =
+\cfrac{1}{{{{\left| Z \right|}^2}}}\sum\nolimits_{m,n}
+{{c_m}^*{c_n}\left\langle {{\phi _m}} \right.\left. {|{\phi _n}} \right\rangle
+} \)</p>
+
+<p>so</p>
+
+<p class=eqn>\({\left| Z \right|^2} = \sum\nolimits_{m,n} {{c_m}^*{{\left[ S
+\right]}_{mn}}{c_n}} = {\left\{ \psi \right\}^\dagger }\left[ S \right]\left\{
+\psi \right\}\)</p>
+
+<p>Within an arbitrary phase constant</p>
+
+<p class=eqn>\(Z = \sqrt {{{\left\{ \psi \right\}}^\dagger }\left[ S
+\right]\left\{ \psi \right\}} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Solution</span></li>
+
+<p>For the problem at hand</p>
+
+<p class=eqn>\(\left[ H \right] = \left( {\begin{array}{*{20}{c}}{\left\langle
+{{\phi _ + }|\hat H|{\phi _ + }} \right\rangle }&amp;{\left\langle {{\phi _ +
+}|\hat H|{\phi _ - }} \right\rangle }\\{\left\langle {{\phi _ - }|\hat H|{\phi
+_ + }} \right\rangle }&amp;{\left\langle {{\phi _ - }|\hat H|{\phi _ - }}
+\right\rangle }\end{array}} \right)\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\left[ S \right] = \left( {\begin{array}{*{20}{c}}{\left\langle
+{{\phi _ + }|{\phi _ + }} \right\rangle }&amp;{\left\langle {{\phi _ + }|{\phi
+_ - }} \right\rangle }\\{\left\langle {{\phi _ - }|{\phi _ + }} \right\rangle
+}&amp;{\left\langle {{\phi _ - }|{\phi _ - }} \right\rangle }\end{array}}
+\right)\)</p>
+
+<p>We can write</p>
+
+<p class=eqn>\(\hat H = {\hat H_ - } + {U_ + }\left( {\bf{r}} \right) +
+\cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}} = {\hat H_ + } + {U_ - }\left(
+{\bf{r}} \right) + \cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}}\)</p>
+
+<p>Let's first write the elements of \(\left[ S \right]\) as</p>
+
+<p class=eqn>\(\left[ S \right] = \left( {\begin{array}{*{20}{c}}1&amp;{s\left(
+R \right)}\\{s\left( R \right)}&amp;1\end{array}} \right)\)</p>
+
+<p>The diagonal elements in \(\left[ H \right]\)are</p>
+
+<p class=eqn>\(\begin{array}{c}\left\langle {{\phi _ - }|\hat H|{\phi _ - }}
+\right\rangle \left( { = \left\langle {{\phi _ + }|\hat H|{\phi _ + }}
+\right\rangle } \right) = \left\langle {{\phi _ + }|{{\hat H}_ + } + {U_ -
+}\left( {\bf{r}} \right) + \cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}}|{\phi _ +
+}} \right\rangle \\ = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right)\left\langle {{\phi _ + }|{\phi _ + }} \right\rangle +
+\left\langle {{\phi _ + }|{U_ - }\left( {\bf{r}} \right)|{\phi _ + }}
+\right\rangle \\ = - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}} +
+a\left( R \right)\end{array}\)</p>
+
+<p>and the off-diagonal elements are</p>
+
+<p class=eqn>\(\begin{array}{c}\left\langle {{\phi _ + }|\hat H|{\phi _ - }}
+\right\rangle \left( { = \left\langle {{\phi _ - }|\hat H|{\phi _ + }}
+\right\rangle } \right) = \left\langle {{\phi _ - }|{{\hat H}_ + } + {U_ -
+}\left( {\bf{r}} \right) + \cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}}|{\phi _ +
+}} \right\rangle \\ = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right)\left\langle {{\phi _ - }|{\phi _ + }} \right\rangle +
+\left\langle {{\phi _ - }|{U_ - }\left( {\bf{r}} \right)|{\phi _ + }}
+\right\rangle \\ = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right) \cdot s\left( R \right) + b\left( R \right)\end{array}\)</p>
+
+<p>We can abbreviate</p>
+
+<p class=eqn>\(c = - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon _0}R}} +
+a\left( R \right)\)</p>
+
+<p class=eqn>\(d = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right) \cdot s\left( R \right) + b\left( R \right)\)</p>
+
+<p class=eqn>\(s = s\left( R \right)\) </p>
+
+<p>giving</p>
+
+<p class=eqn>\(\left[ H \right] = \left(
+{\begin{array}{*{20}{c}}c&amp;d\\d&amp;c\end{array}} \right)\), \(\left[ S
+\right] = \left( {\begin{array}{*{20}{c}}1&amp;s\\s&amp;1\end{array}} \right)\)</p>
+
+<p>Inverting gives</p>
+
+<p class=eqn>\({\left[ S \right]^{ - 1}} = \cfrac{1}{{1 - {s^2}}}\left(
+{\begin{array}{*{20}{c}}1&amp;{ - s}\\{ - s}&amp;1\end{array}} \right)\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\({\left[ S \right]^{ - 1}} \cdot \left[ H \right] = \cfrac{1}{{1
+- {s^2}}}\left( {\begin{array}{*{20}{c}}{c - sd}&amp;{d - sc}\\{d - sc};{c
+- sd}\end{array}} \right)\)</p>
+
+<p>To solve the eigenvalue problem, we take</p>
+
+<p class=eqn>\(\det \left( {{{\left[ S \right]}^{ - 1}} \cdot \left[ H \right]
+- E\left[ I \right]} \right) = 0\)</p>
+
+<p>which becomes</p>
+
+<p class=eqn>\(\det \left( {\begin{array}{*{20}{c}}{\cfrac{{c - sd}}{{1 -
+{s^2}}} - E};{\cfrac{{d - sc}}{{1 - {s^2}}}}\\{\cfrac{{d - sc}}{{1 -
+{s^2}}}};{\cfrac{{c - sd}}{{1 - {s^2}}} - E}\end{array}} \right) = 0\)</p>
+
+<p>The eigenvalues are</p>
+
+<p class=eqn>\(E = \cfrac{{c - sd \pm \left( {d - sc} \right)}}{{1 - {s^2}}} =
+\left\{ {\begin{array}{*{20}{c}}{\cfrac{{c - d}}{{1 - s}} = {E_A}}\\{\cfrac{{c
++ d}}{{1 + s}} = {E_B}}\end{array}} \right.\)</p>
+
+<p>Notice </p>
+
+<p class=eqn>\(c + d = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right) \cdot \left[ {1 + s\left( R \right)} \right] + a\left( R
+\right) + b\left( R \right)\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(c - d = \left( { - {E_0} + \cfrac{{{q^2}}}{{4\pi {\varepsilon
+_0}R}}} \right) \cdot \left[ {1 - s\left( R \right)} \right] + a\left( R
+\right) - b\left( R \right)\)</p>
+
+<p>So our eigenvalues are</p>
+
+<p class=eqn>\({E_A}\left( R \right) = - {E_0} + \cfrac{{{q^2}}}{{4\pi
+{\varepsilon _0}R}} + \cfrac{{a\left( R \right) - b\left( R \right)}}{{1 -
+s\left( R \right)}}\)</p>
+
+<p class=eqn>\({E_B}\left( R \right) = - {E_0} + \cfrac{{{q^2}}}{{4\pi
+{\varepsilon _0}R}} + \cfrac{{a\left( R \right) + b\left( R \right)}}{{1 +
+s\left( R \right)}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Wave functions</span></li>
+
+<p>To find the wave functions for each eigenvalue, write</p>
+
+<p class=eqn>\({\left[ S \right]^{ - 1}} \cdot \left[ H \right] \cdot \left\{
+{{\psi _{A,B}}} \right\} = {E_{A,B}} \cdot \left\{ {{\psi _{A,B}}} \right\}\)</p>
+
+<p>These give</p>
+
+<p class=eqn>\(\cfrac{1}{{1 - {s^2}}} \cdot \left( {\begin{array}{*{20}{c}}{c -
+sd}&amp;{d - sc}\\{d - sc}&amp;{c - sd}\end{array}} \right) \cdot \left(
+{\begin{array}{*{20}{c}}{{c_ + }}\\{{c_ - }}\end{array}} \right) = \cfrac{{c
+\mp d}}{{1 \mp s}} \cdot \left( {\begin{array}{*{20}{c}}{{c_ + }}\\{{c_ -
+}}\end{array}} \right)\)</p>
+
+<p>These give</p>
+
+<p class=eqn>\(\left\{ {{\psi _{A,B}}} \right\} = \cfrac{1}{{{Z_{A,B}}}} \cdot
+\left( {\begin{array}{*{20}{c}}1\\{ \mp 1}\end{array}} \right)\)</p>
+
+<p>The normalization constants are</p>
+
+<p class=eqn>\({Z_{A,B}} = \sqrt {\left( {\begin{array}{*{20}{c}}1&amp;{ \mp
+1}\end{array}} \right)\left( {\begin{array}{*{20}{c}}1&amp;{1 \mp s}\\{1 \mp
+s}&amp;1\end{array}} \right) \cdot \left( {\begin{array}{*{20}{c}}1\\{ \mp
+1}\end{array}} \right)} = \sqrt {2\left( {1 \mp s} \right)} \)</p>
+
+<p>The wave functions are then</p>
+
+<p class=eqn>\({\psi _{A,B}}\left( {\bf{r}} \right) = \cfrac{1}{{\sqrt {2\left(
+{1 \mp s} \right)} }} \cdot \left[ {\phi \left( {\left| {{\bf{r}} - {{\bf{R}} /
+2}} \right|} \right) \mp \phi \left( {\left| {{\bf{r}} + {{\bf{R}} / 2}}
+\right|} \right)} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Evaluation</span></li>
+
+<p>We will need to perform the integrals for \(a\left( R
+\right)\), \(b\left( R \right)\), and \(s\left( R \right)\) to interpret these
+results. First</p>
+
+<p class=eqn>\(\begin{array}{c}a\left( R \right) = \left\langle {{\phi _ -
+}|{U_ + }\left( {\bf{r}} \right)|{\phi _ - }} \right\rangle \\ =
+\int\limits_{\bf{r}} {{d^3}r\left( {\cfrac{1}{{\pi \cdot {a_0}^3}}} \right)
+\cdot \left( {\cfrac{{ - {q^2}}}{{4\pi {\varepsilon _0}}}} \right) \cdot
+\cfrac{1}{{\left| {{\bf{r}} - {{\bf{R}} / 2}} \right|}}} \cdot {\rm{e}^{ -
+{{2\left| {{\bf{r}} + {{\bf{R}} / 2}} \right|} / {{a_0}}}}}\\a\left( R \right)
+= \cfrac{{ - {q^2}}}{{4{\pi ^2}{\varepsilon _0} \cdot {a_0}^3}} \cdot
+\int\limits_{\bf{r}} {{d^3}r\cfrac{1}{{\left| {{\bf{r}} - {\bf{R}}} \right|}}}
+\cdot {\rm{e}^{ - {{2r} / {{a_0}}}}}\end{array}\)</p>
+
+<p>We can choose to orient \({\bf{R}}\) along the \(z\) axis.
+Then do the \(\phi \) integral.</p>
+
+<p class=eqn>\(a\left( R \right) = \cfrac{{ - {q^2}}}{{2\pi {\varepsilon _0}
+\cdot {a_0}^3}} \cdot \int_{r = 0}^\infty {dr \cdot {r^2} \cdot {\rm{e}^{ -
+{{2r} / {{a_0}}}}}\int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+\cfrac{1}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} } \)</p>
+
+<p>We showed that</p>
+
+<p class=eqn>\(\int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+\cfrac{1}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} = \cfrac{{r + R -
+\left| {r - R} \right|}}{{rR}}\)</p>
+
+<p>We can break the \(r\) integral into the ranges \(r \le R\)
+and \(r \gt R\) </p>
+
+<p class=eqn>\(a\left( R \right) = \cfrac{{ - {q^2}}}{{\pi {\varepsilon _0}
+\cdot {a_0}^3}} \cdot \left[ {\left( {\cfrac{1}{R}} \right) \cdot \int_{r =
+0}^R {dr \cdot {r^2} \cdot {\rm{e}^{ - {{2r} / {{a_0}}}}}} + \int_{r =
+R}^\infty {dr \cdot r \cdot {\rm{e}^{ - {{2r} / {{a_0}}}}}} } \right]\)</p>
+
+<p>Let's define \(\alpha = {2 / {{a_0}}}\) and \(y = \alpha r\).
+Finally</p>
+
+<p class=eqn>\(\begin{array}{c}a\left( R \right) = \cfrac{{ - {q^2}}}{{\pi
+{\varepsilon _0} \cdot {a_0}^3 \cdot {\alpha ^3} \cdot R}} \cdot \left[
+{\int_{r = 0}^{\alpha R} {dy \cdot {y^2} \cdot {\rm{e}^{ - y}}} + \alpha R
+\cdot \int_{r = \alpha R}^\infty {dy \cdot y \cdot {\rm{e}^{ - y}}} }
+\right]\\a\left( R \right) = \cfrac{{ - {q^2}}}{{4\pi {\varepsilon _0}R}} \cdot
+\left[ {1 - \left( {1 + \cfrac{R}{{{a_0}}}} \right) \cdot {\rm{e}^{ - {{2R}
+/ {{a_0}}}}}} \right]\end{array}\)</p>
+
+<p>Next we find the &quot;exchange&quot; integral</p>
+
+<p class=eqn>\(\begin{array}{c}b\left( R \right) = \left\langle {{\phi _ +
+}|{U_ + }\left( {\bf{r}} \right)|{\phi _ - }} \right\rangle \\ =
+\int\limits_{\bf{r}} {{d^3}r\left( {\cfrac{1}{{\pi \cdot {a_0}^3}}} \right)
+\cdot \left( {\cfrac{{ - {q^2}}}{{4\pi {\varepsilon _0}}}} \right) \cdot
+\cfrac{1}{{\left| {{\bf{r}} - {{\bf{R}} / 2}} \right|}}} \cdot {\rm{e}^{ -
+{{\left( {\left| {{\bf{r}} - {{\bf{R}} / 2}} \right| + \left| {{\bf{r}} +
+{{\bf{R}} / 2}} \right|} \right)} / {{a_0}}}}}\\b\left( R \right) = \cfrac{{ -
+{q^2}}}{{4{\pi ^2}{\varepsilon _0} \cdot {a_0}^3}} \cdot \int\limits_{\bf{r}}
+{{d^3}r\cfrac{1}{{\left| {{\bf{r}} - {\bf{R}}} \right|}}} \cdot {\rm{e}^{ -
+{{\left( {r + \left| {{\bf{r}} - {\bf{R}}} \right|} \right)} /
+{{a_0}}}}}\end{array}\)</p>
+
+<p>We again choose to orient \({\bf{R}}\) along the z axis and
+do the \(\phi \) integral.</p>
+
+<p class=eqn>\(b\left( R \right) = \cfrac{{ - {q^2}}}{{2\pi {\varepsilon _0}
+\cdot {a_0}^3}} \cdot \int_{r = 0}^\infty {dr \cdot {r^2} \cdot {\rm{e}^{ -
+{r / {{a_0}}}}}\int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+\cfrac{{{\rm{e}^{ - {{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } } /
+{{a_0}}}}}}}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} } \)</p>
+
+<p>The second integral gives</p>
+
+<p class=eqn>\(\int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+\cfrac{{{\rm{e}^{ - {{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } } /
+{{a_0}}}}}}}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} = - \cfrac{{{a_0}^2}}{{rR}}\left(
+{{\rm{e}^{ - {{\left( {r + R} \right)} / {{a_0}}}}}\rm{ - }{\rm{e}^{ -
+{{\left| {r - R} \right|} / {{a_0}}}}}} \right)\)</p>
+
+<p>Again splitting the integral into two ranges</p>
+
+<p class=eqn>\(\begin{array}{c}b\left( R \right) = \cfrac{{ - {q^2}}}{{\pi
+{\varepsilon _0} \cdot R \cdot {a_0}^2}} \cdot \left[ {\int_{r = 0}^R {dr \cdot
+r \cdot {\rm{e}^{ - {{\left( {r + R} \right)} / {{a_0}}}}} \cdot \sinh
+\left( {\cfrac{r}{{{a_0}}}} \right) + \int_{r = R}^\infty {dr \cdot r \cdot
+{\rm{e}^{ - {{2r} / {{a_0}}}}} \cdot \sinh \left( {\cfrac{R}{{{a_0}}}}
+\right)} } } \right]\\b\left( R \right) = \cfrac{{ - {q^2}}}{{4\pi {\varepsilon
+_0} \cdot {a_0}}} \cdot \left( {1 + \cfrac{R}{{{a_0}}}} \right) \cdot
+{\rm{e}^{ - {R / {{a_0}}}}}\end{array}\)</p>
+
+<p>Lastly, we address the &quot;overlap&quot; integral</p>
+
+<p class=eqn>\(\begin{array}{c}s\left( R \right) = \left\langle {{\phi _ +
+}|{\phi _ - }} \right\rangle \\ = \int\limits_{\bf{r}} {{d^3}r\left(
+{\cfrac{1}{{\pi \cdot {a_0}^3}}} \right)} \cdot {\rm{e}^{ - {{\left(
+{\left| {{\bf{r}} - {{\bf{R}} / 2}} \right| + \left| {{\bf{r}} + {{\bf{R}} /
+2}} \right|} \right)} / {{a_0}}}}}\\ = \cfrac{1}{{\pi \cdot {a_0}^3}} \cdot
+\int\limits_{\bf{r}} {{d^3}r} \cdot {\rm{e}^{ - {{\left( {r + \left|
+{{\bf{r}} - {\bf{R}}} \right|} \right)} / {{a_0}}}}}\\s\left( R \right) =
+\cfrac{2}{{{a_0}^3}} \cdot \int_{r = 0}^\infty {dr \cdot {r^2} \cdot
+{\rm{e}^{ - {r / {{a_0}}}}}\int_{\theta = 0}^\pi {d\theta \cdot \sin
+\theta \cdot {\rm{e}^{ - {{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } } /
+{{a_0}}}}}} } \end{array}\)</p>
+
+<p>Let's do the \(\theta \) integral.</p>
+
+<p class=eqn>\(\int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+{\rm{e}^{ - {{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } } / {{a_0}}}}}} =
+\cfrac{{ - {a_0}^2}}{{rR}} \cdot \left[ {\left( {1 + \cfrac{{r + R}}{{{a_0}}}}
+\right) \cdot {\rm{e}^{ - {{\left( {r + R} \right)} / {{a_0}}}}} - \left( {1
++ \cfrac{{\left| {r - R} \right|}}{{{a_0}}}} \right) \cdot {\rm{e}^{ -
+{{\left| {r - R} \right|} / {{a_0}}}}}} \right]\)</p>
+
+<p>We can then break the \(r\) integral into three terms:</p>
+
+<p class=eqn>\({s_1}\left( R \right) = \cfrac{2}{{{a_0}^3}} \cdot \int_{r =
+0}^\infty {dr \cdot {r^2} \cdot {\rm{e}^{ - {r / {{a_0}}}}}\left[ {\cfrac{{
+- {a_0}^2}}{{rR}} \cdot \left( {1 + \cfrac{{r + R}}{{{a_0}}}} \right) \cdot
+{\rm{e}^{ - {{\left( {r + R} \right)} / {{a_0}}}}}} \right]} \)</p>
+
+<p class=eqn>\({s_{2a}}\left( R \right) = \cfrac{2}{{{a_0}^3}} \cdot \int_{r =
+0}^R {dr \cdot {r^2} \cdot {\rm{e}^{ - {r / {{a_0}}}}}\left[
+{\cfrac{{{a_0}^2}}{{rR}} \cdot \left( {1 + \cfrac{{R - r}}{{{a_0}}}} \right)
+\cdot {\rm{e}^{ - {{\left( {R - r} \right)} / {{a_0}}}}}} \right]} \)</p>
+
+<p class=eqn>\({s_{2b}}\left( R \right) = \cfrac{2}{{{a_0}^3}} \cdot \int_{r =
+R}^\infty {dr \cdot {r^2} \cdot {\rm{e}^{ - {r / {{a_0}}}}}\left[
+{\cfrac{{{a_0}^2}}{{rR}} \cdot \left( {1 + \cfrac{{r - R}}{{{a_0}}}} \right)
+\cdot {\rm{e}^{ - {{\left( {r - R} \right)} / {{a_0}}}}}} \right]} \)</p>
+
+<p>where \(s\left( R \right) = {s_1}\left( R \right) +
+{s_{2a}}\left( R \right) + {s_{2b}}\left( R \right)\). These give</p>
+
+<p class=eqn>\({s_1}\left( R \right) = - \left( {\cfrac{1}{2} +
+\cfrac{{{a_0}}}{R}} \right) \cdot {\rm{e}^{ - {R / {{a_0}}}}}\)</p>
+
+<p class=eqn>\({s_{2a}}\left( R \right) = \left( {\cfrac{R}{{{a_0}}} +
+\cfrac{{{R^2}}}{{3{a_0}^2}}} \right) \cdot {\rm{e}^{ - {R / {{a_0}}}}}\)</p>
+
+<p class=eqn>\({s_{2b}}\left( R \right) = \left( {\cfrac{3}{2} +
+\cfrac{{{a_0}}}{R}} \right) \cdot {\rm{e}^{ - {R / {{a_0}}}}}\)</p>
+
+<p>The final result for the overlap integral is</p>
+
+<p class=eqn>\(s\left( R \right) = \left( {1 + \cfrac{R}{{{a_0}}} +
+\cfrac{{{R^2}}}{{3{a_0}^2}}} \right) \cdot {\rm{e}^{ - {R / {{a_0}}}}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Bound state</span></li>
+
+<p>Now we can investigate whether a bound state (\(E\lt -
+{E_0}\)) exists for either the \({E_A}\) or \({E_B}\) solutions at some value
+of \(R\) and use the variational principle to minimize the total energy.
+Plotting these quantities shows that only the symmetric (\({E_B}\)) solution
+has a minimum energy lower than that of an isolated, neutral H atom and distant
+proton. Using these basis functions, the optimal separation of the protons is
+0.132 nm and the ground-state energy is -15.37 eV. That can be taken as an
+upper limit on the actual ground-state energy, which will always be lower than
+the expectation value found from an approximate solution.</p>
+
+<img class=fig id="E_R" src="images/image002.png" alt="E_R">
+<li class="fig caption" id_ref="E_R">\( E(R) \).</li>
+
+<p>Now we can plot the wave functions \({\psi _A}\) and \({\psi
+_B}\), referred to as the <i>anti-bonding</i> and <i>bonding</i> orbitals,
+respectively, for the optimal nucleus separation \({R_0}\) (which is, in fact,
+applicable only to \({\psi _B}\).)</p>
+
+<img class=fig id="WaveFnc" src="images/image003.png" alt="WaveFnc">
+<li class="fig caption" id_ref="WaveFnc">Wave function.</li>
+
+<p>We see that \({\psi _A}\) has a node at the midpoint between
+the nuclei, whereas \({\psi _B}\) does not.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Integrals</span></li>
+
+<p>Find</p>
+
+<p class=eqn>\({I_n} = \int_y^{} {dy \cdot {y^n} \cdot {\rm{e}^{ - y}}} \)</p>
+
+<p>where \(n \in {\mathbb{Z}^ + }\). It is easy to see that</p>
+
+<p class=eqn>\({I_0} = \int_y^{} {dy \cdot {\rm{e}^{ - y}}} = -
+{\rm{e}^{ - y}}\)</p>
+
+<p>What is \({I_1}\)? We can integrate by parts: \(\int {u
+\cdot dv} = u \cdot v - \int {v \cdot du} \), using \(u = y\) and \(v = -
+{\rm{e}^{ - y}}\). Then \(du = dy\) and \(dv = {\rm{e}^{ - y}}\). So</p>
+
+<p class=eqn>\({I_1} = - y \cdot {\rm{e}^{ - y}} + {I_0} = - \left( {y +
+1} \right) \cdot {\rm{e}^{ - y}}\)</p>
+
+<p>Now find \({I_2}\): Take \(u = {y^2}\) and \(v = -
+{\rm{e}^{ - y}}\). Then \(du = 2y \cdot dy\) and \(dv = {\rm{e}^{ - y}}\).
+So</p>
+
+<p class=eqn>\({I_2} = - {y^2} \cdot {\rm{e}^{ - y}} + 2{I_1} = - \left(
+{{y^2} + 2y + 1} \right) \cdot {\rm{e}^{ - y}}\)</p>
+
+<p>This process can be continued to any positive integer \(n\),
+if needed.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Integral I</span></li>
+
+<p>\(I = \int_{\theta = 0}^\pi {d\theta \cdot \sin \theta
+\cdot \cfrac{1}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} \)</p>
+
+<p>Define \(x = - \cos \theta \), \(dx = d\theta \cdot \sin
+\theta \) and \(A = {r^2} + {R^2}\), \(B = 2rR\).</p>
+
+<p class=eqn>\( \begin{array}{l}I 
+&= \int_{x =  - 1}^1 {dx \cdot \cfrac{1}{{\sqrt {A + Bx} }}} \\
+&= \cfrac{2}{B} \cdot \left. {\sqrt {A + Bx} } \right|_{x =  - 1}^1\\ 
+&= \cfrac{2}{B} \cdot \left( {\sqrt {A + B}  - \sqrt {A - Bx} } \right)\\ 
+&= \cfrac{1}{{rR}} \cdot \left( {\sqrt {{r^2} + {R^2} + 2rR}  - \sqrt {{r^2} + {R^2} - 2rR} } \right)\\ 
+&= \cfrac{{r + R - \left| {r - R} \right|}}{{rR}}\\ 
+&= \cfrac{1}{R} + \cfrac{1}{r} - \left| {\cfrac{1}{R} - \cfrac{1}{r}} \right|\\
+I &= \left\{ \begin{array}{l}{2 / {r, r \le R}}\\
+{2 / {R, R\gt r}}\end{array} \right.\end{array} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Integral II</span></li>
+
+<p>Find</p>
+
+<p class=eqn>\(I = \int_{\theta = 0}^\pi {d\theta \cdot \sin \theta \cdot
+{\rm{e}^{ - \sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} \)</p>
+
+<p>Let's use the definitions \(A = {{\left( {{r^2} + {R^2}}
+\right)} / {{a_0}^2}}\), \(B = {{2rR} / {{a_0}^2}}\) </p>
+
+<p class=eqn>\(I = \int_{x = - 1}^1 {dx \cdot {\rm{e}^{ - \sqrt {A + Bx}
+}}} \)</p>
+
+<p>Define \(z = \sqrt {A + Bx} \). Then \(x = {{\left( {{z^2} -
+A} \right)} / B}\) and \(dx = {{2z \cdot dz} / B}\). The integral becomes</p>
+
+<p class=eqn>\(\begin{array}{l}I &= &\cfrac{2}{B}\int_z^z {dz \cdot z \cdot
+{\rm{e}^{ - z}}} \\ 
+&= &- \cfrac{2}{B} \cdot {\left. {\left( {z + 1} \right)
+\cdot {\rm{e}^{ - z}}} \right|_z}\\ 
+&= &- \cfrac{2}{B} \cdot \left. {\left(
+{\sqrt {A + Bx} + 1} \right) \cdot {\rm{e}^{ - \sqrt {A + Bx} }}} \right|_{x
+= - 1}^1\\
+I &= &- \cfrac{{{a_0}^2}}{{rR}} \cdot \left[ {\left( {\cfrac{{r +
+R}}{{{a_0}}} + 1} \right) \cdot {\rm{e}^{ - {{\left( {r + R} \right)} /
+{{a_0}}}}} - \left( {\cfrac{{\left| {r - R} \right|}}{{{a_0}}} + 1} \right)
+\cdot {\rm{e}^{ - {{\left| {r - R} \right|} / {{a_0}}}}}}
+\right]\end{array}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Integral III</span></li>
+
+<p>Find</p>
+
+<p class=eqn>\(I = \int_{\theta = 0}^\pi {d\theta \cdot \sin \theta
+\cdot \cfrac{{{\rm{e}^{ - {{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } } /
+{{a_0}}}}}}}{{\sqrt {{r^2} + {R^2} - 2rR\cos \theta } }}} = -
+\cfrac{{{a_0}^2}}{{rR}}\left( {{\rm{e}^{ - {{\left( {r + R} \right)} /
+{{a_0}}}}}\rm{ - }{\rm{e}^{ - {{\left| {r - R} \right|} / {{a_0}}}}}}
+\right)\)</p>
+
+<p>Again take \(A = {{\left( {{r^2} + {R^2}} \right)} /
+{{a_0}^2}}\), \(B = {{2rR} / {{a_0}^2}}\).</p>
+
+<p class=eqn>\(I = \int_{x = - 1}^1 {dx \cdot \cfrac{{{\rm{e}^{ - \sqrt {A
++ Bx} }}}}{{\sqrt {A + Bx} }}} \)</p>
+
+<p>We don't need any tricks here. The result is</p>
+
+<p class=eqn>\(\begin{array}{l}I &= &\int_{x = - 1}^1 {dx \cdot
+\cfrac{{{\rm{e}^{ - \sqrt {A + Bx} }}}}{{\sqrt {A + Bx} }}} \\
+&= &\left.{\cfrac{{ - 2}}{B}{\rm{e}^{ - \sqrt {A + Bx} }}} \right|_{x = - 1}^1 =
+\cfrac{{ - 2}}{B}\left( {{\rm{e}^{ - \sqrt {A + B} }} - {\rm{e}^{ - \sqrt
+{A - B} }}} \right)\\I &= &- \cfrac{{{a_0}^2}}{{rR}}\left( {{\rm{e}^{ -
+{{\left( {r + R} \right)} / {{a_0}}}}} - {\rm{e}^{ - {{\left| {r - R}
+\right|} / {{a_0}}}}}} \right)\end{array}\)</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

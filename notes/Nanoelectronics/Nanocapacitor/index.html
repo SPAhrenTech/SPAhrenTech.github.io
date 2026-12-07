@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "Nanocapacitor");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Cyclic process</span></li>
+
+<p>Consider the charging and neutralizing of a nanocapacitor shown
+in the energy diagram below.</p>
+
+<img class=fig id="Cyclic" src="images/image001.png" alt="Cyclic">
+<li class="fig caption" id_ref="Cyclic">Cyclic charging/discharging of a nanocapacitor.</li>
+
+<p>In the neutral, isolated channel, we will call the energy level \({\varepsilon
+^{\left( 0 \right)}}\) and the chemical potential \({\mu ^{\left( 0 \right)}}\).
+The energy level in the channel has a degeneracy of \({N_\varepsilon }\). In
+its neutral state, the level contains \({N^{\left( 0 \right)}}\) electrons. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Explanation</span></li>
+
+<p>Let's take the channel potential to be</p>
+
+<p class=eqn>\(U = {U_P} \cdot \Delta N - {U_L}\)</p>
+
+<p>When the channel is in contact with the source, the potential
+terms are</p>
+
+<p class=eqn>\({U_P} \cdot \Delta N = - \cfrac{{qQ}}{{{C_s} + {C_g}}} =
+\cfrac{{{q^2}}}{{{C_s} + {C_g}}} \cdot \left( {N - {N^{\left( 0 \right)}}}
+\right)\) and \({U_L} = \cfrac{{q{V_g}}}{{1 + {{{C_s}} / {{C_g}}}}}\)</p>
+
+<p>When the channel is isolated from the source, the potential terms
+are</p>
+
+<p class=eqn>\({U_P} \cdot \Delta N = - \cfrac{{qQ}}{{{C_g}}} =
+\cfrac{{{q^2}}}{{{C_g}}} \cdot \left( {N - {N^{\left( 0 \right)}}} \right)\)
+and \({U_L} = q{V_g}\)</p>
+
+<p>It is given in this example that \({\varepsilon ^{\left( 0
+\right)}} = {\mu ^{\left( 0 \right)}}\), so \({N^{\left( 0 \right)}} = \left(
+{0.5} \right){N_\varepsilon }\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>(I) No contact, no bias, neutral</span></li>
+
+<p>Starting in isolation with \({V_g} = 0\) and \(Q = 0\). Then</p>
+
+<p class=eqn>\(\varepsilon = {\varepsilon ^{\left( 0 \right)}}\), \(\mu =
+{\mu ^{\left( 0 \right)}}\) and \(N = {N^{\left( 0 \right)}}\).</p>
+
+<p>So \({U_P} \cdot \Delta N = 0\) and \({U_L} = 0\), giving \(U =
+0\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>(II) Contact, no bias</span></li>
+
+<p>Contact between the source and channel gives \(\mu = \mu {}_s\).
+In general, we still have \(\varepsilon \ne {\varepsilon ^{\left( 0
+\right)}}\) and \(N \ne {N^{\left( 0 \right)}}\). Their exact values require a
+self-consistent solution. Now \({U_P} \cdot \Delta N \ne 0\), but \({U_L} = 0\),
+so \(U = {U_P} \cdot \Delta N\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>(III) Contact, bias, neutral</span></li>
+
+<p>Now let's find the exact bias that gives \(N = {N^{\left( 0
+\right)}}\) (\(Q = 0\)). We still have \(\mu = \mu {}_s\). For neutrality, we
+must have \(\varepsilon - \mu = {\varepsilon ^{\left( 0 \right)}} - {\mu
+^{\left( 0 \right)}} = \left( {{\varepsilon ^{\left( 0 \right)}} + U} \right) -
+\mu \). This indicates that \(\mu - {\mu ^{\left( 0 \right)}} = U\). Since \({U_P}
+\cdot \Delta N = 0\), we have</p>
+
+<p class=eqn>\(U = - {U_L} = - \cfrac{{q{V_g}}}{{1 + {{{C_s}} / {{C_g}}}}}\)</p>
+
+<p>So the needed gate bias is</p>
+
+<p class=eqn>\({V_g} = {{\left( {1 + {{{C_s}} / {{C_g}}}} \right) \cdot \left(
+{\mu - {\mu ^{\left( 0 \right)}}} \right)} / q}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>(IV) No contact, bias, neutral</span></li>
+
+<p>Now let's keep the same gate voltage and break contact with the
+source. We will have \(Q = 0\) and \(N = {N^{\left( 0 \right)}}\). So \({U_P}
+\cdot \Delta N = 0\), but without the source-channel capacitance, we have \({U_L}
+= q{V_g}\). Then \(U = - {U_L} = - q{V_g}\). We have \(\varepsilon - \mu =
+{\varepsilon ^{\left( 0 \right)}} - {\mu ^{\left( 0 \right)}}\), so \(\varepsilon
+- {\varepsilon ^{\left( 0 \right)}} = \mu - {\mu ^{\left( 0 \right)}} = -
+q{V_g}\). Also \(\mu - {\mu _s} = {\mu ^{\left( 0 \right)}} - {\mu _s} -
+q{V_g}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Self-consistent solutions</span></li>
+
+<p>Let's evaluate the channel charge and energy level as functions
+of gate voltage when in contact with the source using the numbers in the
+figure: \({U_P} = 0.128{\rm{ eV}}\), \({1 / {\left( {1 + {{{C_s}} / {{C_g}}}}
+\right)}} = 0.9\), \(kT = 0.025{\rm{ eV}}\).</p>
+
+<img class=fig id="N_v_Vg" src="images/image002.png" alt="N_v_Vg">
+<li class="fig caption" id_ref="N_v_Vg">Level occupation vs. gate voltage.</li>
+
+<img class=fig id="E_v_Vg" src="images/image003.png" alt="E_v_Vg">
+<li class="fig caption" id_ref="E_v_Vg">Level energy vs. gate voltage.</li>
+
+<p>In case (I), we have \({\mu ^{\left( 0 \right)}} - {\mu _s} =
+0.40{\rm{ eV}}\). In case (II), the self-consistent solution tells us that,
+with \({V_g} = 0\), we have \(N = \left( {0.213} \right) \cdot {N_\varepsilon
+}\) and \(\varepsilon - {\mu _s} = 0.033{\rm{ eV}}\). In case (III), we find
+the exact gate voltage to neutralize the channel is \({V_g} = {{\left(
+{0.40{\rm{ eV}}} \right)} / {0.9}} = 0.444{\rm{ eV}}\). In case (IV), \(\varepsilon
+= {\varepsilon ^{\left( 0 \right)}} - 0.444{\rm{ eV}}\), which is \(0.044{\rm{
+eV}}\) below \({\mu _s}\).</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

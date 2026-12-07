@@ -1,0 +1,28 @@
+{
+    "series": "",
+    "edition": "Transmission Electron Microscopy",
+    "copyright": "© 2024 SPAhrenTech.com",
+    "chapters": {
+        "TEM": "Introduction",
+        "ScattDiff": "Scattering and Diffraction",
+        "ElastScatt": "Elastic Scattering",
+        "InelasticScatt": "Inelastic Scattering",
+        "MagSources": "Magnification and Electron Sources",
+        "ElectronLens": "Electron Lenses",
+        "InstOp": "Instrument Operation",
+        "VacHolder": "Vacuum Systems and Sample Holders",
+        "DiffRecSpace": "Diffraction and Reciprocal Space",
+        "CrystPoten": "Crystal Potential",
+        "DynDiff": "Dynamical Diffraction",
+        "DiffCryst": "Diffraction from Crystals",
+        "KinDiff": "Kinematical Diffraction",
+        "IndexDiffPatt": "Indexing Diffraction Patterns",
+        "KikuchiDiff": "Kikuchi Diffraction",
+        "ConvBeamDiff": "Convergent-Beam Diffraction",
+        "AmplContrast": "Amplitude Contrast",
+        "PhaseContrast": "Phase Contrast",
+        "HighResImag": "High-Resolution Imaging",
+        "ElectronTomo": "Electron Tomography",
+        "QuantEDX": "Quantitative Energy-Dispersive X-Ray Spectrometry"
+    }
+}

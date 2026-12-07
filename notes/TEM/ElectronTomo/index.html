@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "ElectronTomo");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Background</span></li>
+
+<p>One method of observing a 2-D slice through a 3-D object is
+ultramicrotomy, which uses a very sharp diamond or glass knife to prepare thin
+sections - thin enough for TEM. But another approach - computed tomography -
+uses only virtual sections, which are computed by observing the full 3-D object
+over a range of observation directions. This method is associated primarily
+with medical imaging, using X rays, for example (<a class="fig link" href="#XRay_CT"></a>).</p>
+
+<img class=fig id="XRay_CT" src="images/image001.jpg" alt="XRay_CT"></p>
+<li class="fig caption" id_ref="XRay_CT">Computed tomography (CT) was developed in the medical field.</li>
+
+<p>In fact, a Nobel Prize in Physiology or Medicine (<a class="fig link" href="#NobelCT"></a>) for the
+so-called back-projection algorithms that allow the extraction of the 2-D
+slices was shared by Allan M. Cormack and Godfrey N. Hounsfield in 1979. The
+transformation for projecting an \(N\)-dimensional object into \(N-1\)
+dimensions is primarily attributed to Radon in 1917.</p>
+
+<img class=fig id="NobelCT" src="images/image002.jpg" alt="NobelCT"></p>
+<li class="fig caption" id_ref="NobelCT">Nobel prize winners for CT.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Principles of tomography</span></li>
+
+<p>Beyond the mathematical demands of tomographic reconstruction, a
+lot of tomographic imaging of 3-D objects is careful bookkeeping to sort the large
+data sets required. A tilt series, or collection of 2-D images acquired at
+different sample tilts, is called an image <i>stack</i>. A 2-D samples of the
+3-D reconstruction is called a <i>slice</i>. It can be easily deduced that, for
+rotation about a particular axis, every plane normal to that axis is essential
+a 3-D slice that can be reconstructed separately (unless other conditions are
+placed on the reconstruction that related different slices.) So if we just
+think about what it takes to compute a 2-D slice from a stack of 1-D
+projections (<a class="fig link" href="#PrincTomo"></a>), we can get a handle on how to reconstruct the complete object.</p>
+
+<img class=fig id="PrincTomo" src="images/image003.jpg" alt="PrincTomo"></p>
+<li class="fig caption" id_ref="PrincTomo">Tomograms are computed from projected intensities.</li>
+
+<p>The problem is easiest to approach if we assume the object is
+amorphous, and the contrast is entirely due to mass-thickness. If coherent
+diffraction or phase contrast contribute, we cannot directly relate the amount
+of material along the viewing direction to the intensity.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Projection images</span></li>
+
+<p>At each point in an image of an object, viewed from an angle \(\theta
+\), we are projecting some quantity \(f\left( {x,y} \right)\) (<a class="fig link" href="#ProjImages"></a>)</p>
+
+<p class=eqn>\({p_\theta }\left( t \right) = \int\limits_s {f\left( {x,y}
+\right) \cdot ds} \)</p>
+
+<p>In bright-field TEM, with only mass-thickness contrast present,
+the projected quantity that is related to the intensity is the attenuation coefficient
+\(\mu \left( {x,y} \right)\). The projection is then related to the intensity
+by:</p>
+
+<p class=eqn>\({p_\theta }\left( t \right) = - \ln \left[ {\cfrac{{{I_\theta
+}\left( t \right)}}{{{I_0}}}} \right] = \int\limits_s {\mu \left( {x,y} \right)
+\cdot ds} \) </p>
+
+<img class=fig id="ProjImages" src="images/image004.jpg" alt="ProjImages"></p>
+<li class="fig caption" id_ref="ProjImages">1-D projection of a 2-D object.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Fourier-slice theorem</span></li>
+
+<p>Consider the FT of a 2-D object:</p>
+
+<p>\(F\left( {{k_x},{k_y}} \right) = \Im \left\{ {f\left( {x,y}
+\right)} \right\}\)</p>
+
+<p>Let's take the 1-D slice through the FT along the \({k_x}\) axis
+(\({k_y} = 0\)):</p>
+
+<p class=eqn>\(\begin{array}{c}F\left( {{k_x},0} \right) = \int\limits_x
+{\int\limits_y {f\left( {x,y} \right){{\rm{e}}^{2\pi i\left[ {{k_x}x + \left( 0
+\right)y} \right]}} \cdot dx \cdot dy} } \\ = \int\limits_x {\left[
+{\int\limits_y {f\left( {x,y} \right) \cdot dy} } \right]{{\rm{e}}^{2\pi
+i{k_x}x}} \cdot dx} \\F\left( {{k_x},0} \right) = \int\limits_x {P\left( x
+\right){{\rm{e}}^{2\pi i{k_x}x}} \cdot dx} \end{array}\)</p>
+
+<p>where \(P\left( x \right)\) is the projection of \(f\left( {x,y}
+\right)\) onto the x-axis (\(y = 0\)), i.e.:</p>
+
+<p class=eqn>\(P\left( x \right) = \int\limits_y {f\left( {x,y} \right) \cdot
+dy} \)</p>
+
+<p>So a 1-D sample along the line \({k_y} = 0\) of the 2-D FT equals
+the 1-D FT of the 2-D object projected onto the line \(y = 0\). We could say</p>
+
+<p class=eqn>\(F\left( {{k_x},0} \right) = {\Im _{{\rm{1 - D}}}}\left[
+{{p_{\theta = 0}}\left( {t = x} \right)} \right]\)</p>
+
+<p>The same result would apply in any orientation. If we specify the
+direct and reciprocal-space components along lines through the origin at angle \(\theta
+\) as t and k, respectively, then</p>
+
+<p class=eqn>\({P_\theta }\left( k \right) = \Im \left\{ {{p_\theta }\left( t
+\right)} \right\}\)</p>
+
+<p>This is known as the Fourier-slice theorem:</p>
+
+<p style="text-align:center"><i>The 2-D FT of each
+projection is equal to a 2-D slice of the FT of the complete 3-D object</i></p>
+
+<p>We can use this to build up the full 2-D FT from a collection of
+1-D FTs. Then we could invert the 2-D FT to get the original object.
+Symbolically:</p>
+
+<p class=eqn>\(\left\{ {{p_\theta }\left( t \right)} \right\} \to \left\{
+{{P_\theta }\left( k \right)} \right\} \to F\left( {{k_x},{k_y}} \right) \to
+f\left( {x,y} \right)\)</p>
+
+<p>Below is a harmless example of the Fourier-slice theorem (<a class="fig link" href="#ProjExamp"></a>).</p>
+
+<img class=fig id="ProjExamp" src="images/image005.png" alt="ProjExamp"></p>
+<li class="fig caption" id_ref="ProjExamp">Fourier-slice theorem.</li>
+
+<p>Whether we project the object, then take the 1-D FT of the
+projection, or sample a 1-D slice through the full, 2-D FT of the object, we
+get the same result.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Tomogram artifacts</span></li>
+
+<p>We are often limited by time and computational resources to a
+sparse sample of the object (<a class="fig link" href="#TomoArtif"></a>). For example, rather than acquiring an image every
+0.1° we may settle for every 1°. There will be circular segments in the FT
+between each sampling that will remain zero. When we reconstruct the tomogram,
+this gives a pinwheel, like halo around the object. </p>
+
+<p>In TEM, we are often limited in the tilt range to less than
+around 60-70°. This leaves an entire missing wedge in reciprocal space. When we
+reconstruct the tomogram, it shows a lack of clarity along the direction of the
+missing wedge, essentially due to a complete lack of knowledge about the object
+in this direction.</p>
+
+<img class=fig id="TomoArtif" src="images/image006.png" alt="TomoArtif">
+<li class="fig caption" id_ref="TomoArtif">Artificts in tomograph can result from under-sampling.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Acquisition and reconstruction</span></li>
+
+<p>We want to use a TEM stage with a high tilt range for tomography.
+Usually ±60-70° is about the limit (<a class="fig link" href="#AcqRecon"></a>), but sometimes we can get as high as ±80°.
+If you can't reach ±60° without obstruction, I would say don't bother due the
+tilt series. We usually try to make the beam as parallel as possible. The stage
+should be at the eucentric height, so that tilting produces minimal lateral
+shift of the specimen.</p>
+
+<img class=fig id="AcqRecon" src="images/image007.png" alt="AcqRecon">
+<li class="fig caption" id_ref="AcqRecon">Artificts in tomograph can result from under-sampling.</li>
+
+<p>We can't really get around the missing wedge problem in TEM, but
+we can reduce it somewhat by performing a second tilt series about an axis in
+the specimen plane, 90° from the first axis. There are stages that help do this
+rotation in the microscope, but after acquiring a tilt series about the first
+axis (A), some of us have to actually take the sample out, rotate at as close
+to 90° as possible, put it back in the TEM, find the same area, then acquire
+the tilt series about the second axis (B). So it is good idea to take a low-mag
+image of your area of interest when the first tilt series is done.</p>
+
+<p>Then the question is how to combine the information from these
+two tilt series (<a class="fig link" href="#TomoProc"></a>). The eTomo program performs reconstructions on the A and B axes
+separately, then combines these through some kind of averaging. One can imagine
+other methods, but this one is proven to work well.</p>
+
+<img class=fig id="TomoProc" src="images/image008.png" alt="TomoProc">
+<li class="fig caption" id_ref="TomoProc">Procedures for generating tomograms.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Dual-axis tilt series</span></li>
+
+<p>An example of a dual-axis tilt series using PbSe nanocubes is
+shown below (<a class="fig link" href="#DualAxisData"></a>). Careful inspection shows that there is some new information
+gleaned from viewing the specimen over a range of tilt about a second axis that
+is orthogonal to the first.</p>
+
+<img class=fig id="DualAxisData" src="images/image009.png" alt="DualAxisData">
+<li class="fig caption" id_ref="DualAxisData">Images from a dual-axis tilt series.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Back projection</span></li>
+
+<p>To reconstruct an object, we could take the 1-D FT of many
+projections and piece these together to form the 2-D FT, then inverse transform
+back to get the reconstruction. Fourier transforming is linear, so we could
+instead take the 2-D FT formed by placing each 1-D FT separately along its appropriate
+line in reciprocal space, inverse transforming each of these separate 2-D FTs,
+then adding up the resulting 2-D images to form the reconstruction. But that is
+the same as just forming separate images by extending each 1-D projection of
+the object across the image plane, then adding up all of the resulting images.
+So there is no need to take any Fourier transforms. We just add up the
+projected images extended throughout the reconstruction area (<a class="fig link" href="#BackProj"></a>). This method is called
+<i>back projection</i>.</p>
+
+<img class=fig id="BackProj" src="images/image010.png" alt="BackProj">
+<li class="fig caption" id_ref="BackProj">Reconstruction by back projection.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Examples</span></li>
+
+<p>I might have to show you a few examples for you to appreciate
+what tomography can tell us. My best examples all involve materials, rather
+than biological specimens. Very uniformly-sized, colloidal nanoparticles can
+order on the TEM grid, if the solvent is allowed to slowly evaporate.</p>
+
+<p class=subsec>In sphere stacking arrangements</p>
+
+<p>When the particles are spheres, we expect a close-packed structure - except there are
+two close-packed stacking sequences possible: fcc (sometimes called cubic-close
+packed, ccp) and hcp. In a standard 2-D projection image, it is very hard to
+deduce the stacking arrangement. But from the tomogram of the same region, we
+can extract slices through the centers of each plane of spheres, then clearly
+sort there relative, lateral placement (<a class="fig link" href="#InStacking"></a>). If the tilt series was acquired over a
+sufficient angular range, we can even take slices perpendicular to the specimen
+plane, without too much distortion from the missing wedge effect.</p>
+
+<img class=fig id="InStacking" src="images/image011.png" alt="InStacking">
+<li class="fig caption" id_ref="InStacking">Reconstruction by back projection.</li>
+
+<p>Regions of ABC (ccp) and ACA (hcp) stacking can now be identified (<a class="fig link" href="#StackDiag"></a>).</p>
+
+<img class=fig id="StackDiag" src="images/image012.jpg" alt="StackDiag">
+<li class="fig caption" id_ref="StackDiag">Stacking arrangements.</li>
+
+<!--subsec-->
+<p class=subsec>Shape of PbSe octahedron</p>
+
+<p>If a nanoparticle is not too small, and its crystallinity is
+somewhat imperfect, tilt-series tomography can be used to reconstruct its
+shape . In fact, from the reconstruction, we can simulate hypothetical images
+along orientations of the particle that were never directly examined
+experimentally (<a class="fig link" href="#PbSeShape"></a>).</p>
+
+<img class=fig id="PbSeShape" src="images/image013.jpg" alt="PbSeShape">
+<li class="fig caption" id_ref="PbSeShape">Slices of PbSe octahedron.</li>
+
+<p>In combination with electron-diffraction or lattice imaging, we
+can relate the shape to the underlying crystal structure. An example of a PbSe
+nanoparticle, with size of about 60 nm, is shown below (<a class="fig link" href="#PbSeDiag"></a>). We confirm that the NP
+has an octahedral shape and that these points are directed along the
+&lt;100&gt; axes. This is consistent with information about its rocksalt
+structure.</p>
+
+<img class=fig id="PbSeDiag" src="images/image014.jpg" alt="PbSeDiag">
+<li class="fig caption" id_ref="PbSeDiag">Interpreting shape of PbSe octahedron.</li>
+
+<!--subsec-->
+<p class=subsec>Stacking of PbSe cubes</p>
+
+<p>Bear with me for one more example (<a class="fig link" href="#PbSeCubes"></a>). The close-packing arrangements
+of spherical particles is particular to their shape. If the particles are
+cubes, the can pack closer in a cubic arrangement, as shown below for PbSe. In
+principle, there could be no gaps between closely packed, monodispersed cubes.
+The packing is so tight, projections on the bottom and right were taken at 45°
+from the cube faces to give a little gap between cubes so we can identify their
+arrangement. The crystallinity is fairly high in this NPs, so there is some
+glow in the reconstruction, due to diffraction.</p>
+
+<img class=fig id="PbSeCubes" src="images/image015.jpg" alt="PbSeCubes">
+<li class="fig caption" id_ref="PbSeCubes">Stacking of PbSe cubes.</li>
+
+<p>In a less densely packed region, we can see that the cubes tend
+to sit with a flat face on the carbon support, although sometimes a particle
+will get lodged so that it is resting on an edge (<a class="fig link" href="#"PbSeCubeExcep></a>).</p>
+
+<img class=fig id="PbSeCubeExcep" src="images/image016.png" alt="PbSeCubeExcep">
+<li class="fig caption" id_ref="PbSeCubeExcep">PbSe cube orientation.</li>
+
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

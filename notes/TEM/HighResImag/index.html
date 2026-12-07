@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "HighResImag");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Linear systems</span></li>
+<p>Linear systems have a very important role in many fields,
+such as communications. We can represent a linear system \(S\) accepting an
+input function \(F\left( x \right)\) and returning an output function \(G\left(
+x \right)\) as:</p>
+
+<p class=eqn>\(G\left( x \right) = S\left[ {F\left( x \right)} \right]\)</p>
+
+<p>The definition of a linear system is very particular. It
+must satisfy two conditions: homogeneity and superposition. If \({G_1}\left( x
+\right) = S\left[ {{F_1}\left( x \right)} \right]\) and \({G_2}\left( x \right)
+= S\left[ {{F_2}\left( x \right)} \right]\), then</p>
+
+<p class=eqn>\(\alpha {G_1}\left( x \right) + \beta {G_2}\left( x \right)
+= S\left[ {\alpha {F_1}\left( x \right) + \beta {F_2}\left( x \right)} \right]\)</p>
+
+<p>In practice, the operation of a linear system is a convolution:</p>
+
+<p class=eqn>\(G\left( x \right) = F\left( x \right) * H\left( x \right) =
+\int_{x'}^{} {F\left( {x'} \right) \cdot H\left( {x{\bf{ - }}x'} \right) \cdot
+dx'} \)</p>
+
+<p>The function \(H\left( x \right)\) is called the <i>transfer
+function</i>, or impulse response function, because if the input is a
+delta function (i.e., \(F\left( x \right) = \delta \left( x \right)\)), then
+the output is \(H\left( x \right)\):</p>
+
+<p class=eqn>\(H\left( x \right) = \int_{x'}^{} {\delta \left( {x'}
+\right) \cdot H\left( {x{\bf{ - }}x'} \right) \cdot dx'} \) </p>
+
+<p>In terms of TEM, I will try to show that the the exit wave
+function below the sample can be treated like the input \(F\left( x \right)\),
+which we may call the object function, while the wave function that reaches
+our viewing screen or camera is equivalent to the output \(G\left( x \right)\),
+which we call the image function. So what is the system? It is the microscope
+itself. Most importantly, it is the objective lens, along with any objective
+aperture or other components that we may be using, along with the electron
+source and the detector(s).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Transfer function</span></li>
+<p>The system takes any input we may give the system and
+modifies it by the transfer function \(H\left( x \right)\). For example, if the
+input is an impulse at \(x = a\), then the output is the transfer function
+centered at \(x = a\) (<a class="fig link" href="#TransferFnc"></a>). There are special requirements that show up in some
+applications of linear systems theory, such as causality, that are not a
+concern here.</p>
+
+<img class=fig id="TransferFnc" src="images/image001.png" alt="TransferFnc">
+<li class="fig caption" id_ref="TransferFnc">Transfer, or impulse-response, function.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Microscope as a linear system</span></li>
+<p>Superposition allows us to feed every point of the object
+function into the system one-by-one and add up their respective outputs to get
+the resulting image function. A single, infinitesimal point in a 2-D object may
+result in some sort of disk shaped blob in the image (<a class="fig link" href="#LinearSys"></a>). In other words, the image
+won't be a perfect replica of the object, but rather a modified representation
+of it.</p>
+
+<img class=fig id="LinearSys" src="images/image002.png" alt="LinearSys">
+<li class="fig caption" id_ref="LinearSys">Microscope as a linear system.</li>
+
+<p>If we know that transfer function, we can use some special
+properties of convolutions to calculate the image function for a given object
+function. We can find the Fourier transforms </p>
+
+<p class=eqn>\(F\left( u \right) = \Im \left\{ {F\left( x \right)}
+\right\}\) and \(H\left( u \right) = \Im \left\{ {H\left( x \right)} \right\}\)
+</p>
+
+<p>where \(u\) is the reciprocal-space variable. (Note that the
+Fourier transform is a linear operator, but it turns a function in position
+space into one in reciprocal space, so it does not describe the type of linear
+system we are talking about here.) The convolution theorem tells us that</p>
+
+<p class=eqn>\(G\left( u \right) = F\left( u \right) \cdot H\left( u
+\right)\) </p>
+
+<p>where</p>
+
+<p class=eqn>\(G\left( u \right) = \Im \left\{ {G\left( x \right)}
+\right\}\) </p>
+
+<p>That is, the Fourier transform of the image function is the
+product of the Fourier transforms of the input and transfer functions. Since we
+are working in reciprocal space at least half the time anyway, this is very
+convenient.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Contributions to the transfer function</span></li>
+<p>The goal is to develop a form for \(H\left( u \right)\) that
+encapsulates the primary features influences on the image function and,
+ultimately, the image intensity. Right off the bat, we can break it down into
+some factors that arise from aspects of the TEM we have already encountered:</p>
+
+<p class=eqn>\(\begin{array}{l}H\left( u \right) = A\left( u \right) \cdot
+E\left( u \right) \cdot {e^{ - i\chi \left( u \right)}}\\A\left( u
+\right):{\rm{ aperture function}}\\E\left( u \right):{\rm{ envelope (damping)
+function}}\\\chi \left( u \right):{\rm{ aberration (phase)
+function}}\end{array}\) </p>
+
+<p>The aperture function \(A\left( u \right)\) is a fairly
+simple, binary function that describes the effect of the objective aperture. Recall
+that the OA is in the BFP of the objective lens. It lets some electrons through
+and blocks out others, depending on their scattering angle, the diameter of the
+aperture, and where exactly we position it. (It's usually centered, though.)</p>
+
+<p>The envelope function \(A\left( u \right)\) can represent a
+range of contributions that generally limit the high-frequency information we
+can resolve. For example, chromatic aberration results from energy loss of
+transmitted electrons. The focal length of an electron lens depends on the
+electron wavelength, so the image will be smeared out by the energy
+distribution. It's not that the electrons are prevented from reaching the viewing
+screen or camera, just that they don't contribute to the image formation, but
+rather end up as noise in the background. We should also consider the limited
+spatial coherence, since our incident beam is almost never perfectly parallel.
+Many other factors, such as vibration in the building, electrical noise, drift,
+etc., can contribute to the damping effect of the envelope function.</p>
+
+<p>The most important one to consider here, especially in
+regard to high-resolution phase-contrast lattice imaging, is the phase function
+\(\chi \left( u \right)\). I will try to explain what exactly happens when the
+&quot;Focus&quot; knob focuses, and what focus setting gives us the best image.
+To do this we will need to see how changing the OL strength shifts the relative
+phase of scattered electrons.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Path-length correction due to lens</span></li>
+<p>So far, we have only looked at the trajectories of electrons
+passing through a lens as rays to predict where the image forms for an object
+near the optical axis and a particular focal length. The trajectories are
+represented diagrammatically by rays, which indicate the direction of wave
+propagation (<a class="fig link" href="#PathLengthCorr"></a>). 
+So, let&apos;s consider the wave fronts that extend perpendicular to these rays.</p>
+
+<img class=fig id="PathLengthCorr" src="images/image003.png" alt="PathLengthCorr">
+<li class="fig caption" id_ref="PathLengthCorr">Path-length correction imposed by a lens.</li>
+
+<p>Think of the object as a point source on the optic axis that
+is emitting a spherical electron wave. The wave fronts diverge outward from the
+object. After passing through the lens plane, the wave fronts must somehow be
+rearranged so that they are direct back toward the optic axis to reconverge at
+the image point. The lens must be advancing the phase of the wave front more
+with increasing radius \(r\) from the optic axis. A phase difference
+corresponds to a difference in distance traveled, which we call a path length
+difference \(\Delta s\), with respect to the wavelength, i.e.:</p>
+
+<p class=eqn>\(\Delta \phi \left( r \right) = 2\pi \cdot \left(
+{\cfrac{{\Delta s\left( r \right)}}{\lambda }} \right)\) </p>
+
+<p>Let's see what the difference in path length through the
+lens would have to be to make all parts of the wave arrive in phase at the
+image point.</p>
+
+<p>Outside the lens, the path length through the center of the
+lens is just \({s_0} = p + q\). For a ray at a radius \(r\), it is:</p>
+
+<p class=eqn>\(\begin{array}{c}{s_r} = \sqrt {{p^2} + {r^2}} + \sqrt
+{{q^2} + {r^2}} \\ \approx \left( {p + \cfrac{{{r^2}}}{{2p}}} \right) + \left(
+{q + \cfrac{{{r^2}}}{{2q}}} \right)\\ = p + q + \cfrac{{{r^2}}}{2}\left(
+{\cfrac{1}{p} + \cfrac{1}{q}} \right)\\{s_r} = p + q +
+\cfrac{{{r^2}}}{{2{f_0}}}\end{array}\) </p>
+
+<p>Assuming the radius is small, and using the ideal lens
+equation. So the path length difference is:</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = {s_r} - {s_0} = -
+\cfrac{{{r^2}}}{{2{f_0}}}\) </p>
+
+<p>The off-axis rays somehow found a short-cut from the front
+to the back of the lens, allowing them to catch up just to enough to be
+reconverge at the image point.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Snell&apos;s law</span></li>
+<p>Focusing involves changing the direction of rays. whether
+electrons or light. Refraction is the most common way to bend light rays.
+Snell&apos;s law describes how the angle of propagation of any wave changes when the
+wave passes at an oblique angle across an interface between two media with
+different wave speeds. The frequency of the wave does not change at the
+interface to match this difference; only the wavelength changes. For the wave
+fronts to be continuous across the interface, the wavelengths parallel to the
+interface have to match exactly. So</p>
+
+<p class=eqn>\(\cfrac{{\sin {\theta _1}}}{{{\lambda _1}}} = \cfrac{{\sin
+{\theta _2}}}{{{\lambda _2}}}\)</p>
+
+<p>If we multiply both sides by the ratio of \(c/f\)</p>
+
+<p class=eqn>\(\cfrac{c}{f} \cdot \left( {\cfrac{{\sin {\theta _1}}}{{{\lambda
+_1}}} = \cfrac{{\sin {\theta _2}}}{{{\lambda _2}}}} \right)\)</p>
+
+<p>Now we can identify the wave speeds using the refractive
+indices \({n_1}\) and \({n_2}\).</p>
+
+<p class=eqn>\(\begin{array}{l}{v_1} = f \cdot {\lambda _1} =
+c/{n_1}\\{v_2} = f \cdot {\lambda _2} = c/{n_2}\end{array}\)</p>
+
+<p>The result is Snell&apos;s law</p>
+
+<p class=eqn>\({n_1} \cdot \sin {\theta _1} = {n_2} \cdot \sin {\theta
+_2}\)</p>
+
+<p>Note that this law is very general we could be talking about
+electrons or light, or even surface water waves or sound in air (<a class="fig link" href="#SnellsLaw"></a>).</p>
+
+<img class=fig id="SnellsLaw" src="images/image004.jpg" alt="SnellsLaw">
+<li class="fig caption" id_ref="SnellsLaw">Deriving Snell's Law.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Thin optical lens(I)</span></li>
+<p>The function of an electron lens does not seem so magical if
+we consider how a standard, convex, refracting, optical lens works (<a class="fig link" href="#ThinOptLens"></a>). The speed
+of visible light in air is basically the same as it is in a vacuum, so its
+wavelength is the same, too. But in the lens medium (glass, I presume) the
+speed is lower, so the wavelength is shorter. </p>
+
+<img class=fig id="ThinOptLens" src="images/image005.png" alt="ThinOptLens">
+<li class="fig caption" id_ref="ThinOptLens">Focusing by a thin, optical lens.</li>
+
+<p>Say a very thin portion of the lens at some radius r, makes
+an angle \(\alpha \) from the lens plane. Let&apos;s consider a ray parallel to the
+optic axis. We have the following relations:</p>
+
+<p class=eqn>\(\sin {\phi _1} = n \cdot \sin {\phi '_1}\), \(\sin {\phi
+_2} = n \cdot \sin {\phi '_2}\), \({\phi _1} = \alpha \), \({\phi '_1} + {\phi
+'_2} = 2\alpha \), \(\theta ' = {\phi _2} - \alpha \)</p>
+
+<p>where \(\theta '\) is the angle the ray makes w.r.t. the
+optic axis on the back of the lens. Let&apos;s assume the angles are small:</p>
+
+<p class=eqn>\({\phi _1} \approx n{\phi '_1}\), \({\phi _2} \approx n{\phi
+'_2}\), \(\theta ' = n{\phi '_2} - \alpha = n\left( {2\alpha - {{\phi '}_1}}
+\right) - \alpha = 2\left( {n - 1} \right)\alpha \)</p>
+
+<p>Since this ray is parallel to the optic axis in front of the
+lens, it should pass through the focal point in the back of the lens, at a
+distance \({f_0}\) from the lens plane. So</p>
+
+<p class=eqn>\(\tan \theta ' = \cfrac{r}{{{f_0}}} \approx \theta '\)</p>
+
+<p>Now we can relate the lens angle to the focal length:</p>
+
+<p class=eqn>\(\alpha = \cfrac{r}{{2\left( {n - 1} \right){f_0}}}\)</p>
+
+<p>The lens angle corresponds to a variation in thickness t
+with radius, which gives</p>
+
+<p class=eqn>\(\cfrac{{dt}}{{dr}} = - 2\tan \alpha \approx - 2\alpha
+= - \cfrac{r}{{\left( {n - 1} \right){f_0}}}\)</p>
+
+<p>Now we can integrate to get the shape of the lens, assuming
+the center has thickness \(T\):</p>
+
+<p class=eqn>\(t\left( r \right) = T - \int_{r' = 0}^r {\cfrac{{r' \cdot
+dr'}}{{\left( {n - 1} \right){f_0}}}} = T - \cfrac{{{r^2}}}{{2\left( {n - 1}
+\right){f_0}}} = T - \Delta t\left( r \right)\)</p>
+
+<p>So the variation in thickness with radius is</p>
+
+<p class=eqn>\(\Delta t\left( r \right) = \cfrac{{{r^2}}}{{2\left( {n - 1}
+\right)f}} = \cfrac{{{r^2}}}{{2{f_p}}}\)</p>
+
+<p>Like the reflecting lenses we considered earlier, the
+refracting lens should have a parabolic shape. Since this is a parabolic curve,
+we went ahead and identified the geometric focal length of the parabola \({f_p}\).
+so we can see that the optical focal length <i>f</i> is related to the
+geometrical focal length of the lens by</p>
+
+<p class=eqn>\({f_0} = \cfrac{{{f_p}}}{{n - 1}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Thin Optical Lens(II)</span></li>
+<p>Let&apos;s find the relative phase of the wave after passing
+through the lens at some radius \(r\) (<a class="fig link" href="#ThinOptLens2"></a>).</p>
+
+<p class=eqn>\(\begin{array}{l}{\rm{vacuum: }}{\lambda _0} =
+c/f\\{\rm{medium: }}\lambda = \cfrac{c}{{nf}} = {\lambda _0}/n\end{array}\) </p>
+
+<img class=fig id="ThinOptLens2" src="images/image006.png" alt="ThinOptLens2">
+<li class="fig caption" id_ref="ThinOptLens2">Thickness of a thin, optical lens.</li>
+
+<p>A phase difference arises from the difference in wavelength
+between glass and air:</p>
+
+<p class=eqn>\(\begin{array}{c}\Delta \phi \left( r \right) = 2\pi \cdot
+\left[ {T - t\left( r \right)} \right] \cdot \left( {\cfrac{1}{\lambda } -
+\cfrac{1}{{{\lambda _0}}}} \right)\\ = - 2\pi \cdot \cfrac{{\left( {n - 1}
+\right) \cdot \Delta t\left( r \right)}}{{{\lambda _0}}}\\\Delta \phi \left( r
+\right) = 2\pi \cdot \left( {\cfrac{{\Delta s\left( r \right)}}{{{\lambda _0}}}}
+\right)\end{array}\) </p>
+
+<p>where \(\Delta s\left( r \right)\) is the
+&quot;optical&quot; path length difference. We already know \(\Delta t\left( r
+\right)\), given by</p>
+
+<p class=eqn>\(\cfrac{{d\left( {\Delta t} \right)}}{{dr}} =
+\cfrac{r}{{\left( {n - 1} \right){f_0}}}\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = - \left( {n - 1} \right) \cdot
+\Delta t\left( r \right)\)</p>
+
+<p>So </p>
+
+<p class=eqn>\(\cfrac{{d\left( {\Delta s} \right)}}{{dr}} = -
+\cfrac{r}{{{f_0}}}\)</p>
+
+<p>To find the optical path length difference, we integrate</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = - \int_{r' = 0}^r {\cfrac{{r'
+\cdot dr'}}{{{f_0}}}} = - \cfrac{{{r^2}}}{{2{f_0}}}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Finding path-length difference for an electron</span></li>
+<p>The same principle described above must somehow apply to
+electron lenses. The lens alters the optical path lengths for rays off-axis
+rays to allow focusing. We need to find the phase shift of the electron along
+its trajectory through the lens. Given a wave function \(\psi \left( {\bf{r}}
+\right) = {\rm{e}^{i\phi \left( {\bf{r}} \right)}}\), we can apply \({\bf{\hat
+p}} = - ih\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over \nabla } \)</p>
+
+<p class=eqn>\({\bf{\hat p}}\psi = \left[ {h \cdot \nabla \phi \left(
+{\bf{r}} \right)} \right] \cdot \psi \left( {\bf{r}} \right)\)</p>
+
+<p>The gradient in the phase is</p>
+
+<p class=eqn>\(\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over \nabla } \phi \left( {\bf{r}} \right)={\bf{p}}/h\)</p>
+
+<p>To find the change in phase, we have to integrate along the
+path of the electron.</p>
+
+<p class=eqn>\(\delta \phi \left( {\bf{r}} \right)=\cfrac{{2\pi
+}}{h} \cdot \int_{{\bf{r}} = {{\bf{r}}_i}}^{{{\bf{r}}_f}} {{\bf{p}} \cdot
+d{\bf{r}}} = 2\pi \cdot \delta n\left( {\bf{r}} \right)\)</p>
+
+<p>where \(\delta n\left( {\bf{r}} \right)\) is the change in
+the number of wavelengths. This gives</p>
+
+<p class=eqn>\(\delta n\left( {\bf{r}} \right) = \cfrac{1}{h} \cdot
+\int\limits_{{\bf{r}} = {{\bf{r}}_i}}^{{{\bf{r}}_f}} {{\bf{p}} \cdot d{\bf{r}}}
+\)</p>
+
+<p>We found the momentum above. The differential path element
+is \(d{\bf{r}} = d\rho \cdot \hat \rho + \rho \cdot d\phi \cdot \hat \phi
++ dz \cdot {\bf{\hat z}}\). So the integrand is</p>
+
+<p class=eqn>\({\bf{p}} \cdot d{\bf{r}} = m \cdot \left( {\dot \rho \cdot
+d\rho + \dot z \cdot dz} \right)\)</p>
+
+<p>We can convert \(d\rho \) to \(dt\) using \(\dot \rho =
+d\rho /dt\) and \(\dot z = dz/dt\)</p>
+
+<p class=eqn>\({\bf{p}} \cdot d{\bf{r}} = m \cdot \left( {{{\dot \rho }^2}
++ {{\dot z}^2}} \right) \cdot dt\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Uniform-field electron lens (I)</span></li>
+<p>We had earlier developed a description of the motion of an
+electron in a uniform-field lens. To look at the electron phase, we need its
+momentum. An electron&apos;s momentum is not conserved in a magnetic field. In a
+magnetic field, it is appropriate to use the “canonical” momentum \({\bf{p}} =
+m{\bf{v}} + q{\bf{A}}\), where \({\bf{A}}\) is the magnetic vector potential,
+which is related to the magnetic field by \({\bf{B}} = \nabla \times {\bf{A}}\).
+In our uniform-field lens, we had \({\bf{B}} = {B_\rho }{\bf{\hat \rho}}  + {B_z}{\bf{\hat z}}\), where</p>
+
+<p class=eqn>\({B_\rho } = - \cfrac{{\rho {B_0}}}{2} \cdot \delta \left(
+{z + a} \right) + \cfrac{{\rho {B_0}}}{2}\delta \left( {z - a} \right)\) and \({B_z}
+= {B_0} \cdot \left[ {u\left( {z + a} \right) - u\left( {z - a} \right)}
+\right]\)</p>
+
+<p>In cylindrical coordinates, the curl is found using</p>
+
+<p class=eqn>\(\nabla \times {\bf{A}} = \left( {\cfrac{1}{\rho
+}\cfrac{{\partial {A_z}}}{{\partial \phi }} - \cfrac{{\partial {A_\phi }}}{{\partial
+z}}} \right) \cdot \hat \rho + \left( {\cfrac{{\partial {A_\rho }}}{{\partial
+z}} - \cfrac{{\partial {A_z}}}{{\partial \rho }}} \right) \cdot \hat \phi +
+\cfrac{1}{\rho }\left( {\cfrac{\partial }{{\partial \rho }}\left( {\rho {A_\phi
+}} \right) - \cfrac{{\partial {A_\rho }}}{{\partial \phi }}} \right) \cdot
+{\bf{\hat z}}\)</p>
+
+<p>A suitable choice of A is</p>
+
+<p class=eqn>\({\bf{A}} = \cfrac{{\rho {B_0}}}{2} \cdot \left[ {u\left( {z
++ a} \right) - u\left( {z - a} \right)} \right]{\hat {\mathbf{\phi}}} =
+\cfrac{{m{\omega _L}\rho }}{e} \cdot \left[ {u\left( {z + a} \right) - u\left(
+{z - a} \right)} \right]{\hat {\phi}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Uniform-field electron lens (II)</span></li>
+<p>The velocity vector is \({\bf{v}} = \dot \rho \hat \rho +
+\rho \dot \phi \hat \phi + \dot z{\bf{\hat z}}\). If \(\dot \phi = 0\) for \(z \lt
+- a\), then inside the lens, we know \(\dot \phi = {\omega _L}\). Combining
+these results, the canonical momentum becomes</p>
+
+<p class=eqn>\(\begin{array}{l}{\bf{p}}
+    &= &m{\bf{v}} + q{\bf{A}} = m{\bf{v}} - e{\bf{A}}\\ 
+    &= &m\left( {\dot \rho \hat \rho + \rho {\omega _L}\hat
+        \phi + \dot z{\bf{\hat z}}} \right) - m{\omega _L}\rho \hat \phi \\{\bf{p}}
+    &= &m\left( {\dot \rho \hat \rho + \dot z{\bf{\hat z}}} \right)\end{array}\)</p>
+
+<p>We had found the trajectory of an electron having no initial
+\(\phi \) rotation (motion in the \(\rho - z\) plane).</p>
+
+<p class=eqn>\(\rho = {\rho _0} \cdot \cos \left( {{\omega _L} \cdot t +
+\theta } \right)\)</p>
+
+<p>The radial velocity is</p>
+
+<p class=eqn>\(\dot \rho = - {\omega _L} \cdot {\rho _0} \cdot \sin
+\left( {{\omega _L} \cdot t + \theta } \right)\)</p>
+
+<p>The axial velocity is \({v'_z} = {v_z} \cdot \sqrt {1 -
+{u^2}} \) , where \(u = {\omega _L} \cdot {\rho _m}/{v_z}\).</p>
+
+<p class=eqn>\({\bf{p}} \cdot d{\bf{r}} = m \cdot {v'_z}^2 \cdot \left\{
+{1 + {{\left( {\cfrac{{{\omega _L} \cdot {\rho _0}}}{{{{v'}_z}}}} \right)}^2}
+\cdot {{\sin }^2}\left( {{\omega _L} \cdot t + \theta } \right)} \right\} \cdot
+dt\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Uniform-field electron lens (III)</span></li>
+<p>The de Broglie relation gives the z-component of the
+wavelength using \(m \cdot {v'_z}_z = h/{\lambda '_z}\). We want to evaluate</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda '_z} = \cfrac{1}{{m
+\cdot {{v'}_z}_z}} \cdot \int\limits_{{\bf{r}} = {\bf{r}}\left( 0
+\right)}^{{\bf{r}}\left( t \right)} {{\bf{p}} \cdot d{\bf{r}}} \)</p>
+
+<p>For this trajectory,</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda '_z} = {v'_z}\int\limits_{t'
+= 0}^t {\left\{ {1 + {{\left( {\cfrac{{{\omega _L} \cdot {\rho
+_0}}}{{{{v'}_z}}}} \right)}^2} \cdot {{\sin }^2}\left( {{\omega _L} \cdot t' +
+\theta } \right)} \right\} \cdot dt'} \)</p>
+
+<p>The integral gives</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda '_z} = {v'_z} \cdot
+\left\{ {t + {{\left( {\cfrac{{{\omega _L} \cdot {\rho _0}}}{{{{v'}_z}}}}
+\right)}^2} \cdot \left[ {\cfrac{1}{2}\left\{ {t - \cfrac{1}{{2{\omega
+_L}}}\left( {\sin \left( {2\left[ {{\omega _L} \cdot t + \theta } \right]} \right)
+- \sin \left( {2\theta } \right)} \right)} \right\}} \right]} \right\}\)</p>
+
+<p>Combining terms</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda '_z} = {v'_z} \cdot
+\left\{ {\left[ {1 + \cfrac{1}{2}{{\left( {\cfrac{{{\omega _L} \cdot {\rho
+_0}}}{{{{v'}_z}}}} \right)}^2}} \right] \cdot t - \cfrac{1}{{4{\omega _L}}}
+\cdot {{\left( {\cfrac{{{\omega _L} \cdot {\rho _0}}}{{{{v'}_z}}}} \right)}^2}
+\cdot \left( {\sin \left( {2\left[ {{\omega _L} \cdot t + \theta } \right]}
+\right) - \sin \left( {2\theta } \right)} \right)} \right\}\)</p>
+
+<p>The wavelength along z in the lens is \({\lambda '_z} =
+{\lambda _z}/\sqrt {1 - {u^2}} \), so</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda _z} = {v_z} \cdot
+\left\{ {\left( {1 - \cfrac{1}{2}{u^2}} \right) \cdot t - \cfrac{1}{{4{\omega
+_L}}} \cdot {u^2} \cdot \left( {\sin \left( {2\left[ {{\omega _L} \cdot t +
+\theta } \right]} \right) - \sin \left( {2\theta } \right)} \right)} \right\}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Uniform-field electron lens (IV)</span></li>
+
+<p>Notice that, for \({u^2} \ll 1\)</p>
+
+<p class=eqn>\(1 - \cfrac{1}{2}{u^2} \approx \cfrac{1}{{\sqrt {1 - {u^2}}
+}}\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda _z} = {v_z} \cdot
+\left\{ {\cfrac{t}{{\sqrt {1 - {u^2}} }} - \cfrac{1}{{4{\omega _L}}} \cdot
+{u^2} \cdot \left( {\sin \left( {2\left[ {{\omega _L} \cdot t + \theta }
+\right]} \right) - \sin \left( {2\theta } \right)} \right)} \right\}\)</p>
+
+<p>We can convert from using \(t\) as the free variable to \(z\)
+with \(z + a = {v'_z} \cdot t\) . Recall that \(k = {\omega _L}/{v_z}\) and \(k'
+= {\omega _L}/{v'_z}\). </p>
+
+<p class=eqn>\(\delta n\left( t \right) \cdot {\lambda _z} = z + a -
+\cfrac{{{u^2}}}{{4k}} \cdot \left\{ {\sin \left( {2\left[ {k'\left( {z + a}
+\right) + \theta } \right]} \right) - \sin \left( {2\theta } \right)} \right\}\)</p>
+
+<p>We know that the lens we suffer from spherical aberration
+unless the argument of the harmonic term varies as \(k \cdot z\). Ignoring this
+effect by substituting \(k' \to k\) , we have the optical path length:</p>
+
+<p class=eqn>\(\delta n\left( z \right) \cdot {\lambda _z} = z + a -
+\cfrac{{{u^2}}}{{4k}}\left( {\sin \left\{ {2\left[ {k\left( {z + a} \right) +
+\theta } \right]} \right\} - \sin \left( {2\theta } \right)} \right)\)</p>
+
+<p>For the sake of computation, it is useful to express all
+lengths relative to the lens dimension \(a\)</p>
+
+<p class=eqn>\(\delta n\left( z \right) \cdot \cfrac{{{\lambda _z}}}{a} =
+\cfrac{z}{a} + 1 - \cfrac{{{u^2}}}{{4ka}}\left( {\sin \left\{ {2\left[ {ka
+\cdot \left( {\cfrac{z}{a} + 1} \right) + \theta } \right]} \right\} - \sin
+\left( {2\theta } \right)} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Uniform-field electron lens (V)</span></li>
+<p>For off-axis rays, the electron wavelength varies along its
+trajectory (<a class="fig link" href="#UniformFieldLens1"></a>). Given that</p>
+
+<p class=eqn>\(p\left( z \right) = m \cdot \sqrt {{v^2} - {v_\phi
+}^2\left( z \right)} \)</p>
+
+<img class=fig id="UniformFieldLens1" src="images/image007.png" alt="UniformFieldLens1">
+<li class="fig caption" id_ref="UniformFieldLens1">Electron propagation in a uniform-field lens.</li>
+
+<p>Using \(mv = h/\lambda \) and \({v_\phi } = - {\omega _L}
+\cdot \rho \), we can see that </p>
+
+<p class=eqn>\(\cfrac{1}{{\lambda '\left( z \right)}} = \cfrac{1}{\lambda
+} \cdot \sqrt {1 - {k^2} \cdot {\rho ^2}\left( z \right)} \)</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Path length correction due to lens</span></li>
+<p>Focusing seems to result from an optical path length
+difference among various parts of the lens. For an ideal lens, the difference
+is</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = - \cfrac{{{r^2}}}{{2{f_0}}}\)</p>
+
+<p>For some non-ideal lens</p>
+
+<p class=eqn>\(f\left( r \right) = {f_0} - \Delta f\left( r \right)\)</p>
+
+<p>To generalize the path length to a non-ideal lens, though,
+we don&apos;t substitute \(f\left( r \right)\) for \({f_0}\) in the expression for \(\Delta
+s\left( r \right)\). Instead, we substitute it in the derivative</p>
+
+<p class=eqn>\(\cfrac{{d\left( {\Delta s} \right)}}{{dr}} = \cfrac{{ -
+r}}{{{f_0}}} \to \cfrac{{ - r}}{{f\left( r \right)}}\)</p>
+
+<p>For a small correction in focal length, we have</p>
+
+<p class=eqn>\(\cfrac{{d\left( {\Delta s} \right)}}{{dr}} = \cfrac{{ -
+r}}{{{f_0} - \Delta f\left( r \right)}} \approx \cfrac{{ - r}}{{{f_0}}}\left(
+{1 + \cfrac{{\Delta f\left( r \right)}}{{{f_0}}}} \right)\)</p>
+
+<p>If we do the integral</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = \cfrac{{ - {r^2}}}{{2{f_0}}} -
+\int_{r' = 0}^r {\left[ {\cfrac{{r' \cdot \Delta f\left( {r'}
+\right)}}{{{f_0}^2}}} \right] \cdot dr'} \)</p>
+
+<p>we get the ideal term back, with a small correction that
+depends on \(\Delta f\left( r \right)\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Influence of spherical aberration</span></li>
+<p>We previous analyzed the change in focal length due to spherical
+aberration. In that case</p>
+
+<p class=eqn>\(\Delta f\left( r \right) = {C_s} \cdot {\left(
+{\cfrac{r}{{{f_0}}}} \right)^2}\)</p>
+
+<p>Let&apos;s see what we get for the path-length difference</p>
+
+<p class=eqn>\(\Delta s\left( r \right) = \cfrac{{ - {r^2}}}{{2{f_0}}} -
+\int_{r' = 0}^r {\left( {\cfrac{{r'}}{{{f_0}^2}}} \right) \cdot \left[ {{C_s}
+\cdot {{\left( {\cfrac{{r'}}{{{f_0}}}} \right)}^2}} \right]dr'} = \cfrac{{ -
+{r^2}}}{{2{f_0}}} - \cfrac{1}{4}{C_s}{\left( {\cfrac{r}{{{f_0}}}} \right)^4}\)</p>
+
+<p>This expression has the effects of defocus and spherical aberration combined.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Path-length difference: general case</span></li>
+<p>Now we know how the path-length differences for a lens at
+some defocus setting \({f_0}\), but which has spherical aberration coefficient \({C_s}\).
+Let&apos;s say a focal length \({f_0}\) images an on-axis point at a distance \(p\)
+in front of the lens to an on-axis point at a distance \(q\) in back of the
+lens. So</p>
+
+<p class=eqn>\(\cfrac{1}{p} + \cfrac{1}{q} = \cfrac{1}{{{f_0}}}\)</p>
+
+<p>But then we decide to change the focal length a little bit (<a class="fig link" href="#PathLengthGeneral"></a>),
+from \({f_0}\) to \(f = {f_0} - \Delta f\). Also, we get the urge to change our
+sample height a little bit, from \(p\) to \(p = z + \Delta z\). </p>
+
+<img class=fig id="PathLengthGeneral" src="images/image008.png" alt="PathLengthGeneral">
+<li class="fig caption" id_ref="PathLengthGeneral">Varying focal length.</li>
+
+<p>In this case, an on-axis ray travels a distance \({s_0} = z
++ q\). Using the path-length difference we derived for a lens with spherical
+aberration, </p>
+
+<p class=eqn>\(\Delta s\left( r \right) = \cfrac{{ - {r^2}}}{{2f}} -
+\cfrac{1}{4}{C_s}{\left( {\cfrac{r}{{{f_0}}}} \right)^4}\)</p>
+
+<p>an off-axis ray travels a distance </p>
+
+<p class=eqn>\(\begin{array}{c}{s_r} = \sqrt {{z^2} + {r^2}} + \sqrt
+{{q^2} + {r^2}} + \Delta s\left( r \right)\\ \approx z + \cfrac{{{r^2}}}{{2z}}
++ q + \cfrac{{{r^2}}}{{2q}} + \Delta s\left( r \right)\\{s_r} = {s_0} + \Delta
+{s_{net}}\left( r \right)\end{array}\)</p>
+
+<p>so the net path-length difference in this case is</p>
+
+<p class=eqn>\(\Delta {s_{net}}\left( r \right) = \cfrac{{{r^2}}}{2} \cdot
+\left( {\cfrac{1}{z} + \cfrac{1}{q} - \cfrac{1}{f}} \right) -
+\cfrac{1}{4}{C_s}{\left( {\cfrac{r}{{{f_0}}}} \right)^4}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Combine defocus and sample height</span></li>
+<p>We can evaluate the preceding expression</p>
+
+<p class=eqn>\(\begin{array}{c}\cfrac{1}{z} + \cfrac{1}{q} - \cfrac{1}{f}
+= \cfrac{1}{{p - \Delta z}} + \cfrac{1}{q} - \cfrac{1}{{{f_0} - \Delta f}}\\
+\approx \cancel{{\left( {\cfrac{1}{p} + \cfrac{1}{q} - \cfrac{1}{{{f_0}}}}
+\right)}} + \cfrac{{\Delta z}}{{{p^2}}} - \cfrac{{\Delta f}}{{{f_0}^2}}\\
+\approx \cfrac{{\Delta z}}{{{p^2}}} - \cfrac{{\Delta
+f}}{{{f_0}^2}}\\\cfrac{1}{z} + \cfrac{1}{q} - \cfrac{1}{f} \approx
+\cfrac{{\Delta z - \Delta f}}{{{f_0}^2}}\end{array}\)</p>
+
+<p>Recall that, if our nominal magnification \({M_0} \gg 1\), then</p>
+
+<p class=eqn>\({M_0} = \cfrac{q}{p} = \cfrac{q}{{{f_0}}} - 1 \approx
+\cfrac{q}{{{f_0}}}\)</p>
+
+<p>So \({f_0} \ll q\), which also allows us to write \(p
+\approx {f_0}\). So only the difference \(\Delta z - \Delta f\) is really
+important to determine how far out-of-focus the object is. In other words,
+changing the OL strength a little bit and changing the sample height a little
+bit have approximately the same effect.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Optical path-length difference</span></li>
+<p>Now we can find the net path length difference discussed above,
+including the effect of changing focus or sample height a little bit:</p>
+
+<p class=eqn>\(\Delta s \approx \cfrac{1}{2} \cdot \left( {\Delta z -
+\Delta f} \right) \cdot {\left( {\cfrac{r}{{{f_0}}}} \right)^2} -
+\cfrac{1}{4}{C_s}{\left( {\cfrac{r}{{{f_0}}}} \right)^4}\) </p>
+
+<p>Since our object is very close to the optical axis, at ray
+at radius r corresponds to a scattering angle \(\theta \) theta, given by \(r =
+z \cdot \theta \). So then</p>
+
+<p class=eqn>\(\Delta s = \cfrac{1}{2} \cdot \left( {\Delta z - \Delta f}
+\right) \cdot {\left( {\cfrac{z}{{{f_0}}}} \right)^2} \cdot {\theta ^2} -
+\cfrac{1}{4}{C_s}{\left( {\cfrac{z}{{{f_0}}}} \right)^4} \cdot {\theta ^4}\)</p>
+
+<p>One more trick is needed. We already assumed \(p \approx
+{f_0}\). Similarly</p>
+
+<p class=eqn>\(\cfrac{{z + \cancel{{\Delta z}}}}{{{f_0}}} = \cfrac{1}{{1 -
+{f_0}/q}} \approx 1 + \cancel{{{f_0}/q}} \to z \approx {f_0}\)</p>
+
+<p>So the net optical path-length difference as a function of
+scattering angle is</p>
+
+<p class=eqn>\(\Delta s \approx \cfrac{1}{2} \cdot \left( {\Delta z -
+\Delta f} \right) \cdot {\theta ^2} - \cfrac{1}{4}{C_s} \cdot {\theta ^4}\) </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Phase correction</span></li>
+<p>We started off looking for the phase difference. It is very
+simply evaluated using</p>
+
+<p class=eqn>\(\Delta \phi = - 2\pi \left( {\cfrac{{\Delta s}}{\lambda
+}} \right) = \cfrac{\pi }{\lambda } \cdot \left[ {\left( {\Delta f - \Delta z}
+\right) \cdot {\theta ^2} + \cfrac{1}{2}{C_s}{\theta ^4}} \right]\)</p>
+
+<p>Actually, we want to know the phase difference as a function
+of spatial frequency, not angle. This goes back to our analysis of diffraction
+patterns. For small angles, the scattering angle is proportional to the spatial
+frequency.</p>
+
+<p class=eqn>\(\theta = \cfrac{R}{L} = \cfrac{\lambda }{d} = \lambda u\) </p>
+
+<p>where \(R\) is the radius of scattering and \(L\) is the
+camera length. The distance \(d = 1/u\) corresponds to a lattice spacing, or
+any other diffraction feature. Now \(\Delta \phi \) is the phase aberration
+function we were after</p>
+
+<p class=eqn>\(\chi \left( u \right) = \pi \cdot \left( {\Delta f -
+\Delta z} \right) \cdot \lambda {u^2} + \cfrac{\pi }{2}{C_s}{\lambda ^3}{u^4}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Image function for weak-phase object</span></li>
+<p>What we have so far is applicable to analyzing a range of
+TEM images without much modification. But for high-resolution imaging, we
+sometimes want to go even further. We want to not only calculate the image wave
+function, but to directly relate the image contrast to the projected potential
+of the specimen. We can really only achieve this if the sample is an extremely
+thin, weak-phase object, so that </p>
+
+<p class=eqn>\(F\left( x \right) \approx 1 + i\sigma {V_t}\left( x \right)\) </p>
+
+<p>Now</p>
+
+<p class=eqn>\(G\left( x \right) = F\left( x\right)*H\left( x \right) 
+    =\left[ {1 + i\sigma {V_t}\left(x \right)} \right] * H\left( x \right)\)</p>
+
+<p>We have two terms. Let&apos;s take the Fourier transform of the
+first term:</p>
+
+<p class=eqn>\(\Im \left\{ {1 * H\left( x \right)} \right\} = \Delta
+\left( u \right) \cdot H\left( u \right)\)</p>
+
+<p>The inverse FT is</p>
+
+<p class=eqn>\({\Im ^{ - 1}}\left\{ {\Delta \left( u \right) \cdot H\left(
+u \right)} \right\} = {\left. {H\left( u \right)} \right|_{u = 0}} \approx 1\)</p>
+
+<p>assuming the transfer function is strongly centered at \(u =
+0\), maybe with a sort of Gaussian shape. Now the image function is</p>
+
+<p class=eqn>\(G\left( x \right) \approx 1 + i\sigma {V_t}\left( x \right)
+* H\left( x \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Simple situation</span></li>
+<p>We might expect the ideal transfer function to be \(H\left(
+x \right) = \delta \left( x \right)\). For a weak-phase object, we have</p>
+
+<p class=eqn>\(G\left( x \right) = \left[ {1 + i\sigma {V_t}\left( x
+\right)} \right]*H\left( x \right) = 1 + i\sigma {V_t}\left( x \right)\)</p>
+
+<p>In this case, the image intensity is</p>
+
+<p class=eqn>\(I\left( x \right) = {\left| {G\left( x \right)} \right|^2}
+= 1 + \cancel{{{{\left[ {\sigma {V_t}\left( x \right)} \right]}^2}}} \approx 1\)</p>
+
+<p>In other words, there is no contrast to first order in \(\sigma
+\). So, apparently, \(H\left( x \right) = \delta \left( x \right)\) is not the
+ideal transfer function for a weak-phase object.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Contrast transfer function</span></li>
+<p>The image intensity for a weak-phase object is</p>
+
+<p class=eqn>\(\begin{array}{l}I\left( x \right) &= {\left| {G\left( x
+    \right)} \right|^2}\\ 
+    &= \left[ {1 - i\sigma {V_t}\left( x \right) * {H^ *
+        }\left( x \right)} \right] \cdot \left[ {1 + i\sigma {V_t}\left( x \right) *
+        H\left( x \right)} \right]\\ 
+    &\approx 1 + i\sigma {V_t}\left( x \right) * \left[
+        {H\left( x \right) - {H^ * }\left( x \right)} \right]\\ 
+    &= 1 - 2\sigma{V_t}\left( x \right) * {\mathop{\rm Im}\nolimits} \left[ {H\left( x \right)}
+        \right]\\I\left( x \right) 
+    &= 1 - \sigma {V_t}\left( x \right) * T\left( x \right)\end{array}\)</p>
+
+<p>We have expanded to lowest order in \(\sigma \). The new
+function here is the contrast transfer function (CTF)</p>
+
+<p class=eqn>\(T\left( x \right) \buildrel\textstyle.\over= 2{\mathop{\rm
+Im}\nolimits} \left[ {H\left( x \right)} \right]\)</p>
+
+<p>Notice that we are now linking the image intensity directly
+to the projected potential of the specimen, keep only first-order terms in \(\sigma
+\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>CTF in reciprocal space</span></li>
+<p>Now we will take the FT of the CTF</p>
+
+<p class=eqn>\(\begin{array}{l}T\left( u \right) 
+    &= \Im \left[ {T\left( x \right)} \right]\\ 
+    &= \Im \left\{ {2 \cdot {\mathop{\rm Im}\nolimits} \left[
+        {H\left( x \right)} \right]} \right\}\\
+    &= - i \cdot \Im \left[ {H\left( x\right) - {H^*}\left( x \right)} \right]\\ 
+    &= - i \cdot \int_x^{} {dx \cdot
+        \left\{ {\int_{u'}^{} {du' \cdot \left[ {H\left( {u'} \right) \cdot {e^{2\pi
+        iu'x}} - {H^*}\left( {u'} \right) \cdot {e^{ - 2\pi iu'x}}} \right]} }
+        \right\}} \cdot {e^{ - 2\pi iux}}\\
+    &= - i \cdot \int_{u'}^{} {du' \cdot
+        \left\{ {H\left( {u'} \right) \cdot \left[ {\int_x^{} {dx \cdot {e^{2\pi
+        i\left( {u' - u} \right)x}}} } \right] - {H^*}\left( {u'} \right) \cdot \left[
+        {\int_x^{} {dx \cdot {e^{ - 2\pi i\left( {u' + u} \right)x}}} } \right]}
+        \right\}} \\
+    &= - i \cdot \int_{u'}^{} {du' \cdot \left\{ {H\left( {u'} \right)
+        \cdot \Delta \left( {u' - u} \right) - {H^*}\left( {u'} \right) \cdot \Delta
+        \left( {u' + u} \right)} \right\}} \\
+    T\left( u \right) 
+    &= - i \cdot \left[{H\left( u \right) - {H^*}\left( { - u} \right)} \right]\end{array}\)</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Special case: <i>H</i>(<i>u</i>) is an even function</span></li>
+<p>Let&apos;s assume for the moment that \(H\left( u \right)\) is an
+even function. In other words \(H\left( { - u} \right) = H\left( u \right)\).
+This implies that \({H^*}\left( { - u} \right) = {H^*}\left( u \right)\). Now
+find the FT of CTF</p>
+
+<p class=eqn>\(\begin{array}{l}T\left( u \right)
+    &= &-i& &\cdot &\left[{H\left( u \right) - {H^*}\left( { - u} \right)} \right]\\ 
+    &= &-i& &\cdot &\left[{H\left( u \right) - {H^*}\left( u \right)} \right]\\
+T\left( u \right) 
+    &= &2& &\cdot &{\mathop{\rm Im}} \left[ {H\left( u \right)} \right]\end{array}\)</p>
+
+<p>In this case, we can also say that the FT of the CTF is
+twice the imaginary part of the FT of the transfer function.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Using the CTF</span></li>
+<p>We proposed that our transfer function has the form</p>
+
+<p class=eqn>\(H\left( u \right) = A\left( u \right) \cdot E\left( u
+\right) \cdot \exp \left[ { - i\chi \left( u \right)} \right]\)</p>
+
+<p>Let&apos;s continue to assume \(H\left( u \right) = H\left( { -
+u} \right)\). Then</p>
+
+<p class=eqn>\(T\left( u \right) = 2{\mathop{\rm Im}\nolimits} \left[
+{H\left( u \right)} \right] = - 2A\left( u \right)E\left( u \right)\sin \chi
+\left( u \right)\)</p>
+
+<p>Now we have</p>
+
+<p class=eqn>\(\begin{array}{c}I\left( u \right) = \Im \left[ {1 - \sigma
+{V_t}\left( x \right) * T\left( x \right)} \right]\\ = \Delta \left( u \right)
+- \sigma {V_t}\left( u \right) \cdot T\left( u \right)\\I\left( u \right) =
+\Delta \left( u \right) + 2\sigma {V_t}\left( u \right) \cdot A\left( u \right)
+\cdot E\left( u \right) \cdot \sin \chi \left( u \right)\end{array}\)</p>
+
+<p>The delta function at \(u = 0\) gives a bright background,
+upon which the image intensity is combined.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Ideal transfer function for phase object (I)</span></li>
+<p>In a fairly general sense, the ideal \(H\left( u \right)\)
+will shift the phase of scattered parts of the wave by 90°, without changing the
+phase of the unscattered wave. In terms of our phase function</p>
+
+<p class=eqn>\(\chi \left( u \right) = \left\{ \begin{array}{l}0, &amp;
+&amp; \left| u \right|&amp;lt;1/b\\ - \cfrac{\pi }{2}, &amp; &amp; \left| u
+\right| \ge 1/b\end{array} \right.\)</p>
+
+<p>where \(b\) is some length threshold. We want to see phase
+contrast for lengths smaller than <i>b</i>. Now</p>
+
+<p class=eqn>\(H\left( u \right) = {e^{ - i\chi \left( u \right)}} =
+\left\{ \begin{array}{l}1, &amp; &amp; \left| u \right|&amp;lt;1/b\\i, &amp;
+&amp; \left| u \right| \ge 1/b\end{array} \right.\)</p>
+
+<p>We can imagine this on the phasor-style plots shown below (<a class="fig link" href="#IdealCTF"></a>).
+All spatial frequencies contribute to the image function, but the phases of
+higher frequencies have been shifted.</p>
+
+<img class=fig id="IdealCTF" src="images/image009.png" alt="IdealCTF">
+<li class="fig caption" id_ref="IdealCTF">Ideal transfer function.</li>
+
+<p>The CTF is now</p>
+
+<p class=eqn>\(T\left( u \right) 
+    = 2{\mathop{\rm Im}\nolimits} \left[{H\left( u \right)} \right] 
+    = \left\{ \begin{array}{l}
+        0, &\left| u \right| \lt 1/b\\
+        2, &\left| u \right| \ge 1/b
+        \end{array}\right.\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Ideal transfer function for phase object (II)</span></li>
+<p>It is actually easier to picture the effect of \(H\left( u
+\right)\) in reciprocal space than it is in direct space. The inverse FT of the
+preceding, ideal transfer function is </p>
+
+<p class=eqn>\(H\left( x \right) = i\delta \left( x \right) + 2\left( {1 -
+i} \right) \cdot {\rm{sinc}}\left( {2\pi x/b} \right)\)</p>
+
+<p>We get an imaginary delta function at \(x = 0\), and a
+complex sinc function everywhere else. The delta function ensures all
+frequencies contribute to \(G\left( x \right)\). But the sinc function shifts
+the relative phase of frequencies \(\left| u \right| \gt 1/b\) to give phase
+contrast (<a class="fig link" href="#IdealCTF2"></a>).</p>
+
+<img class=fig id="IdealCTF2" src="images/image010.png" alt="IdealCTF2">
+<li class="fig caption" id_ref="IdealCTF2">Ideal transfer function.</li>
+
+<!--sec-->
+<li class=sec><span class=sec>Ideal CTF</span></li>
+<p>The ideal phase aberration function induces a phase shift of
+90° for \(\left| u \right| \gt 0\) relative to the wave at \(u = 0\). (Since
+\(u\) is proportional to scattering angle \(\theta \), \(\left| u
+\right|\gt 0\) corresponds to the scattered wave; \(u = 0\) is the
+unscattered wave.) </p>
+
+<p class=eqn>\(\chi \left( u \right) = \left\{ \begin{array}{l}0, & u&& = 0\\
+    - \pi /2, & u&& \gt 0\end{array} \right.\)</p>
+
+<p>Let&apos;s just assume the aperture and envelope function are
+both unity for the time being [\(A\left( u \right)E\left( u \right) = 1\)].
+Applying \(T\left( u \right) = - 2\sin \chi \left( u \right)\)</p>
+
+<p class=eqn>\(T\left( u \right) = \left\{ \begin{array}{l}0, &u& = 0\\
+    2, &u&\gt 0\end{array} \right.\)</p>
+
+<p>This should be compared to the case where \(\chi \left( u
+\right) = 0 \; \forall u\), which gives \(T\left( u \right) = 0 \; \forall u\), i.e., 
+no contrast (<a class="fig link" href="#IdealCTF3"></a>). </p>
+
+<img class=fig id="IdealCTF3" src="images/image011.png" alt="IdealCTF3">
+<li class="fig caption" id_ref="IdealCTF3">Ideal transfer function.</li>
+
+<p>Also note that \(T\left( u \right)\gt 0\) corresponds to
+positive phase contrast, which we usually want.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Real CTF: case 1&mdash; no spherical aberration</li>
+<p>Let&apos;s return to the form of the phase aberration function we
+predicted would actually represent the TEM objective lens. If \({C_s} = 0\), we
+have</p>
+
+<p class=eqn>\(\chi \left( u \right) = \pi \cdot \Delta f \cdot \lambda
+{u^2}\)</p>
+
+<p>This has odd symmetry in \(\Delta f\), so the contrast will
+exactly reverse between underfocus (\(\Delta f \lt 0\)) and underfocus (\(\Delta
+f \gt 0\)) (<a class="fig link" href="#RealCTF1"></a>).</p>
+
+<img class=fig id="RealCTF1" src="images/image012.png" alt="RalCTF1">
+<li class="fig caption" id_ref="RealCTF">CTF with \(C_s = 0\).</li>
+
+<p>The linear variation in \(\chi \left( u \right)\) with \(u\)
+causes an oscillation in \(T\left( u \right)\). So the contrast actually vanishes
+when \(\chi \left( u \right) = n\pi \) and reverses every cycle. This does not
+seem very ideal. But at lease we see that underfocus gives positive phase
+contrast for low frequencies, indicating that underfocus may be preferable most
+of the time.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Real CTF: case 2 &mdash; no defocus</li>
+<p>Now let&apos;s assume we are exactly in focus, but spherical
+aberration is present (\({C_s} = 0\)), so there is still a phase shift of</p>
+
+<p class=eqn>\(\chi \left( u \right) = \cfrac{1}{2}\pi {C_s}{\lambda
+^3}{u^4}\)</p>
+
+<p>This is always a positive phase shift, giving negative phase
+contrast for small \(u\) (<a class="fig link" href="#RealCTF3"></a>).</p>
+
+<img class=fig id="RealCTF3" src="images/image013.png" alt="RealCTF3">
+<li class="fig caption" id_ref="RealCTF3">CTF with \(\Delta f = 0\).</li>
+
+<p>This seems even less suitable for direct interpretation of
+image contrast. In fact the oscillations increase even faster with frequency,
+compared to the previous case.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Real CTF: general</span></li>
+<p>When we allow both defocus and spherical aberration to
+contribute, an interesting effect emerges.</p>
+
+<p class=eqn>\(\chi \left( u \right) = \pi \cdot \Delta f \cdot \lambda
+{u^2} + \cfrac{1}{2}\pi {C_s}{\lambda ^3}{u^4}\)</p>
+
+<p>This function is quadratic in \({u^2}\). If \(\Delta
+f \gt 0\) (overfocus), the function increases even faster than it would with
+just one of the two terms. But, if \(\Delta f \lt 0\), the negative \({u^2}\)
+term dominates at small \(u\), but the positive \({u^4}\) takes over at higher \(u\).
+So \(\chi \left( u \right)\) must hit a minimum at some \({u^2}\), which gives
+a broad range of fairly constant, positive phase contrast (<a class="fig link" href="#RealCTF4"></a>).</p>
+
+<img class=fig id="RealCTF4" src="images/image014.png" alt="RealCTF4">
+<li class="fig caption" id_ref="RealCTF4">CTF with slight underfocus.</li>
+
+<p>We want to identify the defocus setting that maximizes this
+region of positive phase contrast.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Scherzer defocus</span></li>
+<p>Take the first derivative of \(\chi \left( u \right)\)</p>
+
+<p class=eqn>\(\cfrac{{d\chi \left( u \right)}}{{du}} = 2\pi \cdot \Delta
+f \cdot \lambda u + 2\pi {C_s}{\lambda ^3}{u^3}\)</p>
+
+<p>Now find the defocus, called the Scherzer defocus \(\Delta
+{f_{sch}}\), that sets the frequency of constant phase at a particular value \({u_{\min
+}}\).</p>
+
+<p class=eqn>\({\left. {\cfrac{{d\chi \left( u \right)}}{{du}}} \right|_{u
+= {u_{\min }}}} = 0 \Rightarrow \Delta f = \Delta {f_{sch}} = - {C_s}{\lambda
+^2}{u_{\min }}^2\)</p>
+
+<p>We will need to decide at what frequency the stationary
+phase should occur. We know that \({T_{\max }} = 2\). Scherzer decided the best
+choice is</p>
+
+<p class=eqn>\(T\left( {{u_{\min }}} \right) = - 2\sin \left[ {\chi
+\left( {{u_{\min }}} \right)} \right] = \cfrac{{\sqrt 3 }}{2} \cdot {T_{\max }}
+= \sqrt 3 \)</p>
+
+<p>So then </p>
+
+<p class=eqn>\(\sin \left[ {\chi \left( {{u_{\min }}} \right)} \right] =
+- \cfrac{{\sqrt 3 }}{2}\)</p>
+
+<p>In this case we now that </p>
+
+<p class=eqn>\(\chi \left( {{u_{\min }}} \right) = - \cfrac{{2\pi }}{3}
+= - \cfrac{1}{2}\pi {C_s}{\lambda ^3}{u_{\min }}^4\)</p>
+
+<p>So we can now find the frequency of constant phase shift</p>
+
+<p class=eqn>\({u_{\min }} = {\left( {\cfrac{4}{{3{C_s}{\lambda ^3}}}}
+\right)^{1/4}}\)</p>
+
+<p>Additionally, we can find the Scherzer defocus</p>
+
+<p class=eqn>\(\Delta {f_{sch}} = - {\left( {\cfrac{4}{3}{C_s}\lambda }
+\right)^{1/2}} \approx - 1.2{\left( {{C_s}\lambda } \right)^{1/2}}\)</p>
+
+<p>Notice that it is a negative, corresponding to <i>underfocus</i>.
+Whether or not you are at the precise Scherzer defocus, you usually want the OL
+slightly underfocused to maintain a broad range of positive phase contrast.</p>
+
+<p>A plot of \(\chi \left( u \right)\) at \(\Delta {f_{sch}}\) for
+the particular microscope parameters \({C_s} = 2.0{\text{ mm}}\) , \(E = 125{\text{
+KeV}}\) is shown below (<a class="fig link" href="#ScherzPhase"></a>).</p>
+
+<img class=fig id="ScherzPhase" src="images/image015.png" alt="ScherzPhase">
+<li class="fig caption" id_ref="ScherzPhase">Phase at \(\Delta {f_{sch}}\).</li>
+
+<p>It is hard to prove that \(\Delta {f_{sch}}\) is precisely
+the optimal defocus setting, but it certainly seems like a good choice.</p>
+
+<p>For the parameters given above, I get \(\Delta {f_{sch}} =
+- 93.4{\rm{ nm}}\). The CTF for these settings is shown below (<a class="fig link" href="#ScherzCTF"></a>).</p>
+
+<img class=fig id="ScherzCTF" src="images/image016.png" alt="ScherzCTF">
+<li class="fig caption" id_ref="ScherzCTF">CTF at \(\Delta {f_{sch}}\).</li>
+
+<p>We can get a bit more quantitative by defining a resolution
+of the phase-contrast image. We can say that the range of directly interpretable
+contrast extends only out to some \({u_{sch}}\), where</p>
+
+<p class=eqn>\(\sin \chi \left( {{u_{sch}}} \right) = 0 \Rightarrow \chi
+\left( {{u_{sch}}} \right) = 0\) </p>
+
+<p>Putting this in our form for \(\chi \left( u \right)\)</p>
+
+<p class=eqn>\(0 = \Delta {f_{sch}} \cdot \lambda {u_{sch}}^2 +
+\cfrac{1}{2}{C_s}{\lambda ^3}{u_{sch}}^4\)</p>
+
+<p>and inserting our expression for \(\Delta {f_{sch}}\), we
+have </p>
+
+<p class=eqn>\({u_{sch}} = 2 \cdot {\left( {3{C_s}{\lambda ^3}} \right)^{
+- 1/4}} \approx 1.51{\left( {{C_s}{\lambda ^3}} \right)^{ - 1/4}}\)</p>
+
+<p>The corresponding length is the inverse of the spatial
+frequency</p>
+
+<p class=eqn>\({d_{sch}} = \cfrac{1}{{{u_{sch}}}} \approx 0.66{\left(
+{{C_s}{\lambda ^3}} \right)^{1/4}}\)</p>
+
+<p>This Scherzer resolution is sometimes called the point
+resolution. Not that it has the same dependence on \({C_s}\) and \(\lambda \)
+as the “practical” resolution we defined earlier, with a different coefficient
+in front. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Passbands</span></li>
+<p>If we change the decfocus to an even more underfocused
+setting, we can put the constant phase contrast setting further out in reciprocal
+space, as in the graph below (<a class="fig link" href="#Passbands"></a>).</p>
+
+<img class=fig id="Passbands" src="images/image017.jpg" alt="CPassbands">
+<li class="fig caption" id_ref="Passbands">Passband at large underfocus.</li>
+
+<p>We can certainly do this, but one needs to have a lot of
+insight into all the parameters affecting the image contrast. It implies an
+even better approach, which is to use a whole defocus series, sometimes called
+a “through-focus” series. From the collated set of images, we could conceivably
+back out the true exit wave function \(F\left( x \right)\). But the acquisition
+of the images and the calculation take some time and computer power. So if you just
+want one image showing the best possible phase contrast, I would suggest a
+defocus setting near \(\Delta {f_{sch}}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Damping due to temporal incoherence</span></li>
+<p>The envelope function \(E\left( u \right)\) contains any
+factors that diminish high-frequency contributions to the image function. Overall,
+we expect \(E\left( u \right)\) to vary from unity at the origin to zero at
+high frequencies. The most recognizable contributions arise from incoherence,
+either in the electron source, or in the transmitted electrons that contribute
+to the image. </p>
+
+<p>Fundamentally, time and energy are considered conjugate
+parameters. Temporal incoherence arises from either the actual energy
+distribution in the incident or transmitted beam, or the equivalent effect of
+instability in the objective lens. We can certainly imagine that not all of the
+incident electrons have precisely the beam energy, due to either slight voltage
+instabilities, thermal effects in the source, inelastic processes, such as Bremsstrahlung,
+etc. The transmitted electrons will most likely have an even bigger energy
+spread, due to interactions with the specimen. These different energies will
+not be focused identically, smearing out the image.</p>
+
+<p>Another contribution may be from instability in the OL
+current, just due to practical electronic considerations. The focal length may jiggle
+a little bit, also smearing out the image.</p>
+
+<p>Essentially, these can be contributions combined into a
+single term</p>
+
+<p class=eqn>\({E_c}\left( u \right) = \exp \left( { - {\pi ^2}{\delta
+^2}{\lambda ^2}{u^4}/2} \right)\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\delta = {C_c} \cdot \sqrt {{{\left( {\cfrac{{\delta
+E}}{E}} \right)}^2} + {{\left( {\cfrac{{\delta I}}{I}} \right)}^2}} \)</p>
+
+<p>Here \(\delta E/E\) is the fractional spread in energy and \(\delta
+I/I\) is the fractional spread in lens current. We have assumed these energy
+and current contributions are small and uncorrelated.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Beam convergence: one-lens condenser</span></li>
+<p>We also assumed parallel illumination in our derivation. In
+reality, we usually have at least some beam convergence in the TEM. This is
+generally referred to as spatial incoherence, although the actual coherence in
+the source is only one characteristic. Consider the two configurations shown
+below (<a class="fig link" href="#BeamConverg1"></a>). On the left, the CL is underfocused; on the right it is overfocused.</p>
+
+<img class=fig id="BeamConverg1" src="images/image018.png" alt="BeamConverg1">
+<li class="fig caption" id_ref="BeamConverg1">Image of probe with (left) under- and (right) over-focus.</li>
+
+<p>Notice that the range of angles incident on a point of the
+specimen is not strictly the same as the convergence semi-angle \(\alpha \) of
+the probe at crossover. Instead, it is given by the semi-angle \({\alpha _s}\)
+of the image of probe when viewed from the point on the specimen. Also, it is
+apparent when going through crossover that the image of the probe is larger
+when the beam is underfocused than when it is overfocused. This is partly why
+it is usually recommended to operate with the CL in overfocus for good coherence.</p>
+
+<p>Let&apos;s see what exactly determines \({\alpha _s}\), starting
+with a one-lens condenser system. If the specimen is at a distance \(z\)below
+the CL and the crossover (image of the probe), with radius \(r'\), is \(\Delta
+z\) above the specimen, then </p>
+
+<p class=eqn>\({\alpha _s} = \left| {\cfrac{{r'}}{{\Delta z}}} \right| =
+\left| {\cfrac{H}{{\Delta z}} - 1} \right| \cdot {\alpha _r}\)</p>
+
+<p>We define the illumination semi-angle at a point in the lens
+plane as</p>
+
+<p class=eqn>\({\alpha _r} = \cfrac{r}{p}\)</p>
+
+<p>where \(r\) is the radius of the probe itself (or a prior
+image) and \(p\) is the distance of the probe above the CL. </p>
+
+<p>By inspection, we can see that the maximum value of \({\alpha
+_s}\) is</p>
+
+<p class=eqn>\(\alpha _s^{\left( {\max } \right)} = \cfrac{{{R_a}}}{H}\) </p>
+
+<p>So if the image of the probe is too big, we get \({\alpha
+_s} = \alpha _s^{\left( {\max } \right)}\).</p>
+
+<p class=eqn>\({\alpha _s} = \left\{ \begin{array}{l}\left|
+{\cfrac{{r''}}{{\Delta z}}} \right| \cdot {\alpha _r}, &amp; \left|
+{\cfrac{{r''}}{{\Delta z}}} \right| \cdot {\alpha _r}&amp;lt;\alpha _s^{\left(
+{\max } \right)}\\\alpha _s^{\left( {\max } \right)}, &amp; &amp;
+{\rm{otherwise}}\end{array} \right.\)</p>
+
+<p>Compare this to the beam convergence semi-angle. We can find
+the distance \({q_a}\) from the lens plane for the image of point on the optic
+axis where the limiting rays cross. </p>
+
+<p class=eqn>\({q_a} = \cfrac{1}{{\cfrac{1}{q} - \left(
+{\cfrac{r}{{{R_a}}}} \right) \cdot \cfrac{1}{p}}}\)</p>
+
+<p>Some algebra gives:</p>
+
+<p class=eqn>\(\alpha = \left| {\cfrac{{{R_a}}}{{{q_a}}}} \right| =
+\left| {\cfrac{{{R_a}}}{q} - {\alpha _r}} \right|\)</p>
+
+<p>Let&apos;s look at how \({\alpha _s}\) varies with lens strength,
+indicated by \(1/f\) (<a class="fig link" href="#GraphBeamConverg"></a>). We can see that the CA determines \({\alpha _s}\) near
+crossover. By increasing the amount of CL overfocus, we can make \({\alpha _s}\)
+arbitrarily small. For underfocus, \({\alpha _s}\) is never less than \({\alpha
+_r}\). </p>
+
+<img class=fig id="GraphBeamConverg" src="images/image019.png" alt="GraphBeamConverg">
+<li class="fig caption" id_ref="GraphBeamConverg">Analysis of probe image.</li>
+
+<p>For a one-lens system, one can make the beam nearly parallel
+(small \(\alpha \)) with a certain amount of underfocus, which puts the probe
+very close to the focal point. This could be good for a selected-area
+diffraction pattern of a large area. But for a small small \({\alpha _s}\), a
+very large overfocus, greatly demagnifying the probe, is best.</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Beam convergence: two-lens condenser</span></li>
+<p>The actual illumination system has multiple condenser
+lenses, as well as the OL pre-field, which affect the beam convergence. The
+main features become apparent with only two lenses. The first is presumably
+CL3, which is controlled by the Brightness knob. The second may be a composite
+of the condenser min-lens and the OL pre-field (<a class="fig link" href="#BeamConverg2Lens1"></a>).</p>
+
+<img class=fig id="BeamConverg2Lens1" src="images/image020.png" alt="BeamConverg2Lens1">
+<li class="fig caption" id_ref="BeamConverg2Lens1">Formation of probe image with a two-lens condenser.</li>
+
+<p>We have two separate probe images. The second one is the
+effective source illuminating the sample. Now the semi-angle of illumination of
+a point on the specimen is</p>
+
+<p class=eqn>\({\alpha _s} = \left| {\cfrac{{r''}}{{\Delta {z_2}}}}
+\right| = \cfrac{{{\alpha _r}}}{{\left| {\left( {\cfrac{L}{{{q_1}}} - 1}
+\right) \cdot \left( {\cfrac{H}{{{q_2}}} - 1} \right)} \right|}}\)</p>
+
+<p>The maximum value is a bit more complicated now:</p>
+
+<p class=eqn>\({\alpha _s}^{\left( {\max } \right)} = \cfrac{{{R_a}}}{{H
+\cdot L \cdot \left| {\left( {\cfrac{1}{L} - \cfrac{1}{{{f_2}}} - \cfrac{1}{H}}
+\right)} \right|}}\)</p>
+
+<p>The form is essentially the same in this case:</p>
+
+<p class=eqn>\({\alpha _s} = \left\{ \begin{array}{l}\left|
+{\cfrac{{r''}}{{\Delta z}}} \right|, &amp; \left| {\cfrac{{r''}}{{\Delta z}}}
+\right| \cdot {\alpha _r}&amp;lt;\alpha _s^{\left( {\max } \right)}\\\alpha
+_s^{\left( {\max } \right)}, &amp; &amp; {\rm{otherwise}}\end{array} \right.\)</p>
+
+<p>Some ray diagrams showing \({\alpha _s}\) and \(\alpha \)
+for particular lens settings are shown below (<a class="fig link" href="#RayDiag2Lens"></a>).</p>
+
+<img class=fig id="RayDiag2Lens" src="images/image021.png" alt="RayDiag2Lens">
+<li class="fig caption" id_ref="RayDiag2Lens">Formation of probe image with a two-lens condenser.</li>
+
+<p>The same CM strength is assumed in all four diagrams. In the
+first case, the CL is off. The second shows overfocus, such that the first
+probe image is precisely in the plane of the CM. In the third case, the first
+image is at the focal point of the CM, so the beam is nearly parallel on the
+sample. The last case shows a large overfocus of the CL. This makes \({\alpha
+_s}\) very small, although \(\alpha \) gets bigger as the CL strength is
+increased.</p>
+
+<p>Plots for the two-lens case are shown below (<a class="fig link" href="#ProbeImage2Lens"></a>). Again, \({\alpha
+_s}\) decreases indefinitely as the CL strength is increased. The most parallel
+beam occurs with a moderate overfocus.</p>
+
+<img class=fig id="ProbeImage2Lens" src="images/image022.png">
+<li class="fig caption" id_ref="ProbeImage2Lens">Probe dimensions with a two-lens condenser.</li>
+
+<p>To summarize, beyond crossover, as decreases with increasing
+CL strength (“Brightness”). This can be primarily attributed to the decreasing
+size of the second image of the probe with overfocus. But a parallel beam is
+formed with a specific amount of CL overfocus. This is good for selected-area
+diffraction, but it takes some effort to find the optimal value.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Damping due to beam convergence</span></li>
+
+<p>If we assume a parallel beam, the image function is</p>
+
+<p class=eqn>\({G_0}\left( u \right) = {F_0}\left( u \right) \cdot
+{H_0}\left( u \right)\)</p>
+
+<p>and the image intensity is</p>
+
+<p class=eqn>\({I_0}\left( u \right) = \int_{u' = - \infty }^\infty {du'
+\cdot {G_0}^*\left( {u - u'} \right) \cdot {G_0}\left( {u'} \right)} \)</p>
+
+<p>Let&apos;s now consider some beam convergence. The angular
+intensity profile of the probe has a roughly Gaussian distribution:</p>
+
+<p class=eqn>\(S\left( u \right) = \cfrac{1}{{\sqrt \pi k{\alpha _s}}}
+\cdot {e^{ - {{\left( {\cfrac{u}{{k{\alpha _s}}}} \right)}^2}}}\)</p>
+
+<p>Again, the spatial frequency variable corresponds to angle
+through \(u = k \cdot \theta \). It&apos;s not entirely clear whether the spread
+should be applied by convoluting with the image function</p>
+
+<p class=eqn>\(G\left( u \right) = \int_{u' = - \infty }^\infty {du'
+\cdot {G_0}\left( {u - u'} \right) \cdot S\left( {u'} \right)} \)</p>
+
+<p>of with the image intensity</p>
+
+<p class=eqn>\(I\left( u \right) = \int_{u' = - \infty }^\infty {du'
+\cdot {I_0}\left( {u - u'} \right) \cdot S\left( {u'} \right)} \)</p>
+
+<p>If we choose the first case, we have assumed that all points
+on the source emit coherently. The second case implies there is no coherence
+among any points on the source. The reality for a thermionic source is
+somewhere in between. Closely spaced points are more coherent than points with
+greater separation. For a field-emission source, which is very small, it is
+often appropriate to assume perfect coherence.</p>
+
+<p>Let&apos;s proceed by assuming no OA is in, and that the only
+effect of the OL is a phase shift:</p>
+
+<p class=eqn>\({G_0}\left( u \right) = F\left( u \right) \cdot {e^{ -
+i\chi \left( u \right)}}\)</p>
+
+<p>and that the source is perfectly coherent</p>
+
+<p class=eqn>\(G\left( u \right) = \cfrac{1}{{\sqrt \pi k{\alpha _s}}}
+\cdot \int_{u' = - \infty }^\infty {du' \cdot F\left( {u - u'} \right) \cdot
+{e^{ - i\chi \left( {u - u'} \right)}} \cdot {e^{ - {{\left(
+{\cfrac{{u'}}{{k{\alpha _s}}}} \right)}^2}}}} \)</p>
+
+<p>To find the transfer function, we assume our input is a
+delta function, in which case</p>
+
+<p class=eqn>\(H\left( x \right) = S\left[ {\delta \left( x \right)}
+\right]\)</p>
+
+<p>We know the FT of delta function</p>
+
+<p class=eqn>\(F\left( x \right) = \delta \left( x \right) \to F\left( u
+\right) = 1\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(H\left( u \right) = \cfrac{1}{{\sqrt \pi k{\alpha _s}}}
+\cdot \int_{u' = - \infty }^\infty {du' \cdot {e^{ - i\chi \left( {u - u'}
+\right)}} \cdot {e^{ - {{\left( {\cfrac{{u'}}{{k{\alpha _s}}}} \right)}^2}}}} \)</p>
+
+<p>It is reasonable to assume \(k{\alpha _s}\) is small, so the
+gaussian function is sharply peaked. So we expand</p>
+
+<p class=eqn>\(\chi \left( {u - u'} \right) \approx \chi \left( u \right)
+- u' \cdot {\left. {\cfrac{{\partial \chi \left( {u''} \right)}}{{\partial
+u''}}} \right|_{u'' = u}} = \chi \left( u \right) - u' \cdot C\left( u \right)\)</p>
+
+<p>Now we can do the integral using some standard identities:</p>
+
+<p class=eqn>\(\begin{array}{c}H\left( u \right) \approx {e^{ - i\chi
+\left( u \right)}} \cdot \cfrac{1}{{\sqrt \pi k{\alpha _s}}} \cdot \int_{u' =
+- \infty }^\infty {du' \cdot {e^{ - iC\left( u \right) \cdot u'}} \cdot {e^{ -
+{{\left( {\cfrac{{u'}}{{k{\alpha _s}}}} \right)}^2}}}} \\ = {e^{ - i\chi \left(
+u \right)}} \cdot \cfrac{1}{{\sqrt \pi k{\alpha _s}}} \cdot \int_{u' = -
+\infty }^\infty {du' \cdot \cos \left[ {C\left( u \right) \cdot u'} \right]
+\cdot {e^{ - {{\left( {\cfrac{{u'}}{{k{\alpha _s}}}} \right)}^2}}}} \\H\left( u
+\right) = {e^{ - i\chi \left( u \right)}} \cdot \exp \left[ { - {{\left(
+{\cfrac{{k{\alpha _s}}}{2} \cdot C\left( u \right)} \right)}^2}} \right] = {e^{
+- i\chi \left( u \right)}} \cdot {E_s}\left( u \right)\end{array}\)</p>
+
+<p>We see that the beam convergence is described by a damping,
+envelope function</p>
+
+<p class=eqn>\({E_s}\left( u \right) = \exp \left[ { - {{\left(
+{\cfrac{{k{\alpha _s}}}{2} \cdot \cfrac{{\partial \chi }}{{\partial u}}}
+\right)}^2}} \right]\)</p>
+
+<p>It is evident why this is called spatial incoherence. The
+result is to smear out the finer features in the image.</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Combine incoherence effects</span></li>
+<p>The temporal and spatial incoherence contributions can be
+combined, along with any other sources of attenuation we can identify (e.g.,
+specimen drift, electromagnetic interferences, poor control of air flow in the
+laboratory, etc.)</p>
+
+<p class=eqn>\(E\left( u \right) = {E_c}\left( u \right) \cdot {E_s}\left(
+u \right) \cdots \)</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Image of periodic specimen</span></li>
+<p>Let&apos;s return to the transfer function, without applying the
+WPOA, and assuming the object function is periodic. </p>
+
+<p class=eqn>\(F\left( x \right) = \sum\limits_g {{F_g} \cdot {e^{2\pi
+igx}}} \)</p>
+
+<p>Its FT is</p>
+
+<p class=eqn>\(\begin{array}{c}F\left( u \right) = \Im \left\{ {F\left( x
+\right)} \right\}\\ = \sum\limits_g {{F_g}} \cdot \left\{ {\Im \left[
+{{e^{2\pi igx}}} \right]} \right\}\\F\left( u \right) = \sum\limits_g {{F_g}
+\cdot \Delta \left( {u - g} \right)} \end{array}\)</p>
+
+<p>Let&apos;s forget damping for the moment and assume the transfer
+function is</p>
+
+<p class=eqn>\(H\left( u \right) = A\left( u \right) \cdot {e^{ - i\chi
+\left( u \right)}}\)</p>
+
+<p>Now the FT of the image function will be</p>
+
+<p class=eqn>\(G\left( u \right) = \left[ {\sum\limits_g {{F_g}} \cdot
+\Delta \left( {u - g} \right)} \right] \cdot A\left( u \right) \cdot
+{{\rm{e}}^{ - i\chi \left( u \right)}}\)</p>
+
+<p>Taking the inverse FT</p>
+
+<p class=eqn>\(\begin{array}{c}G\left( x \right) =
+\begin{array}{*{20}{c}}{\lim }\\{K \to \infty }\end{array}\left[ {\int_{u = -
+K}^K {G\left( u \right) \cdot {e^{2\pi iux}} \cdot du} } \right]\\ =
+\begin{array}{*{20}{c}}{\lim }\\{K \to \infty }\end{array}\left\{ {\int_{u = -
+K}^K {\sum\limits_g {{F_g}} \cdot \Delta \left( {u + g} \right) \cdot A\left(
+u \right) \cdot {{\rm{e}}^{ - i\chi \left( u \right)}} \cdot {e^{2\pi iux}}
+\cdot du} } \right\}\\G\left( x \right) = \sum\limits_g {{F_g} \cdot A\left( g
+\right) \cdot {{\rm{e}}^{ - i\chi \left( g \right)}} \cdot {e^{2\pi igx}}}
+\end{array}\)</p>
+
+<p>We can prob1ably spot the Fourier coefficients of \(G\) already,
+but let&apos;s work through it:</p>
+
+<p class=eqn>\(\begin{array}{l}G\left( u \right)
+    &= &\begin{array}{*{20}{c}}{\lim
+        }\\{L \to \infty }\end{array}\left[ {\int_{x = - L}^L {G\left( x \right) \cdot
+        {\rm{e}^{ - 2\pi iux}} \cdot dx} } \right]\\
+    &= &\begin{array}{*{20}{c}}{\lim }\\{L
+        \to \infty }\end{array}\int_{x = - L}^L {\left\{ {\sum\limits_g {\left[ {{F_g}
+        \cdot A\left( g \right) \cdot {{\rm{e}}^{ - i\chi \left( g \right)}} \cdot
+        {\rm{e}^{2\pi igx}}} \right]} \cdot {\rm{e}^{ - 2\pi iux}} \cdot dx} \right\}} \\
+    &= &\sum\limits_g {\left\{ {\begin{array}{*{20}{c}}{\lim }\\{L \to \infty
+        }\end{array}\int_{x = - L}^L {\left[ {{F_g} \cdot A\left( g \right) \cdot
+        {{\rm{e}}^{ - i\chi \left( g \right)}} \cdot {e^{2\pi igx}}} \right] \cdot {e^{
+        - 2\pi iux}} \cdot dx} } \right\}} \\
+    &= &\sum\limits_g {{F_g} \cdot A\left( g\right) \cdot {{\rm{e}}^{ - i\chi \left( g \right)}}\left\{
+        {\begin{array}{*{20}{c}}{\lim }\\{L \to \infty }\end{array}\int_{x = - L}^L
+        {{\rm{e}^{ - 2\pi i\left( {g - u} \right)x}} \cdot dx} } \right\}} \\
+    &= &\sum\limits_g {{F_g} \cdot A\left( g \right) \cdot {{\rm{e}}^{ - i\chi \left( g
+        \right)}}\rm{\Delta }\left( {u - g} \right)} \\G\left( u \right)
+    &= &\sum\limits_g {{G_g} \cdot \rm{\Delta }\left( {u - g} \right)} \end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({G_g} = {F_g} \cdot A\left( g \right) \cdot {{\rm{e}}^{ -
+i\chi \left( g \right)}}\) and \(G\left( x \right) = \sum\limits_g {{G_g} \cdot
+{\rm{e}^{2\pi igx}}} \)</p>
+
+<p>Let&apos;s assume we are only concerned with the terms 0, \(g\)
+and \( - g\). Then</p>
+
+<p class=eqn>\(F\left( u \right) = {F_{ - g}} \cdot \Delta \left( {u + g}
+\right) + {F_0} \cdot \Delta \left( u \right) + {F_g} \cdot \Delta \left( {u -
+g} \right)\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(G\left( u \right) = {G_{ - g}} \cdot \Delta \left( {u + g}
+\right) + {G_0} \cdot \Delta \left( u \right) + {G_g} \cdot \Delta \left( {u -
+g} \right)\)</p>
+
+<p>We could make a table of these</p>
+
+<li class="tbl caption" title="TableCTF1">Example</li>
+<table class=table id="TableCTF1">
+<tr>
+    <th style="border-right:1px solid black"></th>
+    <th>\( - g\)</th>
+    <th>0</th>
+    <th>\(g\)</th>
+ </tr>
+ <tr>
+  <td style="border-right:1px solid black">\(F\left( u \right)\)</td>
+  <td>\({F_{ - g}}\)</td>
+    <td>\({F_0}\)</td>
+  <td>\({F_g}\)</td>
+ </tr>
+ <tr>
+  <td style="border-right:1px solid black">\(A\left( u \right)\)</td>
+  <td>\(A\left( { - g}\right)\)</td>
+  <td>\(A\left( 0\right)\)</td>
+  <td>\(A\left( g\right)\)</td>
+ </tr>
+ <tr>
+  <td style="border-right:1px solid black">\(\chi \left( u \right)\)</td>
+  <td>\(\chi \left( { -g} \right)\)</td>
+  <td>\(\chi \left( 0 \right)\)</td>
+  <td>\(\chi \left( g\right)\)</td>
+ </tr>
+ <tr>
+  <td style="border-right:1px solid black">\({{\rm{e}}^{ - i\chi \left( u \right)}}\)</td>
+  <td>\({{\rm{e}}^{ -i\chi \left( { - g} \right)}}\)</td>
+  <td>\({{\rm{e}}^{ -i\chi \left( 0 \right)}}\)</td>
+  <td>\({{\rm{e}}^{ -i\chi \left( g \right)}}\)</td>
+ </tr>
+ <tr>
+  <td style="border-right:1px solid black">\(G\left( u \right)\)</td>
+  <td>\({F_{ - g}} \cdot A\left( { - g} \right) \cdot {{\rm{e}}^{ - i\chi \left( { - g} \right)}}\)</td>
+  <td>\({F_0} \cdot A\left( 0 \right) \cdot {{\rm{e}}^{ - i\chi \left( 0 \right)}}\)</td>
+  <td>\({F_g} \cdot A\left( g \right) \cdot {{\rm{e}}^{ - i\chi \left( g \right)}}\)</td>
+ </tr>
+</table>
+
+<p>A generic plot is also useful (<a class="fig link" href="#GenericPlot"></a>)</p>
+
+<img class=fig id="GenericPlot">
+<img src="images/image023.png" alt="F(u)">
+<img src="images/image024.png" alt="G(u)">
+</p>
+<li class="fig caption" id_ref="GenericPlot">Generic CTF calculation for a periodic specimen.</li>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Example</span></li>
+<p>Here is an example. Take</p>
+
+<p class=eqn>\(F\left( x \right) = 1 + iB \cdot {\rm{sin}}\left( {2\pi gx}
+\right)\) </p>
+
+<p>This can be written</p>
+
+<p class=eqn>\(F\left( x \right) = - \cfrac{B}{2}{\rm{e}^{ - 2\pi
+igx}} + 1 + \cfrac{B}{2}{\rm{e}^{2\pi igx}} = {F_{ - g}}{\rm{e}^{ - 2\pi
+igx}} + {F_0} + {F_g}{\rm{e}^{2\pi igx}}\)</p>
+
+<p>Note that the specimen function is complex, even though its
+Fourier components are real. </p>
+
+<p>Let's say \(A\left( u \right) = 1\) (no OA) and</p>
+
+<p class=eqn>\(\chi \left( u \right) = \left\{ \begin{array}{l}
+    0,        & \left| u \right| \le g/2\\
+    - \pi /2, & g/2 \lt \left| u \right|
+\end{array} \right.\)</p>
+
+<p>Our completed table is:</p>
+
+<li class="tbl caption" title="TableCTF2">Example</li>
+<table class=table id="TableCTF2">
+<tr>
+    <th style="border-right:1px solid black"></th>
+    <th>\( - g\)</th>
+    <th>0</th>
+    <th>\(g\)</th>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\(F\left( u \right)\)</td>
+    <td>\(B/2\)</td>
+    <td>\(1\)</td>i
+    <td>\(B/2\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\(A\left( u \right)\)</td>
+    <td>\(1\)</td>
+    <td>\(1\)</td>
+    <td>\(1\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\(\chi \left( u \right)\)</td>
+    <td>\(-\pi/2\)</td>
+    <td>\(0\)</td>
+    <td>\(-\pi/2\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\({{\rm{e}}^{ - i\chi \left( u \right)}}\)</td>
+    <td>\(i\)</td>
+    <td>\(1\)</td>
+    <td>\(i\)</td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black">\(G\left( u \right)\)</td>
+    <td>\(-iB/2\)</td>
+    <td>\(1\)</td>
+    <td>\(iB/2\)</td>
+ </tr>
+</table>
+
+<p>Then</p>
+
+<p class=eqn>\(G\left( x \right) = - \cfrac{{iB}}{2}{\rm{e}^{ - 2\pi
+igx}} + 1 + \cfrac{{iB}}{2}{\rm{e}^{2\pi igx}} = 1 - B\sin \left( {2\pi gx}
+\right)\)</p>
+
+<p>This transfer function produces a real image function from a
+complex specimen function. </p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Measuring the CTF</span></li>
+<p>Spherical aberration breaks the symmetry that would
+otherwise exist between overfocus and underfocus. One result is that the
+fringes in the FT of the CTF are generally farther apart for a given underfocus
+\(\Delta f\lt 0\) than for a corresponding overfocus \(\Delta f\gt 0\)
+of the same magnitude. If we don&apos;t use an OA and ignore any damping, the CTF is</p>
+
+<p class=eqn>\(T\left( {u,\Delta f} \right) = - 2\sin \left[ {\chi \left(
+{u,\Delta f} \right)} \right]\)</p>
+
+<p>where</p>
+
+<p class=eqn>\(\chi \left( {u,\Delta f} \right) = \pi \cdot \left(
+{\Delta f \cdot \lambda \cdot {u^2} + \cfrac{1}{2}{C_s} \cdot {\lambda ^3} \cdot
+{u^4}} \right)\)</p>
+
+<p>The fringes create zeros in the FT of an amorphous sample,
+which ideally has a continuum of spatial frequencies.</p>
+
+<p>Apparently, we will have extrema and zeros in the FT of the
+CTF given by:</p>
+
+<p class=eqn>\(\begin{array}{l}\sin \chi \left( u \right) = \pm 1
+\Rightarrow \chi \left( u \right) = \left( {n + \cfrac{1}{2}} \right){\rm{ }}
+\cdot \pi \\\sin \chi \left( u \right) = 0 \Rightarrow \chi \left( u \right) =
+n\pi \end{array}\)</p>
+
+<p>The zeros will occur when</p>
+
+<p class=eqn>\(n = \Delta f \cdot \lambda \cdot {u^2} + \cfrac{1}{2}{C_s}
+\cdot {\lambda ^3} \cdot {u^4}\)</p>
+
+<p>One can experimentally determine \({C_s}\) by analyzing FFTs
+acquired at different amounts of defocus (<a class="fig link" href="#MeasureCs"></a>).</p>
+
+<img class=fig id="MeasureCs" src="images/image025.png" alt="MeasureCs">
+<li class="fig caption" id_ref="MeasureCs">Through-focus FFTs of an amorphous specimen.</li>
+
+<p>We can measure the radii of the intensity minima in the FFT
+and plot their locations s as <i>n</i> vs. \({u^2}\), which can be fit to a
+quadratic function. The trend is clearest if we assign negative values of <i>n</i>
+to the zeros for underfocus (<a class="fig link" href="#N_v_U2"></a>). It is the slight curvature in the curves that
+allows us to find \({C_s}\) . </p>
+
+<img class=fig id="N_v_U2" src="images/image026.png" alt="N_v_U">
+<li class="fig caption" id_ref="N_v_U2">Plots of FFT minima for a range of \(\Delta f \) values.</li>
+
+<p>We find \({C_s} = 0.99{\rm{ mm}}\). We can then proceed to
+find </p>
+
+<p class=eqn>\(\Delta {f_{sch}} = - {\left( {\cfrac{4}{3}{C_s}\lambda }
+\right)^{1/2}} = - 57{\rm{ nm}}\)</p>
+
+<p>and point resolution</p>
+
+<p class=eqn>\({\delta _{sch}} = 0.66{\left( {{C_s}{\lambda ^3}}
+\right)^{1/4}} = 0.23{\text{ nm}}\)</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Example: phase contrast</span></li>
+<p>As a simple simulation of phase contrast, we assume two
+closely spaced, circular phase objects separated by a distance slightly greater
+then \({\delta _{sch}}\) (<a class="fig link" href="#TwoCircles"></a>).</p>
+
+<img class=fig id="TwoCircles" src="images/image027.png" alt="TwoCircles">
+<li class="fig caption" id_ref="TwoCircles">Circular phase objects.</li>
+
+<p>Simulated images at different values of focus are shown
+below (<a class="fig link" href="#TwoCircThroughFocus"></a>). We have assumed \(E = 125{\text{ KeV}}\) and \({C_s} = 2.0{\text{ mm}}\),
+which gives \(\Delta {f_{sch}} = - 93.7{\text{ nm}}\) and \({\delta _{sch}} =
+0.34{\text{ nm}}\). </p>
+
+<img class=fig id="TwoCircThroughFocus">
+<video width=320 height=240 autoplay muted controls>
+  <source src="movies/phasecontrast.mov" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<img src="images/image028.png" alt="TwoCircThroughFocus">
+<li class="fig caption" id_ref="TwoCircThroughFocus">Through focus simulations of circular phase objects.</li>
+
+<p>While not entirely realistic, the point seems clear that the
+best, positive phase contrast is produced at a slight underfocus near \(\Delta
+{f_{sch}}\).</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Multislice method</span></li>
+<ol class=subsec></ol>
+<li class=subsec>Multislice is another useful means to simulate images from
+thin specimens. A specimen is considered to contain many thin slices,
+perpendicular to the incident beam. It each slice is thin enough, it can be
+considered a weak-phase object. We can then consider the slice to be an
+infinitesimally thin plane represented by the projected potential. If we assume
+the plane lies at the top of the slice, then the rest of the slice is just
+vacuum. So after transmitting the incident beam through the plane, it must be
+propagated through the remaining thickness of the slice (<a class="fig link" href="#MultisliceMethod"></a>). This is a little more
+complicated than it may seem at first.</li>
+
+<img class=fig id="MultisliceMethod" src="images/image029.jpg" alt="MultisliceMethod">
+<li class="fig caption" id_ref="MultisliceMethod">Multislice representation of a specimen.</li>
+
+<p>The algorithm is depicted below (<a class="fig link" href="#MultisliceCalcs"></a>). It proceeds from top to
+bottom. First, the incident wave \({\psi _0}\left( {x,y} \right)\) is
+multiplied by the specimen function \({f_1}\left( {x,y} \right)\) for the first
+slice. Then, the product is propagated through the vacuum that comprises the
+slice thickness \(\Delta {z_1}\), using the propagator \(p\left( {x,y,\Delta
+{z_1}} \right)\), which we will derive shortly, showing that the propagation is
+expressed by a convolution. This gives us the incident wave \({\psi _1}\left(
+{x,y} \right)\) for the subsequent slice. This process is repeatedly
+computationally through the entire foil thickness.</p>
+
+<img class=fig id="MultisliceCalcs" src="images/image030.jpg" alt="MultisliceCalcs">
+<li class="fig caption" id_ref="MultisliceCalcs">Calculations in multislice.</li>
+
+<p>If every slice has the same projected potential, the
+specimen function only needs to be computed once, but this is not a strict
+requirement. But one can imagine applying the method on a zone axis, where
+every slice represents a crystallographic lattice plane of the specimen.</p>
+
+<!--section-->
+<!--sec-->
+<li class=sec><span class=sec>Propagator</span></li>
+<p>We used Huygens&apos; principle to explain why diffraction occurs
+from a narrow slit. After an incident wave is transmitted through a thin plane
+(object) we should consider contributions to a point on a subsequent plane
+(image) from the spherical wavelets emitted at every point on the exit surface
+of the object. These wavelets reaching our image point have different path
+lengths and make different angles \(\theta\) w.r.t the incident wave direction 
+(<a class="fig link" href="#Propagator"></a>).</p>
+
+<img class=fig id="Propagator" src="images/image031.jpg" alt="Propagator">
+<li class="fig caption" id_ref="Propagator">Contributions to an image point.</li>
+
+<p>The formalism here is based on the Fresnel-Kirchhoff integral:</p>
+
+<p class=eqn>\(\psi \left( {x,y,z + \Delta z} \right) = -
+ik\int\limits_{source}^{} {\psi \left( {x',y',z} \right) \cdot
+\cfrac{{{{\rm{e}}^{2\pi ikR}}}}{R} \cdot \left( {\cfrac{{1 + \cos \theta }}{2}}
+\right)dx'dy'} \)</p>
+
+<p>In TEM, we can fortunately make the small-angle
+approximation when evaluating the “obliquity factor”:</p>
+
+<p class=eqn>\(\cfrac{{1 + \cos \theta }}{2} \approx 1\)</p>
+
+<p>The radius is given by</p>
+
+<p class=eqn>\(R = \sqrt {{{\left( {x - x'} \right)}^2} + {{\left( {y -
+y'} \right)}^2} + {{\left( {\Delta z} \right)}^2}} \)</p>
+
+<p>Because the angles are small, we assume lateral separations
+are much less then the slice thickness. So the phase factor becomes</p>
+
+<p class=eqn>\({{\rm{e}}^{2\pi ikR}} \approx {{\rm{e}}^{2\pi ik \cdot
+\Delta z}} \cdot {{\rm{e}}^{\pi ik \cdot \Delta z \cdot \left[ {{{\left( {\cfrac{{x
+- x'}}{{\Delta z}}} \right)}^2} + {{\left( {\cfrac{{y - y'}}{{\Delta z}}}
+\right)}^2}} \right]}}\)</p>
+
+<p>The denominator is</p>
+
+<p class=eqn>\(\cfrac{1}{R} \approx \cfrac{1}{{\Delta z}} \cdot \left[ {1
+- \cfrac{1}{2}{{\left( {\cfrac{{x - x'}}{{\Delta z}}} \right)}^2} - \cfrac{1}{2}{{\left(
+{\cfrac{{y - y'}}{{\Delta z}}} \right)}^2}} \right]\)</p>
+
+<p>Combining these, keep only lowest-order corrections, we have</p>
+
+<p class=eqn>\(\cfrac{{{{\rm{e}}^{2\pi ikR}}}}{R} \approx
+\cfrac{{{{\rm{e}}^{2\pi ik \cdot \Delta z}} \cdot {{\rm{e}}^{\cfrac{{\pi ik}}{{\Delta
+z}}\left[ {{{\left( {x - x'} \right)}^2} + {{\left( {y - y'} \right)}^2}}
+\right]}}}}{{\Delta z}}\)</p>
+
+<p>The wave at the bottom of the slice is then</p>
+
+<p class=eqn>\(\psi \left( {x,y,z + \Delta z} \right) \approx -
+ik\cfrac{{{{\rm{e}}^{2\pi ik \cdot \Delta z}}}}{{\Delta
+z}}\int\limits_{x',y'}^{} {\psi \left( {x',y',z} \right) \cdot
+{{\rm{e}}^{\cfrac{{\pi ik}}{{\Delta z}}\left[ {{{\left( {x - x'} \right)}^2} +
+{{\left( {y - y'} \right)}^2}} \right]}}dx'dy'} \)</p>
+
+<p>Notice that this has the form of a 2-D convolution of our
+transmitted wave with…something. </p>
+
+<p>We can write this convolution as</p>
+
+<p class=eqn>\(\psi \left( {x,y,z + \Delta z} \right) = {{\rm{e}}^{2\pi ik
+\cdot \Delta z}}\int\limits_{x',y'}^{} {\psi \left( {x',y',z} \right) \cdot
+p\left( {x - x',y - y'} \right)dx'dy'} \)</p>
+
+<p>where we have defined the propagator</p>
+
+<p class=eqn>\(p\left( {x,y} \right) = \cfrac{{ - ik}}{{\Delta z}} \cdot
+{{\rm{e}}^{\cfrac{{\pi ik}}{{\Delta z}}\left( {{x^2} + {y^2}} \right)}}\) </p>
+
+<p>Also, there is no good reason to keep the phase factor \(\exp
+(2\pi ik \cdot \Delta z)\) , since the overall phase is arbitrary. So</p>
+
+<p class=eqn>\(\psi \left( {x,y,z + \Delta z} \right) = \psi \left(
+{x,y,z} \right) * p\left( {x,y,\Delta z} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Multislice algorithm</span></li>
+
+<p>Here is what we have so far. The wave function below slice \(n
++ 1\) is given by</p>
+
+<p class=eqn>\({\psi _{n + 1}}\left( {x,y} \right) = {\rm{ }}p\left(
+{x,y,\Delta {z_{n + 1}}} \right) * \left[ {{f_{n + 1}}\left( {x,y} \right)
+\cdot {\psi _n}\left( {x,y} \right)} \right]\)</p>
+
+<p>We need to transmit the wave through the projected potential
+for a slice, propagate through the vacuum that comprises the rest of the slice,
+then repeat. Symbolically</p>
+
+<p class=eqn>\(\begin{array}{c}{\psi _1} = {\rm{ }}p\left( {\Delta {z_1}}
+\right) * \left[ {{f_1} \cdot {\psi _0}} \right]\\{\psi _2} = {\rm{ }}p\left(
+{\Delta {z_2}} \right) * \left[ {{f_2} \cdot {\psi _1}} \right] = p\left(
+{\Delta {z_2}} \right) * \left[ {{f_2} \cdot \left[ {p\left( {\Delta {z_1}}
+\right) * \left[ {{f_1} \cdot {\psi _0}} \right]} \right]} \right]\\ \vdots
+\end{array}\)</p>
+
+<p>Convolutions are often easier to perform by combining them
+with Fourier transforms. The convolution theorem tells us</p>
+
+<p class=eqn>\(\Im \left\{ {{\psi _{n + 1}}\left( {x,y} \right)}
+\right\}{\rm{ = }}\Im \left\{ {p\left( {x,y,\Delta z} \right)} \right\} \cdot
+\Im \left\{ {{f_{n + 1}}\left( {x,y} \right) \cdot {\psi _n}\left( {x,y}
+\right)} \right\}\)</p>
+
+<p>We need to know the 2-D FT of the propagator. A little
+thought shows that</p>
+
+<p class=eqn>\(\Im \left\{ {p\left( {x,y,\Delta z} \right)} \right\}{\rm{
+= }}p\left( {{u_x},{u_y},\Delta z} \right) = {{\rm{e}}^{ - \pi i\left(
+{{u_x}^2 + {u_y}^2} \right)\Delta {z_n}/k}}\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\Im \left\{ {p\left( {x,y,\Delta z} \right)} \right\}{\rm{
+= }}p\left( {{u_x},{u_y},\Delta z} \right) = {{\rm{e}}^{ - \pi i\left(
+{{u_x}^2 + {u_y}^2} \right)\Delta {z_n}/k}}\)</p>
+
+<p>We can multiply the incident wave by the specimen function,
+take the FT, multiply that by the FT of the propagator, then perform an inverse
+FT to find the incident wave on the next slice. </p>
+
+<p>Note that, to use FFTs, we will want to ensure periodic
+boundary conditions for our projected potential. Otherwise, artifacts show up
+from edge effects. Also note that even single atomic layers or some materials
+may not be pure phase objects. For example, it is argued by some that single Au
+atoms are not pure phase objects. So we would need to slice up atomic planes to
+perform accurate simulations of these materials using multislice.</p>
+
+<p>Notice that the Bloch-wave method assumed an infinite
+crystal. So it is not practical to use Bloch waves to simulate data from less
+ideal objects, like nanoparticles. Below are shown some multislice simulations
+using a reasonably realistic model of a spherical, crystalline nanoparticle.
+One set of lattice planes is included to show their appearance in the images.
+Cross sections of this object at very small increments were used to compute the
+projected potentials for each slice. It was assumed that \(E = 200{\text{ KeV}}\)
+and\({C_s} = 2.0{\text{ mm}}\). A simple quadratic damping with \({\alpha
+_{damp}} = 2.0{\text{ n}}{{\text{m}}^{ - 1}}\) was included to make the simulations
+a bit more realistic (<a class="fig link" href="#MutlisliceParticle"></a>).</p>
+
+<img class=fig id="MutlisliceParticle">
+<video width=240 height=auto autoplay muted controls>
+  <source src="movies/particle.mov" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<img src="images/image032.png" alt="MutlisliceParticle">
+<li class="fig caption" id_ref="MutlisliceParticle">Multislice-simulated images of a particle.</li>
+
+<p>The image at the Scherzer defocus (underfocus) shows the
+best positive phase contrast with the fewest artifacts. The in-focus image has
+fairly low contrast, while the overfocus image has negative phase contrast. The
+overfocus also shows delocalization of the lattice fringes. This is because
+perfect spatial coherence was assumed in the calculation.</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>The object wave function below a sample is:</li>
+  <p class="eqn prob1">\(F\left( x \right) = 1 - iB \cdot {\rm{sin}}\left( {2\pi
+  gx} \right)\).</p>
+  <p class=prob1>The microscope transfer function in reciprocal space is
+  given by \(H\left( u \right) = A\left( u \right) \cdot {e^{ - i\chi \left( u
+  \right)}}\).</p>
+  <p class=prob1>Find the image wave function \(G\left( x \right)\) in
+  direct space for the following cases:</p>
+    <ol class=prob1a>
+        <li class=prob1a>\(A\left( u \right) = \left\{ \begin{array}{l}
+                1, &\left| u \right| \le g/2\\
+                0, & g/2 \lt \left| u \right|
+            \end{array} \right. \qquad
+            \chi \left( u \right) = \left\{ \begin{array}{l}
+                0,      & \left| u \right| \le g/2\\
+                \pi /2, & g/2 \lt\left| u \right| 
+            \end{array} \right.\)</li>
+        <li class=prob1a>\(A\left( u \right) = \left\{ \begin{array}{l}
+                1, &\left| u \right| \le 3g/2\\
+                0, & 3g/2 \lt\left| u \right|
+            \end{array} \right. \qquad
+            \chi \left( u \right) = \left\{\begin{array}{l}
+                0,      &   \left| u \right| \le g/2\\
+                \pi /2, &   g/2 \lt\left| u \right|
+            \end{array} \right.\)</li>
+        <li class=prob1a>\(A\left( u \right) = \left\{ \begin{array}{l}
+                1, & \left| {u - g/2} \right| \le g\\
+                0, & g \lt\left| {u - g/2} \right|
+            \end{array} \right. \qquad
+            \chi \left( u \right) = \left\{\begin{array}{l}
+                0,      & \left| u \right| \le g/2\\
+                \pi,    & g/2 \lt\left| u \right|
+            \end{array} \right.\)</li>
+    </ol>
+</ol>
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

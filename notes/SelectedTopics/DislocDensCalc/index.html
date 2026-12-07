@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addChapLabels("../labels.json", "DislocDensCalc");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Error in a single measurement of dislocation density</span></li>
+
+<p>In an infinitesimal area \(\delta a\), the number of dislocations
+observed is either zero or one, with probabilities:</p>
+
+<p class=eqn>\(P\left( {1;\delta a} \right) = \eta \cdot \delta a\), \(P\left(
+{0;\delta a} \right) = 1 - \eta \cdot \delta a\)</p>
+
+<p>If there are \(N\) dislocations in an area \(a\), the probability
+of measuring \(N\) dislocations in the area \(a + \delta a\) is</p>
+
+<p class=eqn>\(P\left( {N;a + \delta a} \right) = P\left( {N;a} \right) \cdot
+\left( {1 - \eta \cdot \delta a} \right) + P\left( {N - 1;a} \right) \cdot
+\left( {\eta \cdot \delta a} \right)\)</p>
+
+<p>This becomes</p>
+
+<p class=eqn>\(\cfrac{{P\left( {N;a + \delta a} \right) - P\left( {N;a}
+\right)}}{{\delta a}} + \eta \cdot P\left( {N;a} \right) = \eta \cdot P\left(
+{N - 1;a} \right)\)</p>
+
+<p>The differential form is</p>
+
+<p class=eqn>\(\cfrac{{dP\left( {N;a} \right)}}{{da}} + \eta \cdot P\left( {N;a}
+\right) = \eta \cdot P\left( {N - 1;a} \right)\)</p>
+
+<p>Notice that</p>
+
+<p class=eqn>\({\rm{e}^{ - \eta a}}\cfrac{d}{{da}}\left[ {{\rm{e}^{\eta
+a}} \cdot P\left( {N;a} \right)} \right] = \cfrac{{dP\left( {N;a}
+\right)}}{{da}} + \eta \cdot P\left( {N;a} \right)\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({\rm{e}^{ - \eta a}}\cfrac{d}{{da}}\left[ {{\rm{e}^{\eta
+a}} \cdot P\left( {N;a} \right)} \right] = \eta \cdot P\left( {N - 1;a}
+\right)\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\cfrac{d}{{da}}\left[ {{\rm{e}^{\eta a}} \cdot P\left( {N;a}
+\right)} \right] = \eta \cdot {\rm{e}^{\eta a}} \cdot P\left( {N - 1;a}
+\right)\)</p>
+
+<p>Assume </p>
+
+<p>\(P\left( {N;a} \right) = \cfrac{{{{\left( {\eta a}
+\right)}^N}}}{{N!}} \cdot {\rm{e}^{ - \eta a}}\)</p>
+
+<p>This returns the correct values for both \(P\left( {0;\delta a}
+\right)\) and \(P\left( {1;\delta a} \right)\). Then</p>
+
+<p class=eqn>\(\cfrac{d}{{da}}\left[ {{\rm{e}^{\eta a}} \cdot P\left( {N;a}
+\right)} \right] = \cfrac{d}{{da}}\left[ {\cfrac{{{{\left( {\eta a}
+\right)}^N}}}{{N!}}} \right] = \eta \cfrac{{{{\left( {\eta a} \right)}^{N -
+1}}}}{{\left( {N - 1} \right)!}} = \eta \cdot {\rm{e}^{\eta a}} \cdot
+P\left( {N - 1;a} \right)\)</p>
+
+<p>The assumption is correct, so we know by induction that \(P\left(
+{N;a} \right)\).</p>
+
+<p>Now let’s find the mean and standard deviation. We abbreviate \(v
+= \eta a\) and \(P\left( {N;a} \right) = P\left( N \right)\):</p>
+
+<p>\(P\left( N \right) = \cfrac{{{\nu ^N}}}{{N!}} \cdot {\rm{e}^{
+- \nu }}\)</p>
+
+<p class=eqn>Now</p>
+
+<p class=eqn>\(\begin{array}{c}\left\langle N \right\rangle = \sum\limits_{N =
+0}^\infty {N \cdot P\left( N \right)} = \sum\limits_{N = 0}^\infty {N \cdot
+\cfrac{{{\nu ^N}}}{{N!}} \cdot {\rm{e}^{ - \nu }}} \\ = {\rm{e}^{ - \nu
+}} \cdot \sum\limits_{N = 1}^\infty {\cfrac{{{\nu ^N}}}{{\left( {N - 1}
+\right)!}}} = \nu {\rm{e}^{ - \nu }} \cdot \sum\limits_{N = 0}^\infty
+{\cfrac{{{\nu ^N}}}{{N!}}} = \nu \end{array}\)</p>
+
+<p>Notice</p>
+
+<p class=eqn>\(\left\langle {{N^2}} \right\rangle = \left\langle {N\left( {N -
+1} \right)} \right\rangle + \left\langle N \right\rangle \)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\begin{array}{c}\left\langle {N\left( {N - 1} \right)}
+\right\rangle = \sum\limits_{N = 0}^\infty {N \cdot \left( {N - 1} \right)
+\cdot P\left( N \right)} = \sum\limits_{N = 0}^\infty {N \cdot \left( {N - 1}
+\right) \cdot \cfrac{{{\nu ^N}}}{{N!}} \cdot {\rm{e}^{ - \nu }}} \\ =
+{\rm{e}^{ - \nu }} \cdot \sum\limits_{N = 2}^\infty {\cfrac{{{\nu
+^N}}}{{\left( {N - 2} \right)!}}} = {\nu ^2}{\rm{e}^{ - \nu }} \cdot
+\sum\limits_{N = 0}^\infty {\cfrac{{{\nu ^N}}}{{N!}}} = {\nu ^2}\end{array}\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\left\langle {{N^2}} \right\rangle = {\nu ^2} + \nu \)</p>
+
+<p>The standard deviation is then</p>
+
+<p class=eqn>\(\delta N = \sqrt {\left\langle {{{\left( {N - \left\langle N
+\right\rangle } \right)}^2}} \right\rangle } = \sqrt {\left\langle {{N^2}}
+\right\rangle - {{\left\langle N \right\rangle }^2}} = \sqrt \nu = \sqrt
+{\eta a} \)</p>
+
+<p>Typically we measure a number of dislocations \(N\) in an area \(a\)
+and assume \(\left\langle N \right\rangle \approx N\). So the counting error
+is taken to be \(\delta N = \sqrt N \).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Determining dislocation density and error from multiple
+images</span></li>
+
+<p>Chi-squared:</p>
+
+<p class=eqn>\(\begin{array}{c}{\chi ^2} = {\sum\limits_i {\left(
+{\cfrac{{{\eta _i} - \eta }}{{\delta {\eta _i}}}} \right)} ^2} = \sum\limits_i
+{{{\left( {\cfrac{{{\eta _i}}}{{\delta {\eta _i}}}} \right)}^2}} - 2{\eta
+_0}\sum\limits_i {\cfrac{{{\eta _i}}}{{{{\left( {\delta {\eta _i}}
+\right)}^2}}}} + {\eta _0}^2\sum\limits_i {{{\left( {\cfrac{1}{{\delta {\eta
+_i}}}} \right)}^2}} \\ = A + B\eta + C{\eta ^2}\end{array}\)</p>
+
+<p>Find coefficients:</p>
+
+<p class=eqn>\(A = \sum\limits_i {{{\left( {\cfrac{{{\eta _i}}}{{\delta {\eta
+_i}}}} \right)}^2}} \), \(B = - 2\sum\limits_i {\cfrac{{{\eta _i}}}{{{{\left(
+{\delta {\eta _i}} \right)}^2}}}} \), \(C = \sum\limits_i
+{\cfrac{1}{{{{\left( {\delta {\eta _i}} \right)}^2}}}} \)</p>
+
+<p>Minimize \({\chi ^2}\):</p>
+
+<p class=eqn>\({\left. {\cfrac{{d\left( {{\chi ^2}} \right)}}{{d\eta }}}
+\right|_{\eta = \bar \eta }} = B + 2C\bar \eta = 0\)</p>
+
+<p>Find best estimate:</p>
+
+<p class=eqn>\(\bar \eta = - \cfrac{B}{{2C}} = \cfrac{{\sum\limits_i
+{\cfrac{{{\eta _i}}}{{{{\left( {\delta {\eta _i}} \right)}^2}}}}
+}}{{\sum\limits_i {\cfrac{1}{{{{\left( {\delta {\eta _i}} \right)}^2}}}} }}\)</p>
+
+<p>This is a weighted average, with each measurement assigned a
+weight \({w_i} = {1 / {{{\left( {\delta {\eta _i}} \right)}^2}}}\). So</p>
+
+<p class=eqn>\(\bar \eta = \left\langle \eta \right\rangle =
+\cfrac{{\sum\limits_i {{w_i}{\eta _i}} }}{{\sum\limits_i {{w_i}} }}\)</p>
+
+<p>The standard deviation is found by:</p>
+
+<p class=eqn>\({\left( {\delta \eta } \right)^2} = \left\langle {{\eta ^2}}
+\right\rangle - {\left\langle \eta \right\rangle ^2}\)</p>
+
+<p>Using the same weighting scheme:</p>
+
+<p class=eqn>\(\left\langle {{\eta ^2}} \right\rangle =
+\cfrac{{{{\sum\limits_i {{w_i}{\eta _i}} }^2}}}{{\sum\limits_i {{w_i}} }} =
+\cfrac{A}{C}\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\delta \eta = \sqrt {\cfrac{A}{C} - {{\left( {\cfrac{B}{{2C}}}
+\right)}^2}} = \cfrac{{\sqrt {AC - {{\left( {{B / 2}} \right)}^2}} }}{C}\)</p>
+
+<p>When counting dislocations in multiple images:</p>
+
+<p class=eqn>\({\eta _i} = \cfrac{{{N_i}}}{{{a_i}}}\), \(\delta {\eta _i} =
+\cfrac{{\delta {N_i}}}{{{a_i}}} = \cfrac{{\sqrt {{N_i}} }}{{{a_i}}}\)</p>
+
+<p>Find terms:</p>
+
+<p class=eqn>\(A = \sum\limits_i {{N_i}} \), \(B = - 2\sum\limits_i {{a_i}} \),
+\(C = \sum\limits_i {\cfrac{{{a_i}^2}}{{{N_i}}}} \)</p>
+
+<p class=eqn>\(\bar \eta = \cfrac{{\sum\limits_i {{a_i}} }}{{\sum\limits_i
+{\cfrac{{{a_i}^2}}{{{N_i}}}} }}\) //Best estimate</p>
+
+<p class=eqn>\(\delta \eta = \cfrac{{\sqrt {\left( {\sum\limits_i {{N_i}} }
+\right) \cdot \left( {\sum\limits_i {\cfrac{{{a_i}^2}}{{{N_i}}}} } \right) -
+{{\left( {\sum\limits_i {{a_i}} } \right)}^2}} }}{{\sum\limits_i
+{\cfrac{{{a_i}^2}}{{{N_i}}}} }}\) //Standard deviation</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+ 
+</html>

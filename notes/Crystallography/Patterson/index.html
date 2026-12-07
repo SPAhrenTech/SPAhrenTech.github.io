@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Patterson");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Patterson definition</span></li>
+
+<p>Measured diffracted intensities, with appropriate
+experimental corrections, allow determination of the squared magnitudes of the
+structure factors \({\left| {{F_\rm{H}}}
+\right|^2}\). Assume the unit-cell dimensions are known, one could then
+use those as the coefficients in a Fourier series. The resulting function is
+called the Patterson:</p>
+
+<p class=eqn>\(P\left( {\bf{r}}
+\right) = \cfrac{1}{v}\sum\nolimits_\rm{H} {{{\left| {{F_{\rm{H}}}}
+\right|}^2} \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>We hope to extract information from the patterson about the
+electron density, given by:</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}}
+\right) = \cfrac{1}{v}\sum\nolimits_\rm{H} {{F_{\rm{H}}} \cdot {\rm{e}^{
+- 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}} \)</p>
+
+<p>We notice that</p>
+
+<p class=eqn>\(P\left( {\bf{r}}
+\right) = \cfrac{1}{v}\sum\nolimits_{\rm{H,H'}} {F_{\rm{H'}}^* \cdot
+{F_{\rm{H}}} \cdot {\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r}}}}
+\cdot {\Delta _{{\bf{r}}_\rm{H}^*\rm{ - }{\bf{r}}_{\rm{H'}}^*}}} \)</p>
+
+<p>where</p>
+
+<p class=eqn>\({\Delta
+_{{\bf{r}}_\rm{H}^*\rm{ - }{\bf{r}}_{\rm{H'}}^*}} =
+\begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\cfrac{1}{V}\int_{{\bf{r}} \in V}^{} {{d^3}r \cdot {\rm{e}^{ -
+2\pi i\left( {{\bf{r}}_\rm{H}^* - {\bf{r}}_{\rm{H'}}^*} \right) \cdot
+{\bf{r}}}}} \) </p>
+
+<p>Now</p>
+
+<p class=eqn>\(P\left( {\bf{r}}
+\right) = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty }\end{array}\cfrac{1}{N}\int_{{\bf{r'}}
+\in Nv}^{} {{d^3}r'\left( {\cfrac{1}{v}\sum\nolimits_\rm{H} {{F_{\rm{H}}}
+\cdot {\rm{e}^{ - 2\pi i{\bf{r}}_\rm{H}^* \cdot {\bf{r'}}}}} } \right)
+\cdot \left( {\cfrac{1}{v}\sum\nolimits_{\rm{H'}} {{F_{ - {\rm{H'}}}} \cdot
+{\rm{e}^{ - 2\pi i{\bf{r}}_{\rm{H'}}^* \cdot \left( {{\bf{r}}\rm{ -
+}{\bf{r'}}} \right)}}} } \right)} \)</p>
+
+<p>This can be written</p>
+
+<p class=eqn>\(\begin{array}{c}P\left(
+{\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\cfrac{1}{N}\int_{{\bf{r'}} \in Nv}^{} {{d^3}r' \cdot \rho \left(
+{{\bf{r'}}} \right) \cdot \rho \left[ { - \left( {{\bf{r}}\rm{ - }{\bf{r'}}}
+\right)} \right]} \\ = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty
+}\end{array}\cfrac{1}{N}\sum\nolimits_{n = 1}^N {\int_{{\bf{r'}} \in Nv}^{}
+{{d^3}r' \cdot {\rho _m}\left( {{\bf{r'}} - {{\bf{r}}_n}} \right) \cdot \rho
+\left[ { - \left( {{\bf{r}}\rm{ - }{\bf{r'}}} \right)} \right]} } \\ =
+\begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\int_{{\bf{r'}}}^{}
+{{d^3}r' \cdot {\rho _m}\left( {{\bf{r'}}} \right) \cdot \rho \left[ { - \left(
+{{\bf{r}}\rm{ - }{\bf{r'}}} \right)} \right]} \\P\left( {\bf{r}} \right) =
+{\rho _m}\left( {\bf{r}} \right) * \rho \left( {\rm{ - }{\bf{r}}}
+\right)\end{array}\)</p>
+
+<p>We can identify the integral as a convolution of \({\rho _m}\left( {\bf{r}} \right)\) with the
+inverted electron density \(\rho \left(
+{\rm{ - }{\bf{r}}} \right)\). This is sometimes written as</p>
+
+<p class=eqn>\(P\left( {\bf{r}}
+\right) = \rho \left( {\bf{r}} \right) * \rho \left( {\rm{ - }{\bf{r}}}
+\right)\)</p>
+
+<p>with the understanding that each point in the unit cell is
+paired with every other point in the unit cell.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Patterson interpretation</span></li>
+
+<p>The derivation above did not invoke the atomic nature of
+matter, but the interpretation of the patterson is more clear if we think of
+isolated, point-like atoms within a relatively large unit cell. Let&apos;s describe
+the unit cell by a discrete collection of atoms. Say the electronic density of
+atom <i>j</i> is described by delta functions with weight \({Z_j}\). For one unit cell</p>
+
+<p class=eqn>\({\rho _m}\left(
+{\bf{r}} \right) = \sum\nolimits_j {{\rho _j}\left( {{\bf{r}} - {{\bf{r}}_j}}
+\right)} = \sum\nolimits_j {{Z_j} \cdot \delta \left( {{\bf{r}} -
+{{\bf{r}}_j}} \right)} \)</p>
+
+<p>The electron density in all space is</p>
+
+<p class=eqn>\(\rho \left( {\bf{r}}
+\right) = \sum\nolimits_n {{\rho _m}\left( {{\bf{r}} - {{\bf{r}}_n}} \right)}
+= \sum\nolimits_j {{Z_j} \cdot \delta \left( {{\bf{r}} - {{\bf{r}}_j} -
+{{\bf{r}}_n}} \right)} \)</p>
+
+<p>Then we have</p>
+
+<p class=eqn>\(\begin{array}{c}P\left(
+{\bf{r}} \right) = {\rho _m}\left( {\bf{r}} \right) * \rho \left( { - {\bf{r}}}
+\right) = \int_{{\bf{r'}}}^{} {{d^3}r' \cdot {\rho _m}\left( { - {\bf{r'}}}
+\right) \cdot \rho \left( {{\bf{r}} - {\bf{r'}}} \right)} \\ = \sum\nolimits_n
+{\int_{{\bf{r'}}}^{} {{d^3}r' \cdot {\rho _m}\left( { - {\bf{r'}}} \right)
+\cdot \rho \left( {{\bf{r}} - {\bf{r'}} - {{\bf{r}}_n}} \right)} } \\ =
+\sum\nolimits_n {\int_{{\bf{r'}}}^{} {{d^3}r' \cdot \left[ {\sum\nolimits_j
+{{Z_j} \cdot \delta \left( { - {\bf{r'}} - {{\bf{r}}_j}} \right)} } \right]
+\cdot \left\{ {\sum\nolimits_{j'} {{Z_{j'}} \cdot \delta \left[ {\left(
+{{\bf{r}} - {\bf{r'}}} \right) - {{\bf{r}}_{j'}} - {{\bf{r}}_n}} \right]} }
+\right\}} } \\ = \sum\nolimits_n {\sum\nolimits_{j,j'} {{Z_j} \cdot {Z_{j'}}
+\cdot } \int_{{\bf{r'}}}^{} {{d^3}r' \cdot \delta \left( {{\bf{r'}} -
+{{\bf{r}}_j}} \right) \cdot \delta \left[ {\left( {{\bf{r}} + {\bf{r'}}}
+\right) - {{\bf{r}}_{j'}} - {{\bf{r}}_n}} \right]} } \\P\left( {\bf{r}} \right)
+= \sum\nolimits_n {\sum\nolimits_{j,j'} {{Z_j} \cdot {Z_{j'}} \cdot \delta
+\left[ {{\bf{r}} - \left( {{{\bf{r}}_{j'}} - {{\bf{r}}_j}} \right) -
+{{\bf{r}}_n}} \right]} } \end{array}\)</p>
+
+<p>We see that the patterson is a set of delta functions at
+positions given by the differences \({{\bf{r}}_j}
+- {{\bf{r}}_{j'}}\) between each pair of atoms in the unit cell, with
+weights of \({Z_j} \cdot {Z_{j'}}\). We
+can also write this in the form</p>
+
+<p class=eqn>\(P\left( {\bf{r}}
+\right) = \sum\nolimits_n {\sum\nolimits_j {{Z_j} \cdot \rho \left( {{\bf{r}} +
+{{\bf{r}}_j} - {{\bf{r}}_n}} \right)} } \)</p>
+
+<p>Since the patterson is periodic, we really only need to
+evalute it within a single unit cell.</p>
+
+<p class=eqn>\({P_m}\left( {\bf{r}}
+\right) = \sum\nolimits_j {{Z_j} \cdot \rho \left( {{\bf{r}} + {{\bf{r}}_j}}
+\right)} \)</p>
+
+<p>which is</p>
+
+<p class=eqn>\({P_m}\left( {\bf{r}}
+\right) = \sum\nolimits_{j,j'} {{Z_j} \cdot {Z_{j'}} \cdot \delta \left[
+{{\bf{r}} - \left( {{{\bf{r}}_j} - {{\bf{r}}_{j'}}} \right)} \right]} \)</p>
+
+<p>However, these expressions require translation of the
+vectors \({{\bf{r}}_j} - {{\bf{r}}_{j'}}\)
+that point outside of the unit cell back into the unit cell.</p>
+
+<p>The patterson can be generated by superposing the charge
+density once for each atom in the unit cell, shifing by the atom location \({{\bf{r}}_j}\) and weight by its atomic
+number \({Z_j}\).</p>
+
+<p>If there are \(N\)
+atoms in the unit cell, the Patterson would contain \({N^2}\) peaks. However, \(N\) of these arise from each atom paired
+with itself, which always occurs at \({\bf{r}}
+= {\bf{0}}\). So we should subtract off \(N\)
+and add 1. Thus, there are in general \({N^2} -
+N + 1\) peaks in the patterson unit cell. The distribution gets
+increasingly crowded at a rate \(O\left(
+{{N^2}} \right)\). On the other hand, the individual peaks get sharper,
+assuming a normal distrubution of electron density in each atom.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>2-D example</span></li>
+
+<p>Consider a 2-D unit cell with three atoms - A, B, and C -
+where the labels also represent the atomic numbers \({Z_j}\). We find the vector \({{\bf{r}}_{jj'}}\) connecting each pair of
+atoms. We label the point \(0 +
+{{\bf{r}}_{jj'}}\) by its weight, given by the product \({Z_j}{Z_{j'}}\) The origin contains the sum
+of each atoms paired with itself \(\sum\nolimits_j
+{Z_j^2} \). Translation will replicate these points within the unit
+cell.</p>
+
+<img class=fig src="images/image001.png">
+
+<p>The origin of the vectors may be more obvious when consider
+adjacent unit cells. If a vector pointing from the origin terminates outside
+the unit cell, translation vectors should be added to it to bring it back
+within the cell. In the example below, the point AB has the same weight as BA,
+but falls in a different position within the unit cell of the patterson. </p>
+
+<img class=fig src="images/image002.png">
+
+<p>The unit cell of the patterson has the same dimensions as
+that of the crystal, but always contain an inversion center.</p>
+
+<img class=fig src="images/image003.jpg">
+
+<p>Some computed examples are shown below:</p>
+
+<img class=fig src="images/image004.png">
+
+<p>It is seldom possible to determine completely a crystal
+structure based on the patterson without building on additional information.
+Suppose we have a 1-D crystal with point-like atoms. We know the structure of
+compound AB. It has the larger atom \(A\)
+at the origin (\({x_A} = 0.0\) ) and an
+atom \({B_1}\) at \({x_{{B_1}}} = 0.3\). We observe that \(A = 2B\) , so \({A^2} = 4{B^2}\) and \(AB = 2{B^2}\). Its patterson will have a
+peak of height \({A^2} + {B^2}\) at\(x = 0.0\). We have \(\left| {{x_{{B_1}}} - {x_A}} \right| = 0.3\),
+so peaks of height \(AB = 2{B^2}\) are
+present at \(x = 0.3\) and \(x = - 0.3 + 1.0 = 0.7\). We can label these
+peaks accordingly. </p>
+
+<img class=fig src="images/image005.png">
+
+<p>It is useful to tabulate this information, as shown below:</p>
+
+<li class="tbl caption" id_ref="TblCompAB">Compound AB.</li>
+<table class=tbl id="TblCompAB">
+<tr class=tbl>
+    <th style="text-align: left;">Peaks</th>
+    <th style="text-align: left;">Height</th>
+    <th style="text-align: left;">Notes</th>
+    <th style="text-align: left; border-left:1px solid black;">Positions</th>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.0\)</td>
+    <td style="text-align: left;">\(5{B^2} = {A^2} + {B^2}\)</td>
+    <td style="text-align: left;"></td>
+    <td style="text-align: left; border-left:1px double black;">\({x_\rm{1A}} = 0.0\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.3\)</td>
+    <td style="text-align: left;">\(2{B^2} = AB\)</td>
+    <td style="text-align: left;"></td>
+    <td style="text-align: left; border-left:1px double black;">\({x_{{\rm{B}_1}}} = 0.3\)</td>
+</tr>
+</table>
+
+<p>Now the material is modified to incorporate a second B atom
+in the unit cell. Based on other information, we expect the positions of \(A\) and \({B_1}\)
+to remain unchanged. We do diffraction experiments and evaluate the patterson. Is
+the patterson sufficient to determine the location \({x_{{B_2}}}\) of atom \({B_2}\)?</p>
+
+<li class="tbl caption" id_ref="TblCompAB2">Compound AB<sub>2</sub>.</li>
+<table class=tbl id="TblCompAB2">
+<tr class=tbl>
+    <th style="text-align: left;">Peaks</th>
+    <th style="text-align: left;">Height</th>
+    <th style="text-align: left;">Notes</th>
+    <th style="text-align: left; border-left:1px solid black;">Positions</th>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.0\)</td>
+    <td style="text-align: left;">\(6{B^2} = {A^2} + 2{B^2}\)</td>
+    <td style="text-align: left;">expected</td>
+    <td style="text-align: left; border-left:1px double black;">\({x_\rm{1A}} = 0.0\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.1\)</td>
+    <td style="text-align: left;">\({B^2}\)</td>
+    <td style="text-align: left;">must be a B-B</td>
+    <td style="text-align: left; border-left:1px double black;">\({x_{{\rm{B}_1}}} = 0.3\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.3\)</td>
+    <td style="text-align: left;">\(2{B^2} = AB\)</td>
+    <td style="text-align: left;">unchanged</td>
+    <td style="text-align: left; border-left:1px double black;">\({x_{{\rm{B}_2}}} = 0.4\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.4\)</td>
+    <td style="text-align: left;">\(2{B^2} = AB\)</td>
+    <td style="text-align: left;">new, must be an A-B</td>
+    <td style="text-align: left; border-left:1px double black;"></td>
+</tr>
+</table>
+
+<p>We can see that \(\left|
+{{x_{{B_2}}} - {x_A}} \right| = 0.4\), so either \({x_{{B_2}}} = 0.4\) or \({x_{{B_2}}} = 0.6\). 
+We also see that \(\left| {{x_{{B_2}}} - {x_{{B_1}}}} \right| = 0.1\),
+in which case either \({x_{{B_2}}} = 0.2\)
+or \({x_{{B_2}}} = 0.4\). The only way
+both conditions are satisfied is if \({x_{{B_2}}}
+= 0.4\). We can then identify the peak at \(x = 0.4\) as an \(AB\).</p>
+
+<p>A third atom - \({B_3}\)
+- is now added, with the other coordinates remaining unchanged. The resulting
+table is shown below:</p>
+
+<li class="tbl caption" id_ref="TblCompAB3">Compound AB<sub>3</sub>.</li>
+<table class=tbl id="TblCompAB3">
+<tr class=tbl>
+    <th style="text-align: left;">Peaks</th>
+    <th style="text-align: left;">Height</th>
+    <th style="text-align: left;">Notes</th>
+    <th style="text-align: left; border-left:1px solid black;">Positions</th>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.0\)</td>
+    <td style="text-align: left;">\(7{B^2} = {A^2} + 3{B^2}\)</td>
+    <td style="text-align: left;">expected</td>
+    <td style="text-align: left; border-left:1px solid black;">\({x_\rm{A}} = 0.0\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.1\)</td>
+    <td style="text-align: left;">\(3{B^2} = AB + {B^2}\)</td>
+    <td style="text-align: left;">changed</td>
+    <td style="text-align: left; border-left:1px solid black;">\({x_{{\rm{B}_1}}} = 0.3\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.3\)</td>
+    <td style="text-align: left;">\(2{B^2} = AB\)</td>
+    <td style="text-align: left;">unchanged</td>
+    <td style="text-align: left; border-left:1px solid black;">\({x_{{\rm{B}_2}}} = 0.4\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.4\)</td>
+    <td style="text-align: left;">\(3{B^2} = AB + {B^2}\)</td>
+    <td style="text-align: left;">increased by a B-B</td>
+    <td style="text-align: left; border-left:1px solid black;">\({x_{{\rm{B}_3}}} = 0.9\)</td>
+</tr>
+<tr>
+    <td style="text-align: left;">\(x = 0.5\)</td>
+    <td style="text-align: left;">\(2{B^2}\)</td>
+    <td style="text-align: left;">new, double peak, must be B-B</td>
+    <td style="text-align: left; border-left:1px solid black;"></td>
+</tr>
+</table>
+
+<p>We see that the peak at \(x
+= 0.1\) was increased by \(AB\),
+so \(\left| {{x_{{B_3}}} - {x_A}} \right| =
+0.1\). Then either \(x_{{B_3}}^{} = 0.1\)
+or \(x_{{B_3}}^{} = 0.9\). We then have
+two possibilities to consider: If \(\left|
+{{x_{{B_3}}} - {x_{{B_1}}}} \right| = 0.4\) and \(\left| {{x_{{B_3}}} - {x_{{B_2}}}} \right| = 0.5\),
+then we can have \(x_{{B_3}}^{} = 0.9\).
+But if \(\left| {{x_{{B_3}}} - {x_{{B_1}}}}
+\right| = 0.5\) and \(\left|
+{{x_{{B_3}}} - {x_{{B_2}}}} \right| = 0.4\), we cannot have either \(x_{{B_3}}^{} = 0.1\) or \(x_{{B_3}}^{} = 0.9\). So the correct
+assignment is \(x_{{B_3}}^{} = 0.9\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Wyckoff positions</span></li>
+
+<p>The patterson can be used to find the coordinates of atoms
+in the unit cell. We have referred to an arbitrary point by the coordinates (<i>xyz</i>).
+We found that, when an atom resides at the arbitrary position, an additional
+copies may also be present in the unit cell to satisfy the symmetry operations
+that belongs to the space group. If the atom is positioned precisely on a
+symmetry element corresponding to a symmetry operation with no translation
+component, the operation will map the atom onto itself, rather than onto a
+replica. So the number of copies of an atom – called the <i>multiplicity</i> –
+at one of these <i>special</i> positions will be less that it would for an atom
+at an arbitrary, or <i>general</i>, position. The constituent at one of these
+special positions must also have sufficient point symmetry to be compatible
+with the <i>site</i> symmetry.</p>
+
+<p>We have already developed methods to identify all the
+symmetry operations within the unit cell. It is straightforward to convert
+these operations into a set of general position coordinates. We can then
+consider the implications of assigning particular values to the coordinates to
+find sets of special positions. These sets of positions are tabulated for each
+space group.</p>
+
+<p>The Wyckoff notation assigns a lowercase letter to each type
+of site in the unit cell. The general position is always first in the list, but
+last alphabetically, which presents a challenge, because we have to find all of
+the special positions before we can begin to assign letters. In practice, the
+sites are referred to by their multiplicity, followed by the Wyckoff letter.
+The point symmetry at the site is listed next in the table, followed by a full
+list of all of the coordinates for that site.</p>
+
+<!--subsec-->
+<p class=subsec>Example 1: P1, No. 1</p>
+
+<p>The first space group, P1, No.1, presents a very
+uninteresting example, as shown below (<a class="tbl link" href="#TblWyckNo1"></a>):</p>
+
+<li class="tbl caption" id_ref="TblWyckNo1">Wyckoff positions for space group P1, No.1.</li>
+<table class=tbl id="TblWyckNo1">
+<tr class=tbl>
+    <th>Mult.</th>
+    <th>W. Lett.</th>
+    <th>Symm.</th>
+    <th>Coordinates</th>
+</tr>
+<tr>
+    <td>1</td>
+    <td>a</td>
+    <td>1</td>
+    <td>(1) \(x,y,z\)</td>
+</tr>
+</table>
+
+<p>I am using a slightly different table
+format from the Int&apos;l Tables for this discussion. Also, there is an additional
+column for reflection conditions that describes when the intensities of only
+certain reflections are affected by atoms at the site. </p>
+
+<p>For P1, we already know that the only
+symmetry is identity, i.e., \(\rho \left(
+{\bf{r}} \right) = \rho \left( {1 \cdot {\bf{r}}} \right)\). In other
+words, an atom can be at coordinates \((x,y,z)\),
+which refers to \(x{\bf{a}} + y{\bf{b}} +
+z{\bf{c}}\), with no other symmetry-related atoms within the unit cell.
+The site is referred to as “1a”. The general position never has any special
+symmetry condition of an atom or molecule at that site, so the site symmetry is
+1. In this case, the only position is the general position. Each of these is
+numbered, i.e., (1), but the order has no special significance.</p>
+
+<!--subsec-->
+<p class=subsec>Example 2: P\(\bar 1\), No. 2</p>
+
+<p>Next, we have \({\rm{P}}\bar
+1\), No.2 (<a class="tbl link" href="#TblWyckNo2"></a>), which is also triclinic, but has an inversion center. In
+addition to identity, we have \(\rho \left(
+{\bf{r}} \right) = \rho \left( { - {\bf{r}}} \right)\), so if there is
+an atom at \((x,y,z)\), there must also
+be an identical atom at \((\bar x,\bar y,\bar
+z)\). So the general position has multiplicity 2, site symmetry 1, and
+coordinates \(x,y,z\) and \(\bar x,\bar y,\bar z\). Unfortunately, we
+can&apos;t assign it a Wyckoff letter until we have identified all of the special
+positions. But we can go ahead and start the table, leaving the second column
+blank until later. </p>
+
+<p>When a space group has an inversion center,
+we generally put the inversion center at the origin, and it gets replicated at
+every half lattice vector in each direction. An atom or molecule at each of
+these sites must have inversion symmetry. So there are eight special positions
+with site symmetry \(\bar 1\) and one
+general position. Since the special positions are all interchangeable, the
+assignment of letters among them is not especially important.</p>
+
+<li class="tbl caption" id_ref="TblWyckNo2">Wyckoff positions for space group P\(\bar 1\), No. 2.</li>
+<table class=tbl id="TblWyckNo2">
+<tr class=tbl>
+    <th>Mult.</th>
+    <th>W. Lett.</th>
+    <th>Symm.</th>
+    <th>Coordinates</th>
+</tr>
+<tr>
+    <td>2</td>
+    <td>i</td>
+    <td>1</td>
+    <td>(1) \(x,y,z\) &nbsp; (2) \(\bar x,\bar y,\bar z\)</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>h</td>
+  <td>\(\bar 1\)</td>
+  <td>\({1 \over 2}\),\({1 \over 2}\),\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>g</td>
+    <td>\(\bar 1\)</td>
+    <td>0,\({1 \over 2}\),\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>f</td>
+    <td>\(\bar 1\)</td>
+    <td>\({1 \over 2}\),0,\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>e</td>
+    <td>\(\bar 1\)</td>
+    <td>\({1 \over 2}\),\({1 \over 2}\),0</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>d</td>
+    <td>\(\bar 1\)</td>
+    <td>\({1 \over 2}\),0,0</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>c</td>
+    <td>\(\bar 1\)</td>
+    <td>0,\({1 \over 2}\),0</td>
+    </td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>b</td>
+    <td>\(\bar 1\)</td> 
+    <td>0,0,\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>a</td>
+    <td>\(\bar 1\)</td> 
+    <td>0,0,0</td>
+</tr>
+</table>
+
+<p>We now know that the general position is called “2i” in this
+case. Here is one way to think about the special positions: imagine dragging a
+molecule at a general position towards any of the inversion centers. Its
+enantiomer always moves exactly oppositely across the center. So they will
+reach the center at the same time, at which point, they must be just one
+molecule, instead of two, but that molecule must have inversion symmetry (\(\bar 1\)).</p>
+
+<!--subsec-->
+<p class=subsec>Example 3: P2, No. 3</p>
+
+<p>The monoclinic space group P2 (<a class="tbl link" href="#TblWyckNo3"></a>) has a single, binary proper
+axis, specified as \(\rho \left( {\bf{r}}
+\right) = \rho \left( {{2_b} \cdot {\bf{r}}} \right)\). Since \({2_b} \cdot {\left(
+{\begin{array}{*{20}{c}}x&amp;y&amp;z\end{array}} \right)^T} = {\left(
+{\begin{array}{*{20}{c}}{\bar x}&amp;y&amp;{\bar z}\end{array}} \right)^T}\),
+the general position has multiplicity 2 and coordinates \(x,y,z\) and \(\bar
+x,y,\bar z\). The locations of the \({2_b}\)
+axes are special positions, with multiplicity 1. Since there is only one
+symmetry axis in the monoclinic crystal system, the \({2_b}\) site symmetry is specified with the
+notation 2. There are four such axes within the unit cell, and each of these
+represents a unique special position. The \(y\)
+coordinate remains a free variable, though, indicating that more than one such
+molecule could be located along the axis, each at a different coordinate \(y\).</p>
+
+<li class="tbl caption" id_ref="TblWyckNo3">Wyckoff positions for space group P2, No. 3.</li>
+<table class=tbl id="TblWyckNo3">
+<tr class=tbl>
+    <th>Mult.</th>
+    <th>W. Lett.</th>
+    <th>Symm.</th>
+    <th>Coordinates</th>
+</tr>
+<tr>
+    <td>2</td>
+    <td>e</td>
+    <td>1</td>
+    <td>(1) \(x,y,z\) &nbsp; (2) \(\bar x, y,\bar z\)</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>d</td>
+  <td>2</td>
+  <td>\({1 \over 2}\),\(y\),\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>c</td>
+    <td>2</td>
+    <td>\({1 \over 2}\),\(y\),0</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>b</td>
+    <td>2</td>
+    <td>0,\(y\),\({1 \over 2}\)</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>a</td>
+    <td>2</td>
+    <td>0,\(y\),0</td>
+</tr>
+</table>
+
+<!--subsec-->
+<p class=subsec>Example 4: Pc, No. 7</p>
+
+<p>An atom at a special position is mapped onto itself under
+certain transformations, which reduces the multiplicity of the position and
+imposes symmetry requirements on the atom placed at that site. Glide planes and
+screw axes always have a translation component, so the symmetry operation does
+not map an atom on the plane or axis onto itself. Thus, these do not lead to
+additional special positions. The space group Pc (<a class="tbl link" href="#TblWyckNo7"></a>) is unchanged under the
+symmetry operation \(\rho \left( {\bf{r}}
+\right) = \rho \left( {{m_b} \cdot {\bf{r}} + {{\bf{c}} / 2}} \right)\).
+So the general position has multiplicity 2 with coordinates \(x,y,z\) \({m_b}
+\cdot {\left( {\begin{array}{*{20}{c}}x&amp;y&amp;z\end{array}} \right)^T} + {C
+/ 2} = {\left( {\begin{array}{*{20}{c}}x&amp;{\bar y}&amp;{z + {\textstyle{1
+\over 2}}}\end{array}} \right)^T}\), the general position has
+multiplicity 2 and coordinates \(x,y,z\)
+and \(x,\bar y,z + {\textstyle{1 \over 2}}\).
+</p>
+
+<li class="tbl caption" id_ref="TblWyckNo7">Wyckoff positions for space group Pc, No. 7.</li>
+<table class=tbl id="TblWyckNo7">
+<tr class=tbl>
+    <th>Mult.</th>
+    <th>W. Lett.</th>
+    <th>Symm.</th>
+    <th>Coordinates</th>
+</tr>
+<tr>
+    <td>2</td>
+    <td>e</td>
+    <td>1</td>
+    <td>(1) \(x,y,z\) &nbsp; (2) \(x,\bar y,z + {1 \over 2}\)</td>
+</tr>
+</table>
+
+<!--sec-->
+<li class=sec><span class=sec>Harker lines and sections</span></li>
+
+<p>In real crystals, we may know the space group, but wish to
+accurately determine the values of the free variables that specify the general
+position of some particular atom or molecule. Assume our crystal has multiple,
+symmetry-equivalent copies of particular atom of weight A, and that we are able
+to construct the patterson for this crystal </p>
+
+<p>from diffraction data. We have already assigned positions to
+symmetry elements in our unit cell and wish to find the location of A.</p>
+
+<p>Say we know the space group is \(Pc\) and we have specified that the \({c_b}\) glide plane passes through the
+origin. The symmetry is </p>
+
+<p class=eqn>\(\rho \left( {\bf{r}}
+\right) = \rho \left( {{m_b} \cdot {\bf{r}} + {{\bf{c}} / 2}} \right)
+\;//{c_b}@{\bf{0}}\)</p>
+
+<p>The general Wyckoff position has multiplicity 2.</p>
+
+<p class=eqn>1: \(\left( {x,y,z} \right)\)R</p>
+
+<p class=eqn>2: \(\left( {x,\bar
+y,{\textstyle{1 \over 2}} + z} \right)\) L</p>
+
+<p>The patterson shows differences in these coordinates:</p>
+
+<p class=eqn>\(2 - 1\): \(\left( {0, - 2y,{\textstyle{1 \over 2}}} \right) =
+\left( {0,1 - 2y,{\textstyle{1 \over 2}}} \right)\)</p>
+
+<p class=eqn>\(1 - 2\): \(\left( {0,2y, - {\textstyle{1 \over 2}}} \right) =
+\left( {0,2y,{\textstyle{1 \over 2}}} \right)\)</p>
+
+<p>It is best to name the coordinates of the Patterson as \(\left( {u,v,w} \right)\), so not to confuse
+them with the general position coordinates. We expect a peak in the Patterson
+at \(\left( {u,v,w} \right) = \left( {0,1 -
+2y,{\textstyle{1 \over 2}}} \right)\). A second peak will also appear at
+\(\left( {u,v,w} \right) = \left(
+{0,2y,{\textstyle{1 \over 2}}} \right)\), which is equivalent to the
+first. These peaks will appear in a linear trace through the patterson, called
+a Harker line, along \(\left(
+{0,v,{\textstyle{1 \over 2}}} \right)\). If the atomic number is \(A\), 
+these peaks will have height \({A^2}\). We can find the coordinate using 
+\(y = {{v_{\max }^{}} / 2}\).</p>
+
+<img class=fig src="images/image006.png">
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The diagrams below show 2-D unit cells containing
+        one, two, and three atoms. (Coordinates are listed next to the atoms.) Assume
+        the atoms are point-like, with atomic numbers A, B, and C.</li>
+    <img class=fig src="images/image007.jpg" alt=Patterson>
+    <ol class=prob1a>
+        <li class=prob1a>Specify the coordinates of maxima in the 2-D
+            Patterson functions.</li>
+        <li class=prob1a><i>Carefully</i> sketch the corresponding 2-D
+            Patterson functions.</li>
+    </ol>
+ </ol>
+
+</div>
+
+</body>
+
+</html>

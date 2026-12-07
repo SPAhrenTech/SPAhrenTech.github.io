@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "PhaseContrast");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--section-->
+<li class=sec><span class=sec>More on phase contrast</span></li>
+
+<p>The wave number of a high-energy electron in the vacuum can
+be written</p>
+
+<p class=eqn>\(k = \sqrt {\cfrac{{2m{E_{nr}}}}{{{h^2}}}} \)</p>
+
+<p>which looks like the classical version, because we used a
+modified kinetic energy </p>
+
+<p class=eqn>\({E_{nr}} = \left( {\cfrac{{m + {m_0}}}{{2m}}} \right) \cdot
+E\)</p>
+
+<p>In the specimen, the kinetic energy will vary with position,
+so the wave number will, too:</p>
+
+<p class=eqn>\(K\left( {\bf{r}} \right) = \sqrt {\cfrac{{2m\left[
+{{E_{nr}} + eV\left( {\bf{r}} \right)} \right]}}{{{h^2}}}} = k\sqrt {1 +
+\cfrac{{eV\left( {\bf{r}} \right)}}{{{E_{nr}}}}} \) </p>
+
+<p>I have used \(V\left( {\bf{r}} \right)\) to represent the
+crystal potential in this context. Since \(eV\left( {\bf{r}} \right)\) is a
+much smaller term than \({E_{nr}}\), we can expand to lowest order </p>
+
+<p class=eqn>\(K\left( {\bf{r}} \right) \approx k\left[ {1 +
+\cfrac{{eV\left( {\bf{r}} \right)}}{{2{E_{nr}}}}} \right] = k + \cfrac{{\sigma
+V\left( {\bf{r}} \right)}}{{2\pi }}\)</p>
+
+<p>The interaction constant is defined as:</p>
+
+<p class=eqn>\(\sigma \buildrel\textstyle.\over= \cfrac{{\pi
+ke}}{{{E_{nr}}}}\)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Phase-object approximation</span></li>
+
+<p>As the electron progresses through an increment \(dz\) in
+specimen thickness, the electron wave function phase advances </p>
+
+<p class=eqn>\(\psi \left( {x,z + dz} \right) = \psi \left( {x,z}
+\right){{\rm{e}}^{2\pi iK\left( {\bf{r}} \right)dz}} \approx \psi \left( {x,z}
+\right){{\rm{e}}^{2\pi ik \cdot dz}}{{\rm{e}}^{i\sigma V\left( {\bf{r}}
+\right)dz}}\)</p>
+
+<p>We can find the net phase change by integrating over the
+entire thickness <i>T</i>. First identify that</p>
+
+<p class=eqn>\(\psi \left( {x,z + dz} \right) \to \psi + d\psi \)</p>
+
+<p>Since \(dz\) is very small, we can expand:</p>
+
+<p class=eqn>\(\psi \cdot {{\rm{e}}^{2\pi iK\left( {\bf{r}} \right)dz}}
+\approx \psi \cdot \left[ {1 + 2\pi iK\left( {\bf{r}} \right)dz} \right]\)</p>
+
+<p>Now we can separate variables:</p>
+
+<p class=eqn>\(\begin{array}{l}
+	\cancel{\psi } + d\psi 
+		&= \psi \cdot \left[{\cancel{1} + 2\pi iK\left( {\bf{r}} \right)dz} \right]\\
+	\int_{\psi = \psi\left( {x,0} \right)}^{\psi \left( {x,T} \right)} {\cfrac{{d\psi }}{\psi }}
+		&= \int_{z = 0}^T {2\pi iK\left( {\bf{r}} \right) \cdot dz} = \int_{z = 0}^T
+		{2\pi i\left[ {k + \cfrac{{\sigma V\left( {\bf{r}} \right)}}{{2\pi }}} \right]
+		\cdot dz} \\
+	\ln \left[ {\cfrac{{\psi \left( {x,T} \right)}}{{\psi \left( {x,0}\right)}}} \right]
+		&= 2\pi ikT + i\sigma \int_{z = 0}^T {V\left( {\bf{r}}\right) \cdot dz} 
+\end{array}\)</p>
+
+<p>The integral is the potential integrated over the thickness
+T. For a real, 3-D sample, this gives us a 2-D function called the projected
+potential (<a class="fig link" href="#ProjPoten"></a>)</p>
+
+<p class=eqn>\({V_t}\left( {x,y} \right) \buildrel\textstyle.\over=
+\int_{z = 0}^T {V\left( {x,y,z} \right) \cdot dz} \)</p>
+
+<img class=fig id="ProjPoten" src="images/image001.jpg" alt="ProjPoten">
+<li class="fig caption" id_ref="ProjPoten">Project potential.</li>
+
+<p>Now the wave function at the bottom of the sample is</p>
+
+<p class=eqn>\(\psi \left( {x,T} \right) = \psi \left( {x,0} \right) \cdot
+{{\rm{e}}^{2\pi ik \cdot T}} \cdot {{\rm{e}}^{i\sigma {V_t}\left( x \right)}}\)</p>
+
+<p>This is the exit, or final wave function</p>
+
+<p class=eqn>\({\psi _f} = \psi \left( {x,T} \right)\)</p>
+
+<p>The unscattered, or initial, portion of the wave would
+somehow avoid the specimen potential, so its wave function would be</p>
+
+<p class=eqn>\({\psi _i} = \psi \left( {x,0} \right) \cdot {{\rm{e}}^{2\pi
+ik \cdot T}}\)</p>
+
+<p>We don&apos;t expect it to be a function of <i>x</i> if the
+incident illumination is uniform. We can call the extra phase factor the
+<q>specimen</q>, or object, function</p>
+
+<p class=eqn>\(F\left( x \right) = {{\rm{e}}^{i\sigma {V_t}\left( x
+\right)}}\)</p>
+
+<p>Then we could use these new names to write</p>
+
+<p class=eqn>\({\psi _f}\left( x \right) = F\left( x \right) \cdot {\psi
+_i}\)</p>
+
+<!--section-->
+<li class=sec><span class=sec>WPOA</span></li>
+
+<p>It the specimen is a weak-phase object (i.e., very thin, low
+density), then \(\sigma {V_t}\left( x \right) \ll 1\), so we can expand</p>
+
+<p class=eqn>\(F\left( x \right) = {{\rm{e}}^{i\sigma {V_t}\left( x
+\right)}} \approx 1 + i\sigma {V_t}\left( x \right)\)</p>
+
+<p>Now the exit wave is</p>
+
+<p class=eqn>\({\psi _f}\left( x \right) \approx \left[ {1 + i\sigma
+{V_t}\left( x \right)} \right] \cdot {\psi _i} = {\psi _i} + i{\psi
+_{sc}}\left( x \right)\)</p>
+
+<p>where we have used definitions from previous chapters.
+Clearly \({\psi _{sc}}\left( x \right) \ll {\psi _i}\). We usually want \({\psi
+_f}\left( x \right)\) to be normalized:</p>
+
+<p class=eqn>\(1 = {\left| {{\psi _i}} \right|^2} + \cancel{{{{\left|
+{{\psi _{sc}}\left( x \right)} \right|}^2}}}\), \( \to {\psi _i} = 1\)</p>
+
+<p>Now we could write</p>
+
+<p class=eqn>\(F\left( x \right) = {\psi _i} + i{\psi _{sc}}\left( x
+\right)\)</p>
+
+<p>I need to make a leap ahead to a later concept, which is
+that the microscope itself, particularly the objective lens, can cause
+additional phase shifts. If everything is aligned right, the initial wave (the
+direct beam) is not affected, but the scattered wave is shifted by some phase
+that depends on the OL defocus. Let&apos;s assume that all of the scattered wave
+experiences the same phase shift \( - \chi \) (sticking with the sign
+convention). Then the wave function in the image plane would be</p>
+
+<p class=eqn>\(G\left( x \right) = {\psi _i} + i{\psi _{sc}}\left( x
+\right) \cdot {e^{ - i\chi }}\)</p>
+
+<p>Let&apos;s find the image intensity, assuming \({\psi _i} = 1\)</p>
+
+<p class=eqn>\(\begin{array}{l} I\left( x \right)
+	&= {\left| {G\left( x\right)} \right|^2}\\ 
+	&= {\left| {1 + i{\psi _{sc}}\left( x \right) \cdot {\rm{e}^{- i\chi }}} \right|^2}\\
+	&= 1 + \cancel{{{{\left| {{\psi _{sc}}\left( x \right)}
+		\right|}^2}}} + i{\psi _{sc}}\left( x \right) \cdot {\rm{e}^{ - i\chi }} -
+		i{\left[ {{\psi _{sc}}\left( x \right)} \right]^*} \cdot {\rm{e}^{i\chi
+		}}\\I\left( x \right) 
+	&= 1 - 2{\mathop{\rm Im}\nolimits} \left[ {{\psi
+		_{sc}}\left( x \right) \cdot {\rm{e}^{ - i\chi }}} \right]
+	\end{array}\)</p>
+
+<p>For the moment, let&apos;s assume that \({\psi _{sc}}\left( x
+\right)\) is real. Then</p>
+
+<p class=eqn>\(I\left( x \right) = 1 + 2{\psi _{sc}}\left( x \right)\sin
+\left( \chi \right)\)</p>
+
+<p>So \(\chi \) controls how the scattered wave combines with
+the unscattered wave (<a class="fig link" href="#Psi_sc"></a>).</p>
+
+<img class=fig id="Psi_sc" src="images/image002.png" alt="Psi_sc">
+<li class="fig caption" id_ref="Psi_sc">Direct and scattered waves.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Phase contrast explained</span></li>
+
+<p>The path lengths taken by waves depend on the their
+trajectories through the objective lens, and these change with the lens
+defocus. This rotates the scattered wave to rotate in phase in various ways
+before recombining with the incident beam in the image plane (<a class="fig link" href="#PhaseContExp"></a>). There are three
+distinct possibilities:</p>
+
+<img class=fig id="PhaseContExp" src="images/image003.jpg" alt="PhaseContExp">
+<li class="fig caption" id_ref="PhaseContExp">Types of phase contrast.</li>
+
+<p>The image intensity is proportional to the magnitude of \(G\).
+Since \(\psi {}_{sc} \ll {\psi _i}\), if we don&apos;t induce any additional phase
+shift (\(\chi = 0\)), the object has very little effect on the \(\left| G
+\right|\), because \(\psi {{}_{sc}^2}\) must be very small</p>
+
+<p class=eqn>\(\left| G \right| = \sqrt {{\psi _i}^2 + {\psi _{sc}}^2}
+\approx {\psi _i} + \cancel{{\cfrac{{{\psi _{sc}}^2}}{{2{\psi _i}}}}}\)</p>
+
+<p>To first-order, there is <i>no</i> phase contrast in this
+case. This is actually the case when a phase object is precisely in focus in
+the objective lens. So a phase object shows minimum contrast when it is in
+focus.</p>
+
+<p>If we add an extra 90° phase change to \({\psi _{sc}}\) (\(\chi
+= {{ - \pi } / 2}\)) , then \(\left| G \right| = {\psi _i} - {\psi _{sc}}\),
+and we have <i>positive</i> phase contrast, in the sense that the object will
+appear darker than the background, as we usually expect in a “shadow” image.
+This makes the image contrast interpretable in the conventional sense, and is
+approximately what we observe when the objective lens is slightly underfocused .
+But if we instead rotate back by 90° to remove any phase shift (\(\chi = {\pi
+/ 2}\)), then \(\left| G \right| = {\psi _i} + {\psi _{sc}}\), and we have <i>negative</i>
+phase contrast. In this case, the object appears brighter than the background.,
+and can be observed with a slight overfocus of the objective lens. We usually
+prefer positive phase contrast, so we will look at how to accomplish this.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Phase contrast example: a-C</span></li>
+
+<p>A common example of phase contrast can be found in many TEM
+samples: the amorphous carbon support film (<a class="fig link" href="#AmorphC"></a>) used for preparation of many types
+of colloids. And it turns out we do have a way to add or subtract from the
+phase of the scattered wave. It is done by adjusting the objective-lens
+defocus, which will examine later. Underfocus of the OL gives positive phase
+contrast; overfocus gives negative phase contrast. A signature of phase
+contrast is contrast reversal upon changing the OL excitation through the “true”,
+in-focus setting.</p>
+
+<img class=fig id="AmorphC">
+<video width=360 height=auto autoplay muted controls>
+  <source src="movies/C_gridrev.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video><br>
+<img src="images/image004.png" id="AmorphC">
+<li class="fig caption" id_ref="AmorphC">Through-focus visualization of a-C.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Phase contrast example: polystyrene spheres</span></li>
+
+<p>It is hard to tell in the previous example which image shows
+positive contrast and which shows negative contrast. The example below is a bit
+more clear, because we can actually see contrast of the polystyrene spheres
+w.r.t. to the carbon support film in the background (<a class="fig link" href="#PolystSpheres"></a>). Some interesting things
+occur at the edges. These are called “Fresnel” fringes. From these fringes, we
+can see that there is not a perfect contrast reversal between underfocus and
+overfocus. In fact, the fringes are more accentuated in overfocus, which is
+another reason underfocus is usually preferred.</p>
+
+<img class=fig id="PolystSpheres" src="images/image005.png" alt="PolystSpheres">
+<li class="fig caption" id_ref="PolystSpheres">Through-focus visualization of polystyrene spheres.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Not pure phase objects</span></li>
+
+<p>A lot of things are not pure phase objects. Specimens with
+heavier elements, even if they are very thin, may show some phase contrast,
+along with amplitude contrast, including both diffraction and mass-thickness
+contrast. The In spheres shown below are such an example (<a class="fig link" href="#InSpheres"></a>). We see evidence of
+contrast reversal and Fresnel fringes associated with phase contrast. But the
+spheres are still quite a bit darker than the background in overfocus, so there
+must be mass-thickness contrast, too. Even though the spheres are all about the
+same size, some are darker and some are lighter, and we can see bright
+diffraction replicas offset from the actual particles. These are all
+indications of diffraction contrast, because the spheres contain some
+crystallinity.</p>
+
+<img class=fig id="InSpheres" src="images/image006.png" alt="InSpheres">
+<li class="fig caption" id_ref="InSpheres">Through-focus visualization of polystyrene spheres.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Lattice fringes (two-beam)</span></li>
+
+<p>Lattice fringes are what we usually think of when we hear
+someone say “high-resolution” TEM. Let&apos;s apply what we have to a crystal,
+assuming a two-beam condition (<a class="fig link" href="#LattTwoBeam"></a>). The wave function can be broken down to give an
+object function</p>
+
+<p class=eqn>\(F\left( x \right) \approx \left\{ {{\Psi _0}\left( T
+\right) + \left[ {{\Psi _g}\left( T \right) \cdot {{\rm{e}}^{2\pi isT}}}
+\right] \cdot {{\rm{e}}^{2\pi igx}}} \right\} \cdot {{\rm{e}}^{2\pi ikT}} \to 1
++ i{\phi _g} \cdot {{\rm{e}}^{2\pi igx}}\)</p>
+
+<p>Here, \({\phi _g}\) may be complex, depending on the
+structure factor, so let&apos;s write</p>
+
+<p class=eqn>\({\phi _g} = \left| {{\phi _g}} \right| \cdot {{\rm{e}}^{i\delta
+}}\)</p>
+
+<p>Now we can identify the scattered wave as</p>
+
+<p class=eqn>\({\psi _{sc}}\left( x \right) = {\phi _g} \cdot
+{{\rm{e}}^{2\pi igx}} = \left| {{\phi _g}} \right| \cdot {{\rm{e}}^{i\left(
+{2\pi gx + \delta } \right)}}\)</p>
+
+<p>In this case, \({\psi _{sc}}\left( x \right)\) could be
+complex, so we can&apos;t use our previous form for \(I\left( x \right)\). We find
+that</p>
+
+<p class=eqn>\(G\left( x \right) = 1 + i\left| {{\phi _g}} \right| \cdot
+{{\rm{e}}^{i\left( {2\pi gx + \delta - \chi } \right)}}\)</p>
+
+<p>Which gives</p>
+
+<p class=eqn>\(\begin{array}{c}I\left( x \right) = 1 - 2{\mathop{\rm
+Im}\nolimits} \left[ {{\psi _{sc}}\left( x \right) \cdot {\rm{e}^{ - i\chi }}}
+\right]\\ = 1 - 2{\mathop{\rm Im}\nolimits} \left[ {\left| {{\phi _g}} \right|
+\cdot {{\rm{e}}^{i\left( {2\pi gx + \delta - \chi } \right)}}}
+\right]\\I\left( x \right) = 1 + 2\left| {{\phi _g}} \right| \cdot \sin \left(
+{2\pi gx + \delta - \chi } \right)\end{array}\)</p>
+
+<p>The intensity shows an oscillation that has the periodicity
+of the lattice planes. In fact, the phase contrast never vanishes in this case.
+But as \(\chi \) changes, the planes shift laterally along <i>x</i>, so it is
+not a true representation of the crystal potential.</p>
+
+<img class=fig id="LattTwoBeam" src="images/image007.png" alt="LattTwoBeam">
+<li class="fig caption" id_ref="LattTwoBeam">High-resolution imaging using a two-beam condition, with an <i>OA</i> inserted.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Lattice fringes (three-beam)</span></li>
+
+<p>Here is another example. We usually take HR images on a high-symmetry
+zone axis (<a class="fig link" href="#LattOnAxis"></a>). Say we let <i>0</i>, <i>g</i> and \( - g\) all contribute. Then</p>
+
+<p class=eqn>\(F\left( x \right) \to 1 + i{\phi _g} \cdot {{\rm{e}}^{2\pi
+igx}} + i{\phi _{ - g}} \cdot {{\rm{e}}^{ - 2\pi igx}}\)</p>
+
+<p>If are incident beam is perpendicular to <i>g</i>, then we
+are sure to have</p>
+
+<p class=eqn>\({\phi _{ - g}} = {\left( {{\phi _g}} \right)^*} = \left|
+{{\phi _g}} \right| \cdot {{\rm{e}}^{ - i\delta }}\)</p>
+
+<p>Now our scattered wave is</p>
+
+<p class=eqn>\({\psi _{sc}}\left( x \right) = {\phi _g} \cdot
+{{\rm{e}}^{2\pi igx}} + {\phi _{ - g}} \cdot {{\rm{e}}^{ - 2\pi igx}} = 2\left|
+{{\phi _g}} \right| \cdot \cos \left( {2\pi gx + \delta } \right)\)</p>
+
+<p>This time, it is real, so we can use our simple form for intensity</p>
+
+<p class=eqn>\(\begin{array}{c}I\left( x \right) = 1 - 2{\mathop{\rm
+Im}\nolimits} \left[ {{\psi _{sc}}\left( x \right) \cdot {\rm{e}^{ - i\chi }}}
+\right]\\ = 1 - 2{\mathop{\rm Im}\nolimits} \left[ {2\left| {{\phi _g}} \right|
+\cdot \cos \left( {2\pi gx + \delta } \right) \cdot {{\rm{e}}^{ - i\chi }}}
+\right]\\I\left( x \right) = 1 + 4\left| {{\phi _g}} \right| \cdot \cos \left(
+{2\pi gx + \delta } \right) \cdot \sin \left( \chi \right)\end{array}\)</p>
+
+<p>This is more like the phase contrast we usually think of. If
+\(\chi = 0\) (in focus), the fringes disappear. If \(\chi \lt 0\)
+(underfocus),we have positive phase contrast. If \(\chi \gt 0\) (overfocus), we
+have negative phase contrast. In no case is there lateral shifting of the
+fringes.</p>
+
+<img class=fig id="LattOnAxis" src="images/image008.png" alt="LattOnAxis">
+<li class="fig caption" id_ref="LattOnAxis">High-resolution imaging with on-axis crystal orientation. 
+An <i>OA</i> may be used to reduce contributions from unresolved beams.</li>
+
+<!--section-->
+<li class=sec><span class=sec>HR lattice image example</span></li>
+
+<p>Below is an HR lattice image example, along with its FFT and
+a diffraction pattern (<a class="fig link" href="#LattImgExamp"></a>). Nothing special here, but just pointing out that there
+is a close tie between what we see in a diffraction pattern and the fringes
+that show up in the lattice image. We should always think of phase contrast
+lattice images as interference patterns of two or more beams. Even though the
+bright spots look like atoms, or columns of atoms, the connection is indirect,
+and what we are seeing depends a lot on defocus. If we want the image to be as
+directly interpretable as possible, we should take the images with a little bit
+of underfocus. We will figure out just the right prescription later on.</p>
+
+<img class=fig id="LattImgExamp" src="images/image009.jpg" alt="LattImgExamp">
+<li class="fig caption" id_ref="LattImgExamp">High-resolution image of an epitaxial heterostructure. The associated FFT and 
+diffraction pattern are also shown.</li>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

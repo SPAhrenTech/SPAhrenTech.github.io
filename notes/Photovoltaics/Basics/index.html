@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Basics");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Three generations of photovoltaics</span></li>
+
+<p>Photovoltaic (PV) technologies are often categorized by a
+popular, though not entirely distinct, divisions, which refer to the historical
+evolution and underlying concepts of the associated materials and devices.
+These are the three generations of solar cells, of which the first two are
+considered to be more-or-less fleshed out through decades of research, whereas
+the third is the frontier addressed by current science and engineering. On the
+other hand, even the most advanced of the current, third-generation
+technologies at the forefront of the PV research rely heavily on established
+materials and principles, so expectations of a dramatic paradigm shift remain
+largely unfulfilled.</p>
+
+<p>Generation-1 is primarily associated with wafer-based (bulk)
+silicon, far and away the most enduring and established material for
+single-junction PV. Despite the earth-abundant Si resources, the absorption of
+light by Si is fairly weak, and high material quality is needed for devices.
+The combination of high device fabrication costs and moderate efficiencies
+(15-25%) remain limitations.</p>
+
+<p>Generation-2 is associated with amorphous and polycrystalline
+thin films. These are typically strongly absorbing materials that do not
+require high material quality. But generation-2 efficiencies remain low-to
+moderate (8-20%). These cells are generally based on the same physics as
+generation-1 cells, but can be made with much lower -cost processes.</p>
+
+<p>Generation-3 targets new concepts in PV. The goals are to
+maintain low materials costs, while improving efficiency.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Efficiency vs. specific costs</span></li>
+
+<p>The goal is to increase efficiency while reducing specific cost </p>
+
+<img class=fig src="images/image001.png">
+
+<p>Another benchmark</p>
+
+<p>We can relate efficiency/specific cost to $/Watt as follows. The
+efficiency is</p>
+
+<p class=eqn>\(\eta = {P / {{P_s}}}\)</p>
+
+<p>where</p>
+
+<p>\(P\) and \({P_s}\) are the power generated and the solar power
+suppled, respectively, both of which are measured in watts (\(1{\rm{ W}} =
+1{\rm{ }}{{\rm{J}} / {\rm{s}}}\)). Consider the
+cost \(C\) (in $) per unit area \(A\) (in \({{\rm{m}}^{\rm{2}}}\)) of a PV system – called the specific cost, in \({{\rm{\$
+}} / {{{\rm{m}}^{\rm{2}}}}}\). The efficiency
+per unit specific cost can be written </p>
+
+<p class=eqn>\(\cfrac{\eta }{{{C / A}}} = \cfrac{{{P / {{P_s}}}}}{{{C / A}}} =
+\cfrac{P}{{C \cdot \left( {{{{P_s}} / A}} \right)}} = \cfrac{1}{{\left(
+{\cfrac{C}{P}} \right) \cdot {I_s}}}\)</p>
+
+<p>where \({I_s}\) is the solar power intensity (in \({\rm{W} / {{\rm{m}^2}}}\)).
+Thus, decreasing the cost per unit power is equivalent to increasing efficiency
+per unit specific cost, i.e.,</p>
+
+<p class=eqn>\(\cfrac{\eta }{{{C / A}}} \uparrow \Leftrightarrow \cfrac{C}{P}
+\downarrow \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Estimations</span></li>
+
+<p>A common (though somewhat dated) benchmark to remember that was
+set by DOE is \({{\$ 1} / \rm{W}}\). Using</p>
+
+<p class=eqn>\(\cfrac{C}{P} = \cfrac{1}{{\left( {\cfrac{\eta }{{{C / A}}}}
+\right) \cdot {I_s}}} = \cfrac{{{C / A}}}{{\eta \cdot {I_s}}}\)</p>
+
+<p>where \({I_s} \approx 1000{\rm{ }}{{\rm{W}} /
+{{{\rm{m}}^{\rm{2}}}}}\), we arrive at the following numbers:</p>
+
+<p>Take a generation-1 cell with \(\eta \approx 20\% \) and \({C /
+A} \approx {{\$ 400} / {{m^2}}}\). Then</p>
+
+<p class=eqn>\(\cfrac{C}{P} \approx \cfrac{{{{\$ 400} / {{m^2}}}}}{{\left(
+{0.20} \right) \cdot \left( {1000{\rm{ }}{W / {{m^2}}}} \right)}} = {{\$ 2.00}
+/ W}\)</p>
+
+<p>A generation-2 cell with \(\eta \approx 10\% \) and \({C / A}
+\approx {{\$ 100} / {{{\rm{m}}^{\rm{2}}}}}\) has</p>
+
+<p class=eqn>\(\cfrac{C}{P} \approx \cfrac{{{{\$ 100} /
+{{{\rm{m}}^{\rm{2}}}}}}}{{\left( {0.10} \right) \cdot \left( {1000{\rm{
+}}{{\rm{W}} / {{{\rm{m}}^{\rm{2}}}}}} \right)}} = {{\$ 1.00} / {\rm{W}}}\)</p>
+
+<p>Obviously, a generation-3 cell needs to have higher \(\eta \) and
+lower \({C / A}\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Approaches</span></li>
+
+<p>What materials/structures are we talking about?</p>
+
+<p>Generation-1 cells are formed of wafers with high-purity,
+especially crystalline silicon (c-Si), GaAs, or InP. The devices are usually
+p/n homojunctions. Doping is performed by diffusion or implantation. There are
+high energy requirement for fabrication and high materials demands.</p>
+
+<p>Generation-2 cells are CdTe, CuInSe<sub>2</sub>, a-Si:H,
+thin-film Si, the CuZnSnS compounds (called kesterites, or stannites). These
+are formed by evaporation, sputtering, or dip coating on
+transparent-conducting-oxide (TCO) coated glass. They usually consist of
+heterojunctions formed with another, wide-bandgap material, such as CdS, or
+p/i/n structures. An appealing aspect of generation-2 materials is that they
+are produced by industrially scalable processes.</p>
+
+<p>The scope of generation-3 PV is unlimited, but common targets are
+semiconductor quantum dots, wires, wells, superlattices, rare-earth,
+up-converting nanoparticle composites, selective absorbers/emitters, and
+nanoengineered photonic structures for light trapping.</p>
+
+<p>The significance of these categories should not be overstated,
+For example, some technologies, like wafer-based multijunction devices, do not
+fit entirely within any of these categories. Advances continue to be made for
+single-junction Si solar cells by incorporating new light and current
+collection mechanisms within otherwise traditional technologies. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Background</span></li>
+
+<p>Photovoltaics is the direct conversion of light energy into
+electrical energy. Light consists of photons (particles) with energy \(E\), but
+can also be described as waves, with frequency \(f\) and wavelength \(\lambda \).
+Based on Planck’s formulation, Einstein proposed that photons have energy:</p>
+
+<p class=eqn>\(E = hf\)</p>
+
+<p>The wave satisfies</p>
+
+<p class=eqn>\(v = f \cdot {\lambda _n} = \cfrac{c}{n}\)</p>
+
+<p>where \(v\) is the speed of light in medium, \(c\) is the speed
+of light in vacuum and \(n\) is the index of refraction. the frequency is
+constant, so in the vacuum, \(c = f \cdot {\lambda _1}\). We see that</p>
+
+<p class=eqn>\({\lambda _n} = {\lambda _1} \cdot \left( {\cfrac{v}{c}} \right)
+= \cfrac{{{\lambda _1}}}{n}\)</p>
+
+<p>For visible light \({\lambda _1} \approx 400 - 700{\rm{ nm}}\).
+The photon energy does not change in the medium</p>
+
+<p class=eqn>\(E = \cfrac{{hv}}{{{\lambda _n}}} = \cfrac{{hc}}{{{\lambda _1}}}\)</p>
+
+<p>We can use the values of important constants and the definition
+of the electron volt (eV) to find a useful product</p>
+
+<p class=eqn>\(\left. \begin{array}{l}h = 6.63 \times {10^{ - 34}}{\rm{ J}}
+\cdot {\rm{s}}\\c = 3.00 \times {10^8}{\rm{ }}{{\rm{m}} / {\rm{s}}}\\1{\rm{
+eV}} = 1.602 \times {10^{ - 19}}{\rm{ J}}\end{array} \right\} \Rightarrow hc =
+1240{\rm{ eV}} \cdot {\rm{nm}}\)</p>
+
+<p>Lastly, note that light undergoes both collisions (in which case
+we think of it as particles) and interference (when we think of it as waves).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Photoelectric effect (I)</span></li>
+
+<p>It was observed that electrons were ejected from materials during
+illumination with short-wavelength light in the experiment depicted below</p>
+
+<img class=fig src="images/image002.png">
+
+<p>Say the target (cathode) has work function \({\Phi _C}\). The
+kinetic energy of the ejected electron is initially \({E_i} = {{m{v_i}^2} / 2}\).
+But after crossing the potential barrier, it is reduced to \({E_f} = {E_i} -
+eV\). If \(eV\gt {E_i}\), no electrons are detected at the anode. Einstein
+explained that electrons were ejected by individual particles of light
+(photons).</p>
+
+<img class=fig src="images/image003.png">
+
+<p>The energy of an ejected electron is </p>
+
+<p class=eqn>\(\cfrac{1}{2}m{v_i}^2 = hf - {\Phi _C}\)</p>
+
+<p>The reverse saturation voltage is then</p>
+
+<p class=eqn>\(e{V_0} = \cfrac{1}{2}m{v_i}^2\)</p>
+
+<p>The current-voltage characteristics with changing potential
+barrier and light intensity are plotted below.</p>
+
+<img class=fig src="images/image004.png">
+
+<p>Increasing the light intensity does not change the reverse-saturation
+voltage; it only changes the saturation current.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Photoelectric effect (II)</span></li>
+
+<p>The light used must be of sufficiently short wavelength to
+overcome the work function of the metal target. If \({E_f} = 0\), then</p>
+
+<p class=eqn>\( - e \cdot {V_0} = \cfrac{1}{2}m{v_i}^2 = hf - {\Phi _C}\)</p>
+
+<p>We can measure the work function of the cathode by varying the
+light wavelength and fitting \( - e{V_0}\) vs. \({1 / \lambda }\).</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Solar cell vs. battery (ideal)</span></li>
+
+<p>The first solar cells were called solar batteries. Both solar
+cells and batteries provide electrical energy, though the I-V characteristics
+are not identical.</p>
+
+<img class=fig src="images/image006.png">
+
+<p>For the solar cell, we will find that the most common behavior is
+approximately</p>
+
+<p class=eqn>\(I\left( V \right) = {I_{{\rm{photo}}}} - {I_{{\rm{dark}}}}\left(
+V \right)\)</p>
+
+<p>where \({I_{{\rm{photo}}}}\) is the photocurrent and</p>
+
+<p class=eqn>\({I_{{\rm{dark}}}}\left( V \right) = {I_0} \cdot \left( {{\rm{e}^{qV/nkT}}
+- 1} \right)\)</p>
+
+<p>describes the dark, or diode current. This is different from a
+battery, which is primarily a voltage source.</p>
+
+<img class=fig src="images/image007.jpg" alt="battery_v_sc2.jpg">
+
+<!--sec-->
+<li class=sec><span class=sec>Battery: equivalent circuit</span></li>
+
+<p>A battery with a load resistor \({R_L}\) can be modeled as shown
+below</p>
+
+<img class=fig src="images/image008.png">
+
+<p>The battery has some internal resistance \({R_{\rm{S}}}\) in
+series with the load that must be considered as more power is drawn. The output
+current is </p>
+
+<p class=eqn>\(I = \cfrac{{{V_S}}}{{{R_S} + {R_L}}}\)</p>
+
+<p>So, the chemical potential in the battery is divided, reducing
+the output voltage </p>
+
+<p class=eqn>\(V = \left( {\cfrac{{{R_L}}}{{{R_S} + {R_L}}}} \right) \cdot
+{V_S}\)</p>
+
+<p>Let's assume the internal resistance increases with current
+(because of joule heating)</p>
+
+<p class=eqn>\({R_S} = {R_0} + {R_1} \cdot \left( {\cfrac{I}{{{I_{\max }}}}}
+\right)\)</p>
+
+<p>Then the maximum current is</p>
+
+<p class=eqn>\({I_{\max }} \equiv \cfrac{{{V_S}}}{{{R_0} + {R_1}}}\)</p>
+
+<p>The voltage provided to the load is only</p>
+
+<p class=eqn>\(V = {V_S} - I \cdot {R_S}\)</p>
+
+<img class=fig src="images/image009.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Solar cell: equivalent circuit</span></li>
+
+<p>A simple equivalent circuit for a solar cell is shown below</p>
+
+<img class=fig src="images/image010.png">
+
+<p>This depicts the equation</p>
+
+<p class=eqn>\({I_{\rm{C}}}\left( {{V_{\rm{C}}}} \right) = {I_{{\rm{photo}}}} -
+{I_{{\rm{dark}}}}\left( {{V_{\rm{C}}}} \right)\)</p>
+
+<p>The current delivered to the load is</p>
+
+<p class=eqn>\(I = {I_C}\left( {{V_C}} \right) - \cfrac{{{V_C}}}{{{R_P}}} =
+\cfrac{{{V_C} - V}}{{{R_S}}}\)</p>
+
+<p>The cell voltage is</p>
+
+<p class=eqn>\({V_c} = I \cdot \left( {{R_S} + {R_L}} \right)\)</p>
+
+<p>The output voltage is somewhat less</p>
+
+<p class=eqn>\(V = I \cdot {R_L}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Solar-cell testing</span></li>
+
+<p>Testing of solar cells is usually done with a variable voltage
+source</p>
+
+<img class=fig src="images/image011.png">
+
+<p>Typical I-V characteristics of an imperfect solar cell are shown
+below. The slope \({{dI} / {dV}}\) is related to the parasitic resistances.
+Let’s first write</p>
+
+<p class=eqn>\(I = {I_{\rm{C}}} - \cfrac{{{V_{\rm{C}}}}}{{{R_{\rm{P}}}}}\) and \(V
+= \left( {1 + \cfrac{{{R_{\rm{S}}}}}{{{R_{\rm{P}}}}}} \right) \cdot {V_{\rm{C}}}
+- {I_{\rm{C}}} \cdot {R_{\rm{S}}}\)</p>
+
+<p>Consider the partial derivatives:</p>
+
+<p class=eqn>\(\cfrac{{\partial I}}{{\partial {V_{\rm{C}}}}} = \cfrac{{\partial
+{I_{\rm{C}}}}}{{\partial {V_{\rm{C}}}}} - \cfrac{1}{{{R_P}}}\) and \(\cfrac{{\partial
+V}}{{\partial {V_{\rm{C}}}}} = 1 + \cfrac{{{R_{\rm{S}}}}}{{{R_{\rm{P}}}}} -
+{R_S}\cfrac{{\partial {I_{\rm{C}}}}}{{\partial {V_{\rm{C}}}}}\)</p>
+
+<p>Functioning devices need to have large \({R_{\rm{P}}}\) and small
+\({R_{\rm{S}}}\). The slope of the I-V curve is then</p>
+
+<p class=eqn>\(\cfrac{{\partial I}}{{\partial V}} \approx
+\cfrac{{\cfrac{{\partial {I_{\rm{C}}}}}{{\partial {V_{\rm{C}}}}} -
+\cfrac{1}{{{R_P}}}}}{{1 - {R_S}\cfrac{{\partial {I_{\rm{C}}}}}{{\partial
+{V_{\rm{C}}}}}}}\)</p>
+
+<p>The derivative of the cell current with respect to cell voltage
+is</p>
+
+<p class=eqn>\(\cfrac{{\partial {I_{\rm{C}}}}}{{\partial {V_{\rm{C}}}}} =
+\cfrac{q}{{nkT}} \cdot {I_0} \cdot {\rm{e}^{q{V_{\rm{C}}}/nkT}} =
+\cfrac{1}{{{R_0}}} \cdot {\rm{e}^{q{V_{\rm{C}}}/nkT}}\)</p>
+
+<p>We will see that, for a good device, \({I_0}\) is extremely small
+(on the order of \({10^{ - 15}}\) A). At 300 K, \({{kT} / q} = 26{\rm{ meV}}\).
+So the resistance \({R_0}\) is extremely large, on the order of \({10^{15}}\) \(\Omega
+\). Near open circuit (\(I = 0\)), there is no voltage drop across \({R_{\rm{S}}}\),
+so \({V_{\rm{C}}} \approx {V_{{\rm{OC}}}}\). This makes \({{\partial
+{I_{\rm{C}}}} / {\partial {V_{\rm{C}}}}}\) large, so that </p>
+
+<p class=eqn>\(\cfrac{{\partial I}}{{\partial V}} \approx -
+\cfrac{1}{{{R_S}}}\) //near open circuit</p>
+
+<p>At short circuit (\(V = 0\)), the cell voltage is \({V_{\rm{C}}}
+= {I_{\rm{C}}} \cdot {R_{\rm{S}}}\). If \({R_{\rm{S}}}\) is sufficiently small,
+then \({V_{\rm{C}}} \approx 0\), so \({{\partial {I_{\rm{C}}}} / {\partial
+{V_{\rm{C}}}}} \approx {1 / {{R_0}}}\). As long as \({R_0} \gg {R_{\rm{P}}}\),
+then </p>
+
+<p class=eqn>\(\cfrac{{\partial I}}{{\partial V}} \approx -
+\cfrac{1}{{{R_{\rm{P}}}}}\) //near short circuit</p>
+
+<p>In general, near open circuit (\(I = 0\)), the slope is given by
+the series conductance \({1 / {{R_{\rm{S}}}}}\). Near short circuit (\(V = 0\))
+, the slope is determined by the parallel (shunt) conductance \({1 /
+{{R_{\rm{P}}}}}\).</p>
+
+<img class=fig src="images/image012.png">
+
+<p>The power delivered to the load is given by \(P = I \cdot V\).
+This power is maximized for some particular load. This current-voltage in this
+conditions correspond to the maximum power point (\(V_{\rm{M}}^{}\), \({I_{\rm{M}}}\)).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>I-V algorithm</span></li>
+
+<p>An iterative algorithm for finding the current delivered by a
+solar cell with parasitic resistance for a given applied voltage is outlined
+below.</p>
+
+<p class=eqn><img src="images/image013.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Thermal distribution functions</span></li>
+
+<p>From the first law of thermodynamics, the change in internal
+energy of a system is related to changes in entropy \(S\) and the number of
+particles \(N\):</p>
+
+<p class=eqn>\(dE = T \cdot dS + \mu \cdot dN\)</p>
+
+<p>where \(T\) is temperature and \(\mu \) is chemical potential.</p>
+
+<p>Statistical mechanics relates the entropy to the number of
+microstates \(\Omega \left( {E,N} \right)\) for a given \(E\) and \(N\):</p>
+
+<p class=eqn>\(S = k \cdot \ln \left[ {\Omega \left( {E,N} \right)} \right]\)</p>
+
+<p>Consider a microscopically small system embedded within a much
+larger bath of particles. The entire system is in equilibrium and there is no
+partition, so energy and particles can move freely between the bath and system.</p>
+
+<img class=fig src="images/image014.png" alt=thermo.png>
+
+<p>Say the bath and system have parameters \({E_{\rm{b}}}\), \({N_{\rm{b}}}\)
+and E, N, respectively. The total energy and number of particles are:</p>
+
+<p class=eqn>\({E_{{\rm{tot}}}} = {E_{\rm{b}}} + E\) \({N_{{\rm{tot}}}} =
+{N_{\rm{b}}} + N\)</p>
+
+<p>The total number of microstates is the product of those in the
+bath and system. We find that the entropy is then extensive: </p>
+
+<p class=eqn>\({\Omega _{{\rm{tot}}}}\left( {{E_{{\rm{tot}}}},{N_{{\rm{tot}}}}}
+\right) = {\Omega _{\rm{b}}}\left( {{E_{\rm{b}}},{N_{\rm{b}}}} \right) \cdot
+\Omega \left( {E,N} \right)\)</p>
+
+<p class=eqn>\(\begin{array}{c}{S_{{\rm{tot}}}} = k\ln \left[ {{\Omega
+_{{\rm{tot}}}}\left( {{E_{{\rm{tot}}}},{N_{{\rm{tot}}}}} \right)} \right]\\ =
+k\ln \left[ {{\Omega _{\rm{b}}}\left( {{E_{\rm{b}}},{N_{\rm{b}}}} \right)}
+\right] + k\ln \left[ {\Omega \left( {dE,dN} \right)} \right]\\{S_{{\rm{tot}}}}
+= {S_{\rm{b}}} + S\end{array}\)</p>
+
+<p>Consider the entropy of the bath \({S_b} = {S_{tot}} - S\). Then</p>
+
+<p class=eqn>\({e^{{{{S_{\rm{b}}}} / k}}} = {e^{{{{S_{{\rm{tot}}}}} / k}}}
+\cdot {e^{{{ - S} / k}}}\)</p>
+
+<p>Because the system is extremely small, we can let \(S \to dS\), \(E
+\to dE\), and \(N \to dN\). So</p>
+
+<p class=eqn>\(dS = {{\left( {dE - \mu \cdot dN} \right)} / T}\)</p>
+
+<p>for the system, and we have</p>
+
+<p class=eqn>\({\Omega _{\rm{b}}}\left( {{E_{{\rm{tot}}}} - dE,{N_{{\rm{tot}}}}
+- dN} \right) = {e^{{{{S_{{\rm{tot}}}}} / k}}} \cdot {e^{ - {{\left( {dE - \mu
+\cdot dN} \right)} / {kT}}}}\)</p>
+
+<p>This proportional to the prob1ability that the bath has energy \({E_{{\rm{tot}}}}
+- dE\) and \({N_{{\rm{tot}}}} - dN\) particles, which equals the prob1ability
+that the system has energy \(dE\) and \(dN\) particles. The first factor on the
+right is constant. Referring to the total system parameters as \(E\) and \(N\):</p>
+
+<p class=eqn>\(P\left( {E,N} \right) \propto {e^{ - {{\left( {E - \mu \cdot N}
+\right)} / {kT}}}}\)</p>
+
+<p>The smallest possible system would have a single energy level \(\varepsilon
+\)that contains \(N\)particles, so \(E = N \cdot \varepsilon \) The prob1ability
+that this state has a given number of particles \(N\) is then:<i> </i></p>
+
+<p class=eqn>\(P\left( N \right) = \cfrac{{{{\rm{e}}^{ - {{N \cdot \left(
+{\varepsilon - \mu } \right)} / {kT}}}}}}{{\sum\nolimits_n {{{\rm{e}}^{ - {{n
+\cdot \left( {\varepsilon - \mu } \right)} / {kT}}}}} }}\) </p>
+
+<p>The average number of particles in the state is:<i> </i></p>
+
+<p class=eqn>\(\left\langle N \right\rangle = \sum\nolimits_n {n \cdot P\left(
+n \right)} = {f_\mu }\left( \varepsilon \right)\) </p>
+
+<p>Defining \(x \equiv {{\rm{e}}^{ - {{\left( {\varepsilon - \mu }
+\right)} / {kT}}}}\), we can write:</p>
+
+<p class=eqn>\(f\left( x \right) = \cfrac{{\sum\nolimits_n {n \cdot {x^n}}
+}}{{\sum\nolimits_n {{x^n}} }}\) </p>
+
+<p>Two important cases are distinguished by the quantum statistics
+governing the allowed numbers of identical particles in a single state:</p>
+
+<!--sec-->
+<li class=sec><span class=sec><u>case 1:</u> Bose-Einstein statistics</span></li>
+
+<p>Particles such as photons are bosons. Any number can share a
+quantum state. The sum is over all \(n = 0,1,2,3,...\infty \) </p>
+
+<p class=eqn>\(f\left( x \right) = \cfrac{{\sum\nolimits_{n = 0}^\infty {n
+\cdot {x^n}} }}{{\sum\nolimits_{n = 0}^\infty {{x^n}} }}\)</p>
+
+<p>Defining the denominator as:</p>
+
+<p class=eqn>\(S = \sum\nolimits_{n = 0}^\infty {{x^n}} \) </p>
+
+<p>we have</p>
+
+<p class=eqn>\(\left( {1 - x} \right) \cdot S = 1 \Rightarrow S = \cfrac{1}{{1
+- x}}\)</p>
+
+<p>The denominator can be found using</p>
+
+<p class=eqn>\(\sum\nolimits_{n = 0}^\infty {n \cdot {x^n}} = x \cdot
+\sum\nolimits_{n = 0}^\infty {n \cdot {x^{n - 1}}} = x \cdot
+\cfrac{{dS}}{{dx}} = \cfrac{x}{{{{\left( {1 - x} \right)}^2}}}\)</p>
+
+<p>Thus,</p>
+
+<p class=eqn>\(f\left( x \right) = \cfrac{x}{{1 - x}} = \cfrac{1}{{\cfrac{1}{x}
+- 1}}\) </p>
+
+<p>This gives the Bose-Einstein distribution function.</p>
+
+<p class=eqn>\(f_{}^{\left( {BE} \right)}\left( {\varepsilon - \mu } \right) =
+\cfrac{1}{{{{\rm{e}}^{{{\left( {\varepsilon - \mu } \right)} / {kT}}}} - 1}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec><u>case 2:</u> Fermi-Dirac statistics</span></li>
+
+<p>Particles such as electrons are fermions. No more than one may
+occupy a single quantum state. Thus \(n = 0,1\). Here</p>
+
+<p class=eqn>\(f\left( x \right) = \cfrac{{\sum\nolimits_{n = 0}^1 {n \cdot
+{x^n}} }}{{\sum\nolimits_{n = 0}^1 {{x^n}} }} = \cfrac{x}{{1 + x}} =
+\cfrac{1}{{\cfrac{1}{x} + 1}}\) </p>
+
+<p>This gives the Fermi-Dirac distribution function, or fermi
+function.</p>
+
+<p class=eqn>\(f_{}^{\left( {FD} \right)}\left( {\varepsilon - \mu } \right) =
+\cfrac{1}{{{{\rm{e}}^{{{\left( {\varepsilon - \mu } \right)} / {kT}}}} + 1}}\)</p>
+
+<p>In the limit \(\varepsilon - \mu \gg kT\), both the BE and FD
+distributions reduce to the Maxwell-Boltzmann distribution:</p>
+
+<p class=eqn>\(f_{}^{\left( {MB} \right)}\left( {\varepsilon - \mu } \right) =
+{{\rm{e}}^{{{ - \left( {\varepsilon - \mu } \right)} / {kT}}}}\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The ideal I-V
+        characteristics of a solar cell, with cell voltage \({V_{\rm{c}}}\) and current \({I_{\rm{c}}}\), 
+        can be written:</li>
+    <p class=prob1>> \({I_{\rm{c}}}\left(
+        {{V_{\rm{c}}}} \right) = {I_{{\rm{photo}}}} - {I_0} \cdot \left( {{\rm{e}^{{{q{V_{\rm{c}}}}
+        / {nkT}}}} - 1} \right)\)</p>
+    <p class=prob1>When parasitic resistance is
+        present, the external voltage <i>V</i> and current <i>I</i> satisfy:</p>
+    <p class=prob1>\(I\left( V
+        \right) = {I_{\rm{c}}}\left( {{V_{\rm{c}}}} \right) - {{{V_{\rm{c}}}} /
+        {{R_{\rm{p}}}}} = {{\left( {{V_{\rm{c}}} - V} \right)} / {{R_{\rm{s}}}}}\)</p>
+    <p class=prob1>The parameters for various
+        solar cells under various operating conditions are listed below:</p>
+    <p>(Assume \(T = 300{\;\rm{K}}\).)</p>
+  <table>
+   <tr>
+    <td>cell 1</td>
+    <td>cell 2</td>
+    <td>cell 3</td>
+    <td>cell 4</td>
+   </tr>
+   <tr>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 10\rm{ A}\\{I_0} = 1.0 \times {10^{ - 16}}{\rm{ }}\rm{A}\\n =
+        1.0\\{R_{\rm{s}}} = 0\\{R_{\rm{p}}} = 1.0 \times {10^8}{\rm{ }}\Omega
+        \end{array}\)</td>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 15\rm{ A}\\{I_0} = 1.0 \times {10^{ - 16}}\rm{ A}\\n = 1.0\\{R_{\rm{s}}}
+        = 0\\{R_{\rm{p}}} = 1.0 \times {10^8}{\rm{ }}\Omega \end{array}\)</td>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 10\rm{ A}\\{I_0} = 1.0 \times {10^{ - 14}}\rm{ A}\\n = 1.0\\{R_{\rm{s}}}
+        = 0\\{R_{\rm{p}}} = 1.0 \times {10^8}{\rm{ }}\Omega \end{array}\)</td>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 10\rm{ A}\\{I_0} = 1.0 \times {10^{ - 16}}\rm{ A}\\n = 2.0\\{R_{\rm{s}}} =
+        0.0{\rm{ }}\Omega \\{R_{\rm{p}}} = 1.0 \times {10^8}{\rm{ }}\Omega
+        \end{array}\)</td>
+   </tr>
+  </table>
+
+  <table>
+   <tr>
+    <td>cell 5</u></p>
+    </td>
+    <td>cell 6</u></p>
+    </td>
+    <td>cell 7</u></p>
+    </td>
+   </tr>
+   <tr>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 10\rm{ A}\\{I_0} = 1.0 \times {10^{ - 16}}{\rm{ }}\rm{A}\\n =
+        1.0\\{R_{\rm{s}}} = 0.1{\rm{ }}\Omega \\{R_{\rm{p}}} = 1.0 \times
+        {10^8}{\rm{ }}\Omega \end{array}\)</td>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 10\rm{ A}\\{I_0} = 1.0 \times {10^{ - 16}}\rm{ A}\\n = 1.0\\{R_{\rm{s}}}
+        = 0.0{\rm{ }}\Omega \\{R_{\rm{p}}} = 0.01{\rm{ }}\Omega \end{array}\)</td>
+    <td>\(\begin{array}{l}{I_{{\rm{photo}}}}
+        = 12.6\rm{ A}\\{I_0} = 4.0 \times {10^{ - 15}}\rm{ A}\\n = 1.5\\
+        {R_{\rm{s}}} = 0.05{\rm{ }}\Omega \\{R_{\rm{p}}} = 0.5{\rm{ }}\Omega
+        \end{array}\)</td>
+    </tr>
+  </table>
+  <p>Determine the following device characteristics for each cell, including units:</p>
+    <ol class=prob1a>
+        <li class=prob1a>\({V_{{\rm{OC}}}}\) (open-circuit voltage)</li>
+        <li class=prob1a>\({I_{{\rm{SC}}}}\) (short-circuit current)</li>
+        <li class=prob1a>\({V_{\rm{m}}}\) (max.-power-point voltage)</li>
+        <li class=prob1a>\({I_{\rm{m}}}\) (max. power-point current)</li>
+        <li class=prob1a>\({P_{\rm{m}}}\) (max. power)</li>
+        <li class=prob1a>s\(FF\) (fill factor)</li>
+  </td>
+ </tr>
+</ol>
+</table>
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

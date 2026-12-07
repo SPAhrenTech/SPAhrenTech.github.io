@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "InstOp");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--section-->
+<li class=sec><span class=sec>Illumination (condenser) system</span></li>
+
+<p>Before (above) the sample, the purpose of electron lenses is
+to form the beam/probe that will illuminate the sample. Our electron source is
+macroscopic (100&apos;s of μm to ~mm), so the probe should be a significantly
+demagnified image of the source. The Wehnelt cap is the first lens to demagnify
+the source. The condenser lenses are the more conventional type of electromagnetic
+lenses discussed in the previous chapter. There are usually at least two, and
+as many as four condenser lenses. The role of the first of these, called C1, is
+primarily to make a demagnified image of the source. It is usually directly
+associated with the “Spot Size” setting on the microscope controls. The object
+for the C1 lens is the probe image formed by the Wehnelt. The image of the
+probe produced by C1 becomes more demagnified the stronger the lens is excited.
+We will see how this works later.</p>
+
+<p>After C1, the additional condenser lenses are needed to focus
+the demagnified probe on the sample (as a convergent beam), or change of the
+beam brightness/diameter (as a nearly parallel beam). The last of this set
+(usually C3) is directly controlled by the “Brightness” setting 
+(<a class="fig link" href="#OverUnderFocus"></a>). The C2 lens between
+these two enables additional optical control of the probe size and convergence
+angle. A condenser min-lens is often included, just slightly above the
+objective lens, for reasons we will see later.</p>
+
+<p>Consider that we may want to keep the magnified diameter of
+our illuminated area roughly the same over a wide range of magnification, say
+from 2 K\(\times\) to 1 M\(\times\), so that the beam current density on the viewing screen or
+camera is nearly constant. To achieve this, these condenser lens strengths must
+be continually changed over the magnification range. Often the C3 lens is
+controlled manually (with the “Brightness” knob) to suit the user&apos;s needs, and
+the others assume preset values.</p>
+
+<img class=fig id="OverUnderFocus" src="images/image001.png" alt="OverUnderFocus">
+<li class="fig caption" id_ref="OverUnderFocus">Illumination system and effect of “Brightness”.</li>
+
+<p>The crossover point moves up as the C3 lens excitation is
+increased. When the crossover is below the sample, C3 (we often say &quot;the
+beam&quot;) is underfocused; when above, C3 is overfocused.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Demagnification of source</span></li>
+
+<p>We derived the lens equation by considering an object of
+some lateral size. But if we draw a ray diagram where the object (such as the
+electron source) is indicated only by a point on the optic axis, rays on the
+back of the lens will also converge at a point, so how can we tell if the image
+is magnified or demagnified? We also found that the angular magnification is
+the inverse of the lateral magnification:</p>
+
+<p class=eqn>\(M = \cfrac{q}{p} =
+\cfrac{1}{{{M_\theta }}} = \cfrac{\theta }{{\theta'}}\)</p>
+
+<p>Looking at such a ray diagram (<a class="fig link" href="#SourceDemag"></a>), 
+we see that the angle of
+convergence is magnified (\({M_\theta } \gt 1\))
+when the image is closer to the lens plan than the object (i.e., \(q \lt p\)). So we can conclude that the
+lateral size is demagnified (\(M\lt 1\))
+in this case. </p>
+
+<p class=eqn>\(\theta '\gt\theta\Rightarrow q\lt p \Rightarrow M \lt 1\)</p>
+
+<p>For the lenses before (above) the sample, we then expect the
+images of the electron source to be closer to the lens than the objects they
+are focusing on (which may be images of the source from the preceding lens). In
+short, lateral demagnification requires angular magnification.</p>
+
+<img class=fig id="SourceDemag" src="images/image002.jpg" alt=SourceDemag>
+<li class="fig caption" id_ref="SourceDemag">Demagnification of the electron source.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Convergence angle and probe size</span></li>
+
+<p>Two primary characteristics of a convergent probe are the
+convergence angle, \(\alpha\), and the probe
+size. Let&apos;s assume the second condenser lens (C2) and the condenser mini-lens
+(CM) are both off (<a class="fig link" href="#ConvAngleProbeSize"></a>). There is a moveable condenser aperture associated with C3,
+which we refer to as just CA. A smaller CA radius gives a smaller convergence
+angle. But, as stated previously, a stronger C1 excitation gives a smaller
+probe (or “spot”) size. (With C2 off, we will need to adjust C3 slightly to
+keep the probe in focus when changing spot size.)</p>
+
+<img class=fig id="ConvAngleProbeSize" src="images/image003.png">
+<li class="fig caption" id_ref="ConvAngleProbeSize">Changes in probe size can be revealed by 
+changes in convergence angle.</li>
+
+<p>The C2 and CM give additional freedom to change \(\alpha\) and probe size. 
+(<a class="fig link" href="#AddnlCondLenses"></a>) Being so close to the
+sample, CM allows controlling the convergence angle electronically. We will
+show next that C2 allows even greater demagnification of the spot size than is
+possible with just C1. Since all of these lenses work in concert to produce the
+final probe, we usually just change them all in concert to reach desired
+settings of a and probe size.</p>
+
+<img class=fig id="AddnlCondLenses" src="images/image004.png" alt="AddnlCondLenses">
+<li class="fig caption" id_ref="AddnlCondLenses">Additional condenser lenses give greater control of \(\alpha\) and probe size.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Demagnification with C2 off vs. C2 on</span></li>
+
+<p>We now compare the size of the probe on the sample with C2
+on vs. C2 off. Say we have C1, C2, and C3 equally spaced by a distance \(L\) 
+(<a class="fig link" href="#C2OnOff"></a>). 
+If the C1 current is fixed, an image of
+the source is formed at a distance \(P\)
+above C2. The sample is at a distance Q below C3. For each of these lenses (if
+they are on), we can identify a particular object and image location on axis. </p>
+
+<p>First assume C2 is off. The object for C3 is the image
+formed at \({q_1}\) below C1, which is \(P\) above C2, so \({p_3} = P + L\). Its image is formed on the
+specimen at \({q_3} = Q\) below C3.</p>
+
+<img class=fig id="C2OnOff" src="images/image005.png" alt="C2OnOff">
+<li class="fig caption" id_ref="C2OnOff">Analysis of the role of C2.</li>
+
+<p>Next assume C2 is on: Its object is the image formed at \({q_1}\) below C1, 
+so \({p_2} = L - {q_1} = P\). Its image is \({q_2}\) below C2, which is the object for
+C3, which again produces an image at \({q_3} =
+Q\). In the diagram shown, the rays diverging from the source and
+converging at the probe do not change between the two cases, so these must be
+settings for which the probe size is the same for the two case.</p>
+
+<p>Using the preceding construction, we can find the C2
+excitation (i.e., its focal length \({f_2}\))
+when the net effect is a greater demagnification of the probe. With C2 off, if
+the size of the source is \(d\), the
+probe size is</p>
+
+<p class=eqn>\(d' = {M_3} \cdot d =
+\cfrac{{{q_3}}}{{{p_3}}} \cdot d = \cfrac{Q}{{P + L}} \cdot d\) </p>
+
+<p>So the magnification with C2 off is</p>
+
+<p class=eqn>\({M_{C2{\rm{ off}}}} = \cfrac{Q}{{P + L}}\) </p>
+
+<p>With C2 on, we use the lens equation to find its focal length:</p>
+
+<p class=eqn>\(\cfrac{1}{{{f_2}}} =
+\cfrac{1}{{{p_2}}} + \cfrac{1}{{{q_2}}} = \cfrac{1}{P} + \cfrac{1}{{{q_2}}}\)</p>
+
+<p>So the magnification produced by C2 is:</p>
+
+<p class=eqn>\({M_2} =
+\cfrac{{{q_2}}}{{{p_2}}} = \cfrac{{{q_2}}}{P} = \cfrac{1}{{\cfrac{P}{{{f_2}}} -
+1}}\) </p>
+
+<p>With C2 on, the magnification produced by C3 is</p>
+
+<p class=eqn>\({M_3} =
+\cfrac{{{q_3}}}{{{p_3}}} = \cfrac{Q}{{L - {q_2}}} = \cfrac{Q}{{L - \left(
+{\cfrac{1}{{\cfrac{1}{{{f_2}}} - \cfrac{1}{P}}}} \right)}}\)</p>
+
+<p>The final probe size depends on the product of these magnifications:</p>
+
+<p class=eqn>\(d' = {M_3} \cdot {M_2}
+\cdot d = \cfrac{Q}{{L \cdot P}} \cdot \cfrac{1}{{\cfrac{1}{{{f_2}}} -
+\cfrac{1}{L} - \cfrac{1}{P}}} \cdot d\)</p>
+
+<p>Thus, the magnification in this case is</p>
+
+<p class=eqn>\({M_{C2{\rm{ }}on}} =
+\cfrac{Q}{{L \cdot P}} \cdot \cfrac{1}{{\cfrac{1}{{{f_2}}} - \cfrac{1}{L} -
+\cfrac{1}{P}}}\) </p>
+
+<p>So when is \({M_{C2{\rm{on}}}}\lt {M_{C2{\rm{ off}}}}\)? We have</p>
+
+<p class=eqn>\(\cfrac{{\cancel{Q}}}{{L
+\cdot P}} \cdot \cfrac{1}{{\cfrac{1}{{{f_2}}} - \cfrac{1}{L} - \cfrac{1}{P}}}\lt
+\cfrac{{\cancel{Q}}}{{P + L}}\)</p>
+
+<p>or</p>
+
+<p class=eqn>\(\begin{array}{c}\\\cfrac{1}{P}
++ \cfrac{1}{L}\lt \cfrac{1}{{{f_2}}} - \cfrac{1}{L} - \cfrac{1}{P} \Rightarrow
+{f_2}\lt \cfrac{1}{2} \cdot {\cfrac{1}{ {\cfrac{1}{P} + \cfrac{1}{L}}}}
+\end{array}\) </p>
+
+<p>A shorter focal length corresponds to a stronger lens. So,
+when \({f_2}\) is less than the
+expression above, the size of a focused probe with C2 on will be less than with
+C2 off. (Notice that we also have to adjust C3 to keep the probe focused on the
+sample.)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Lens planes</span></li>
+
+<p>Certain planes normal to the optic axis of a lens play
+particularly important roles (<a class="fig link" href="#LensPlanes"></a>). We already mentioned the plane containing the
+object (assuming it is thin and flat), called the object plane. For the image,
+there is a corresponding image plane. The plane containing the focal point in
+front of the lens is the front focal plane; not a lot usually happens there.
+But the plane containing the focal plane behind the lens &mdash; the front focal
+point &mdash; is extremely important for TEM image and diffraction. That is because a
+diffraction pattern is formed there. In a sense, diffraction patterns are
+formed in any plane below the specimen, but the BFP is special, because all
+parallel rays incident on the front of the lens are focused into sharp spots in
+the BFP. So in the case of Bragg diffraction from a crystal, the scattering by
+a particular set of lattice planes appears as a sharp spot in the BFP. If we
+want to view an image of our sample, we focus the subsequent lens on the image
+plane. But if we want to view the diffraction pattern, we focus that lens on
+the BFP.</p>
+
+<img class=fig id="LensPlanes" src="images/image006.jpg" alt="LensPlanes">
+<li class="fig caption" id_ref="LensPlanes">Lens planes.</li>
+
+<p>How can we say the diffraction pattern forms in the BFP?
+Consider the triangles highlighted in the diagram below (<a class="fig link" href="#LensPlaneProof"></a>). The two green
+triangles are similar so</p>
+
+<p class=eqn>\(\cfrac{{x + r - R}}{s} =
+\cfrac{{M \cdot x + R}}{{q - s}}\) </p>
+
+<p>For rays parallel to the optic axis, we already showed</p>
+
+<p class=eqn>\(\cfrac{x}{f} = \cfrac{{M
+\cdot x}}{{q - f}}\) </p>
+
+<p>If we combine these and do some algebra, we find</p>
+
+<p class=eqn>\(\left( {\cfrac{1}{f} -
+\cfrac{1}{s}} \right) \cdot x = \left( {\cfrac{1}{s} - \cfrac{1}{q}} \right)
+\cdot r - \cfrac{1}{s} \cdot R\)</p>
+
+<p>A diffraction spot forms where all the rays originating from
+any position \(x\) on the sample, which
+are deflected by some radius \(r\) in
+the lens plane, cross. For example, the relation above must also hold for the
+blue triangles. This means \(R\) must be
+independent of \(x\), so \(s = f\). In other words, the diffraction pattern
+forms in the BFP. </p>
+
+<img class=fig id="LensPlaneProof" src="images/image007.png" alt="LensPlaneProof">
+<li class="fig caption" id_ref="LensPlaneProof">A diffraction pattern forms in the back-focal plane.</li>
+
+<p>The radius of the spot is \(R
+= \left( {1 - {f / q}} \right) \cdot r\). We know that \(r = p \cdot \tan \theta \), and of course </p>
+
+<p class=eqn>\(\cfrac{1}{p} + \cfrac{1}{q}
+= \cfrac{1}{f}\)</p>
+
+<p>Now we see that the radius of the spot is \(R = f \cdot \tan \theta \). The scale of a
+diffraction pattern is given by the camera length \(L\), where \({R/ L} = \tan \theta \). 
+So, apparently, the camera length of the lens is \(L = f\).</p>
+
+<!--section-->
+<li class=sec><span class=sec>Beam deflection and tilt</span></li>
+
+<p>So far, the types of lenses we have discussed primarily
+create magnetic fields that can be described as dipole fields. There are other
+types of lenses for alignment that affect higher-order magnetic poles.
+Deflecting or tilting the electron beam requires redirecting the beam asymmetrically
+about the optic axis. The types of lenses for this are generically called
+“deflection” coils. Each set of deflection coils has one opposing pair, one
+with the coil axis oriented along <i>x</i> and another pair with the axis along
+<i>y</i>. The <i>x</i> and <i>y</i> pairs each have their own currents that we
+can control. The primary result of changing these lenses is tilting the beam
+about <i>x</i> or <i>y</i>. But if we tilt the beam, somewhere lower in the
+column the beam will have been shifted, too. So to achieve either a pure tilt or
+a pure tilt, we need two sets of pairs of deflection coils.</p>
+
+<p>Consider two sets, called deflection coil 1 and 2 
+(<a class="fig link" href="#BeamDeflTilt"></a>). 
+If we want to deflect (shift) the beam, we need to tilt by some angle \(+\theta\), 
+with coil 1, then tilt back by
+angle \(-\theta\) with coil 2. So the
+beam sort of jogs to one side or the other between the two coils. Now it looks
+like the source still points in the same direction but is off to one side or
+the other. The exact amount of shift will depend on several factors, such as
+the distance between the coils.</p>
+
+<p>If we want to tilt the beam, but keep it in the same spot on
+the sample, we need to tilt by angle \(+\theta\) with coil 1, then tilt back by 
+\(-2\theta\) with coil 2. The apparent
+source seems to have been tilted by the angle \(-\theta\).</p>
+
+<img class=fig id="BeamDeflTilt" src="images/image008.png" alt="BeamDeflTilt">
+<li class="fig caption" id_ref="BeamDeflTilt">Pairs of deflection coils are used for both deflection 
+<i>and</i> tilt.</li>
+
+<p>The balancing of these currents for the condenser lens
+deflectors is a standard alignment procedure. Basically, “wobble” the beam tilt
+in imaging mode and adjust the tilt balance so there is no beam shift. Then
+wobble the beam shift in diffraction mode and adjust the shift balance so there
+is no shifting of the beam image (because a shift in the diffraction pattern corresponds
+to a tilt of the incident beam.)</p>
+
+<!--section-->
+<li class=sec><span class=sec>Scanning TEM</span></li>
+
+<p>We mentioned scanning TEM (STEM) before. This makes heavy
+use of the CL deflectors, primarily for shifting the beam very quickly across
+the specimen in a “raster” pattern. In fact, the optics below the specimen can
+be very minimal, if needed (<a class="fig link" href="#STEM"></a>). 
+If we do have the post-specimen lenses on, they
+should be focused on the diffraction pattern in the back focal plane of the
+objective lens. This pattern is directed onto one or more detectors, roughly in
+the same location as any TEM camera. Different geometries of detectors, such as
+on-axis or annular, will give different types of image contrast. The (apparent)
+distance to the detectors is the camera length, which is used to calibrate
+diffraction patterns.</p>
+
+<img class=fig id="STEM" src="images/image009.png" alt="STEM">
+<li class="fig caption" id_ref="STEM">Scanning TEM rasters a focused probe over the image area.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Bragg&apos;s law and lattice vectors</span></li>
+
+<p>We should take another look at Bragg&apos;s law (<a class="fig link" href="#BraggsLaw_g"></a>). 
+Diffraction really results from the presence of multiple paths for an electron to travel
+from a particular starting point to a particular ending point. With a parallel
+incident beam, an electron scattering off atoms on adjacent lattice planes will
+interfere constructively with itself if the path length difference is an
+integer multiple of the wavelengths. A simple construction then gives Bragg&apos;s
+law</p>
+
+<p class=eqn>\(2d\sin {\theta _B} = n\lambda \)</p>
+
+<p>But there is another thing worth noting here: The incident
+and diffracted beams have to make the angle \({\theta
+_B}\) w.r.t. the planes. This is called the Bragg condition. We define
+the reciprocal lattice vector (RLV) \({\bf{g}}\)
+for these planes as having length \({1 / d}\)
+and pointing normal to the planes, for reasons that will become evident later.</p>
+
+<p class=eqn>\({\bf{g}} = \left(
+{\cfrac{1}{d}} \right){\bf{\hat n}}\)</p>
+
+<img class=fig id="BraggsLaw_g" src="images/image010.jpg" alt=BraggsLaw_g>
+<li class="fig caption" id_ref="BraggsLaw_g">A reciprocal-lattice vector can be associated with 
+a set of Bragg planes.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Objective-aperture placement</span></li>
+
+<p>The objective aperture (OA) is mounted very close to the BFP
+of the objective lens. This allows us to include or exclude particular features
+of the diffraction pattern in or from the image (<a class="fig link" href="#OA_Placement"></a>). For a crystal, the features
+are sharp diffraction spots. The RLV \({\bf{g}}\)
+points from the reciprocal space origin, which corresponds to the undiffracted,
+or direct, beam, indicated by \(\mathit0\), to its corresponding diffraction spot,
+indicated by \(g\). If we add a small OA
+that only allows \(\mathit0\), the image is called a “bright-field” (BF) image. If
+the OA excludes \(\mathit0\), the image is called a “dark-field” DF image. If we
+allow \(\mathit0\) and several different beams (also called reflections), and we
+use very high magnification, the image is called a “high-resolution lattice”
+(HR) image. If someone mentions high-resolution TEM, this is what they are
+talking about.</p>
+
+<img class=fig id="OA_Placement" src="images/image011.jpg" alt="OA_Placement">
+<li class="fig caption" id_ref="OA_Placement">Placement of the OA for different imaging modes.</li>
+
+<p>OAs come in many sizes and styles, but usually in sets of
+four or eight. Hitachi uses four holes in a thin Mo foil mounted on a metal
+strip (<a class="fig link" href="#OA_Strip"></a>). The strip moves in or out to select one of the four, or no, aperture.
+Other manufacturers allow changing the individual OAs separately. Non-circular
+OAs are not common, but also have certain applications.</p>
+
+<img class=fig id="OA_Strip" src="images/image012.jpg" alt="OA_Strip">
+<li class="fig caption" id_ref="OA_Strip">OA strip used on a Hitachi TEM.</li>
+
+<!--section-->
+<li class=sec><span class=sec>TEM operational modes</span></li>
+
+<p>Forget all the details about the condenser system and even
+the OL. Let&apos;s say our OA is an ideal lens slightly below the sample. Assume
+our sample is a crystal (<a class="fig link" href="#TEM_Modes"></a>). In a cross-sectional view, we see that the sample may
+have to be tilted to reach the Bragg condition. In BF, we may let only the
+direct beam pass through the OA, which is centered on the optic axis, but we
+prob1ably want to tilt our sample near the Bragg condition for some reflection g
+to get good contrast. This is called a <i>two-beam condition</i>. In this case,
+strongly diffracting features will appear darker; the vacuum (no sample) will
+appear bright.</p>
+
+<p>Let&apos;s say we want to use the same reflection \(g\) to
+form a DF image. In fact, it is best to keep the OA on the optic axis, but to
+tilt the beam so that \(- g\) (instead
+of \(g\)) passes through the OA to form
+the image. This is achieved by tilting the beam by \(2{\theta _B}\) to reach the Bragg condition
+for \( - g\). We still have a two-beam
+condition, and the image is formed with rays centered on the optic axis. (More
+on this later.)</p>
+
+<p>An HR lattice image is really an interference pattern of two
+or more beams that reveal intensity arising from the planes within a crystal.
+The intersection of non-parallel planes is sometimes interpreted as atomic
+resolution, but this is somewhat misleading. Nonetheless, HR lattice imaging is
+one of the most powerful and exciting modes of operation of the TEM. Usually,
+the image formation is closely related to BF imaging, with no beam tilt and \(\mathit0\)
+centered in the OA, with contributions from several low-angle diffracted beams,
+which suggests a high-symmetry, low-index zone axis specifying the orientation.
+But there are many variations possible on this approach.</p>
+
+<img class=fig id="TEM_Modes" src="images/image013.png" alt="TEM_Modes">
+<li class="fig caption" id_ref="TEM_Modes">Common TEM imaging and diffraction modes.</li>
+
+<p>The standard mode of diffraction in the TEM is selected-area
+diffraction. A trick is used in selected-area diffraction patterns (DP) to
+actually select the area: Instead of trying to put an aperture very close to
+the sample, we put the SA aperture in the first image plane of the objective
+lens. For all intents and purposes, this accomplishes the same goal, and also
+allows us to use bigger apertures than we would otherwise, since the image is magnified.
+To really see how the pattern is generated, we should notice that, in
+diffraction mode, the next lens in the TEM &mdash; usually called the intermediate
+lens (IL) &mdash; must be focused on the BFP of the OL.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Bright- and dark-field imaging methods</span></li>
+
+<p>The exact placement of the OA in the BFP of the OL
+determines the type of image formed. It is a fairly tight space, and fine
+corrections can make a big difference. The SADP displays the OL BFP, so we
+usually do any adjusting in SA mode (<a class="fig link" href="#BF_DF_Methods"></a>). 
+Say we initially have \(\mathit0\)on the optic axis,
+with \(g\) at the Bragg condition. It is a general principal that, for every \(g\), 
+there must be a \(- g\), only in this orientation, \(-g\) is not at the Bragg condition, so it
+is fairly faint. Let&apos;s assume the beam is initially oriented parallel to the
+optic axis.</p>
+
+<p>To form the \(g\)-BF
+image, we place a small OA around \(\mathit0\). Without changing any beam tilt,
+switch to imaging mode. Then take out the SA to view the image. Shifting the
+beam, focusing C3, or focusing the OL a little, are all fine now.</p>
+
+<p>Again looking at the SADP, a quick way to form the \(g\)-DF
+image is evident: Just slide the OA over to \(g\), then switch to imaging
+mode. We will have the same two-beam condition as in BF. The problem is that we
+are imaging with a beam that is off of the optic axis. When we try to focus the
+OL, the image will swing back and forth. Further the lens suffers aberrations
+at these higher angles.</p>
+
+<img class=fig id="BF_DF_Methods" src="images/image014.jpg" alt="BF_DF_Methods">
+<li class="fig caption" id_ref="BF_DF_Methods">BFP configuration of BF and DF imaging modes.</li>
+
+<p>The best way to form a \(g\)-DF image is actually form a \(- g\)-DF, 
+which is essentially the same thing. 
+Having set up a \(g\)-BF image, we tilt the beam to bring \(- g\) onto the optic axis, where we have
+already centered our OA. (Fortunately, the TEM can save different beam tilt
+settings, so we don&apos;t have to mess up our existing alignment.) Switch to
+imaging mode to view the centered DF image. The image should be fairly high
+quality and stay stationary when focusing.</p>
+
+<p>Let&apos;s take one more look at how to form a centered DF image
+for a crystal sample (<a class="fig link" href="#BF_DF_RayDiags"></a>). Here the beam is tilted so that the scattered beam used
+for imaging is on axis. The nice thing is, if we set up a <i>g</i>-BF image, we
+can form a \(- g\)-DF with little
+effort, and the difference between \(g\) and \(- g\) in this context is usually not
+important.</p>
+
+<img class=fig id="BF_DF_RayDiags" src="images/image015.jpg" alt="BF_DF_RayDiags">
+<li class="fig caption" id_ref="BF_DF_RayDiags">Simplified ray diagrams for BF and DF imaging.</li>
+
+<!--section-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>A TEM is equipped with a three-lens condenser
+	system, with the three thin, ideal lenses equally spaced by \(L = 8.0\;\rm{cm}\). The first crossover
+	(source) is formed by C1 at \(P = 6.0\;\rm{cm}\) above C2. The final image (probe) is formed at 
+	\(Q = 7.0\;\rm{cm}\) below C3. Find the following:</li>
+	<ol class=prob1a>
+	<li class=prob1a>The net magnification \(M\) with C2 off;</li>
+  	<li class=prob1a>The focal length \({f_3}\) of C3 with C2 off;</li>
+  	<li class=prob1a>The focal length \({f_2}\) of C2, such that \(M'\)(the net
+  		magnification with C2 on) is 10% of \(M\) [the net magnification with C2 off, from (a), 
+		i.e., \(M' = r \cdot M\), where \(r = 0.10\)].</li>
+  	<li class=prob1a>The focal length \({f_3}\) of C3 for the condition in c).</li>
+	</ol><!--prob1a--->
+</ol><!--prob1--->
+</div><!--probs--->
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>
+

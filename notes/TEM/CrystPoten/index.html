@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "CrystPoten");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Delta function</span></li>
+<p>We need some mathematical tools
+to develop a physical theory of electron diffraction from crystal. Ideal
+crystals are infinite things, so there will be some infinities lingering about.
+Usually, the infinite quantity only exists at a point in space - either direct
+or reciprocal - so we get finite numbers for things that we measure. And when
+we adjust our theory later for real, imperfect crystals, the infinite things
+become finite.</p>
+
+<p>A delta function \(\delta
+\left( x \right)\) (sometimes called a Dirac delta function), is
+positive infinity at just one place on the number line, where \(x = 0\); it is zero everywhere else. But
+this is a somewhat intractable definition. A better definition is based on its
+“sampling property”. That is, whenever another function, such as \(f\left( x \right)\), is multiplied by \(\delta \left( x \right)\) and integrated
+over all \(x\), the result is \(f\left( 0 \right)\).</p>
+
+<p class=eqn>\(f\left( 0 \right) =
+\int_{x = - \infty }^\infty {f\left( x \right) \cdot \delta \left( x \right)
+\cdot dx} \)</p>
+
+<p>So, say \(f\left( x \right)
+= 1\). We can immediately notice a general property of \(\delta \left( x \right)\):</p>
+
+<p class=eqn>\(1 = \int_{x = -
+\infty }^\infty {\delta \left( x \right)dx} \)</p>
+
+<p>The integral from \( -
+\infty \) to \( + \infty \) can
+be thought of as a limit:</p>
+
+<p class=eqn>\(\int_{x = - \infty
+}^\infty {} \to \begin{array}{*{20}{c}}{\lim }\\{L \to \infty
+}\end{array}\int_{x = - L}^L {} \)</p>
+
+<p>Delta functions are sometimes called “unit impulse
+functions” (<a class="fig link" href="#Fig_Delta"></a>).</p>
+
+<img class=fig id="Fig_Delta" src="images/image001.jpg" alt="Fig_Delta">
+<li class="fig caption" id_ref="Fig_Delta">Delta function.</li>
+
+<li class=sec><span class=sec>Fourier transform</span></li>
+<p>The Fourier transform \(f\left(
+k \right)\) of a function \(f\left( x
+\right)\) can be thought of as its frequency representation. The Fourier
+transform is invertible, so we can get \(f\left(
+x \right)\) back from \(f\left( k
+\right)\).</p>
+
+<p class=eqn>\(\begin{array}{l}
+f\left(k \right) &= &	\int_{x = - \infty }^\infty {f\left( x \right)\cdot{{\rm{e}}^{ - 2\pi ikx}}dx}
+	= \Im \left[ {f\left( x \right)} \right]{\text{, Fourier transform}}\\
+f\left( x \right) &= &\int_{k = - \infty }^\infty {f\left( k\right)\cdot{{\rm{e}}^{2\pi ikx}}dk}
+	= {\Im ^{ - 1}}\left[ {f\left( k \right)}\right]{\text{, inverse Fourier transform}}
+\end{array}\)</p>
+
+<p>We are using the \(\Im \)
+and \({\Im ^{ - 1}}\) symbols to
+represent the Fourier transform and inverse Fourier transform operations, which
+are both linear, meaning that \(\Im \left[
+{{\alpha _1}{f_1} + {\alpha _2}{f_2}} \right] = {\alpha _1}\Im \left[ {{f_1}}
+\right] + {\alpha _2}\Im \left[ {{f_2}} \right]\) for any functions \({f_1}\) and \({f_2}\)
+and coefficients \({\alpha _1}\) and \({\alpha _2}\).</p>
+
+<p>Here is an example:</p>
+
+<p class=eqn>\(f\left( x \right) =
+\delta \left( {x - a} \right) \Rightarrow f\left( k \right) = {{\rm{e}}^{ -
+2\pi ika}}\)</p>
+
+<p>Notice that the delta function can be written as:</p>
+
+<p class=eqn>\(\delta \left( x
+\right) = {\Im ^{ - 1}}\left( 1 \right) = \int_{k = - \infty }^\infty
+{{{\rm{e}}^{2\pi ikx}}dk} \)</p>
+
+<p>Here is another example with two delta functions:</p>
+
+<p class=eqn>\(f\left( x \right) =
+\cfrac{1}{2}\left[ {\delta \left( {x - a} \right) + \delta \left( {x + a}
+\right)} \right] \Rightarrow f\left( k \right) = \cos \left( {2\pi ka} \right)\)</p>
+
+<li class=sec><span class=sec>Convolution theorem</span></li>
+<p>Convolutions of two functions show up when every point in
+one function is modified by another function:</p>
+
+<p class=eqn>\({f_1}\left( x
+\right)*{f_2}\left( x \right) = \int\limits_{x' = - \infty }^\infty
+{{f_1}\left( {x'} \right)} \cdot{f_2}\left( {x - x'} \right)dx'\)</p>
+
+<p>Say we know the Fourier transforms of the two functions</p>
+
+<p class=eqn>\({f_1}\left( k \right)
+= \Im \left\{ {{f_1}\left( x \right)} \right\}\), \({f_2}\left( k \right) = \Im \left\{ {{f_2}\left( x
+\right)} \right\}\)</p>
+
+<p>The convolution theorem states that the Fourier transform of
+their convolution equals the product of their Fourier transforms:</p>
+
+<p class=eqn>\(\Im \left\{
+{{f_1}\left( x \right)*{f_2}\left( x \right)} \right\} = {f_1}\left( k \right)
+\cdot {f_2}\left( k \right)\)</p>
+
+<li class=sec><span class=sec>Three-dimensional versions</span></li>
+<p>The Fourier transform of a 3-D function \(f\left( {\bf{r}} \right)\) and the inverse
+FT are</p>
+
+<p class=eqn>\(f\left( {\bf{k}}
+\right) = \begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\int_{\bf{r}}^V {f\left( {\bf{r}} \right)\cdot{{\rm{e}}^{ - 2\pi
+i{\bf{k}} \cdot {\bf{r}}}}\cdot{d^3}r} \), \(f\left(
+{\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim }\\{\Omega \to \infty
+}\end{array}\int_{\bf{k}}^\Omega {f\left( {\bf{k}} \right)\cdot{{\rm{e}}^{2\pi
+i{\bf{k}} \cdot {\bf{r}}}}\cdot{d^3}k} \)</p>
+
+<p>In 3-D, the delta function can still be written as an
+integral, and has the sampling property</p>
+
+<p class=eqn>\(\delta \left( {\bf{r}}
+\right) = \begin{array}{*{20}{c}}{\lim }\\{\Omega \to \infty
+}\end{array}\int_{\bf{k}}^\Omega {{{\rm{e}}^{2\pi i{\bf{k}} \cdot
+{\bf{r}}}}\cdot{d^3}k} \),
+\(f\left({{{\bf{r}}_0}} \right) = \begin{array}{*{20}{c}}{\lim }\\{V \to \infty
+}\end{array}\int_{\bf{r}}^V {f\left( {\bf{r}} \right)\cdot\delta \left( {{\bf{r}} -
+{{\bf{r}}_0}} \right)\cdot{d^3}r} \)</p>
+
+<p>The convolution of two 3-D functions is</p>
+
+<p class=eqn>\({f_1}\left( {\bf{r}}
+\right)*{f_2}\left( {\bf{r}} \right) = \begin{array}{*{20}{c}}{\lim }\\{V \to
+\infty }\end{array}\int\limits_{{\bf{r'}}}^V {{f_1}\left( {{\bf{r'}}}
+\right)\cdot{f_2}\left( {{\bf{r}} - {\bf{r'}}} \right)\cdot{d^3}r'} \)</p>
+
+<p>The convolution theorem in 3-D becomes</p>
+
+<p class=eqn>\(\Im \left\{ {{f_1}\left(
+{\bf{r}} \right)*{f_2}\left( {\bf{r}} \right)} \right\} = {f_1}\left( {\bf{k}}
+\right) \cdot {f_2}\left( {\bf{k}} \right)\)</p>
+
+<li class=sec><span class=sec>Periodic functions</span></li>
+<p>A Fourier series is a the representation of a periodic
+function by an infinite sum of harmonics:</p>
+
+<p class=eqn>\(f\left( {\bf{r}}\right) 
+= \sum\nolimits_{hkl} {{f_{hkl}}\cdot{{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}} \cdot
+{\bf{r}}}}} \)</p>
+
+<p>The periodicity is guaranteed:</p>
+
+<p class=eqn>\(\begin{array}{l}
+f\left({{\bf{r}} + {{\bf{r}}_{uvw}}} \right) &= &\sum\nolimits_{hkl}
+	{{f_{hkl}}\cdot{{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}} \cdot \left( {{\bf{r}} +
+	{{\bf{r}}_{uvw}}} \right)}}} \\
+&= &\sum\nolimits_{hkl} {{f_{hkl}}\cdot{{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}} \cdot 
+	{\bf{r}}}} \cdot {{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}}
+	\cdot {{\bf{r}}_{uvw}}}}} \\
+&= &\sum\nolimits_{hkl} {{f_{hkl}}\cdot{{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}} \cdot {\bf{r}}}} \cdot 
+	\left( 1 \right)} \\
+f\left( {{\bf{r}} + {{\bf{r}}_{uvw}}} \right) &= &f\left( {\bf{r}} \right)\end{array}\)</p>
+
+<p>When discussing crystals, we know we will be summing over
+the RLVs by permuting the indices \(\left(
+{hk\ell } \right)\) among all integers, so we can adopt a shorthand
+notation:</p>
+
+<p class=eqn>\(f\left( {\bf{r}}
+\right) = \sum\nolimits_{hkl} {{f_{hkl}}\cdot{{\rm{e}}^{2\pi i{{\bf{g}}_{hkl}} \cdot{\bf{r}}}}}
+= \sum\nolimits_{\bf{g}} {{f_{\bf{g}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} \)</p>
+
+<p>In other words, the sum over the RLVs is an abbreviation for
+the sum over Miller indices:</p>
+
+<p class=eqn>\(\sum\nolimits_{hkl}{} \to \sum\nolimits_{\bf{g}}{} \)</p>
+
+<li class=sec><span class=sec>Another delta function</span></li>
+<p>It makes thinks clearer if we define another delta function
+to use in reciprocal space</p>
+
+<p class=eqn>\(\Delta \left( k
+\right) \equiv \begin{array}{*{20}{c}}{\lim }\\{L \to \infty }\end{array}\left(
+{\int\limits_x^L {{{\rm{e}}^{ - 2\pi ikx}}dx} } \right) = \left\{
+\begin{array}{l}\infty ,{\rm{ }}k = 0\\0{\text{, otherwise}}\end{array} \right.\)</p>
+
+<p>The 3-D version looks like</p>
+
+<p class=eqn>\(\Delta \left( {\bf{k}}
+\right) \equiv \begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left(
+{\int\limits_{\bf{r}}^V {{{\rm{e}}^{ - 2\pi i{\bf{k}} \cdot {\bf{r}}}}{d^3}r} }
+\right) = \left\{ \begin{array}{l}\infty ,{\rm{ }}{\bf{k}} =
+{\bf{0}}\\0{\text{, otherwise}}\end{array} \right.\)</p>
+
+<p>It is often more useful to define a normalized, discrete version</p>
+
+<p class=eqn>\({\Delta _{\bf{k}}}
+\equiv \begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left(
+{\cfrac{1}{V}\int\limits_{\bf{r}}^V {{{\rm{e}}^{ - 2\pi i{\bf{k}} \cdot
+{\bf{r}}}}{d^3}r} } \right) = \left\{ \begin{array}{l}1,{\rm{
+}}{\bf{k}} = {\bf{0}}\\0{\text{, otherwise}}\end{array} \right.\)</p>
+
+<p>This form avoids the puzzling infinities.</p>
+
+<li class=sec><span class=sec>Proof of convolution theorem</span></li>
+<p>Do you need proof of the convolution theorem? Here it is:</p>
+
+<p class=eqn>\(\begin{array}{l}
+g\left(x \right) &= &f\left( x \right) * h\left( x \right) = \int\limits_{x'} {dx'f\left( {x'} \right)h\left( {x - x'} \right)}\\
+g\left( k \right) &= &\Im\left\{ {g\left( x \right)} \right\} = \int\limits_x^{} {dxg\left( x\right){e^{ - 2\pi ikx}}} \\
+&= &\int\limits_x^{} {dx\left[{\int\limits_{x'} {dx'f\left( {x'} \right)h\left( {x - x'} \right)} }\right]{e^{ - 2\pi ikx}}} \\
+&= &\int\limits_x^{} {dx{\rm{}}\int\limits_{x'} {dx'\left[ {\int\limits_{k'} {dk'f\left(
+	{k'} \right){\rm{e}^{2\pi ik'x'}}} } \right]\left[ {\int\limits_{k''} {dk''h\left( {k''} \right){e^{2\pi ik''\left( {x - x'} \right)}}} } \right]} {\rm{e}^{ - 2\pi ikx}}} \\
+&= &\int\limits_{k'} {dk'\int\limits_{k''} {dk''f\left( {k'} \right)h\left( {k''} \right)\int\limits_{x'} {dx'{\rm{e}^{ -
+	2\pi i\left( {k'' - k'} \right)x'}}} \int\limits_x {dx{\rm{e}^{ - 2\pi i\left( {k - k''} \right)x}}} } } \\
+&= &\int\limits_{k'} {dk'\int\limits_{k''}{dk''{\rm{ }}f\left( {k'} \right)h\left( {k''} \right)\Delta \left( {k'' - k'}\right)\Delta \left( {k - k''} \right)} } \\
+&= &\int\limits_{k''} {dk''f\left( {k''} \right)h\left( {k''} \right)\Delta \left( {k - k''} \right)}\\
+g\left( k \right) &= &f\left( k \right) \cdot h\left( k \right)\end{array}\)</p>
+
+<li class=sec><span class=sec>Fourier components</span></li>
+<p>Say we define a normalized Fourier transform using the
+method for defining \({\Delta _{\bf{k}}}\):</p>
+
+<p class=eqn>\({f_{\bf{k}}} =
+\begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left\{
+{\cfrac{1}{V}\int\limits_{\bf{r}}^V {f\left( {\bf{r}} \right){{\rm{e}}^{ - 2\pi
+i{\bf{k}} \cdot {\bf{r}}}}{d^3}r} } \right\}\)</p>
+
+<p>Assume \(f\left( {\bf{r}}\right)\) is periodic. Then</p>
+
+<p class=eqn>\(f\left( {\bf{r}}
+\right) = \sum\nolimits_{\bf{g}} {{f_{\bf{g}}}{{\rm{e}}^{2\pi i{\bf{g}} \cdot
+{\bf{r}}}}} \)</p>
+
+<p>Evaluating the \({f_{\bf{k}}}\) gives:</p>
+
+<p class=eqn>\(\begin{array}{l}
+{f_{\bf{k}}} &= &\begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left[
+	{\cfrac{1}{V}\int\limits_{\bf{r}}^V {\left( {\sum\nolimits_{\bf{g}} {{f_{\bf{g}}}{{\rm{e}}^{2\pi i{\bf{g}}
+	\cdot {\bf{r}}}}} } \right)\cdot{\rm{e}^{ - 2\pi i{\bf{k}} \cdot{\bf{r}}}}\cdot{d^3}r} } \right]\\
+&= &\sum\nolimits_{\bf{g}} {f_{\bf{g}}\cdot \left\{
+	{\begin{array}{*{20}{c}}{\lim }\\{V \to \infty }\end{array}\left[
+	{\cfrac{1}{V}\int\limits_{\bf{r}}^V {{{\rm{e}}^{2\pi i\left( {{\bf{g}} -
+	{\bf{k}}} \right) \cdot {\bf{r}}}}\cdot{d^3}r} } \right]} \right\}} \\
+{f_{\bf{k}}} &= &\sum\nolimits_{\bf{g}} {{f_{\bf{g}}} \cdot {\Delta _{{\bf{g}} - {\bf{k}}}}}
+\end{array}\)</p>
+
+<p>In other words, for a periodic function, the Fourier
+coefficients for the RLVs are the only non-zero Fourier components.</p>
+
+<li class=sec><span class=sec>Fourier components of crystal potential</span></li>
+<p>The main function I have in mind in this discussion is the
+electrostatic potential of a crystal, or <i>crystal potential</i>, for short.
+The crystal potential can be written as:</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} \) </p>
+
+<p>We can make some generalizations about the \({\Phi _{\bf{g}}}\). Let&apos;s look at the
+complex conjugate of \(\Phi \left( {\bf{r}}
+\right)\):</p>
+
+<p class=eqn>\({\left[ {\Phi \left(
+{\bf{r}} \right)} \right]^*} = \sum\nolimits_{\bf{g}} {{{\left( {{\Phi
+_{\bf{g}}}} \right)}^*}\cdot{{\rm{e}}^{ - 2\pi i{\bf{g}} \cdot {\bf{r}}}}} \)</p>
+
+<p>It is usually a good starting point to assume \(\Phi \left( {\bf{r}} \right)\) is real. So</p>
+
+<p class=eqn>\(\begin{array}{l}
+\Phi\left( {\bf{r}} \right) &= &{\left[ {\Phi \left( {\bf{r}} \right)}\right]^*}\\
+\sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}}
+	\cdot {\bf{r}}}}} &= &\sum\nolimits_{\bf{g}} {{{\left( {{\Phi _{\bf{g}}}}
+	\right)}^*}\cdot{{\rm{e}}^{2\pi i\left( { - {\bf{g}}} \right) \cdot {\bf{r}}}}}\\
+\sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}} \cdot{\bf{r}}}}}
+	&= &\sum\nolimits_{\bf{g}} {{{\left( {{\Phi _{ - {\bf{g}}}}}
+	\right)}^*}\cdot{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \end{array}\)</p>
+
+<p>So if the crystal potential is real, we can always say:</p>
+
+<p class=eqn>\({\left( {{\Phi
+_{\bf{g}}}} \right)^*} = {\Phi _{ - {\bf{g}}}}\)</p>
+
+<p>Now let&apos;s look at what happens if we invert the crystal
+about the origin</p>
+
+<p class=eqn>\(\Phi \left( { -
+{\bf{r}}} \right) = \sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{{\rm{e}}^{ - 2\pi
+i{\bf{g}} \cdot {\bf{r}}}}} \)</p>
+
+<p>If the origin is a center of inversion symmetry, then</p>
+
+<p class=eqn>\(\begin{array}{c}
+\Phi\left( {\bf{r}} \right) &= &\Phi \left( { - {\bf{r}}}\right)\\
+\sum\nolimits_{\bf{g}} {\Phi _{\bf{g}}^{}\cdot{{\rm{e}}^{2\pi i{\bf{g}}
+	\cdot {\bf{r}}}}} &= &\sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{{\rm{e}}^{ - 2\pi i{\bf{g}}
+	\cdot {\bf{r}}}}} \\\sum\nolimits_{\bf{g}} {\Phi
+_{\bf{g}}^{}\cdot{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} &=
+	&\sum\nolimits_{\bf{g}} {{\Phi _{ - {\bf{g}}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}} \cdot
+	{\bf{r}}}}} \end{array}\)</p>
+
+<p>So, if the crystal potential is “centrosymmetric”, we can say:</p>
+
+<p class=eqn>\({\Phi _{\bf{g}}} =
+{\Phi _{ - {\bf{g}}}}\)</p>
+
+<p>If the crystal potential is both real and centrosymmetric,
+then all of its Fourier coefficients are real:</p>
+
+<p class=eqn>\({\Phi _{\bf{g}}} =
+{\Phi _{ - {\bf{g}}}} = {\left( {{\Phi _{\bf{g}}}} \right)^*} =
+\rm{real}\left( { \in \Re } \right)\)</p>
+
+<li class=sec><span class=sec>Evaluating the crystal potential by convolution</span></li>
+<p>The tools introduced here so far are intended to make life
+easier. For example consider a periodic array of delta functions, located at
+the lattice points of a crystal:</p>
+
+<p class=eqn>\(X\left( {\bf{r}}
+\right) = \sum\nolimits_n {\delta \left( {{\bf{r - }}{{\bf{r}}_n}} \right)} \)</p>
+
+<p>Now take the electrostatic potential \(\phi \left( {\bf{r}} \right)\)of just one
+unit cell. The convolution of these gives the crystal potential:</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \phi \left( {\bf{r}} \right)*X\left( {\bf{r}} \right)\)</p>
+
+<p>In direct space, we get back the expected sum of potentials
+for all unit cells</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \sum\nolimits_n {\phi \left( {{\bf{r - }}{{\bf{r}}_n}} \right)} \)</p>
+
+<p>The advantage comes in reciprocal space, where we can use
+the convolution theorem (<a class="fig link" href="#Fig_ConvulThm"></a>)</p>
+
+<p class=eqn>\(\Im \left[ {\Phi \left(
+{\bf{r}} \right)} \right] = \Im \left[ {\phi \left( {\bf{r}} \right)} \right]
+\cdot \Im \left[ {X\left( {\bf{r}} \right)} \right]\)</p>
+
+<img class=fig id="Fig_ConvulThm" src="images/image002.jpg" alt="Fig_ConvulThm">
+<li class="fig caption" id_ref="Fig_ConvulThm">Use of the convolution theorem to generate crystal potential.</li>
+
+<li class=sec><span class=sec>Crystal function (lattice sum)</span></li>
+<p>Can we say anything in particular about \(\Im \left[ {X\left( {\bf{r}} \right)} \right]\)?
+For an infinite crystal</p>
+
+<p class=eqn>\(X\left( {\bf{r}}
+\right) = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty }\end{array}\left[
+{\sum\nolimits_{n = 1}^N {\delta \left( {{\bf{r - }}{{\bf{r}}_n}} \right)} }
+\right]\)</p>
+
+<p>Its Fourier components are:</p>
+
+<p class=eqn>\(\begin{array}{l}
+{X_{\bf{k}}} &= 
+\begin{array}{c}{\lim }\\{V \to \infty }\end{array}
+\left\{{\cfrac{1}{V}\int\limits_{\bf{r}}^V {\begin{array}{{c}}{\lim }\\{N \to \infty }\end{array}
+\left[ {\sum\limits_{n = 1}^N {\delta \left( {{\bf{r}} - {{\bf{r}}_n}} \right)} } \right]
+{{\rm{e}}^{ - 2\pi i{\bf{k}} \cdot {\bf{r}}}}{d^3}r} } \right\}\\
+ &= \begin{array}{c}{\lim }\\{V \to \infty}\end{array}
+\left\{ {\cfrac{1}{V}\begin{array}{*{20}{c}}{\lim }\\{N \to \infty}\end{array}
+\left[ {\sum\limits_{n = 1}^N {{{\rm{e}}^{ - 2\pi i{\bf{k}} \cdot{{\bf{r}}_n}}}} } \right]} \right\}
+\end{array}\)</p>
+
+<p>We can just divide up space into unit-cell-sized regions,
+with one lattice point per region. If the unit cell volume is \(v\), then \(V
+= Nv\)</p>
+
+<p class=eqn>\({X_{\bf{k}}} =
+\begin{array}{*{20}{c}}{\lim }\\{N \to \infty }\end{array}\left(
+{\cfrac{1}{{Nv}}\sum\nolimits_{n = 1}^N {{{\rm{e}}^{ - 2\pi i{\bf{k}} \cdot
+{{\bf{r}}_n}}}} } \right) = \left\{\begin{array}{l}
+\cfrac{1}{v},&{\bf{k}} = {\text{an RLV}}\\
+0,&{\bf{k}} = {\text{otherwise}}\end{array} \right.\)</p>
+
+<p>So the Fourier series representation of the crystal function
+is very simple:</p>
+
+<p class=eqn>\(X\left( {\bf{r}}
+\right) = \sum\limits_{\bf{g}} {{X_{\bf{g}}}\cdot{{\rm{e}}^{2\pi i{\bf{g}} \cdot
+{\bf{r}}}}} = \left( {\cfrac{1}{v}} \right)\cdot\sum\limits_{\bf{g}}
+{{{\rm{e}}^{2\pi i{\bf{g}} \cdot {\bf{r}}}}} \)</p>
+
+<li class=sec><span class=sec>Unit-cell potentials</span></li>
+<p>The total crystal potential is a sum over unit-cell potentials:</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \begin{array}{*{20}{c}}{\lim }\\{N \to \infty }\end{array}\left[
+{\sum\nolimits_{n = 1}^N {\phi \left( {{\bf{r - }}{{\bf{r}}_n}} \right)} }
+\right]\)</p>
+
+<p>We can usually assume that the unit-cell potential is a sum
+over atomic potentials, with atoms located at their appropriate positions in
+the unit cell:</p>
+
+<p class=eqn>\(\phi \left( {\bf{r}}
+\right) = \sum\limits_{m{\text{ atoms}}} {{\phi ^{\left( m \right)}}\left( {{\bf{r
+- }}{{\bf{d}}^{\left( m \right)}}} \right)} \)</p>
+
+<p>We argued that the individual potentials for isolated atoms
+had spherical symmetry. So</p>
+
+<p class=eqn>\({\phi ^{\left( m
+\right)}}\left( g \right) = 4\pi \int\limits_{r = 0}^\infty {{r^2}{\phi
+^{\left( m \right)}}\left( r \right)\cfrac{{\sin \left( {2\pi gr}
+\right)}}{{2\pi gr}}dr} \)</p>
+
+<p>Thus, the Fourier transform of the unit-cell potential is:</p>
+
+<p class=eqn>\( \begin{array}{l} 
+\phi \left( {\bf{g}}\right) 
+&= \begin{array}{c}{\lim }\\{V \to \infty }\end{array}\left\{
+{\int\limits_{\bf{r}}^V {\left[ {\sum\limits_{m{\text{ atoms}}} {{\phi ^{\left( m
+\right)}}\left( {{\bf{r - }}{{\bf{d}}^{\left( m \right)}}} \right)} }
+\right]{{\rm{e}}^{ - 2\pi i{\bf{g}} \cdot {\bf{r}}}}{d^3}r} } \right\} \\
+&=\sum\limits_{m{\text{ atoms}}} {{\phi ^{\left( m \right)}}\left( g
+\right){{\rm{e}}^{ - 2\pi i{\bf{g}} \cdot {{\bf{d}}^{\left( m \right)}}}}} 
+\end{array}\)</p>
+
+<p>The sign on the exponent of the phase factor is sometimes
+opposite by convention. Please bear with me. We saw that \(\Phi \left(
+{\bf{r}} \right)\) is the convolution</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \phi \left( {\bf{r}} \right)*X\left( {\bf{r}} \right)\)</p>
+
+<p>so \({\Phi _{\bf{g}}}\)
+is the product:</p>
+
+<p class=eqn>\({\Phi _{\bf{g}}} = \phi \left( {\bf{g}} \right) \cdot {X_{\bf{g}}}\)</p>
+
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>Obtain expressions for the following: (Show your work.)</li>
+<ol  class=prob1a>
+  <li class=prob1a>\(\Im \left\{ {\delta \left( {x + 4a} \right)} \right\}\)</li>
+  <li class=prob1a>\({\Im ^{ - 1}}\left\{ {{{\rm{e}}^{{{ - \pi ika} \mathord{\left/{\vphantom {{ - \pi ika} 3}} \right. } 3}}}} \right\}\)</li>
+  <li class=prob1a>\(\sin \left( {3\pi x}/2 \right) * \delta \left( {x - 1} \right)\)</li>
+</ol>
+</ol>
+</div>
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "IndexDiffPatt");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--section-->
+<li class=sec><span class=sec>Allowed reflections</span></li>
+
+<p>Here is a summary of what we found for cubic systems: For
+sc, we can have any integer set of Miller indices \(hk\ell \). For bcc, the
+only allowed reflections have \(h + k + \ell \) even; the rest are absent. For
+fcc, we must have \(hk\ell \) either all even or all odd (<a class="tbl link" href="#AllowedRef"></a>). 
+It seems like the loss of some reflections should cause an increase somewhere else.</p>
+
+<li class="tbl caption" id_ref="AllowedRef">Allowed reflections for cubic crystals.</li>
+<table class=tbl id="AllowedRef">
+<tr>
+    <th>\(h\)</th>
+    <th>\(k\)</th>
+    <th>\(\ell\)</th>
+    <th>\({h^2} + {k^2} + {\ell ^2}\)</th>
+    <th><i>sc</i></th>
+    <th><i>bcc</i></th>
+    <th><i>fcc</i></th>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+    <td>1</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>2</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>1</td>
+    <td>1</td>
+    <td>3</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>0</td>
+    <td>0</td>
+    <td>4</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>1</td>
+    <td>0</td>
+    <td>5</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>1</td>
+    <td>1</td>
+    <td>6</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>2</td>
+    <td>0</td>
+    <td>8</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>2</td>
+    <td>1</td>
+    <td>9</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>2</td>
+    <td>2</td>
+    <td>12</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>0</td>
+    <td>0</td>
+    <td>9</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>1</td>
+    <td>0</td>
+    <td>10</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>1</td>
+    <td>1</td>
+    <td>11</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>2</td>
+    <td>0</td>
+    <td>13</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>2</td>
+    <td>1</td>
+    <td>14</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>2</td>
+    <td>2</td>
+    <td>17</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>3</td>
+    <td>0</td>
+    <td>18</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>3</td>
+    <td>1</td>
+    <td>19</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>3</td>
+    <td>2</td>
+    <td>22</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>3</td>
+    <td>3</td>
+    <td>27</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>0</td>
+    <td>0</td>
+    <td>16</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>1</td>
+    <td>0</td>
+    <td>17</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>1</td>
+    <td>1</td>
+    <td>18</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>2</td>
+    <td>0</td>
+    <td>20</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>2</td>
+    <td>1</td>
+    <td>21</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>2</td>
+    <td>2</td>
+    <td>24</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>3</td>
+    <td>0</td>
+    <td>25</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>3</td>
+    <td>1</td>
+    <td>26</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+ <tr>
+  <td>4</td>
+  <td>3</td>
+  <td>2</td>
+  <td>29</td>
+  <td>\(\checkmark\)</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+    <td>4</td>
+    <td>3</td>
+    <td>3</td>
+    <td>34</td>
+    <td>\(\checkmark\)</td>
+    <td>\(\checkmark\)</td>
+    <td></td>
+ </tr>
+</table>
+
+<p>For one thing, notice that when some reflections are absent,
+the structure factors of the rest are larger. For bcc, half of the possible \(hk\ell
+\) values correspond to absent reflections, but the \({F_{hk\ell }}\) for the
+rest are twice as big (compared to sc). Likewise, for fcc, only one-fourth of
+all possible sets of \(hk\ell \) values are all even or all odd, but the \({F_{hk\ell
+}}\) are four times bigger.</p>
+
+<p>Another way to compare is in terms of nearest-neighbor
+distances. For sc, atoms are only on the corners:</p>
+
+<p class=eqn>\(d_{{\rm{n - n}}}^{} = a\)</p>
+
+<p>For bcc, it&apos;s half of the body-diagonal distance, so</p>
+
+<p class=eqn>\(d_{{\rm{n - n}}}^{} = {{\sqrt 3 a} / 2} = 0.87a\)</p>
+
+<p>For fcc, it&apos;s half of the face-diagonal distance, so</p>
+
+<p class=eqn>\(d_{{\rm{n - n}}}^{} = {a / {\sqrt 2 }} = 0.71a\)</p>
+
+<p>For sc, the atomic concentration is</p>
+
+<p class=eqn>\(\rho  = {1 / {{a^3}}} = {1 / {d_{{\rm{n - n}}}^3}}\) </p>
+
+<p>For bcc, it&apos;s:</p>
+
+<p class=eqn>\(\rho  = {2 / {{a^3}}} = {{3\sqrt 3 } / {8d_{{\rm{n - n}}}^3
+= {{0.65} / {d_{{\rm{n - n}}}^3}}}}\)</p>
+
+<p>And for fcc, it&apos;s:</p>
+
+<p class=eqn>\(\rho  = {4 / {{a^3}}} = {{\sqrt 2 } / {d_{{\rm{n - n}}}^3 =
+{{1.41} / {d_{{\rm{n - n}}}^3}}}}\)</p>
+
+<p>If spherical atoms are packed in these arrangements so that
+they are just touching, the highest density (closest-packed) arrangement is
+fcc.</p>
+
+<!--section-->
+<li class=sec><span class=sec>The zone axis</span></li>
+
+<p>Take an arbitrary direct lattice vector:</p>
+
+<p class=eqn>\({{\bf{r}}_{uvw}} = u{{\bf{a}}_1} + v{{\bf{a}}_2} +
+w{{\bf{a}}_3}\)</p>
+
+<p>An an RLV:</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} = h{{\bf{b}}_1} + k{{\bf{b}}_2} + \ell
+{{\bf{b}}_3}\)</p>
+
+<p>The RLV is perpendicular to \(\left[ {uvw} \right]\) if:</p>
+
+<p class=eqn>\({{\bf{g}}_{hk\ell }} \cdot {{\bf{r}}_{uvw}} = hu + kv +
+\ell w = 0\)</p>
+
+<p>The vector \({{\bf{g}}_{hk\ell }} = {{\bf{g}}_{hk\ell }} -
+{\bf{0}}\) points from the reciprocal-space origin to the reciprocal-lattice
+point \(hk\ell \) (<a class="fig link" href="#FindZoneAxis"></a>). So \(hk\ell \) is in the ZOLZ for the zone axis \(\left[
+{uvw} \right]\). In other words, Laue zones are planes in the reciprocal
+lattice, which can be specified by the direct-lattice vector that they are
+perpendicular to. </p>
+
+<img class=fig id="FindZoneAxis" src="images/image001.png" alt="FindZoneAxis">
+<li class="fig caption" id_ref="FindZoneAxis">Navigating a zone-axis pattern.</li>
+
+<p>Take any two non-parallel RLVs, \({{\bf{g}}_1}\) and \({{\bf{g}}_2}\),
+perpendicular to \(\left[ {uvw} \right]\) (\({{\bf{g}}_1} \cdot
+{{\bf{r}}_{uvw}} = 0\) and \({{\bf{g}}_2} \cdot {{\bf{r}}_{uvw}} = 0\)). Now
+consider their difference vector:</p>
+
+<p class=eqn>\(\left( {{{\bf{g}}_2} - {{\bf{g}}_1}} \right) \cdot
+{{\bf{r}}_{uvw}} = 0\)</p>
+
+<p>So \({{\bf{g}}_2} - {{\bf{g}}_1}\) is also perpendicular to \(\left[
+{uvw} \right]\). Furthermore, if the corresponding indices are \({h_1}{k_1}{\ell
+_1}\)  and \({h_2}{k_2}{\ell _2}\), then \({{\bf{g}}_2} - {{\bf{g}}_1} = \left(
+{{h_2} - {h_1}} \right){{\bf{b}}_1} + \left( {{k_2} - {k_1}}
+\right){{\bf{b}}_2} + \left( {{\ell _2} - {\ell _1}} \right){{\bf{b}}_3}\), so
+the reciprocal-lattice point \({h_2} - {h_1},{k_2} - {k_1},{\ell _2} - {\ell
+_1}\) is also in the \(\left[ {uvw} \right]\) ZOLZ.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Finding the zone axis</span></li>
+
+<p>Again consider two non-parallel RLVs, \({{\bf{g}}_1}\) and \({{\bf{g}}_2}\),
+perpendicular to \(\left[ {uvw} \right]\). The cross-product \({{\bf{g}}_1}
+\times {{\bf{g}}_2}\)  must be parallel (or anti-parallel) to \(\left[ {uvw}
+\right]\). By convention, the zone axis vector points out of the page, towards
+the viewer (opposite to the direction of the incident beam.) When we take the
+cross-product of two RLVs, we will encounter the cross-products of the reciprocal-lattice
+basis vectors. This generates weird combinations that involve all three
+direct-lattice basis vectors:</p>
+
+<p class=eqn>\(\left( {{{\bf{a}}_i} \times {{\bf{a}}_j}} \right) \times
+\left( {{{\bf{a}}_j} \times {{\bf{a}}_k}} \right) = \left[ {\left(
+{{{\bf{a}}_i} \times {{\bf{a}}_j}} \right) \cdot {{\bf{a}}_k}}
+\right]{{\bf{a}}_j} = V{{\bf{a}}_j}\)</p>
+
+<p>We end up with:</p>
+
+<p class=eqn>\({{\bf{b}}_2} \times {{\bf{b}}_3} =
+\cfrac{{{{\bf{a}}_1}}}{V}\), \({{\bf{b}}_3} \times {{\bf{b}}_1} =
+\cfrac{{{{\bf{a}}_2}}}{V}\), and \({{\bf{b}}_1} \times {{\bf{b}}_2} =
+\cfrac{{{{\bf{a}}_3}}}{V}\)</p>
+
+<p>So we can write the cross-product of the RLVs fairly easily
+in terms of the direct-lattice basis vectors:</p>
+
+<p class=eqn>\({{\bf{g}}_1} \times {{\bf{g}}_2} = \cfrac{1}{V}\left|
+{\begin{array}{*{20}{c}}{{{\bf{a}}_1}}&amp;{{{\bf{a}}_2}}&amp;{{{\bf{a}}_3}}\\{{h_1}}&amp;{{k_1}}&amp;{{\ell
+_1}}\\{{h_2}}&amp;{{k_2}}&amp;{{\ell _2}}\end{array}} \right|\)</p>
+
+<p>If we only want to know the zone axis for a ZOLZ, we can
+take any two reflections that are not on a line containing <i>0</i>, and
+evaluate:</p>
+
+<p class=eqn>\(\left[ {uvw} \right]||\left[ {{k_1}{\ell _2} - {\ell
+_1}{k_2},{\ell _1}{h_2} - {h_1}{\ell _2},{h_1}{k_2} - {k_1}{h_2}} \right]\) </p>
+
+<!--section-->
+<li class=sec><span class=sec>Determining orientation</span></li>
+
+<p>If we know the structure type, but not the lattice
+parameter, we can still figure out the orientation of a selected-area
+diffraction pattern (which consists almost entirely of ZOLZ reflections), index
+the ZOLZ reflections, and then deduce the lattice parameter. Say we know the
+that the pattern below (<a class="fig link" href="#DetOrientation"></a>) is from an <i>fcc</i> crystal is fcc:</p>
+
+<img class=fig id="DetOrientation" src="images/image002.jpg" alt="fcc_110_unknown">
+<li class="fig caption" id_ref="DetOrientation">Find the orientation of a zone-axis pattern.</li>
+
+<p>It helps to measure the angles between at least two rows of
+reflections. We usually know which spot is <i>0</i>. (It must be there
+somewhere if it is a ZOLZ.) In this case, we see a horizontal row and a
+vertical row that are perpendicular to one another. Find the \({2 / d}\) values
+for the longest \({\bf{g}}\) vectors on the pattern that can be measured
+reliably. Then back out the d values for the lowest-order reflection in that
+row. For example, call the lowest-order horizontal reflection 1 and the
+lowest-order vertical reflection 2. We measure \({2 / {{d_1}}}\) and find \({d_1}
+= 0.208{\rm{ nm}}\). Then we measure \({4 / {{d_2}}}\) and find \({d_2} =
+0.293{\rm{ nm}}\). </p>
+
+<p>We know it&apos;s fcc, wo we take the ratio and square, knowing
+that, for cubic crystals, the squared ratio should be a rational fraction. So
+we try to assign Miller indices consistent with the fraction:</p>
+
+<p class=eqn>\({\left( {\cfrac{{{d_2}}}{{{d_1}}}} \right)^2} = 1.98
+\approx \cfrac{{{h_1}^2 + {k_1}^2 + {\ell _1}^2}}{{{h_2}^2 + {k_2}^2 + {\ell
+_2}^2}} = \cancel{{\cfrac{2}{1}}} = \cancel{{\cfrac{4}{2}}} =
+\cancel{{\cfrac{6}{3}}} = \cfrac{8}{4} = \cfrac{{{2^2} + {2^2} + {0^2}}}{{{2^2}
++ {0^2} + {0^2}}}\)</p>
+
+<p>Now we can say that the horizontal reflection is a {220} and
+the vertical reflection is a {200}. We need to find particular Miller indices
+consistent with these that lie in the same ZOLZ. In this case, \({{\bf{g}}_1}
+\cdot {{\bf{g}}_2} = 0\), so we assign: \(2\bar 20\) for reflection 1 and \(002\)
+for reflection 2.</p>
+
+<p>Now we can find the zone axis. No need to keep extra factors
+of 2:</p>
+
+<p class=eqn>\([uvw] = \left[ {\bar 1 \cdot 1 - 0 \cdot 0,1 \cdot 0 - 1
+\cdot 1,1 \cdot 0 - 0 \cdot 1} \right] = \left[ {\bar 1\bar 10} \right]\)</p>
+
+<p>Our zone axis is then \({\bf{B}} = \left[ {\bar 1\bar 10}
+\right]\)</p>
+
+<p>I would prefer not to have the double negative in the
+indices. Let&apos;s reconsider this choice:</p>
+
+<p>Let&apos;s make the change in indices \(2\bar 20 \to \bar 220\).
+Now the zone axis is found using:</p>
+
+<p class=eqn>\(\left[ {uvw} \right] = \left[ {1 \cdot 1 - 0 \cdot 0,0
+\cdot 0 - 1 \cdot \bar 1,\bar 1 \cdot 0 - 0 \cdot 1} \right] = \left[ {110}
+\right]\)</p>
+
+<p>So \({\bf{B}} = \left[ {110} \right]\), which I like better.</p>
+
+<p>Let&apos;s fill out some more indices, and try a few tricks.
+There is a spot halfway between 002 and \(\bar 220\) (<a class="fig link" href="#ReviseIndex"></a>):</p>
+
+<p class=eqn>\(\cfrac{1}{2}\left[ {\left( {002} \right) + \left( {\bar
+220} \right)} \right] = \left( {\bar 111} \right)\)</p>
+
+<p>Another spot is displaced from this new spot, \(\left( {\bar
+111} \right)\), by the vector connecting <i>0</i> to (002):</p>
+
+<p class=eqn>\(\left( {\bar 111} \right) + \left[ {\left( {002} \right) -
+\left( {000} \right)} \right] = \left( {\bar 113} \right)\)</p>
+
+<p>And so on and so forth, until we are satisfied. What is the
+spot opposite to \(\left( {2\bar 20} \right)\)?</p>
+
+<p class=eqn>\(\left( {000} \right) - \left[ {\left( {2\bar 20} \right) -
+\left( {000} \right)} \right] = \left( {\bar 220} \right)\)</p>
+
+<p>We don&apos;t always have to write (000), but it sometimes helps
+to keep track of what we are doing, especially when we get to indexing HOLZs!</p>
+
+<img class=fig id="ReviseIndex" src="images/image003.jpg" alt="ReviseIndex">
+<li class="fig caption" id_ref="ReviseIndex">It can useful to revise the indexing.</li>
+
+<p>We can figure out the lattice parameter now. For example, we
+know \({d_2} = {d_{002}} = {a / 2}\). So \(a = 2{d_{002}} = 0.586\;\rm{nm}\). Ah, yes. This is InP.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Powder pattern example: CdSe</span></li>
+
+<p>Powder patterns show rings instead of spots, so we can&apos;t
+rely as much on symmetry, but the measurements can be simpler. Take a ring
+pattern from a powder (<a class="fig link" href="#CdSePowder"></a>):</p>
+
+<img class=fig id="CdSePowder" src="images/image004.png" alt="CdSePowder">
+<li class="fig caption" id_ref="CdSePowder">Indexing a CdSe powder pattern.</li>
+
+<p>List the rings (<a class="tbl link" href="#CdSeRings"></a>), 
+measure \({2 / d}\) for each, then find the
+\(d\) spacings. (It&apos;s just usually a good idea.) </p>
+
+<li class="tbl caption" id_ref="CdSeRings">Measurements of powder CdSe diffraction rings.</li>
+<table class=tbl id="CdSeRings">
+<tr>
+    <th>ring</td>
+    <th>\({2 / d}\) (1/nm)</th>
+    <th>\(d\) (nm)</th>
+ </tr>
+ <tr>
+    <td>1</td>
+    <td>5.677</td>
+    <td>0.352</td>
+ </tr>
+ <tr>
+    <td>2</td>
+    <td>9.251</td>
+    <td>0.216</td>
+ </tr>
+ <tr>
+    <td>3</td>
+    <td>10.858</td>
+    <td>0.1842</td>
+ </tr>
+</table>
+
+<p>If we think it is cubic, we may want to measure the lattice
+parameter. We need to know some indices first. The squared ratios should be
+rational fractions:</p>
+
+<p class=eqn>\({\left( {\cfrac{{{d_2}}}{{{d_1}}}} \right)^2} = 2.66
+\approx \cfrac{8}{3} = \cfrac{{{2^2} + {2^2} + {0^2}}}{{{1^2} + {1^2} +
+{1^2}}}\), \({\left( {\cfrac{{{d_3}}}{{{d_1}}}} \right)^2} = 3.66 \approx
+\cfrac{{11}}{3} = \cfrac{{{3^2} + {1^2} + {1^2}}}{{{1^2} + {1^2} + {1^2}}}\)</p>
+
+<p class=eqn>So it looks like the indices are 1: 111, 2: 220, and 3: 311.
+This is consistent with fcc. For cubic, we know \(\cfrac{1}{d} = \cfrac{{\sqrt
+{{h^2} + {k^2} + {\ell ^2}} }}{a}\) </p>
+
+<p>We can plot \({1 / {{d^2}}}\) vs. \({h^2} + {k^2} + {\ell
+^2}\) and perform a least-squares fit. The lattice parameter should be the
+square root of the inverse of the slope.</p>
+
+<!--section-->
+<li class=sec><span class=sec>Powder pattern example: Gd<sub>2</sub>Ti<sub>2</sub>O<sub>7</sub></span></li>
+
+<p>Here is another example (<a class="fig link" href="#GdTiOPowder"></a>), also with an fcc lattice. The
+structure is a bit more complicated, and the crystallites are bigger, so the
+pattern is spotty. It can be useful to take a rotational average around the
+center of the pattern. This time, I just fit \({1 / d}\) as a function of \({\left(
+{{h^2} + {k^2} + {\ell ^2}} \right)^{1/2}}\).</p>
+
+<img class=fig id="GdTiOPowder" src="images/image005.png" alt="GdTiOPowder">
+<li class="fig caption" id_ref="GdTiOPowder">Indexing a Gd<sub>2</sub>Ti<sub>2</sub>O<sub>7</sub> powder pattern.</li>
+
+<!--section-->
+<li class=sec><span class=sec>Structure factor and intensity</span></li>
+
+<p>We saw that centered cubic lattices have missing reflections
+(systematic absences). How can adding extra atoms reduce the intensities of
+some diffraction peaks?</p>
+
+<p>Say we set up the Bragg condition for some set of planes (<a class="fig link" href="#StrucFactIntens"></a>).
+The path length difference between two adjacent planes is exactly one
+wavelength \(\lambda \), giving constructive interference and a strong
+diffraction peak or spot. If this unit cell has only one atom, with form factor
+\(f\), we might say the structure factor for this reflection is</p>
+
+<p class=eqn>\({F_{\bf{g}}} = f\)</p>
+
+<img class=fig id="StrucFactIntens" src="images/image006.png" alt="StrucFactIntens">
+<li class="fig caption" id_ref="StrucFactIntens">Understanding systematic absences.</li>
+
+<p>Now we insert an extra, identical plane (though, in
+principle, it could be shifted laterally to any position parallel to the
+plane), between every pair of adjacent planes of the original structure. At the
+same crystal orientation, waves scattered from the the inserted planes have a
+path length differences of \({\lambda / 2}\). So the interference is
+destructive and we observe no peak. This is revealed in the structure factor:</p>
+
+<p class=eqn>\({F_{\bf{g}}} = f \cdot \left( {1 + {\rm{e}^{\pi i}}}
+\right) = 0\)</p>
+
+</ol><!--"tbl.caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>

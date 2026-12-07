@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "Recomb");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<p>We assumed that adjustment of carrier concentrations to
+their equilibrium values could be characterized by a lifetime. We need to
+identify the relevant recombination processes to identify the influences on
+lifetime. Three distinct bulk recombination mechanisms are identified in the
+following sections.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Radiative recombination</span></li>
+
+<p>The process of spontaneous emission directly leads to
+electron-hole recombination. Given particular carrier concentrations \(n\) and \(p\),
+the rate varies as \({U_{{\rm{sp}}}} \propto {B_{{\rm{rad}}}} \cdot n \cdot p\).
+Even in equilibrium, there will a balance between emission and absorption from
+the ambient, such that the emission rate is \(U_{{\rm{sp}}}^{\left( 0 \right)}
+\propto {B_{{\rm{rad}}}} \cdot {n_0} \cdot {p_0}\), which is balanced by
+absorption from the ambient. The balance is lost in non-equilibrium conditions,
+such the net radiative rate is </p>
+
+<p class=eqn>\({U_{{\rm{rad}}}} = {U_{{\rm{sp}}}} - U_{{\rm{sp}}}^{\left( 0
+\right)} = {B_{{\rm{rad}}}} \cdot \left( {n \cdot p - {n_0} \cdot {p_0}}
+\right) = {B_{{\rm{rad}}}} \cdot {n_i}^2 \cdot \left( {{\rm{e}^{{{\Delta \mu }
+/ {kT}}}} - 1} \right)\)</p>
+
+<p>Writing \(n = {n_0} + \Delta n\) and \(p = {p_0} + \Delta p\),
+where \(\Delta n\) and \(\Delta p\) are the excess carrier concentrations, we
+can make the approximation \(n \cdot p - {n_0} \cdot {p_0} \approx {n_0} \cdot
+\Delta p + {p_0} \cdot \Delta n\). With extrinsic doping, we usually have one
+of two cases:</p>
+
+<p class=eqn>\(\begin{array}{l}{n_0} \gg {p_0}, & {\rm{(n - type)}}\\{p_0}
+\gg {n_0}{\rm{,}} & {\rm{(p - type)}}\end{array}\) </p>
+
+<p>So</p>
+
+<p class=eqn>\({U_{{\rm{rad}}}} = {B_{{\rm{rad}}}} \cdot \left\{
+\begin{array}{l}{n_0} \cdot \Delta p, & {\rm{//n - type}}\\{p_0} \cdot
+\Delta n, & //{\rm{p - type}}\end{array} \right.\)</p>
+
+<p>Assume</p>
+
+<p class=eqn>\(\begin{array}{l}{n_0} = {N_{\rm{D}}}, & {\rm{//n -
+type}}\\{p_0} = {N_{\rm{A}}}{\rm{,}} & {\rm{//p - type}}\end{array}\)</p>
+
+<p>Then we can write</p>
+
+<p class=eqn>\({U_{{\rm{rad}}}} = {B_{{\rm{rad}}}} \cdot \left\{
+\begin{array}{l}\cfrac{{\Delta p}}{{{\tau _{p,{\rm{rad}}}}}}, & {\rm{//n -
+type}}\\\cfrac{{\Delta n}}{{{\tau _{n,{\rm{rad}}}}}}, & {\rm{//p -
+type}}\end{array} \right.\)</p>
+
+<p>The radiative rate depends on the excess minority-carrier
+concentration, with a lifetime that depends on the doping level as</p>
+
+<p class=eqn>\(\begin{array}{l}{\tau _{p,{\rm{rad}}}} =
+\cfrac{1}{{{B_{{\rm{rad}}}} \cdot {N_{\rm{D}}}}}, & {\rm{//n -
+type}}\\{\tau _{n,{\rm{rad}}}} = \cfrac{1}{{{B_{{\rm{rad}}}} \cdot
+{N_{\rm{A}}}}}, & {\rm{//p - type}}\end{array}\)</p>
+
+<p>Note that the chemical potential splitting often arises from
+applied bias, in which case</p>
+
+<p class=eqn>\({U_{{\rm{rad}}}} = {B_{{\rm{rad}}}} \cdot {n_i}^2 \cdot \left(
+{{\rm{e}^{{{qV} / {kT}}}} - 1} \right)\)</p>
+
+<p>We will examine the radiative spectrum in the vicinity of a
+semiconductor in later section.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Shockley-Read-Hall recombination</span></li>
+
+<p>Consider localized recombination centers having density \({N_{\rm{R}}}\)
+within the bandgap at energy \({E_{\rm{R}}}\). Note that isolated states such
+as these will not form a continuous band without electronic coupling between
+the states. We can imagine transitions involving exchange of carriers between
+the trap states and the CB and VB edges.</p>
+
+<img class=fig src="images/image001.png">
+
+<p>Expressions for the transition rates can then be written
+based on the carrier concentrations at each level. Using the distribution
+function \({f_{\rm{R}}} = f\left( {{E_{\rm{R}}}} \right)\) for the trap level,
+we have the rates of electron capture from the CB into an empty trap state, as
+well as hole capture, i.e., annihilation of a hole by the emission of an
+electron from a filled trap state into an empty VB state:</p>
+
+<p class=eqn>\({U_n} = {v_n} \cdot {\sigma _n} \cdot n \cdot {N_R} \cdot \left(
+{1 - {f_R}} \right) = \cfrac{{n \cdot \left( {1 - {f_R}} \right)}}{{{\tau
+_n}}}\), \({U_p} = {v_p} \cdot {\sigma _p} \cdot p \cdot {N_{\rm{R}}} \cdot
+{f_{\rm{R}}} = \cfrac{{p \cdot {f_{\rm{R}}}}}{{{\tau _p}}}\)</p>
+
+<p>using lifetimes defined as</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _n}}} = {v_n} \cdot {\sigma _n} \cdot
+{N_{\rm{R}}}\), \(\cfrac{1}{{{\tau _p}}} = {v_p} \cdot {\sigma _p} \cdot
+{N_{\rm{R}}}\)</p>
+
+<p>where \({v_n}\) and \({v_p}\) are thermal velocities and \({\sigma _n}\) and \({\sigma
+_p}\) are capture cross sections. The rates for electron emission from
+a filled trap state to the CB, and hole emission, that is excitation of an
+electron into an empty trap state from the VB are:</p>
+
+<p class=eqn>\({G_n} = \cfrac{{{N_{\rm{R}}} \cdot {f_{\rm{R}}}}}{{{\tau
+_{n,{\rm{esc}}}}}}\), \({G_p} = \cfrac{{{N_{\rm{R}}} \cdot \left( {1 -
+{f_{\rm{R}}}} \right)}}{{{\tau _{p,{\rm{esc}}}}}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Shockley-Read-Hall recombination</span></li>
+
+<p>The rates of change of the carrier densities are</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dt}} = {\rm{ }}{G_n} - {U_n}\), \(\cfrac{{dp}}{{dt}}
+= G_p - {U_p}\)</p>
+
+<p>We can determine the escape lifetimes in equilibrium, knowing
+that, for electrons \(n = {n_0}\) and \({{dn} / {dt}} = 0\), so that \({G_n} =
+{U_n}\). So</p>
+
+<p class=eqn>\(\cfrac{{{N_{\rm{R}}} \cdot {f_{\rm{R}}}}}{{{\tau _{n,esc}}}} =
+\cfrac{{{n_0} \cdot \left( {1 - {f_{\rm{R}}}} \right)}}{{{\tau _n}}}\),</p>
+
+<p>which gives an escape rate of</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _{n,{\rm{esc}}}}}} = \cfrac{1}{{{\tau _n}}}
+\cdot \cfrac{{{n_0}}}{{{N_{\rm{R}}}}} \cdot \left( {\cfrac{1}{{{f_{\rm{R}}}}} -
+1} \right)\)</p>
+
+<p>Using</p>
+
+<p class=eqn>\(\cfrac{1}{{{f_{\rm{R}}}}} - 1 = {\rm{e}^{{{\left( {{E_{\rm{R}}}
+- {E_{\rm{F}}}} \right)} / {kT}}}}\), \({n_0} = {n_i} \cdot {\rm{e}^{{{\left(
+{{E_{\rm{F}}} - {E_i}} \right)} / {kT}}}}\)</p>
+
+<p>we define</p>
+
+<p class=eqn>\({n_{\rm{R}}} \buildrel\textstyle.\over= {n_0} \cdot {\rm{e}^{{{\left(
+{{E_{\rm{R}}} - {E_{\rm{F}}}} \right)} / {kT}}}} = {n_i} \cdot {\rm{e}^{{{\left(
+{{E_{\rm{R}}} - {E_i}} \right)} / {kT}}}}\)</p>
+
+<p>which is the free electron concentration when \({E_{\rm{F}}}
+= {E_{\rm{R}}}\). The escape rate can then be written</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _{n,{\rm{esc}}}}}} = \cfrac{1}{{{\tau _n}}}
+\cdot \cfrac{{{n_{\rm{R}}}}}{{{N_{\rm{R}}}}}\),</p>
+
+<p>We see that the emission rate is independent of electron
+concentration (assuming the occupation of the center is unchanged.)</p>
+
+<p class=eqn>\({G_n} = \cfrac{{{n_{\rm{R}}} \cdot {f_{\rm{R}}}}}{{{\tau _n}}}\),
+</p>
+
+<p>For holes in equilibrium, \(p = {p_0}\) and \({{dp} / {dt}}
+= {\rm{ }}0\), giving \({G_p} = {U_p}\). Now</p>
+
+<p class=eqn>\(\cfrac{{{N_{\rm{R}}} \cdot \left( {1 - {f_{_{\rm{R}}}}}
+\right)}}{{{\tau _{p,{\rm{esc}}}}}} = \cfrac{{{p_0} \cdot {f_{\rm{R}}}}}{{{\tau
+_p}}}\)</p>
+
+<p>and</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _{p,{\rm{esc}}}}}} = \cfrac{1}{{{\tau _p}}}
+\cdot \cfrac{{{p_0}}}{{{N_{\rm{R}}}}} \cdot \left(
+{\cfrac{1}{{\cfrac{1}{{{f_{\rm{R}}}}} - 1}}} \right)\)</p>
+
+<p>Notice that</p>
+
+<p class=eqn>\(\cfrac{1}{{\cfrac{1}{{{f_{\rm{R}}}}} - 1}} = {\rm{e}^{{{\left(
+{{E_{\rm{F}}} - {E_{\rm{R}}}} \right)} / {kT}}}}\) and \({p_0} = {p_i} \cdot {\rm{e}^{{{\left(
+{{E_i} - {E_{\rm{F}}}} \right)} / {kT}}}}\)</p>
+
+<p>Identify the free hole density when \({E_{\rm{F}}} =
+{E_{\rm{R}}}\)</p>
+
+<p class=eqn>\({p_{\rm{R}}} \buildrel\textstyle.\over= {p_0} \cdot {\rm{e}^{{{\left(
+{{E_{\rm{F}}} - {E_{\rm{R}}}} \right)} / {kT}}}} = {n_i} \cdot {\rm{e}^{{{\left(
+{{E_i} - {E_{\rm{R}}}} \right)} / {kT}}}}\)</p>
+
+<p>The electron and hole emission rates are then</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _{p,{\rm{esc}}}}}} = \cfrac{1}{{{\tau
+_{p,{\rm{esc}}}}}} \cdot \cfrac{{{p_{\rm{R}}}}}{{{N_{\rm{R}}}}}\),</p>
+
+<p>Thus, the hole emission rate density is</p>
+
+<p class=eqn>\({G_p} = \cfrac{{{p_{\rm{R}}} \cdot \left( {1 - {f_{\rm{R}}}}
+\right)}}{{{\tau _p}}}\)</p>
+
+<p>We assume that these expressions for emission rate densities
+are applicable away in non-equilibrium situations.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Shockley-Read-Hall recombination</span></li>
+
+<p>In non-equilibrium, for CB electrons, we have</p>
+
+<p class=eqn>\({U_n} = \cfrac{{n \cdot \left( {1 - {f_R}} \right)}}{{{\tau
+_n}}}\), \({G_n} = \cfrac{{{n_{\rm{R}}} \cdot {f_{\rm{R}}}}}{{{\tau _n}}}\)</p>
+
+<p>which give</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dt}} = {\rm{ }}\cfrac{{{n_{\rm{R}}} \cdot
+{f_{\rm{R}}} - n \cdot \left( {1 - {f_R}} \right)}}{{{\tau _n}}}\)</p>
+
+<p>\(n = {n_0} + \Delta n\), and recalling that \({n_{\rm{R}}} \cdot
+{f_{\rm{R}}} = {n_0} \cdot \left( {1 - {f_R}} \right)\), we can write</p>
+
+<p class=eqn>\(\cfrac{{dn}}{{dt}} = \cfrac{{d\left( {\Delta n} \right)}}{{dt}}
+= {\rm{ }}\cfrac{{\Delta n \cdot \left( {1 - {f_R}} \right)}}{{{\tau _n}}}\)</p>
+
+<p>Likewise, for VB holes, we have</p>
+
+<p class=eqn>\({U_p} = \cfrac{{p \cdot {f_{\rm{R}}}}}{{{\tau _p}}}\), \({G_p} =
+\cfrac{{{p_{\rm{R}}} \cdot \left( {1 - {f_{\rm{R}}}} \right)}}{{{\tau _p}}}\)</p>
+
+<p>which give</p>
+
+<p class=eqn>\(\cfrac{{dp}}{{dt}} = {\rm{ }}\cfrac{{{p_{\rm{R}}} \cdot \left(
+{1 - {f_{\rm{R}}}} \right) - p \cdot {f_R}}}{{{\tau _p}}}\)</p>
+
+<p>writing \(p = {p_0} +
+\Delta p\), and using \({p_{\rm{R}}} \cdot
+\left( {1 - {f_{\rm{R}}}} \right) = {p_0} \cdot {f_R}\) we have</p>
+
+<p class=eqn>\(\cfrac{{dp}}{{dt}} = \cfrac{{d\left( {\Delta p} \right)}}{{dt}}
+= {\rm{ }}\cfrac{{\Delta p \cdot {f_R}}}{{{\tau _p}}}\)</p>
+
+<p>We have not considered changes in
+population of the center states. Write the net positive carrier density in the
+center as</p>
+
+<p class=eqn>\({\rho _{\rm{R}}} = {N_{\rm{R}}} \cdot \left( {1 - {f_{\rm{R}}}}
+\right) + \rho _{\rm{R}}^{\left( 0 \right)}\)</p>
+
+<p>where \(\rho
+_{\rm{R}}^{\left( 0 \right)}\) is defined by
+some reference condition. The carrier density in the center changes as</p>
+
+<p class=eqn>\(\cfrac{{d{\rho _{\rm{R}}}}}{{dt}} = - {N_{\rm{R}}} \cdot
+\cfrac{{d{f_{\rm{R}}}}}{{dt}}\)</p>
+
+<p>Assuming that no net charging
+occurs, the rates must satisfy</p>
+
+<p class=eqn>\(\cfrac{{dp}}{{dt}} - {\rm{ }}\cfrac{{dn}}{{dt}} + \cfrac{{d{\rho
+_{\rm{R}}}}}{{dt}} = 0\)</p>
+
+<p>We typically assume the change in carrier
+concentration in the center is small, that is</p>
+
+<p class=eqn>\(\left| {\cfrac{{d{\rho _{\rm{R}}}}}{{dt}}} \right| \ll \left(
+{\left| {\cfrac{{dn}}{{dt}}} \right|{\rm{, }}\left| {\cfrac{{dp}}{{dt}}}
+\right|} \right)\)</p>
+
+<p>Now the SRH recombination rate is
+simply</p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} = \cfrac{{dp}}{{dt}} = {\rm{ }}\cfrac{{dn}}{{dt}}\)
+</p>
+
+<p>or</p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} = \cfrac{{n \cdot \left( {1 - {f_{\rm{R}}}}
+\right) - {n_{\rm{R}}} \cdot {f_{\rm{R}}}}}{{{\tau _n}}} = \cfrac{{p \cdot
+{f_{\rm{R}}} - {p_{\rm{R}}} \cdot \left( {1 - {f_{\rm{R}}}} \right)}}{{{\tau
+_p}}}\)</p>
+
+<p>Equating the two rates specifies a condition for occupation
+of the center. The prob1ability that a center level is filled is</p>
+
+<p class=eqn>\({f_{\rm{R}}} = \cfrac{{\cfrac{n}{{{\tau _n}}} +
+\cfrac{{{p_{\rm{R}}}}}{{{\tau _p}}}}}{{\cfrac{{p + {p_{\rm{R}}}}}{{{\tau _p}}}
++ \cfrac{{n + {n_{\rm{R}}}}}{{{\tau _n}}}}} = \cfrac{{n \cdot {\tau _p} +
+{p_{\rm{R}}} \cdot {\tau _n}}}{{\left( {n + {n_{\rm{R}}}} \right) \cdot {\tau
+_p} + \left( {p + {p_{\rm{R}}}} \right) \cdot {\tau _n}}}\)</p>
+
+<p>and the prob1ability that it is empty is</p>
+
+<p class=eqn>\(1 - {f_{\rm{R}}} = \cfrac{{{n_{\rm{R}}} \cdot {\tau _p} + p
+\cdot {\tau _n}}}{{\left( {n + {n_{\rm{R}}}} \right) \cdot {\tau _p} + \left(
+{p + {p_{\rm{R}}}} \right) \cdot {\tau _n}}}\)</p>
+
+<p>After some algebra we have the SRH recombination rate:</p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} = {U_p} - {G_p}\left( { = {U_n} - {G_n}}
+\right) = \cfrac{{p \cdot {f_{\rm{R}}}}}{{{\tau _p}}} - \cfrac{{{p_{\rm{R}}}
+\cdot \left( {1 - {f_{\rm{R}}}} \right)}}{{{\tau _p}}} = \cfrac{{n \cdot p -
+{n_{\rm{R}}} \cdot {p_{\rm{R}}}}}{{\left( {n + {n_{\rm{R}}}} \right) \cdot
+{\tau _p} + \left( {p + {p_{\rm{R}}}} \right) \cdot {\tau _n}}}\)</p>
+
+<p>Recall that </p>
+
+<p class=eqn>\(n \cdot p = {n_i}^2{e^{{{\Delta \mu } / {kT}}}}\), \({n_{\rm{R}}}
+\cdot {p_{\rm{R}}} = {n_i}^2\)</p>
+
+<p>We can then write</p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} = \cfrac{{{n_i}^2 \cdot \left( {{\rm{e}^{{{\Delta
+\mu } / {kT}}}} - 1} \right)}}{{\left( {n + {n_{\rm{R}}}} \right) \cdot {\tau
+_p} + \left( {p + {p_{\rm{R}}}} \right) \cdot {\tau _n}}}\)</p>
+
+<p>Consider deviations from equilibrium \(n = {n_0} + \Delta n\),
+\(p = {p_0} + \Delta p\). The numerator is</p>
+
+<p class=eqn>\(n \cdot p - {n_{\rm{R}}} \cdot {p_{\rm{R}}} = n \cdot p -
+{n_i}^2 = n \cdot p - {n_0} \cdot {p_0} \approx {n_0} \cdot \Delta p + {p_0}
+\cdot \Delta n\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} = \cfrac{{{n_0} \cdot \Delta p + {p_0} \cdot
+\Delta n}}{{\left( {{n_0} + \Delta n + {n_{\rm{R}}}} \right) \cdot {\tau _p} +
+\left( {{p_0} + \Delta p + {p_{\rm{R}}}} \right) \cdot {\tau _n}}}\)</p>
+
+<p>Consider moderately doped material. Typically</p>
+
+<p class=eqn>\(\begin{array}{l}{n_0} \gg {p_0}, &amp; {\rm{//n - type}}\\{p_0}
+\gg {n_0}{\rm{,}} &amp; {\rm{//p - type}}\end{array}\)</p>
+
+<p>Let&apos;s assume the capture lifetimes \({\tau _n}\) and \({\tau _p}\) are
+of comparable magnitude to each other. If the trap is a deep level, then \({n_0}
+\gg ({n_{\rm{R}}}{\rm{, }}{p_{\rm{R}}})\) (n-type), or \({p_0} \gg
+({n_{\rm{R}}}{\rm{, }}{p_{\rm{R}}})\) (p-type). In this case, at low injection
+[\((\Delta n{\rm{, }}\Delta p)\) small], the SRH rate is independent of dopant
+concentration:</p>
+
+<p class=eqn>\(U_{\rm{SRH}} = \left\{ \begin{array}{l}
+	\cfrac{\Delta p}{{\tau}_p}, & \text{//n - type}\\
+	\cfrac{\Delta n}{{\tau}_n}, & \text{//p - type}
+\end{array} \right. \)</p>
+
+<p>Consider n-type material with \({n_0} = {N_{\rm{D}}}\). Let&apos;s examine how the SRH
+recombination rate varies with position of the center within the gap. As
+before, we assume \({\tau _n}\) and \({\tau
+_p}\) are comparable. With low-injection, i.e., \({N_{\rm{D}}}
+\gg \left( {\Delta n{\rm{, }}\Delta p} \right)\). Analytically,</p>
+
+<p class=eqn>\(\begin{array}{c}{U_{{\rm{SRH}}}} = \cfrac{{{N_{\rm{D}}} \cdot
+\Delta p + \cancel{{\left( {\cfrac{{{n_i}^2}}{{{N_{\rm{D}}}}}} \right) \cdot
+\Delta n}}}}{{\left( {{N_{\rm{D}}} + \cancel{{\Delta n}} + {n_{\rm{R}}}}
+\right) \cdot {\tau _p} + \left( {\cancel{{\cfrac{{{n_i}^2}}{{{N_{\rm{D}}}}}}}
++ \Delta p + \cfrac{{{n_i}^2}}{{{n_{\rm{R}}}}}} \right) \cdot {\tau _n}}}\\
+\approx \cfrac{{{N_{\rm{D}}} \cdot {n_{\rm{R}}} \cdot \Delta
+p}}{{{n_{\rm{R}}}^2 \cdot {\tau _p} + \left( {{N_{\rm{D}}} \cdot {\tau _p} +
+\cancel{{\Delta p \cdot {\tau _n}}}} \right) \cdot {n_{\rm{R}}} + {n_i}^2 \cdot
+{\tau _n}}}\\{U_{{\rm{SRH}}}} \approx \cfrac{{\Delta p}}{{{\tau _p} + {{\left(
+{{n_{\rm{R}}} \cdot {\tau _p} + {p_{\rm{R}}} \cdot {\tau _n}} \right)} /
+{{N_{\rm{D}}}}}}}\end{array}\)</p>
+
+<p>As the doping level increases, the
+trap energy becomes less important, and the recombination rate is approximately
+\({{\Delta p} / {{\tau _p}}}\). We
+generally expect deep levels to have the biggest effect on recombination. </p>
+
+<img class=fig src="images/image002.png"></p>
+
+<p>Let&apos;s look at the n-type case more carefully. Regardless of
+the trap position, \({U_{{\rm{SRH}}}}\)is proportional to the excess hole
+concentration, \(\Delta p\).When the trap is a shallow level near the CB edge,
+the lifetime increases to \({{n_{\rm{R}} \cdot {\tau _p}} / {N_{\rm{D}}}}\).
+In this case, hole emission limits the recombination rate. When the trap is a
+deep level, the lifetime is just the hole capture lifetime, \({\tau _p}\). When
+the trap is shallow, near the VB edge, the lifetime increases to \({{{p_{\rm{R}}}
+\cdot {\tau _n}} / {N_{\rm{D}}}}\). In this case, electron capture limits
+recombination.</p>
+
+<img class=fig src="images/image003.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Auger recombination</span></li>
+
+<p>Auger processes involve the intraband exchanges of energy.
+For example, a photon spontaneously emitted by an electron during recombination
+with hole can be absorbed by another electron, which is elevated above the CB edge,
+with the absorbed energy eventually being lost as heat during thermalization
+back to the band edge. We can anticipate the parametric dependence of the
+recombination rates:</p>
+
+<p class=eqn>\({U_{p,{\rm{Aug}}}} = {A_p} \cdot \left( {{n^2} \cdot p - {n_0}^2
+\cdot {p_0}} \right)\), \({U_{n,{\rm{Aug}}}} = {A_n} \cdot \left( {n \cdot
+{p^2} - {n_0} \cdot {p_0}^2} \right)\)</p>
+
+<p>Due to the quadratic dependence on one carrier
+concentration, the disparity in Auger recombination rates between minority and
+majority carriers is even more exaggerated than for other mechanisms. Consider
+a p-type material with \(p = {N_a}\). The Auger recombination rate for
+electrons is:</p>
+
+<p class=eqn>\(\begin{array}{c}{U_{n,{\rm{Aug}}}} = {A_n} \cdot \left[ {\left(
+{{n_0} + \Delta n} \right) \cdot {N_{\rm{A}}}^2 - {n_0} \cdot {p_0}^2}
+\right]\\ \approx {A_n} \cdot {N_{\rm{A}}}^2 \cdot \Delta n = \cfrac{{\Delta
+n}}{{{\tau _{n,{\rm{Aug}}}}}}\end{array}\)</p>
+
+<p>where we have identified the Auger lifetime:</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _{n,{\rm{Aug}}}}}} = {A_n} \cdot
+{N_{\rm{A}}}^2\)</p>
+
+<img class=fig src="images/image004.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Net Lifetime</span></li>
+
+<p>At any particular carrier concentration, the combined
+effects of the various recombination mechanisms can be combined into a single
+lifetime. Consider an n-type material. The excess hole concentration varies as:</p>
+
+<p class=eqn>\(\Delta p\left( t \right) = \Delta p\left( 0 \right) \cdot {e^{ -
+{t / {{\tau _{p,{\rm{SRH}}}}}}}} \cdot {e^{ - {t / {{\tau _{p,{\rm{rad}}}}}}}}
+\cdot {e^{ - {t / {{\tau _{p,{\rm{Aug}}}}}}}} = \Delta p\left( 0 \right) \cdot
+{e^{ - {t / {{\tau _p}}}}}\)</p>
+
+<p>The net lifetime is given by:</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _p}}} = \cfrac{1}{{{\tau _{p,{\rm{SRH}}}}}} +
+\cfrac{1}{{{\tau _{p,{\rm{rad}}}}}} + \cfrac{1}{{{\tau _{p,{\rm{Aug}}}}}} =
+{v_p} \cdot {\sigma _p} \cdot {N_{\rm{R}}} + {B_{{\rm{rad}}}} \cdot
+{N_{\rm{D}}} + {A_{p,{\rm{Aug}}}} \cdot {N_{\rm{D}}}^2\)</p>
+
+<p>Similarly, for electrons in a p-type material:</p>
+
+<p class=eqn>\(\cfrac{1}{{{\tau _n}}} = \cfrac{1}{{{\tau _{n,{\rm{SRH}}}}}} +
+\cfrac{1}{{{\tau _{n,{\rm{rad}}}}}} + \cfrac{1}{{{\tau _{n,{\rm{Aug}}}}}} =
+{v_n} \cdot {\sigma _n} \cdot {N_{\rm{R}}} + {B_{{\rm{rad}}}} \cdot
+{N_{\rm{A}}} + {A_{n,{\rm{Aug}}}} \cdot {N_{\rm{A}}}^2\)</p>
+
+<p>In the context of the orders-of-magnitude variations in
+doping concentrations, we can summarize these mechanisms as follows:</p>
+
+<p>intrinsic (no doping): SRH dominates</p>
+
+<p>moderate doping: radiative dominates </span></p>
+
+<p>high doping: Auger dominates</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Surface Recombination</span></li>
+
+<p>Consider SRH centers localized within a thin layer of width \({\delta
+_x}\) at a 2-D interface.</p>
+
+<img class=fig src="images/image006.png">
+
+<p>The areal SRH recombination rate is </p>
+
+<p class=eqn>\({U_{{\rm{SRH}}}} \cdot {\delta _x} = \cfrac{{n \cdot p -
+{n_i}^2}}{{\cfrac{{{\tau _n}}}{{{\delta _x}}} \cdot \left( {p + {p_{\rm{R}}}}
+\right) + \cfrac{{{\tau _p}}}{{{\delta _x}}} \cdot \left( {n + {n_{\rm{R}}}}
+\right)}}\)</p>
+
+<p>using the surface recombination “velocities” (\(\left[
+{{S_n}} \right] = \left[ {{S_p}} \right] = \cfrac{{cm}}{s}\)):</p>
+
+<p class=eqn>\({S_n} = \cfrac{{{\delta _x}}}{{{\tau _n}}}\), \({S_p} =
+\cfrac{{{\delta _x}}}{{{\tau _p}}}\) </p>
+
+<p>The areal density of traps is \({N_s}
+= {N_{\rm{R}}} \cdot {\delta _x}\), where \(\left[
+{{N_s}} \right] = c{m^{ - 2}}\). The electron and hole capture rates are then:</p>
+
+<p class=eqn>\({S_n} = {B_n} \cdot {N_s}\), \({S_p} = {B_p} \cdot {N_s}\)</p>
+
+<p class=eqn>\({U_{SRH}} \cdot {\delta _x} = \cfrac{{n \cdot p -
+{n_i}^2}}{{\cfrac{1}{{{S_n}}} \cdot \left( {p + {p_{\rm{R}}}} \right) +
+\cfrac{1}{{{S_p}}} \cdot \left( {n + {n_{\rm{R}}}} \right)}}\)</p>
+
+<p>Consider an acceptor-doped material with \({p_0} =
+{N_{\rm{A}}}{\rm{ }}\left( { \gg n,{\rm{ }}{n_i}} \right)\). With \(n = {n_0} +
+\Delta n\) and \(p \approx {p_0} = {N_{\rm{A}}}\), we have </p>
+
+<p class=eqn>\(n \cdot p - {n_i}^2 \approx \left( {{n_0} + \Delta n} \right)
+\cdot {p_0} - {n_i}^2 = \Delta n \cdot {N_{\rm{A}}}\)</p>
+
+<p>At an interface</p>
+
+<p class=eqn>\(\cfrac{1}{{{S_n}}} \cdot \left( {p + {p_t}} \right) +
+\cfrac{1}{{{S_p}}} \cdot \left( {n + {n_t}} \right) \approx
+\cfrac{{{N_{\rm{A}}}}}{{{S_n}}}\)</p>
+
+<p>so \(U \cdot {\delta _x} \to {S_n} \cdot \Delta n\).
+Continuity in steady state gives</p>
+
+<p class=eqn>\(\cfrac{{\partial n}}{{\partial t}} = 0 = \cfrac{1}{q} \cdot
+\cfrac{{d{J_n}}}{{dx}} + {G_n} - {U_n}\)</p>
+
+<p class=eqn>\(\cfrac{{d{J_n}}}{{dx}} = q \cdot \left( {{U_n} - {G_n}} \right)\)</p>
+
+<p>Generation is not localized, so \({G_n} \cdot \delta x \to
+0\). There is a discontinuity across the interface in the current density:</p>
+
+<p class=eqn>\(\delta {J_n} = q \cdot {S_n} \cdot \Delta n\) </p>
+
+<p>Similarly, for an n-type material, we would have</p>
+
+<p class=eqn>\(\delta {J_p} = - q \cdot {S_n} \cdot \Delta p\)</p>
+
+<img class=fig src="images/image007.png">
+
+<p>When a current abruptly vanishes at a surface, the magnitude
+of the discontinuity equals that of the current itself. For example, in an
+n-type material, a current that vanishes due to recombination at the surface of
+an n-type material must satisfy:</p>
+
+<p class=eqn>\({J_n} = - \delta {J_n} = - q \cdot {S_n} \cdot \Delta n\)</p>
+
+<p>If there is no drift contribution (\({\rm E} = 0\)), the current is diffusion only.</p>
+
+<p class=eqn>\(\begin{array}{l}{\left. {{J_n}} \right|_{{\rm{interface}}}} = q
+\cdot {D_n} \cdot \cfrac{{dn}}{{dx}} = q \cdot {D_n} \cdot \cfrac{{d\left(
+{\Delta n} \right)}}{{dx}} = - q \cdot {S_n} \cdot \Delta n\\\cfrac{{d\left(
+{\Delta n} \right)}}{{dx}} = - \cfrac{{{S_n}}}{{{D_n}}} \cdot \Delta
+n\end{array}\)</p>
+
+<p>Similarly, for p-type:</p>
+
+<p class=eqn>\(\begin{array}{l}{\left. {{J_p}} \right|_{{\rm{interface}}}} = -
+q \cdot {D_p} \cdot \cfrac{{dn}}{{dx}}p = - q \cdot {D_p} \cdot
+\cfrac{{d\left( {\Delta p} \right)}}{{dx}} = q \cdot {S_p} \cdot \Delta
+p\\\cfrac{{d\left( {\Delta p} \right)}}{{dx}} = - \cfrac{{{S_p}}}{{{D_p}}}
+\cdot \Delta p\end{array}\) </p>
+
+<p>The derivative and the value of the excess carrier
+concentrations are proportional. This presents a boundary condition that can
+allow determination of the concentration elsewhere.</p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Diffusion length (with generation)</span></li>
+
+<p>Start with the continuity equation for holes in steady state</p>
+
+<p class=eqn>\(\cfrac{{\partial p}}{{\partial t}} = - \cfrac{1}{q} \cdot
+\cfrac{{\partial {J_p}}}{{\partial x}} + {G_p} - {U_p}\left( { = 0} \right)\)</p>
+
+<p>which becomes</p>
+
+<p class=eqn>\(\cfrac{{d{J_p}}}{{dx}} = q \cdot \left( {{G_p} - {U_p}} \right)\)</p>
+
+<p>Take the recombination rate to be</p>
+
+<p class=eqn>\({U_p}\left( x \right) = \cfrac{{p\left( x \right) -
+{p_0}}}{{{\tau _p}}}\)</p>
+
+<p>If the region is neutral and has no electric field</p>
+
+<p class=eqn>\({J_p} = - q \cdot {D_p} \cdot \cfrac{{dp}}{{dx}}\)</p>
+
+<p>The generated hole density is</p>
+
+<p class=eqn>\({p_g} = {G_p} \cdot {\tau _p}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\({D_p} \cdot \cfrac{{{d^2}p}}{{d{x^2}}} = {U_p} - {G_p}\)</p>
+
+<p>This gives</p>
+
+<p class=eqn>\(\cfrac{{{d^2}p}}{{d{x^2}}} = \cfrac{{p\left( x \right) - {p_0} -
+{p_g}}}{{{L_p}^2}}\)</p>
+
+<p>using the diffusion length for holes</p>
+
+<p class=eqn>\({L_p} = \sqrt {{D_p} \cdot {\tau _p}} \)</p>
+
+<p>Solutions have the form</p>
+
+<p class=eqn>\(p\left( x \right) = {p_0} + {p_g} + \Delta p\left( x \right)\)</p>
+
+<p>Then</p>
+
+<p class=eqn>\(\cfrac{{{d^2}\left( {\Delta p} \right)}}{{d{x^2}}} =
+\cfrac{{\Delta p}}{{{L_p}^2}}\)</p>
+
+<p>Now the excess (excluding generation) carrier concentrations
+have the form</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = A \cdot {e^{{x / {{L_p}}}}} + B \cdot
+{e^{{{ - x} / {{L_p}}}}}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>“Effective” surface-recombination velocity</span></li>
+
+<p>Let&apos;s take a semi-infinite slab</p>
+
+<p class=eqn>\(\lim \left( {x \to \infty } \right)\left[ {\Delta p\left( x
+\right)} \right] = 0\)</p>
+
+<p>This gives \(A = 0\), so</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = \Delta p\left( 0 \right) \cdot {e^{{{
+- x} / {{L_p}}}}}\)</p>
+
+<p>The diffusion current at any point is</p>
+
+<p class=eqn>\({J_p}\left( x \right) = - q \cdot {D_p} \cdot \cfrac{{d\left(
+{\Delta p} \right)}}{{dx}} = \cfrac{{q \cdot {D_p}}}{{{L_n}}} \cdot \Delta
+p\left( 0 \right) \cdot {e^{{{ - x} / {{L_p}}}}} = \cfrac{{q \cdot
+{D_p}}}{{{L_n}}} \cdot \Delta p\left( x \right)\)</p>
+
+<img class=fig src="images/image009.png"></p>
+
+<p>This has the form of a surface recombination current</p>
+
+<p class=eqn>\({J_p}\left( x \right) = q \cdot {S_{{\rm{eff}}}} \cdot \Delta
+p\left( x \right)\)</p>
+
+<p>where the “effective” surface-recombination velocity at any
+point is</p>
+
+<p class=eqn>\({S_{{\rm{eff}}}} = \cfrac{{{D_p}}}{{{L_p}}} = \sqrt {\cfrac{{{D_p}}}{{{\tau
+_p}}}} \)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Surface recombination: Example 1</span></li>
+
+<p>Our general form is</p>
+
+<p class=eqn>\(p\left( x \right) = {p_0} + {p_g} + \Delta p\left( x \right)\)</p>
+
+<p>Assume that we know \(\Delta p\left( 0 \right)\) and \(\Delta
+p\left( w \right)\). Then</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = A \cdot {e^{{x / {{L_p}}}}} + B \cdot
+{e^{{{ - x} / {{L_p}}}}}\)</p>
+
+<p>So,</p>
+
+<p class=eqn>\(\Delta p\left( 0 \right) = A + B\) and \(\Delta p\left( w
+\right) = A \cdot {e^{{w / {{L_p}}}}} + B \cdot {e^{{{ - w} / {{L_p}}}}}\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = \cfrac{{\Delta p\left( 0 \right)
+\cdot sinh\left[ {{{\left( {w - x} \right)} / {{L_p}}}} \right] + \Delta
+p\left( w \right) \cdot sinh\left( {{x / {{L_p}}}} \right)}}{{sinh\left( {{x /
+{{L_p}}}} \right)}}\)</p>
+
+<p>and </p>
+
+<p class=eqn>\({J_p}\left( x \right) = - q \cdot {D_p} \cdot \cfrac{{d\left(
+{\Delta p} \right)}}{{dx}} = \cfrac{{q \cdot {D_p}}}{{{L_p}}}\left[
+{\cfrac{{\Delta p\left( 0 \right) \cdot \cos h\left[ {{{\left( {w - x} \right)}
+/ {{L_p}}}} \right] - \Delta p\left( w \right) \cdot \cos h\left( {{x /
+{{L_p}}}} \right)}}{{sinh\left( {{w / {{L_p}}}} \right)}}} \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Surface recombination: Example 2</span></li>
+
+<p>Assume, instead, we know \(\Delta p\left( 0 \right)\) and \({J_p}\left(
+w \right) = q \cdot {S_p} \cdot \Delta p\left( w \right)\). We can say \(\Delta
+p\left( 0 \right) = p\left( 0 \right) - {p_0}\)</p>
+
+<p class=eqn>\(\cfrac{{\cancel{q} \cdot {D_p}}}{{{L_p}}} \cdot \left[
+{\cfrac{{\Delta p\left( 0 \right) - \Delta p\left( w \right) \cdot \cos h\left(
+{{w / {{L_p}}}} \right)}}{{sinh\left( {{w / {{L_p}}}} \right)}}} \right] =
+\cancel{q} \cdot {S_p} \cdot \Delta p\left( w \right)\)</p>
+
+<p>Define \(r = \cfrac{{{S_p} \cdot {L_p}}}{{{D_p}}}\)</p>
+
+<p class=eqn>\(\Delta p\left( w \right) = \cfrac{{\Delta p\left( 0
+\right)}}{{\cosh \left( {{w / {{L_p}}}} \right) + r \cdot \sinh \left( {{w /
+{{L_p}}}} \right)}}\)</p>
+
+<p class=eqn>\(\Delta p\left( x \right) = \cfrac{{\Delta p\left( 0 \right)
+\cdot \left\{ {\cosh \left[ {{{\left( {w - x} \right)} / {{L_p}}}} \right] + r
+\cdot \sinh \left[ {{{\left( {w - x} \right)} / {{L_p}}}} \right]}
+\right\}}}{{\cosh \left( {{w / {{L_p}}}} \right) + r \cdot \sinh \left( {{w /
+{{L_p}}}} \right)}}\)</p>
+
+<p class=eqn>\(\begin{array}{c}{J_p}\left( x \right) = - q \cdot {D_p} \cdot
+{\left. {\cfrac{{d\left( {\Delta p} \right)}}{{dx}}} \right|_x}\\ = \cfrac{{q
+\cdot {D_p}}}{{{L_p}}} \cdot \cfrac{{\left\{ {\sinh \left[ {{{\left( {w - x}
+\right)} / {{L_p}}}} \right] + r \cdot \cosh \left[ {{{\left( {w - x} \right)}
+/ {{L_p}}}} \right]} \right\}}}{{\cosh \left( {{w / {{L_p}}}} \right) + r \cdot
+\sinh \left( {{w / {{L_p}}}} \right)}} \cdot \Delta p\left( 0
+\right)\end{array}\)</p>
+
+<img class=fig src="images/image010.png"></p>
+
+<!--sec-->
+<li class=sec><span class=sec>Surface recombination: Example 3</span></li>
+
+<p>For a p/n junction solar cell, we will find that</p>
+
+<p class=eqn>\(\Delta p\left( 0 \right) = {p_0} \cdot \left( {{e^{{{qV} /
+{kT}}}} - 1} \right) - {p_g}\)</p>
+
+<p>Recombination at the back-surface (\(x = w\)) contact gives
+a hole current of</p>
+
+<p class=eqn>\({J_p}\left( w \right) = q \cdot {S_p} \cdot \left[ {p\left( w
+\right) - {p_0}} \right]\)</p>
+
+<p>Let&apos;s write \(\Delta p\left( 0 \right) = - {p_g} \cdot
+\left( {1 - R} \right)\), where </p>
+
+<p class=eqn>\(R = {{{p_0} \cdot \left( {{e^{{{qV} / {kT}}}} - 1} \right)} /
+{{p_g}}}\)</p>
+
+<p>We know that \(\Delta p\left( 0 \right) = p\left( 0 \right)
+- {p_0} - {p_g}\) and \(\Delta p\left( w \right) = p\left( w \right) - {p_0} -
+{p_g}\). Let&apos;s write the current density as</p>
+
+<p class=eqn>\({J_p}\left( w \right) = q \cdot {S_p} \cdot \left[ {\Delta
+p\left( w \right) + {p_g}} \right]\)</p>
+
+<p>The diffusion and surface-recombination currents must be
+equal at \(x = w\):</p>
+
+<p class=eqn>\(\cfrac{{\cancel{q} \cdot {D_p}}}{{{L_p}}} \cdot \left[
+{\cfrac{{\Delta p\left( 0 \right) - \Delta p\left( w \right) \cdot \cos h\left(
+{{w / {{L_p}}}} \right)}}{{sinh\left( {{w / {{L_p}}}} \right)}}} \right] =
+\cancel{q} \cdot {S_p} \cdot \left[ {\Delta p\left( w \right) + {p_g}} \right]\)</p>
+
+<p>which gives</p>
+
+<p class=eqn>\(\Delta p\left( w \right) = \cfrac{{\Delta p\left( 0 \right) - r
+\cdot \sinh \left( {{w / {{L_p}}}} \right) \cdot {p_g}}}{{\cosh \left( {{w /
+{{L_p}}}} \right) + r \cdot \sinh \left( {{w / {{L_p}}}} \right)}}\)</p>
+
+<img class=fig src="images/image011.png"></p>
+
+<p>Now we can specify the hole density throughout the region</p>
+
+<p class=eqn>\(p\left( x \right) = {p_0} + {p_g}\left\{ {1 - \cfrac{{r \cdot
+\sinh \left( {{x / {{L_p}}}} \right) + \left( {1 - R} \right) \cdot \left\{
+{\cosh \left[ {{{\left( {w - x} \right)} / {{L_p}}}} \right] + r \cdot \sinh
+\left[ {{{\left( {w - x} \right)} / {{L_p}}}} \right]} \right\}}}{{\cosh \left(
+{{w / {{L_p}}}} \right) + r \cdot \sinh \left( {{w / {{L_p}}}} \right)}}} \right\}\)</p>
+
+<p>The hole current density is</p>
+
+<p class=eqn>\({J_p}\left( x \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}} \cdot
+{p_g} \cdot \left[ {\cfrac{{r \cdot \cosh \left( {{x / {{L_p}}}} \right) -
+\left( {1 - R} \right) \cdot \left\{ {\sinh \left[ {{{\left( {w - x} \right)} /
+{{L_p}}}} \right] + r \cdot \cosh \left[ {{{\left( {w - x} \right)} / {{L_p}}}}
+\right]} \right\}}}{{\cosh \left( {{w / {{L_p}}}} \right) + r \cdot \sinh
+\left( {{w / {{L_p}}}} \right)}}} \right]\)</p>
+
+<p>So</p>
+
+<p class=eqn>\({J_p}\left( 0 \right) = \cfrac{{q \cdot {D_p}}}{{{L_p}}} \cdot
+{p_g} \cdot \left\{ {\cfrac{{r - \left( {1 - R} \right) \cdot \left[ {\sinh
+\left( {{w / {{L_p}}}} \right) + r \cdot \cosh \left( {{w / {{L_p}}}} \right)}
+\right]}}{{\cosh \left( {{w / {{L_p}}}} \right) + r \cdot \sinh \left( {{w /
+{{L_p}}}} \right)}}} \right\}\)</p>
+
+<p>Inspection of this expression shows that, if we want to keep
+\( - {J_p}\left( 0 \right)\) large, we will need to keep \({S_p}\) at the
+contact small. </p>
+
+<img class=fig src="images/image012.png">
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>A semiconductor with an intrinsic carrier concentration
+		of \({n_i} = 4.8 \times {10^8}{\rm{ c}}{{\rm{m}}^{ - 3}}\) is doped with an
+		acceptor denity of \({N_{\rm{A}}} = 3.0 \times {10^{17}}{\rm{ cm}}^{- 3}\):</li>
+  	<ol class=prob1a>
+  		<li class=prob1a>In equilibrium, find:</li>
+		<ol class=prob1ai>
+  			<li class=prob1ai>The density of holes (\({p_0}\)) and electrons (\({n_0}\)).</li>
+  			<li class=prob1ai>The separation of the Fermi level from the intrinsic
+  				energy (\({E_i} - {E_{\rm{F}}}\)).</li>
+  		</ol>
+  		<li class=prob1a>The material is now uniformly illuminated, which generates
+			carrier by band-to-band photoexcitation at a rate \(G = 2.5 \times
+			10^{10}\;{\rm{cm}}^{ -3}{{\rm{s}}^{-1}}\). Assume the
+			coefficient of radiative recombination is \({B_{{\rm{rad}}}} = 6.2 \times
+			10^{ - 10}\;{\rm{cm}}^3 \cdot {\rm{s}}^{-1}\).</li>
+		<ol class=prob1ai>
+			<li class=prob1ai>Compute the radiative recombination lifetime for electrons \(\tau_{n{\rm{,rad}}}\).</li>
+  			<li class=prob1ai>In steady state, the radiative recombination rate \({U_{{\rm{rad}}}}\)
+				equals the generation rate. Find the density of photogenerated carriers (the
+				excess carrier density) in steady state \(\Delta n = \Delta p\).</li>
+			<li class=prob1ai>Find the Fermi-level splitting \(\Delta \mu \).</li>
+			<li class=prob1ai>Find the shift of the electron quasi-Fermi level (\({E_{{{\rm{F}}_n}}}
+				- {E_{\rm{F}}}\)).</li>
+  		</ol>
+ 	<li class=prob1a>Now a region of the material is illuminated that also
+  		contains traps with a density \({N_t} = 3.0 \times 10^{14}\;{\rm{ cm}}^{- 3}\), but with
+		otherwise identical properties to the material analyzed in a) and b). Assume \({B_n}
+		= 2.8 \times {10^{- 7}}\;{\rm{cm}}^3 \cdot {\rm{s}^{-1}}\), \({B_p}
+		= 4.8 \times {10^{- 7}}\;{\rm{cm}}^3 \cdot {\rm{s}}^{-1}\), and
+		\({E_i} - {E_t} = 0.241\;{\rm{eV}}\).</li>
+	<ol class=prob1ai>
+  		<li class=prob1ai>Find the capture lifetime for electrons \({\tau _{n,{\rm{SRH}}}}\)
+  			and holes \({\tau _{p,{\rm{SRH}}}}\).</li>
+  		<li class=prob1ai>Find the carrier densities \({n_t}\) and \({p_t}\) when
+  			the Fermi level is at the trap level.</li>
+  		<li class=prob1ai>The net recombination rate \(U = {U_{{\rm{rad}}}} +
+  			{U_{{\rm{SRH}}}}\) equals the generation rate in steady state. Estimate the
+  			excess carrier density \(\Delta n\) with both recombination mechanisms present.</p>
+  		<li class=prob1ai>Find the shift \({E_{{{\rm{F}}_n}}} - {E_{\rm{F}}}\) of
+  			the electron quasi-Fermi level.</li>
+  	</ol>
+	<li class=prob1a>Assume the Auger-recombination coefficient for electrons in
+  		p-type material is \({A_n} = 1.2 \times {10^{- 27}}\;{\rm{cm}}^6
+  		\cdot {\rm{s}}^{\rm{- 1}}\). Find:</li>
+	<ol class=prob1ai>
+  		<li class=prob1ai>The Auger lifetime for electrons \({\tau _{n,{\rm{Aug}}}}\).</li>
+  		<li class=prob1ai>The excess carrier density \(\Delta n\) with all three
+  			recombination mechanisms present.</li>
+  		<li class=prob1ai>The shift \({E_{{{\rm{F}}_n}}} - {E_{\rm{F}}}\) of the
+  			electron quasi-Fermi level.</li>
+  	</ol>
+ </ol>
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

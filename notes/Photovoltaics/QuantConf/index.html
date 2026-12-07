@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "QuantConf");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (I)</span></li>
+
+<p>The bandgap of a nanoparticle increases as the size decreases.</p>
+
+<img class=fig src="images/image001.jpg" alt="InP_bandgap">
+
+<p>A rule of thumb is</p>
+
+<p class=eqn>\({E_g} \sim \cfrac{1}{{{d^2}}}\)</p>
+
+<p>where \(d\) is the particle size.</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (II)</span></li>
+
+<p>The Schrodinger equation in 1-D is</p>
+
+<p class=eqn>\(\left[ { - \cfrac{{{\hbar ^2}}}{{2m}}\cfrac{{{d^2}}}{{d{x^2}}} +
+V\left( x \right)} \right] \cdot \psi \left( x \right) = E \cdot \psi \left( x
+\right)\)</p>
+
+<p>We can write this as</p>
+
+<p class=eqn>\(\left\{ { - \cfrac{{{\hbar ^2}}}{{2m}}\cfrac{{{d^2}}}{{d{x^2}}}
++ \left[ {V\left( x \right) - E} \right]} \right\} \cdot \psi \left( x \right)
+= 0\)</p>
+
+<p>Alternatively</p>
+
+<p class=eqn>\(\left\{ {\cfrac{{{d^2}}}{{d{x^2}}} + \cfrac{{2m}}{{{\hbar
+^2}}}\left[ {E - V\left( x \right)} \right]} \right\} \cdot \psi \left( x
+\right) = 0\)</p>
+
+<p>We define</p>
+
+<p class=eqn>\(4{\pi ^2}{K^2} \buildrel\textstyle.\over= -
+\cfrac{{2m}}{{{\hbar ^2}}} \cdot E\), \(4{\pi ^2}U\left( x \right) \buildrel\textstyle.\over=
+\cfrac{{2m}}{{{\hbar ^2}}} \cdot V\left( x \right)\)</p>
+
+<p>Now</p>
+
+<p class=eqn>\(\left\{ {\cfrac{{{d^2}}}{{d{x^2}}} - 4{\pi ^2}\left[ {{K^2} +
+U\left( x \right)} \right]} \right\} \cdot \psi \left( x \right) = 0\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (III)</span></li>
+
+<p>Consider a particle in the vicinity of an energy &quot;box&quot;.</p>
+
+<img class=fig src="images/image002.png">
+
+<p>The potential varies as</p>
+
+<p class=eqn>\(U\left( x \right)
+	= \left\{ \begin{array}{l} 
+		& - {U_0}, & - {L / 2}\lt x\lt {L / 2}\\
+	& 0, & {L /{2\lt \left| x \right|}}\end{array} \right.\)</p>
+
+<p>Solutions inside the box must satisfy</p>
+
+<p class=eqn>\(\left( {\cfrac{{{d^2}}}{{d{x^2}}} + 4{\pi ^2}{k^2}} \right)
+\cdot \psi \left( x \right) = 0\)</p>
+
+<p>So</p>
+
+<p class=eqn>\(\psi \left( x \right) = A \cdot {e^{2\pi ikx}} + B \cdot {e^{ -
+2\pi ikx}}\)</p>
+
+<p>We define \({K^2} \buildrel\textstyle.\over= {U_0} - {k^2}\).
+Outside the box</p>
+
+<p class=eqn>\(\left( {\cfrac{{{d^2}}}{{d{x^2}}} - 4{\pi ^2}{K^2}} \right)
+\cdot \psi \left( x \right) = 0\)</p>
+
+<p>We will find a discrete set of bound states with \(E\lt 0\),
+and continuous set of free states with \(E\gt 0\).</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (IV)</span></li>
+
+<p>First consider the bounds states (\(E\lt 0\), \({K^2}\gt 0\)).
+outside the box</p>
+
+<p class=eqn>\(\psi \left( x \right) = \left\{ \begin{array}{l}
+	C \cdot {e^{2\pi Kx}}, & x \lt - {L / 2}\\
+	D \cdot {e^{ - 2\pi Kx}}, &{L / {2\lt x}}
+\end{array} \right.\)</p>
+
+<p>If the states are bound, they must be normalizable, so \(\lim (x
+\to \pm \infty ) = 0\). The wave function must satisfy the boundary conditions
+that both the wave funciotn and its derivative are continuous at the box edges</p>
+
+<p class=eqn>\({\left. \psi \right|_{x = \pm {L / 2}}}\) continuous and \({\left.
+{\cfrac{{d\psi }}{{dx}}} \right|_{x = \pm {L / 2}}}\) continuous</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (V)</span></li>
+
+<p>Applying the boundary conditions</p>
+
+<p class=eqn>\(\begin{array}{c}A \cdot {e^{ - \pi ikL}} + B \cdot {e^{\pi ikL}}
+= C \cdot {e^{ - \pi KL}}\\ik \cdot \left( {A \cdot {e^{ - \pi ikL}} - B \cdot
+{e^{\pi ikL}}} \right) = K \cdot C \cdot {e^{ - \pi KL}}\\A \cdot {e^{\pi ikL}}
++ B \cdot {e^{ - \pi ikL}} = D \cdot {e^{ - \pi KL}}\\ik \cdot \left( {A \cdot
+{e^{\pi ikL}} - B \cdot {e^{ - \pi ikL}}} \right) = - K \cdot D \cdot {e^{ -
+\pi KL}}\end{array}\)</p>
+
+<p>Let's define \(x = {e^{\pi ikL}}\) and \(\xi = {K / k}\). The
+above reduce to two equations</p>
+
+<p>\(A \cdot \cfrac{1}{x} - B \cdot x = - i\xi \cdot \left( {A
+\cdot \cfrac{1}{x} + B \cdot x} \right)\)</p>
+
+<p class=eqn>\(A \cdot x - B \cdot \cfrac{1}{x} = i\xi \cdot \left( {A \cdot x
++ B \cdot \cfrac{1}{x}} \right)\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (VI)</span></li>
+
+<p>We can evaluate</p>
+
+<p class=eqn>\(i\xi = \cfrac{{B \cdot x - A \cdot \cfrac{1}{x}}}{{B \cdot x +
+A \cdot \cfrac{1}{x}}} = \cfrac{{A \cdot x - B \cdot \cfrac{1}{x}}}{{A \cdot x
++ B \cdot \cfrac{1}{x}}}\)</p>
+
+<p>Now define \(r = {B / A}\) and \(y = {x^2}\).</p>
+
+<p class=eqn>\(\cfrac{{r \cdot y - 1}}{{r \cdot y + 1}} = \cfrac{{y - r}}{{y +
+r}}\)</p>
+
+<p>This gives \({r^2} = 1\), so \(r = \pm 1\)and \(B = \pm A\).
+The solutions can be classified by their parity. Even-parity solutions have \(A
+= B = {{A'} / 2}\)</p>
+
+<p class=eqn>\(\psi \left( x \right) = A' \cdot \cos \left( {2\pi kx} \right)\),
+\(\left| x \right|\lt {L / 2}\)</p>
+
+<p>Odd-parity solutions have \(B = - A = - {{B'} / {2i}}\)</p>
+
+<p class=eqn>\(\psi \left( x \right) = B' \cdot \sin \left( {2\pi kx} \right)\),
+\(\left| x \right|\lt {L / 2}\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (VII)</span></li>
+
+<p>Now we need to find the allowed values of wavenumber \(k\) by
+applying the boundary conditions. For the even (+) solutions</p>
+
+<p class=eqn>\(\begin{array}{l}A' \cdot \cos \left( {\pi kL} \right) = D \cdot
+{e^{ - \pi KL}}\\ - kA' \cdot \sin \left( {\pi kL} \right) = - K \cdot D \cdot
+{e^{ - \pi KL}}\end{array}\)</p>
+
+<p>Combining these gives a condition for thee solutions</p>
+
+<p class=eqn>\({f_ + }\left( k \right) = k \cdot \sin \left( {\pi kL} \right) -
+K \cdot \cos \left( {\pi kL} \right) = {k_0} \cdot \sin \left( {\pi kL - \phi }
+\right) = 0\)</p>
+
+<p>where \({k_0}^2 = {U_0}\) and</p>
+
+<p class=eqn>\(\phi = atn\left( {\cfrac{K}{k}} \right)\)</p>
+
+<p>We see that the even solutions satisfy\(\pi kL - \phi = n \cdot
+\pi \), where \(n \in \mathbb{Z}\). For odd (-) solutions</p>
+
+<p class=eqn>\(\begin{array}{l}B' \cdot \sin \left( {\pi kL} \right) = D \cdot
+{e^{ - \pi KL}}\\kB' \cdot \cos \left( {\pi kL} \right) = - K \cdot D \cdot
+{e^{ - \pi KL}}\end{array}\)</p>
+
+<p>Combining gives</p>
+
+<p class=eqn>\({f_ - }\left( k \right) = K \cdot \sin \left( {\pi kL} \right) +
+k \cdot \cos \left( {\pi kL} \right) = {k_0} \cdot \cos \left( {\pi kL - \phi }
+\right) = 0\)</p>
+
+<p>Now \(\pi kL - \phi = \left( {n + {\textstyle{1 \over 2}}}
+\right) \cdot \pi \), where \(n \in \mathbb{Z}\). Using</p>
+
+<p class=eqn>\(K = \sqrt {{k_0}^2 - {k^2}} \)</p>
+
+<p>we find</p>
+
+<p class=eqn>\(\phi = atn\left[ {\sqrt {{{\left( {\cfrac{{{k_0}}}{k}}
+\right)}^2} - 1} } \right]\)</p>
+
+<p>Both types solutions involve conditions on the function</p>
+
+<p class=eqn>\(\theta \left( k \right) = \pi kL - atn\left[ {\sqrt {{{\left(
+{\cfrac{{{k_0}}}{k}} \right)}^2} - 1} } \right]\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (VIII)</span></li>
+
+<p>The even states satisfy \(\sin \left[ {\theta \left( k \right)}
+\right] = 0\)and odd states satisfy \(\cos \left[ {\theta \left( k \right)}
+\right] = 0\). Below we plot these functions \({\left( {{k_0}L} \right)^2}\)
+for various values of \({\left( {{k_0}L} \right)^2} = 10\). Solutions are found
+where the oscillations cross through zero.</p>
+
+<img class=fig src="images/image003.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (IX)</span></li>
+
+<p>We can examine how the bound state energies vary with box depth
+and size.</p>
+
+<img class=fig src="images/image004.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (X)</span></li>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (XI)</span></li>
+
+<p>Once we have found the allowed energies for a particular box, we
+can plot the wave functions in the vicinity of the box. We pick \(A' = B' = 1\)
+for simplicity. Then the even solutions are</p>
+
+<p class=eqn>\({\psi _ + }\left( x \right) = \left\{ \begin{array}{l}\cos
+\left( {\pi kL} \right) \cdot {e^{2\pi K\left( {x + {L / 2}} \right)}}, \lt
+{{ - L} / 2}\\\cos \left( {2\pi kx} \right),
+\left| x \right|\lt {L / 2}\\\cos \left( {\pi kL} \right) \cdot {e^{ - 2\pi
+K\left( {x - {L / 2}} \right)}}, {L / {2\lt x}}\end{array}
+\right.\)</p>
+
+<p>The odd solutions are</p>
+
+<p class=eqn>\({\psi _ - }\left( x \right) 
+	= \left\{ \begin{array}{l} 
+	- &\sin\left( {\pi kL} \right) \cdot {e^{2\pi K\left( {x + {L / 2}} \right)}}, \lt {{ - L} / 2}\\
+	&\sin \left( {2\pi kx} \right),\left| x \right|\lt {L / 2}\\
+	&\sin \left( {\pi kL} \right) \cdot {e^{ - 2\pi K\left( {x - {L / 2}} \right)}}, {L / {2\lt x}}
+\end{array}\right.\)</p>
+
+<p>Assuming \({U_o}{L^2} = 10\), we have the seven bound states
+shown below</p>
+
+<img class=fig src="images/image006.png" alt="wave_funcs.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Quantum confinement (XII)</span></li>
+
+<p>The even states satisfy</p>
+
+<p class=eqn>\(\tan \left( {\pi kL} \right) = \sqrt {{{\left(
+{\cfrac{{{k_0}}}{k}} \right)}^2} - 1} \)</p>
+
+<p>It is interesting to consider the limit in which the box width is
+zero (\(L \to 0\)), but the depth is infinite (\({U_0} \to \infty \)), keeping
+the product the finite (\({U_0}L = \alpha {\rm{ (finite)}}\)]. Now</p>
+
+<p class=eqn>\(kL = \sqrt {{{\left( {{k_0}L} \right)}^2} - {{\left( {KL}
+\right)}^2}} = \sqrt {\left( {{k_0}^2L} \right) \cdot L - {K^2} \cdot {L^2}}
+= \sqrt L \cdot \sqrt {\alpha - {K^2} \cdot L} \)</p>
+
+<p>We must have \(\tan \left( {\pi kL} \right) \approx \pi kL = \pi
+{k_0}L\), so</p>
+
+<p class=eqn>\({\left( {\pi {k_0}L} \right)^2} = {\pi ^2}\alpha L\)</p>
+
+<p>and</p>
+
+<p class=eqn>\({\left( {\cfrac{K}{k}} \right)^2} = \cfrac{{{K^2}L}}{{{k^2}L}} =
+\cfrac{{{K^2}L}}{{{k_0}^2L - {K^2}L}} \approx \cfrac{{{K^2}L}}{\alpha }\)</p>
+
+<p>We see that \({\pi ^2}{\alpha ^2} = {K^2}\). So there is exactly
+one eigenstate with energy</p>
+
+<p class=eqn>\(E = \cfrac{{ - 4{\pi ^2}{\hbar ^2}{K^2}}}{{2m}} = -
+\cfrac{{{\pi ^2}{h^2}{\alpha ^2}}}{{2m}}\)</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>The ground-state energy of an electron in the conduction
+		“band” of a quantum-dot nanoparticle is approximately:</li>
+	<p class=prob1>\({E_n} = {E_{\rm{C}}} + \cfrac{{3{h^2}}}{{8{m_n}{L^2}}}\)</p>
+	<p class=prob1>where \(L\) is the size of the dot and \({m_n}\) is the
+	electron effective mass. For a hole in the valence “band”, the ground-state
+	energy is</p>
+	<p class=prob1>\({E_p} = {E_{\rm{V}}} - \cfrac{{3{h^2}}}{{8{m_p}{L^2}}}\)</p>
+	<p class=prob1>where \({m_p}\) is the hole effective mass. A quantum-dot
+	nanoparticle made of this material can absorb light with energy \(E = {E_n} -
+	{E_p}\).Consider a solar cell made of such nanoparticles from a semiconductor
+	with \({m_n} = \left( {0.25} \right) \cdot {m_0}\) and \({m_p} = \left(
+	{1.50} \right) \cdot {m_0}\), where \({m_0}\) is the electron rest mass, and bulk
+	bandgap \({E_g} = 0.50\;\rm{eV}\). Find the nanoparticle size if the desired
+	absorption energy \(E\) is:</p>
+	<ol class=prob1a>
+		<li class=prob1a>0.70 eV;</li>
+		<li class=prob1a>1.3 eV;</li>
+		<li class=prob1a>1.9 eV</li>
+	</ol>
+</ol>
+
+</div>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+
+<div id="grad_bottom" class="heading"></div>
+</html>

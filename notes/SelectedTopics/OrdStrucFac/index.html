@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            await addStructTables("tables/tables.json");
+            await addChapLabels("../labels.json", "OrdStrucFac");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<p>The quantitative structural analysis of ordered materials requires a detailed
+model of the associated crystallographic structure. This chapter develops a model of the
+CuPt-ordered structure in compound semiconductorsleding to a formulation for
+the associated structure factors.
+
+<!--sec-->
+<li class=sec><span class=sec>Basis vectors</span></li>
+
+<p>We can describe crystal structures using the set of
+direct-lattice basis vectors, combined with the locations of the atoms within
+the unit cell. The transpose of the direct-lattice basis matrix can be written
+compactly as \(\bar A = \left(
+{\begin{array}{{c}}{{{\bf{a}}_1}}& {{{\bf{a}}_2}}& {{{\bf{a}}_3}}\end{array}}
+\right)\). The reciprocal-lattice basis matrix satisfies \(B = {\left( {\bar A}
+\right)^{ - 1}}\), and its transpose can be written as \(\bar B = \left(
+{\begin{array}{{c}}{{{\bf{b}}_1}}& {{{\bf{b}}_2}}& {{{\bf{b}}_3}}\end{array}}
+\right)\). A direct-space vector can be specified by its dimensionless
+coordinates \(X\) referred to a particular basis. The vector in cartesian
+coordinates can be found by \({\bf{r}} = \bar A \cdot X\). A particular vector
+can be represented in different bases, i.e.:</p>
+
+<p class=eqn>\({\bf{r}} = {\bar A_1} \cdot {X_1} = {\bar A_2} \cdot {X_2}\)</p>
+
+<p>We can convert from one basis to another using</p>
+
+<p class=eqn>\({X_2} = {\left( {{{\bar A}_2}} \right)^{ - 1}} \cdot {\bar A_1}
+\cdot {X_1} = {B_2} \cdot {\bar A_1} \cdot {X_1}\)</p>
+
+<p>The basis matrices for a cubic unit cell with lattice parameter \( a \),
+aligned with the coordinate , can be written</p>
+
+<p class=eqn>\(A = a \cdot I\), \(B = \cfrac{1}{a} \cdot I\)</p>
+
+<p>where \(I\) is a 3&times;3 identity matrix. We can identify an atomic
+site by a point \( a(x y z) \), using the cubic unit cell expressed
+as a reference. The coordinate vector in that system is simply 
+\( \bar{X} = (x y z) \) Then the coordinates in a different basis are</p>
+
+<p class=eqn>\(X' = a \cdot B' \cdot X\)</p>
+
+<!--sec-->
+<li class=sec><span class=sec>Crystal structures</span></li>
+
+<!--subsec-->
+<p class=subsec>Face-centered-cubic metal A</sp>
+
+<p>Metals composed of single elements, such as Cu or Pt, often have
+the fcc, or cubic-close-packed structure (<a class="fig link" href="#Fig_FCC_A"></a>).</p>
+
+<img class=fig id="Fig_FCC_A"auto src="images/image001.png">
+<li class="fig caption" id_ref="Fig_FCC_A">Unit cells for generating an fcc metal A.</li>
+
+<p>The lattice points of an fcc crystal form a bravais lattice.
+Thus, a local property \(P\) of the crystal will be unchanged through
+translation by a vector connecting a face center to the origin. There are three
+such unique vectors: \({{\left( {{\bf{b + c}}} \right)} / 2}\), \({{\left(
+{{\bf{a}} + {\bf{c}}} \right)} / 2}\), and \({{\left( {{\bf{a}} + {\bf{b}}}
+\right)} / 2}\). Thus,</p>
+
+<p class=eqn>\(P\left( {\bf{r}} \right) = P\left\{ {{\bf{r}} + a \cdot {{\left[
+{u \cdot \left( {{\bf{\hat y + \hat z}}} \right) + v \cdot \left( {{\bf{\hat
+x}} + {\bf{\hat z}}} \right) + w \cdot \left( {{\bf{\hat x}} + {\bf{\hat y}}}
+\right)} \right]} / 2}} \right\}\)</p>
+
+<p>where \(\left( {u,v,w} \right) \in {\mathbb{Z}^3}\) 
+(<a class="tbl link" href="#TableFCC_A_Cubic"></a>).</p>
+
+<li class="tbl caption" id_ref="TableFCC_A_Cubic">Structure of fcc
+material A using a cubic unit cell (unit-cell volume \({a^3}\).)</li>
+<table class=tbl id="TableFCC_A_Cubic"></table>
+
+<p>Under “Lattice Vectors”, the first row gives the direct lattice
+vectors, expressed as the transpose of the column vector containing the
+cartesian components of each \({{\bf{a}}_i}\) The second row contains the same
+information for the \({{\bf{b}}_i}\). The first column under “Atoms” gives a
+generic symbol for a constituent element. The second column gives the transpose
+of the column vector containing the cartesian components of the vector \({\bf{d}}\),
+specifying the location of that atom in the unit cell. The third columns gives
+components of the atomic coordinates 
+\( X = {(\bar{A} )}^{-1} \cdot {\bf{d}} = B \cdot {\bf{d}} \), 
+expressed as general positions \( x, y, z \)
+referred to the unit cell. </p>
+
+<p>For substitutionally random alloys, for example \({\rm{Cu}}{}_{1
+- x}{\rm{P}}{{\rm{t}}_x}\), the long-range structure can be described by
+considering atom A to be a compositionally averaged “virtual” atom. In essence,
+some local property of the alloy is found by applying Vegard&apos;s Law \(P = \left(
+{1 - x} \right) \cdot {P_{{\rm{Cu}}}} + x \cdot {P_{{\rm{Pt}}}}\). (This
+applies to the lattice parameter, too). Making use of the lattice centering, we
+could form a rhombohedral unit cell with direct-basis matrix given by</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{2} \cdot \left( {\begin{array}{r}{v +
+w}& {u + w}& {u + v}\\{u + v}& {v + w}& {u + w}\\{u + w}& {u +
+v}& {v + w}\end{array}} \right)\)</p>
+
+<p>with the requirement that at least one of the integers \(\left(
+{uvw} \right)\) is unique. The cubic symmetry, which can facilitate
+interpretation of materials properties, is not immediately evident in this
+basis. The rhombohedral lattice parameter and angle are</p>
+
+<p class=eqn>\({a_R} = a\sqrt {{{\left( {{u^2} + {v^2} + {w^2} + uv + vw + uw}
+\right)} / 2}} \)</p>
+
+<p>and</p>
+
+<p class=eqn>\({\gamma _R} = {\rm{acs}}\left[ {\cfrac{{\left( {v + w} \right)
+\cdot \left( {u + w} \right) + \left( {u + w} \right) \cdot \left( {u + v}
+\right) + \left( {u + v} \right) \cdot \left( {v + w} \right)}}{{2\left( {{u^2}
++ {v^2} + {w^2} + uv + vw + uw} \right)}}} \right]\)</p>
+
+<p>The unit-cell volume is</p>
+
+<p class=eqn>\({v_R} = \det \left( {{A_R}} \right) = \cfrac{{{a^3}}}{8}\left[
+{{{\left( {v + w} \right)}^3} + {{\left( {u + w} \right)}^3} + {{\left( {u + v}
+\right)}^3} - 3\left( {v + w} \right)\left( {u + w} \right)\left( {u + v}
+\right)} \right]\)</p>
+
+<p>Note that a cube can be considered a rhomboid with \(u = - v =
+- w\), having \({\gamma _R} = 90^\circ \). The smallest rhombohedral unit cell
+contains only one atom. Taking \(\left( {mnp} \right) = \left( {100} \right)\),
+we have \({a_R} = {a / {\sqrt 2 }}\), \({\gamma _R} = 60^\circ \). The basis
+matrices are (<a class="tbl link" href="#TableFCC_A_Rhom""></a>)</p>
+
+<li class="tbl caption" id_ref="TableFCC_A_Rhom" >Structure of fcc
+material A using a rhombohedral unit cell. (unit-cell volume \({{{a^3}} / 4}\).)</li>
+<table class=tbl id="TableFCC_A_Rhom"></table>
+
+<p class=eqn>\({A_R} = \cfrac{a}{2} \cdot \left(
+{\begin{array}{r}0& 1& 1\\1& 0& 1\\1& 1& 0\end{array}}
+\right)\), \({B_R} = \cfrac{1}{a} \cdot \left( {\begin{array}{r}{ -
+1}& 1& 1\\1& { - 1}& 1\\1& 1& { - 1}\end{array}} \right)\)</p>
+
+<p>Alternatively, a trigonal structure can
+be represented by an hexagonal unit cell satisfying \({{\bf{c}}_H} =
+{{\bf{a}}_R} + {{\bf{b}}_R} + {{\bf{c}}_R}\). The in-plane hexagonal lattice
+vectors can be constructed in various ways, such as \({{\bf{a}}_H} =
+{{\bf{a}}_R} - {{\bf{b}}_R}\) and \({{\bf{b}}_H} = {{\bf{b}}_R} - {{\bf{c}}_R}\),
+which gives an observe setting. This implies a matrix transformation of the
+basis vectors \({A_H} = {M_{R \to H}} \cdot {A_R}\), where</p>
+
+<p class=eqn>\({M_{R \to H}} = \left( {\begin{array}{r}1& { -
+1}& 0\\0& 1& { - 1}\\1& 1& 1\end{array}} \right)\)</p>
+
+<p>Notice that \(\det \left( {{M_{R \to H}}} \right) = 3\), so we
+should expect \({v_H} = 3{v_R}\). We find an hexagonal unit cell 
+(<a class="tbl link" href="#TableFCC_A_Hex""></a>) with basis matrices</p>
+
+<li class="tbl caption" id_ref="TableFCC_A_Hex">Structure of fcc
+material A using an hexagonal unit cell. (unit-cell volume \(3{{{a^3}} / 4}\).)</li>
+<table class=tbl id="TableFCC_A_Hex"></table>
+
+<p class=eqn>\({A_H} = \cfrac{a}{2} \cdot \left( {\begin{array}{r}{ -
+1}& 1& 0\\0& { - 1}& 1\\2& 2& 2\end{array}} \right)\), \({B_H}
+= \cfrac{1}{{3a}} \cdot \left( {\begin{array}{r}{ - 4}& 2& 2\\{ -
+2}& { - 2}& 4\\1& 1& 1\end{array}} \right)\)</p>
+
+<p>The unit-cell volume is \({V_H} = {{3{a^3}} / 4}\), and the
+hexagonal lattice parameters are \({a_H} = {a / {\sqrt 2 }}\) and \({c_H} =
+\sqrt 3 a\).</p>
+
+<p>This hexagonal unit cell is not particularly useful for analyzing
+fcc crystals, but will be relevant in the discussion of ordering.</p>
+
+<p>The three, equivalent unit cells described in the preceding can
+be visualized in projection along the cubic \( [ {1\bar 10} ]\) axis.</p>
+
+<!--subsec-->
+<p class=subsec>CuPt-ordered metal AB</p>
+
+<p>The \({\rm{Cu}}{}_{1 - x}{\rm{P}}{{\rm{t}}_x}\) alloy with
+stoichiometry \({\rm{Cu}}{}_{0.5}{\rm{Pt}}{}_{0.5}\) can retain a \({\rm{CuPt}}\)
+ordered compound after quenching from around \(800^\circ {\rm{C}}\). The
+ordered structure can be described as a 1:1 superlattice along a particular
+&lt;111&gt; direction of the underlying cubic unit cell. However, for an
+isolated or polycrystalline CuPt-ordered crystal, rhombohedral distortions of
+the cube are observed. We can describe a trigonal crystal with an hexagonal
+unit cell having lattice parameters \({a_H}\) and \({c_H}\). Defining the
+nearest-neighbor distance within the close-packed planes as \({a_0}\), we can
+specify</p>
+
+<p class=eqn>\(P\left( {\bf{r}} \right) = P\left\{ {{\bf{r}} + {a_0} \cdot
+{{\left[ {m \cdot \left( {{\bf{\hat x}} - {\bf{\hat y}}} \right) + n \cdot
+\left( {{\bf{\hat y}} - {\bf{\hat z}}} \right)} \right]} / {\sqrt 2 }} +
+{c_H}{{\left( {{\bf{\hat x}} + {\bf{\hat y}} + {\bf{\hat z}}} \right)} / {\sqrt
+3 }}} \right\}\)</p>
+
+<p>We can establish lattice vectors of equal length 120° apart and
+parallel to the close-packed planes by designating</p>
+
+<p class=eqn>\({A_H} = \cfrac{{{a_H}}}{{\sqrt {2\left( {{m^2} + {n^2} - mn}
+\right)} }} \cdot \left( {\begin{array}{c}m& { - m + n}& { - n}\\{
+- n}& m& { - m + n}\\0& 0& 0\end{array}} \right) +
+\cfrac{{{c_H}}}{{\sqrt 3 }} \cdot \left(
+{\begin{array}{r}0& 0& 0\\0& 0& 0\\1& 1& 1\end{array}}
+\right)\)</p>
+
+<p>with the requirement that \(m\) and \(n\) are not both zero. The
+hexagonal lattice parameter parallel to the close-packed planes is</p>
+
+<p class=eqn>\({a_H} = {a_0}\sqrt {{m^2} + {n^2} - mn} \) </p>
+
+<p>The associated rhombohedral basis can be found using \({A_R} =
+{M_{H \to R}} \cdot {A_H}\), where </p>
+
+<p class=eqn>\({M_{H \to R}} = M_{R \to H}^{ - 1} = \cfrac{1}{3}\left(
+{\begin{array}{r}2& 1& 1\\{ - 1}& 1& 1\\{ - 1}& { -
+2}& 1\end{array}} \right)\)</p>
+
+<p>The corresponding rhombohedral unit cell can be written as</p>
+
+<p class=eqn>\({A_R} = \cfrac{{{a_H}}}{{3\sqrt {2\left( {{m^2} + {n^2} - mn}
+\right)} }} \cdot \left( {\begin{array}{c}{2m - n}& { - m + 2n}& {
+- m - n}\\{ - m - n}& {2m - n}& { - m + 2n}\\{ - m + 2n}& { - m -
+n}& {2m - n}\end{array}} \right) + \cfrac{{{c_H}}}{{3\sqrt 3 }} \cdot \left(
+{\begin{array}{r}1& 1& 1\\1& 1& 1\\1& 1& 1\end{array}}
+\right)\)</p>
+
+<p>The rhombohedral lattice parameter and angle are</p>
+
+<p class=eqn>\({a_R} = \sqrt {{{{a_H}^2} / 3} + {{{c_H}^2} / 9}} \) and \({\gamma
+_R} = \rm{acs}\left( {\cfrac{{2{c_H}^2 - 3{a_H}^2}}{{2{c_H}^2 + 6{a_H}^2}}}
+\right)\) </p>
+
+<p>Notice that \({\gamma _R} \approx 90^\circ \) if \({c_H} = \sqrt
+{{3 / 2}} \cdot {a_H}\). We are seeking acceptable values of \(\left( {m,n}
+\right)\) and \({c_H}\) to describe ordered an ordered arrangement of Cu and Pt
+atoms on fcc lattice sites. First, ignoring lattice distortions we can reinsert
+the cubic lattice parameter \(a\) using \({a_0} = {a / {\sqrt 2 }}\). With
+alternating Cu and Pt \(\left( {111} \right)\) planes, the superlattice period
+is \(2{d_{111}} = {{2a} / {\sqrt 3 }}\). The vector \({{\bf{c}}_H}\) points
+from an atom at the origin to an equivalent lattice point arrived at along \(\left(
+{111} \right)\) after \(q\) periods, so \({c_H} = 2q{d_{111}}\). Thus</p>
+
+<p class=eqn>\(2q \cdot \left( {\cfrac{a}{{\sqrt 3 }}} \right) \cdot
+\cfrac{{\left( {111} \right)}}{{\sqrt 3 }} = \left( {{a / 2}} \right) \cdot
+\left[ {u \cdot \left( {011} \right) + v \cdot \left( {101} \right) + w \cdot
+\left( {110} \right)} \right]\)</p>
+
+<p>where \(\left( {uvw} \right) \in {\mathbb{Z}^3}\). This gives \(4q
+= 3\left( {v + w} \right) = 3\left( {u + w} \right) = 3\left( {u + v} \right)\).
+So \(u = v = w\) and \(2q = 3u\). We pick \(q = 3\), \(u = 2\), so \({c_H} =
+2\sqrt 3 a\). The hexagonal unit cell constrained to the fcc lattice can now be
+written</p>
+
+<p class=eqn>\({A_H} = \cfrac{a}{2} \cdot \left(
+{\begin{array}{c}m& { - m + n}& { - n}\\{ - n}& m& { - m +
+n}\\4& 4& 4\end{array}} \right)\)</p>
+
+<p>The corresponding rhombohedral unit cell is</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{6} \cdot \left( {\begin{array}{r}{2m -
+n + 4}& { - m + 2n + 4}& { - m - n + 4}\\{ - m - n + 4}& {2m - n +
+4}& { - m + 2n + 4}\\{ - m + 2n + 4}& { - m - n + 4}& {2m - n +
+4}\end{array}} \right)\)</p>
+
+<p>The rhombohedral lattice parameter and angle are</p>
+
+<p class=eqn>\({a_R} = \cfrac{a}{{\sqrt 6 }} \cdot \sqrt {{m^2} + {n^2} - mn +
+8} \), \({\gamma _R} = {\rm{acs}}\left( {\cfrac{1}{2} \cdot \cfrac{{16 - {m^2}
+- {n^2} + mn}}{{8 + {m^2} + {n^2} - mn}}} \right)\)</p>
+
+<p>We can pick \(\left( {m,n} \right) = \left( {1,0} \right)\),
+which gives</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{2} \cdot \left(
+{\begin{array}{r}2& 1& 1\\1& 2& 1\\1& 1& 2\end{array}}
+\right)\) and \({B_R} = \cfrac{1}{{2a}} \cdot \left( {\begin{array}{r}3& {
+- 1}& { - 1}\\{ - 1}& 3& { - 1}\\{ - 1}& { - 1}& 3\end{array}}
+\right)\)</p>
+
+<p>Now \({a_R} = \sqrt {{3 / 2}} a\) and \({\gamma _R} = 33.6^\circ
+\), with \({v_R} = {{{a^3}} / 2}\). This rhombohedral unit cell only contains
+two atoms (<a class="tbl link" href="#TableCP_111_AB_Rhom""></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_AB_Rhom">Structure of
+CuPt-ordered metal AB (\(\left[ {111} \right]\) variant) using a rhombohedral
+unit cell restricted to an fcc lattice. (unit-cell volume \({{{a^3}} / 2}\).)</li>
+
+<table class=tbl id="TableCP_111_AB_Rhom"></table>
+
+<p>The corresponding hexagonal cell is</p>
+
+<p class=eqn>\({A_H} = \cfrac{a}{2} \cdot \left(
+{\begin{array}{r}1& { - 1}& 0\\0& 1& { -
+1}\\4& 4& 4\end{array}} \right)\) and \({B_H} = \cfrac{a}{6} \cdot \left(
+{\begin{array}{r}8& { - 4}& { - 4}\\4& 4& { -
+8}\\1& 1& 1\end{array}} \right)\)</p>
+
+<p>with \({v_H} = {{3{a^3}} / 2}\) (<a class="tbl link" href="#TableCP_111_AB_Hex""></a>). 
+This hexagonal unit
+cell is useful for the analysis of rhombohedral distortion, and may be easier
+to visualize than its rhombohedral counterpart, but requires more atoms to
+construct.</p>
+
+<li class="tbl caption" id_ref="TableCP_111_AB_Hex">Lattice vectors of
+CuPt-ordered material AB (\(\left[ {111} \right]\) variant) using an hexagonal
+unit cell restricted to an fcc lattice (unit-cell volume \({{3{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_111_AB_Hex"></table>
+
+<p>Notice that we instead again pick a rhombohedral cell that is
+cubic with \({m^2} + {n^2} - mn = 16\), for example \(\left( {m,n} \right) =
+\left( {4,0} \right)\). The basis matrices in this case are simply</p>
+
+<p class=eqn>\({A_R} = 2a \cdot \left(
+{\begin{array}{r}1& 0& 0\\0& 1& 0\\0& 0& 1\end{array}}
+\right)\), \({B_R} = \cfrac{1}{{2a}} \cdot \left(
+{\begin{array}{r}1& 0& 0\\0& 1& 0\\0& 0& 1\end{array}}
+\right)\)</p>
+
+<p>with a unit-cell of volume \({v_R} = 8{a^3}\), containing 32
+atoms (Table 6). Note that we now have \({a_R} = 2a\) and \({\gamma _R} =
+90^\circ \).</p>
+
+<p>This cubic supercell discussed has twice the lattice parameter of
+the simple cubic unit cell from which it was constructed (<a class="tbl link" href="#TableCP_111_AB_Cubic""></a>). 
+This can be confusing
+at times, such as when discussion a mixed-phase specimens. We can restrict
+ourselves to the original fcc lattice by mapping the supercell reciprocal
+lattice onto that of the fundamental cell, which in this case gives simply \(H =
+a \cdot {\bar B_R} \cdot {H_R} = {{{H_R}} / 2}\).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_AB_Cubic">Structure of
+CuPt-ordered metal AB (\(\left[ {111} \right]\) variant) using a cubic unit
+cell. (unit-cell volume \(8{a^3}\).) (Note that this was constructed from a \(\left(
+{4,0} \right)\) rhombohedral cell restricted to an fcc lattice.)</li>
+<table class=tbl id="TableCP_111_AB_Cubic"></table>
+
+<p>We now seek to revise the above analysis to allow for
+rhombohedral distortion of the lattice due to ordering. It is useful to define</p>
+
+<p class=eqn>\(r = \sqrt {\cfrac{2}{3}} \cfrac{{{c_H}}}{{{a_H}}}\)</p>
+
+<p>Again using \(\left( {m,n} \right) = \left( {4,0} \right)\), we
+retain the relevant cubic lattice parameter \(a\) by writing \({a_H} = {{2\sqrt
+2 \cdot a} / {{r^{{1 / 3}}}}}\) and \({c_H} = 2\sqrt 3 \cdot {r^{{2 / 3}}} \cdot
+a\). Then</p>
+
+<p class=eqn>\({A_H} = \cfrac{{2a}}{{{r^{{1 / 3}}}}} \cdot \left(
+{\begin{array}{r}1& { - 1}& 0\\0& 1& { -
+1}\\r& r& r\end{array}} \right)\), \({B_H} = \cfrac{1}{{6{r^{{2 / 3}}}a}}
+\cdot \left( {\begin{array}{r}{2r}& { - r}& { - r}\\r& r& {
+- 2r}\\1& 1& 1\end{array}} \right)\)</p>
+
+<p>with unit-cell volume \({v_H} = 24{a^3}\), independent of \(r\).
+The corresponding rhombohedral basis matrices are</p>
+
+<p class=eqn>\({A_R} = \cfrac{{2a}}{{3{r^{{1 / 3}}}}} \cdot \left(
+{\begin{array}{r}{r + 2}& {r - 1}& {r - 1}\\{r - 1}& {r +
+2}& {r - 1}\\{r - 1}& {r - 1}& {r + 2}\end{array}} \right)\), \({B_R}
+= \cfrac{1}{{6{r^{{2 / 3}}}a}} \cdot \left( {\begin{array}{r}{2r +
+1}& { - r + 1}& { - r + 1}\\{ - r + 1}& {2r + 1}& { - r + 1}\\{ - r
++ 1}& { - r + 1}& {2r + 1}\end{array}} \right)\)</p>
+
+<p>with \({v_R} = 8{a^3}\). The rhombohedral lattice parameter and
+angle can be written as</p>
+
+<p class=eqn>\({a_R} = \cfrac{{2a}}{{\sqrt 3 {r^{{1 / 3}}}}} \cdot \sqrt {2 +
+{r^2}} \), \({\gamma _R} = \rm{acs}\left( {\cfrac{{{r^2} - 1}}{{{r^2} + 2}}}
+\right)\)</p>
+
+<p>If the distortion is small, the rhombohedral angle can be
+expressed by \({\gamma _R} = 90^\circ + {\delta _\gamma }\), where \({\delta
+_\gamma }\) is a small correction . Writing \(r = 1 + {\delta _r}\), expansion
+to lowest order gives \(\sin {\delta _\gamma } \approx {{ - 2{\delta _R}} / 3}\).
+This can be measured in X-ray powder diffraction experiments on CuPt metal. The
+reciprocal-lattice vector \({\mathord{\buildrel{\lower3pt\hbox{$\scriptscriptstyle\rightharpoonup$}}
+\over g} _{111}}\) (referred to the fundamental cubic unit cell Miller indices)
+for the \(\left[ {111} \right]\) ordered variant is</p>
+
+<p class=eqn>\({{\bf{g}}_{111}} = 2{\bar B_R} \cdot \left(
+{\begin{array}{r}1\\1\\1\end{array}} \right) = \cfrac{1}{{{r^{{2 /
+3}}}a}} \cdot \left( {\begin{array}{r}1\\1\\1\end{array}} \right)\)</p>
+
+<p>The length of this vector is</p>
+
+<p class=eqn>\({g_{111}} = \cfrac{{\sqrt 3 }}{{{r^{{2 / 3}}}a}} = \left( {1 -
+\cfrac{2}{3}{\delta _R}} \right) \cdot \cfrac{{\sqrt 3 }}{a}\)</p>
+
+<p>There are three other vectors arising from {111} planes that are
+not parallel to the ordering direction: \(\bar 111\), \(1\bar 11\), and \(11\bar
+1\), which are symmetry equivalent to each other. For example, \({\bar g_{\bar
+111}}\) gives</p>
+
+<p class=eqn>\({{\bf{g}}_{\bar 111}} = 2{\bar B_R} \cdot \left(
+{\begin{array}{c}{ - 1}\\1\\1\end{array}} \right) = \cfrac{1}{{3{r^{{2 /
+3}}}a}} \cdot \left( {\begin{array}{r}{ - 4r + 1}\\{2r + 1}\\{2r +
+1}\end{array}} \right)\)</p>
+
+<p>with length</p>
+
+<p class=eqn>\({g_{\bar 111}} = {{\sqrt {8{r^{{2 / 3}}} + {r^{{{ - 4} / 3}}}} }
+/ {3a}} \approx \left( {1 + \cfrac{2}{9}{\delta _R}} \right) \cdot
+\cfrac{{\sqrt 3 }}{a}\)</p>
+
+<p>Thus, with \({\delta _R}\lt0\), we expect a splitting between the
+\(111\) reflection and the \(\bar 111\) triplet of reflections, with a shift
+from the disordered reflection of \(111\) to larger scattering angle and a
+shift of \(\bar 111\) to smaller scattering angle. The magnitude of the \(111\)
+shift should be approximately three times that for \(\bar 111\), while the
+intensity of \(\bar 111\) should be approximately three times that of \(111\).
+We find that</p>
+
+<p class=eqn>\({\delta _R} \approx - \cfrac{9}{8} \cdot \cfrac{{\Delta \theta
+}}{{\tan \theta }}\)</p>
+
+<p>where \(\Delta \theta \) is half the angular separation of the
+peaks and \(\theta \) is half of the approximate central scattering angle.
+Experimental data 
+shows a separation in scattering angle using Cu-K&alpha; radiation between \(111\)
+and \(\bar 111\) of about 1.05° centered at about \(2\theta = 41.5^\circ \) 
+(<a class="fig link" href="#Fig_XRD_CuPt"></a>). 
+Thus, \({\delta _R} = - 0.0276\) and \({\delta _\gamma } \approx
+1.0^\circ \). The rhombohedral distortion decreases with smaller ordered volume
+fraction, causing the two peaks to approach a central disordered peak.</p>
+
+<img class=fig id="Fig_XRD_CuPt"auto src="images/image002.png">
+<li class="fig caption" id_ref="Fig_XRD_CuPt">X-ray diffraction
+pattern from polycrystalline CuPt in the vicinity of the disordered peak \({111_D}\).
+The ordering direction is designated \(\left[ {111} \right]\): (a) mixed
+ordered/disordered material, showing disordered peak and \({111_O}\) and \(\bar
+1{11_O}\) peaks; (b) highly ordered phase showing \({111_O}\) and \(\bar
+1{11_O}\) peaks with greater separation in scattering angle. [<a href="https://www.nature.com/articles/2261045a0">
+S. Irani and R. W. Cahn, <i>Nature</i> <b>226</b>, 1045 (1970).</a>]</li>
+
+<p>The three, equivalent ordered CuPt unit cells restricted to an
+fcc lattice described in the preceding are also visualized in projection along
+the cubic \( [1 \bar{1} 0] \) axis (<a class="fig link" href="#Fig_CP_AB"></a>).</p>
+
+<img class=fig id="Fig_CP_AB"auto src="images/image003.png">
+<li class="fig caption" id_ref="Fig_CP_AB">Unit cells for
+generating a CuPt-ordered metal (AB \( [1 1 1] \) variant).</li>
+
+<p>The transformation of the (4,0) rhombohedral unit cell to another
+choice of \(\left( {m,n} \right)\) can be performed by observing that the
+transformation matrix is not affected by the rhombohedral distortion. This
+matrix is</p>
+
+<p class=eqn>\(M = \cfrac{1}{{12}} \cdot \left( {\begin{array}{r}{2m - n
++ 4}& { - m + 2n + 4}& { - m - n + 4}\\{ - m - n + 4}& {2m - n +
+4}& { - m + 2n + 4}\\{ - m + 2n + 4}& { - m - n + 4}& {2m - n +
+4}\end{array}} \right)\)</p>
+
+<p>This gives a basis matrix that includes the rhombohedral distortion,
+where \(r\) refers to the (4,0) cell.</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{{6{r^{{1 / 3}}}}} \cdot \left(
+{\begin{array}{r}{2m - n + 4r}& { - m + 2n + 4r}& { - m - n +
+4r}\\{ - m - n + 4r}& {2m - n + 4r}& { - m + 2n + 4r}\\{ - m + 2n +
+4r}& { - m - n + 4r}& {2m - n + 4r}\end{array}} \right)\)</p>
+
+<p>For example, the (1,0) basis matrices, including rhombohedral
+distortion, are</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{{6{r^{{1 / 3}}}}} \cdot \left(
+{\begin{array}{r}{4r + 2}& {4r - 1}& {4r - 1}\\{4r - 1}& {4r +
+2}& {4r - 1}\\{4r - 1}& {4r - 1}& {4r + 2}\end{array}} \right)\), \({B_R}
+= \cfrac{1}{{6{r^{{2 / 3}}}a}} \cdot \left( {\begin{array}{r}{8r +
+1}& { - 4r + 1}& { - 4r + 1}\\{ - 4r + 1}& {8r + 1}& { - 4r + 1}\\{
+- 4r + 1}& { - 4r + 1}& {8r + 1}\end{array}} \right)\)</p>
+
+<p>The unit cell volume remains \({v_R} = {{{a^3}} / 2}\). The
+rhombohedral lattice parameter and angle can be written as</p>
+
+<p class=eqn>\({a_R} = \cfrac{a}{{\sqrt 6 {r^{{1 / 3}}}}} \cdot \sqrt {1 +
+8{r^2}} \), \({\gamma _R} = \rm{acs}\left( {\cfrac{{16{r^2} - 1}}{{16{r^2} +
+2}}} \right)\)</p>
+
+<p>In this case, \(\cos {\gamma _R} \approx {\textstyle{5 \over 6}}
+- {\textstyle{8 \over {27}}}{\delta _r}\). Based on the available data,
+ordering changes the rhombohedral angle from\({\gamma _R} = 33.6^\circ \) to \({\gamma
+_R} = 32.7^\circ \). Although the unit cell is distorted by ordering, the
+atomic coordinates within the unit cell remain unchanged 
+(<a class="tbl link" href="#TableCP_111_AB_dRhom""></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_AB_dRhom">Structure of
+CuPt-ordered metal AB (\(\left[ {111} \right]\) variant) using a distorted
+rhombohedral unit cell (unit-cell volume \({{{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_111_AB_dRhom"></table>
+
+<p>Four variants of the CuPt-ordered structure can be built from a
+given fcc lattice. Consider the \( [\bar{1} 1 1] \) variant. To
+construct the structure with a cubic unit cell, it is preferable to exchange A
+and B atoms appropriately and retain the standard cubic lattice vectors 
+(<a class="tbl link" href="#TableCP_n111_AB_Cubic"></a>). </p>
+
+<li class="tbl caption" id_ref="TableCP_n111_AB_Cubic">Structure of CuPt-ordered metal AB (\([ {\bar
+111} ]\) variant) using a cubic unit cell. (unit-cell volume \(8{a^3}\).)</li>
+<table class=tbl id="TableCP_n111_AB_Cubic"></table>
+
+<!--subsec-->
+<p class=subsec>Zincblende semiconductor AC</p>
+
+<p>For a zincblende compound AC, we need four atoms of each element
+to form the atomic basis. The A and B atoms occupy separate fcc sublattices
+displaced from each other by \({{a\left( {111} \right)} / 4}\). Given a cubic
+lattice parameter \(a\), we can build on the template of Table 1 to form the
+unit cell (<a class="tbl link" href="#TableZB_AC_Cubic"></a>):</p>
+
+<li class="tbl caption" id_ref="TableZB_AC_Cubic">Structure of
+zincblende semiconductor compound AC using a cubic unit cell (unit-cell volume \({a^3}\).)</li>
+<table class=tbl id="TableZB_AC_Cubic"></table>
+
+<p>As for an fcc metal, we can form a smaller, rhombohedral unit
+cell to facilitate computations. This should be restricted to the fcc lattice
+to reflect the underlying cubic symmetry (<a class="tbl link" href="#TableZB_AC_Rhom"></a>).</p>
+
+<li class="tbl caption" id_ref="TableZB_AC_Rhom">Structure of
+zincblende semiconductor compound AC using a rhombohedral unit cell restricted
+to the fcc lattice (unit-cell volume \({{{a^3}} / 4}\)).</li>
+<table class=tbl id="TableZB_AC_Rhom"></table>
+
+<p>Likewise, we can form an hexagonal unit cell by applying the
+basis transformation \({M_{R \to H}}\) (<a class="tbl link" href="#TableZB_AC_Hex"></a>).</p>
+
+<li class="tbl caption" id_ref="TableZB_AC_Hex">Lattice vectors of
+zincblende semiconductor compound AC using an hexagonal unit cell restricted to
+an fcc lattice (unit-cell volume \({{3{a^3}} / 4}\).)</li>
+<table class=tbl id="TableZB_AC_Hex"></table>
+
+<p>As before, these three, equivalent
+zincblende unit cells described in the preceding are also visualized in
+projection along the cubic \( [1 \bar{1} 0 ]\) axis 
+(<a class="fig link" href="#Fig_ZB"></a>).</p>
+
+<img class=fig id="Fig_ZB"auto src="images/image004.png">
+<li class="fig caption" id_ref="Fig_ZB">Unit cells for
+generating a zincblende compound AC.</li>
+
+<!--subsec-->
+<p class=subsec>CuPt-ordered semiconductor ABC<sub>2</sub></p>
+
+<p>Random “pseudobinary” (or “sphalerite”) alloys are formed when
+multiple elements share an fcc sublattice of the zincblende structure. These
+elements can “order” within the shared sublattice to form superlattice
+structures. These ordered sublattice structures typically have structural
+analogs from classical metallurgy. One of the most common types of ordering
+observed in semiconductors grown on vicinal (001) surfaces has the CuPt
+structure on the shared sublattice. The ordering can occur on either of the two
+fcc sublattices that share substitutional elements. We will proceed by assuming
+one of the sublattices shares two elements in a 1:1 ratio to form an ABC<sub>2</sub>
+compound. The ordering occurs during growth by at the free surface due to by
+anisotropic reconstructions that differentiate among the four available
+&lt;111&gt; directions. Inspection reveals that two of the available {111}
+planes will tend to be cation (A, B) terminated, while the other two are anion
+(C) terminated. Using the atomic coordinates from the previous section, 
+&lt;111&gt; planes with \(h = k\) are cation-terminated, while those
+with \(h = - k\) are anion-terminated. Ordering along &lt;111&gt; directions
+with \(h = k\) is referred to as CuPt-A ordering; ordering with \(h = - k\) is
+referred to as CuPt-B ordering. CuPt-A and CuPt-B are thereby considered
+distinct ordered <i>variants</i>. For each variant, there are two ordered <i>subvariants</i>,
+which are only distinct on a particular growth surface, i.e., with respect to
+any misorientation between (001) and the exact growth direction. CuPt-B
+ordering is much more common in MOCVD growth than is CuPt-A ordering. </p>
+
+<p>Referring to the rhombohedral unit cell, the second fcc
+sublattice is offset from the first by \( \bar{X} = (1 1 1)/8 \),
+regardless of the ordered variant. We must also consider displacements of atoms
+on the C (anion) sublattice along the ordering direction, which is expect
+result from differences in effective sizes of A and B atoms, or different
+interactions between the C atoms and these atoms. This displacement is included
+with parameters \({s_1}\) and \({s_2}\), where \({s_1} = {s_2} = 0\) when the
+displacement vanishes.</p>
+
+<p>Let us first consider CuPt-A ordering. If the ordering is along
+[111], following (<a class="tbl link" href="#TableCP_111_AB_dRhom""></a>), 
+the unit cell contains four atoms 
+(<a class="tbl link" href="#TableCP_111_ABC2_dRhom"></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_ABC2_dRhom">Structure of CuPt-A
+ordered semiconductor ABC<sub>2</sub> (\(\left[ {111} \right]\) subvariant)
+using a distorted rhombohedral unit cell (unit-cell volume \({{{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_111_ABC2_dRhom"></table>
+
+<p>This is greatly simplified when 
+the cations are restricted to an
+fcc lattice (\(r = 1\)) and the anion displacements are suppressed (\({s_1} =
+{s_2} = 0\)) (<a class="tbl link" href="#TableCP_111_ABC2_Rhom"></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_ABC2_Rhom">Structure of CuPt-A ordered semiconductor ABC<sub>2</sub>
+(\(\left[ {111} \right]\) subvariant) using a rhombohedral unit cell restricted
+to an fcc lattice without anion displacement (unit-cell volume \({{{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_111_ABC2_Rhom"></table>
+
+<p>The corresponding hexagonal unit cell can be generated using the
+prescribed method (<a class="tbl link" href="#TableCP_111_ABC2_Hex"></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_111_ABC2_Hex">Structure of CuPt-A ordered semiconductor ABC<sub>2</sub>
+(\(\left[ {111} \right]\) subvariant) using an hexagonal unit cell restricted
+to an fcc lattice without anion displacement (unit-cell volume \({{3{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_111_ABC2_Hex"></table>
+
+<p>CuPt-A ordering can be be visualized along either &lt;110&gt;B
+axis (<a class="fig link" href="#Fig_CPA_ABC2"></a>).</p>
+
+<img class=fig id="Fig_CPA_ABC2"auto src="images/image005.png">
+<li class="fig caption" id_ref="Fig_CPA_ABC2">Unit cells for
+generating a CuPt-A ordered zincblende compound ABC<sub>2</sub> (\(\left[ {111}
+\right]\) subvariant.) The unit cells have been restricted to an fcc lattice
+for simplicity.</li>
+
+<p>Now consider CuPt-B ordering. A vector rotation can be expressed
+as \({\bf{r'}} = R \cdot {\bf{r}}\). If we are rotating a basis from \(A\) to \(A'\),
+a particular vector specified in the basis by \(X\) transforms as \(\bar A' \cdot
+X = R \cdot \bar A \cdot X\), so the basis its transforms as \(\bar A' = R
+\cdot \bar A\). We can rotate about the cartesian \( (0 0 1) \) so
+that \( [1 1 1] \)transforms into \( [\bar{1} 1 1] \)
+using</p>
+
+<p class=eqn>\(R = \left( {\begin{array}{r}0& { -
+1}& 0\\1& 0& 0\\0& 0& 1\end{array}} \right)\)</p>
+
+<p>The basis for the \(\left( {\bar 111} \right)\) subvariant is
+then given by</p>
+
+<p class=eqn>\({A_R} = \cfrac{a}{2} \cdot \left( {\begin{array}{r}{ -
+1}& 2& 1\\{ - 2}& 1& 1\\{ - 1}& 1& 2\end{array}} \right)\), \({B_R}
+= \cfrac{1}{{2a}} \cdot \left( {\begin{array}{r}1& 3& { - 1}\\{ -
+3}& { - 1}& { - 1}\\1& { - 1}& 3\end{array}} \right)\)</p>
+
+<p>We must identify the equivalent positions for the ordered cation
+atoms in the rotated unit cell. We are not rotating the anion sublattice,
+however. (It is useful to consider the anion sublattice to be offset by 
+\( a(1 1 1)/4 - a(1 0 1)/2 = a(\bar{1} 1 \bar{1})/4 \) from the cation sublattices) 
+(<a class="tbl link" href="#TableCP_n111_ABC2_Rhom"></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_n111_ABC2_Rhom">Structure of CuPt-B
+ordered semiconductor ABC<sub>2</sub> ( \( [\bar{1} 1 1] \)
+subvariant) using a rhombohedral unit cell restricted to an fcc lattice without
+anion displacement (unit-cell volume \({{{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_n111_ABC2_Rhom"></table>
+
+<p>The corresponding hexagonal cell is (<a class="tbl link" href="#TableCP_n111_ABC2_Hex"></a>).</p>
+
+<li class="tbl caption" id_ref="TableCP_n111_ABC2_Hex">Structure of CuPt-B ordered material ABC<sub>2</sub> 
+( \( [\bar{1} 1 1] \) subvariant) using an hexagonal unit cell restricted to an fcc
+lattice. (unit-cell volume \({{3{a^3}} / 2}\).)</li>
+<table class=tbl id="TableCP_n111_ABC2_Hex"></table>
+
+<p class=eqn>\({A_H} = \cfrac{a}{2} \cdot \left(
+{\begin{array}{r}1& 1& 0\\{ - 1}& 0& { - 1}\\{ -
+4}& 4& 4\end{array}} \right)\), \({B_H} = \cfrac{a}{6} \cdot \left(
+{\begin{array}{r}4& 8& { - 4}\\{ - 4}& 4& { - 8}\\{ -
+1}& 1& 1\end{array}} \right)\)</p>
+
+<p>CuPt-B ordering is most clearly visualized along a &lt;110&gt;A
+axis (<a class="fig link" href="#Fig_CPB_ABC2"></a>).</p>
+
+<img class=fig id="Fig_CPB_ABC2"auto src="images/image006.png"></p>
+<li class="fig caption" id_ref="Fig_CPB_ABC2">Unit cells for
+generating a CuPt-B ordered zincblende compound ABC<sub>2</sub> ( \( [\bar{1} 1 1] \) subvariant.)</p>
+
+<!--usec-->
+<li class=usec><span class=sec>Structure factors</span></li>
+
+<p>The electron density can be written as</p>
+
+<p class=eqn>\(\rho \left( X \right) = \cfrac{1}{v} \cdot \sum\nolimits_H
+{{F_H} \cdot {\rm{e}^{ - 2\pi i\bar H \cdot X}}} \)</p>
+
+<p>We take the structure factors to be the Fourier components of the
+structure function. For spherical atoms identified by an index \(m\), these are</p>
+
+<p class=eqn>\({F_H} = \sum\nolimits_m {{f^{\left( m \right)}}\left( {{g / 2}}
+\right){\rm{e}^{ - 2\pi i\bar H \cdot {X^{\left( m \right)}}}}} \)</p>
+
+<p>where \({f^{\left( m \right)}}\) are atomic scattering amplitudes,
+\(H\) contains the Miller indices for a reciprocal-lattice vector of the unit
+cell, and \({X^{\left( m \right)}}\) contain the atomic coordinates referred to
+the unit cell. The dependence of the scattering amplitudes on scattering
+parameter \({g / 2}\) is often implied.</p>
+
+<p>The standard definition of the structure factors does not make
+reference to the choice of unit cell. Their normalization, in particular,
+becomes ambiguous without information on the unit-cell volume. For this reason,
+we prefer to refer to the Fourier components of the crystal structure function</p>
+
+<p class=eqn>\({U_H} = {{{F_H}} / {\pi v}}\)</p>
+
+<p>which are proportion to those of crystal potential:</p>
+
+<p>A reciprocal-space vector can be specified by its Miller indices \(H\)
+referred to a particular basis. The vector in cartesian coordinates is \({\bf{g}}
+= \bar B \cdot H\). The same vector can be represented in different bases,
+i.e.:</p>
+
+<p class=eqn>\({\bf{g}} = {\bar B_1} \cdot {H_1} = {\bar B_2} \cdot {H_2}\)</p>
+
+<p>We can convert from one basis to another using</p>
+
+<p class=eqn>\({H_2} = {\left( {{{\bar B}_2}} \right)^{ - 1}} \cdot {\bar B_1}
+\cdot {H_1} = {A_2} \cdot {\bar B_1} \cdot {H_1}\)</p>
+
+<p>We can represent a reciprocal-space vector as \({{\left[ {hk\ell
+} \right]} / a}\), using the cubic unit cell as a reference. The coordinate
+vector in that system is \(\bar H = \left[ {hk\ell } \right]\) Then the Miller
+indices in a different basis are</p>
+
+<p class=eqn>\(H' = {{A' \cdot H} / a}\)</p>
+
+<p>It is often useful to convert from an alternative basis into the
+cubic basis for indexing.</p>
+
+<p class=eqn>\(H = a \cdot \bar B' \cdot H'\)</p>
+
+<p>The alternative basis is used to find allowed reflections, which
+can then be assigned indices in the cubic basis. </p>
+
+<p class=subsec>Face-centered-cubic metal A</p>
+
+<p>Using the cubic unit cell, it can be readily shown that</p>
+
+<p class=eqn>\({F_H} = {f^{\left( {\rm{A}} \right)}} \cdot \left[ {1 +
+{{\rm{e}}^{\pi i\left( {k + \ell } \right)}} + {{\rm{e}}^{\pi i\left( {h + \ell
+} \right)}} + {{\rm{e}}^{\pi i\left( {h + k} \right)}}} \right]\)</p>
+
+<p>From this, we can identify the well-known, general rules for
+allowed reflections and systematic absences.</p>
+
+<p class=eqn>\({U_H} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{
+\begin{array}{l}{f^{\left( {\rm{A}} \right)}}, &( hkl ){\text{
+all even or all odd}}\\{\rm{0}}, &( hkl ){\text{ mixed 
+even/odd}}\end{array} \right.\)</p>
+
+<p>Reflections with \(\left( {hk\ell } \right)\) having mixture of
+even and odd integers are referred to as systematic absences.</p>
+
+<p>Alternatively, one can simply write down the structure factors using
+the rhombohedral unit cell</p>
+
+<p class=eqn>\({U_{{H_R}}} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{ {{f^{\left(
+{\rm{A}} \right)}}, \left( {{h_R}{k_R}{\ell _R}} \right) \in
+{\mathbb{Z}^3}} \right.\)</p>
+
+<p>In this representation, there appear to be no systematic absences,
+nor is there any explicit dependence on \(\left( {{h_R}{k_R}{\ell _R}} \right)\).
+It is useful to relate the structure factors generated using the cubic and
+rhombohedral unit cells. Applying (), the cubic indices are</p>
+
+<p class=eqn>\({H_R} = \cfrac{1}{2}\left(
+{\begin{array}{r}0& 1& 1\\1& 0& 1\\1& 1& 0\end{array}}
+\right) \cdot H\), \(H = \left( {\begin{array}{r}{ -
+1}& 1& 1\\1& { - 1}& 1\\1& 1& { - 1}\end{array}} \right)
+\cdot {H_R}\)</p>
+
+<p>In this case, it is readily apparent that any set of rhombohedral
+indices \({\bar H_R} = \left( {{h_R}{k_R}{\ell _R}} \right) \in {\mathbb{Z}^3}\)
+generate corresponding cubic indices that are either all even or all odd. The
+systematic absences arise simply from the choice of a smaller unit cell.</p>
+
+<p class=subsubsec>HOLZ restrictions</p>
+
+<p>We seek general observations about reflections on a particular higher-order
+Laue zone (HOLZ), which must each satisfy \({\bar H_R} \cdot {X_R} = N\), where
+\(N \in \mathbb{Z}\) is the zone index. For fcc we have</p>
+
+<p class=eqn>\({X_R} = \left( {\begin{array}{r}{ - 1}& 1& 1\\1& {
+- 1}& 1\\1& 1& { - 1}\end{array}} \right) \cdot X\), \(X =
+\cfrac{1}{2}\left(
+{\begin{array}{r}0& 1& 1\\1& 0& 1\\1& 1& 0\end{array}}
+\right) \cdot {X_R}\), </p>
+
+<p>When identifying HOLZs, we refer to the cubic unit cell zone,
+with \(\bar X = \left[ {uvw} \right]\), where \(\left[ {uvw} \right] \in
+{\mathbb{Z}^3}\). For both the cubic and rhombohedral unit cells, all three
+axes are symmetry equivalent, so we can generalize without considering each
+permutation of indices. There are no zone axes with \(X\) all even. If \(X\) is
+all odd, then \({X_R}\) is also all odd, and we can find reflections to satisfy
+any zone index. If \(X\) contains two evens and one odds, then \({X_R}\) is
+again all odd. If \(X\) contains one even and two odds, then \({X_R}\) is all
+even. In that case, there will be no reflections on zones with odd index, so
+the first-order Laue zone (FOLZ) will have \(N = 2\). We conclude that fcc
+reflections on zone axis \(\bar X = \left[ {uvw} \right]\) can be found for any
+zone index \(\bar H \cdot X = N\), unless \(X\) contains one even and two odds
+and \(N\) is odd.</p>
+
+<p class=subsec>CuPt-ordered metal AB</p>
+
+<p>Rhombohedral distortion due to ordering does not change the form
+of the structure factors. Using the \(\left( {m,n} \right) = \left( {1,0}
+\right)\) rhombohedral unit cell, the CuPt-ordered ([111] subvariant) structure
+factors are</p>
+
+<p class=eqn>\({F_{{H_R}}} = {f^{\left( {\rm{A}} \right)}} + {f^{\left( B
+\right)}} \cdot {{\rm{e}}^{\pi i\left( {{h_R} + {k_R} + {\ell _R}} \right)}}\)</p>
+
+<p>for all \(\left( {{h_R}{k_R}{\ell _R}} \right) \in
+{\mathbb{Z}^3}\). Notice that the Miller indices only appear in the sum \({h_R}
++ {k_R} + {\ell _R}\). Let us define the following quantities:</p>
+
+<p class=eqn>\({\bar f^{\left( {{\rm{A,B}}} \right)}} = {{\left[ {{f^{\left(
+{\rm{A}} \right)}} + {f^{\left( B \right)}}} \right]} / 2}\), \(\delta
+{f^{\left( {{\rm{A,B}}} \right)}} = {{\left[ {{f^{\left( {\rm{A}} \right)}} -
+{f^{\left( B \right)}}} \right]} / 2}\)</p>
+
+<p>Reflections with \({h_R} + {k_R} + {\ell _R}\) even are referred
+to as <i>fundamental</i> or <i>matrix </i>reflections and have \({F_{{H_R}}} =
+2{\bar f^{\left( {{\rm{A,B}}} \right)}}\). Those with \({h_R} + {k_R} + {\ell
+_R}\) odd have are called <i>superstructure</i> or <i>superlattice</i>
+reflections, with \({F_{{H_R}}} = 2\delta {f^{\left( {{\rm{A,B}}} \right)}}\).</p>
+
+<p>It is convenient to relate the Miller indices of these
+reflections to those of the fcc lattice from which the ordered structure was
+derived. To do this, we can refer to a pseudo-cubic, reduced (4,0) unit cell
+with \(A = {\textstyle{1 \over 2}}{A_{\left( {4,0} \right)}}\) having basis
+matrices</p>
+
+<p class=eqn>\(A = \cfrac{a}{{3{r^{{1 / 3}}}}} \cdot \left(
+{\begin{array}{r}{r + 2}& {r - 1}& {r - 1}\\{r - 1}& {r +
+2}& {r - 1}\\{r - 1}& {r - 1}& {r + 2}\end{array}} \right)\), \(B =
+\cfrac{1}{{12{r^{{2 / 3}}}a}} \cdot \left( {\begin{array}{r}{2r +
+1}& { - r + 1}& { - r + 1}\\{ - r + 1}& {2r + 1}& { - r + 1}\\{ - r
++ 1}& { - r + 1}& {2r + 1}\end{array}} \right)\)</p>
+
+<p>Using \(H = A \cdot {\bar B_R} \cdot {H_R}\), the Miller indices
+for the pseudo-cubic and (1,0) bases are related by</p>
+
+<p class=eqn>\(H = \cfrac{1}{2}\left( {\begin{array}{r}3& { -
+1}& { - 1}\\{ - 1}& 3& { - 1}\\{ - 1}& { - 1}& 3\end{array}}
+\right) \cdot {H_R}\), \({H_R} = \cfrac{1}{2} \cdot \left(
+{\begin{array}{r}2& 1& 1\\1& 2& 1\\1& 1& 2\end{array}}
+\right) \cdot H\)</p>
+
+<p>We know that any set \(\left( {{h_R}{k_R}{\ell _R}} \right) \in
+{\mathbb{Z}^3}\) is allowed; we need to identify which \(\left( {hk\ell }
+\right)\) are allowed.</p>
+
+<p class=eqn>\(\left( {\begin{array}{r}h\\k\\\ell \end{array}} \right) =
+\left( {\begin{array}{r}1& { - 1}& { - 1}\\{ - 1}& 1& { -
+1}\\{ - 1}& { - 1}& 1\end{array}} \right) \cdot \left(
+{\begin{array}{r}{{h_R}}\\{{k_R}}\\{{\ell _R}}\end{array}} \right) +
+\cfrac{1}{2} \cdot \left( {{h_R} + {k_R} + {\ell _R}} \right) \cdot \left(
+{\begin{array}{r}1\\1\\1\end{array}} \right)\)</p>
+
+<p>By inspection, for matrix reflections, (which have \({h_R} +
+{k_R} + {\ell _R}\) even),\(\left( {hk\ell } \right)\) are found to be all even
+or all odd. For superlattice reflections, (\({h_R} + {k_R} + {\ell _R}\) odd), \(\left(
+{hk\ell } \right)\) will be offset from a matrix reflection by \({\textstyle{1
+\over 2}}\left( {111} \right)\). The volume of the (1,0) cell was shown to be \(v
+= {{{a^3}} / 2}\). Thus, the CuPt-ordered metal AB (\(\left[ {111} \right]\)
+variant) has</p>
+
+<p class=eqn>\({U_H} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{ \begin{array}{l}{{\bar
+f}^{\left( {{\rm{A,B}}} \right)}}, \left( {hk\ell } \right){\rm{ all even
+or all odd}}\\\delta {f^{\left( {{\rm{A,B}}} \right)}}, \left( {hk\ell }
+\right){\text{ all even or all odd + }}{\textstyle{1 \over 2}}\left( {111}
+\right)\end{array} \right.\)</p>
+
+<p class=subsubsec>HOLZ restrictions</p>
+
+<p>Consider the zone product referred to the cubic unit cell \(\bar
+H \cdot X = N\). We saw that the Miller indices of superlattice reflections
+referred to the rhombohedral cell sum to an odd integer, i.e., \({h_R} + {k_R}
++ {\ell _R} = 2M + 1\), where \(M \in \mathbb{Z}\). We then have</p>
+
+<p class=eqn>\(\left( {\begin{array}{r}h\\k\\\ell \end{array}} \right) =
+\cfrac{1}{2}\left( {\begin{array}{r}3& { - 1}& { - 1}\\{ -
+1}& 3& { - 1}\\{ - 1}& { - 1}& 3\end{array}} \right) \cdot \left(
+{\begin{array}{r}{{h_R}}\\{{k_R}}\\{2M + 1 - {h_R} - {k_R}}\end{array}}
+\right)\)</p>
+
+<p>The zone product can be rearranged to give</p>
+
+<p class=eqn>\(4\left( {u - w} \right) \cdot {h_R} + 4\left( {v - w} \right)
+\cdot {k_R} = \left( {u + v - 3w} \right) \cdot \left( {2M + 1} \right) + 2N\)</p>
+
+<p>Regrouping again</p>
+
+<p class=eqn>\(4\left( {u - w} \right) \cdot {h_R} + 4\left( {v - w} \right)
+\cdot {k_R} + 4w \cdot \left( {2M + 1} \right) = \left( {u + v + w} \right)
+\cdot \left( {2M + 1} \right) + 2N\)</p>
+
+<p>The sum on the LHS is an integer divisible by 4, so we can write</p>
+
+<p class=eqn>\(\left( {u + v + w} \right) \cdot \left( {2M + 1} \right) + 2N = 4P\)</p>
+
+<p>with \(P \in \mathbb{Z}\). We cannot assume that the zone index \(N\)
+is an integer in this case; it could be a half integer, so we substitute \(N =
+{Q / 2}\). </p>
+
+<p class=eqn>\(\left( {u + v + w} \right) \cdot \left( {2M + 1} \right) + Q =
+4P\)</p>
+
+<p>The SL reflections for the [111] CuPt-ordered variant are
+observed only in ZOLZs (\(N = 0\)) having \(u + v + w\) twice even, i.e., \(u +
+v + w = 4R\), (\(R \in \mathbb{Z}\)). More generally, for each of the ordered
+variants, specified as \(\left[ {1, \pm 1, \pm 1} \right]\), ZOLZs showing SL
+reflections must have \(u \pm v \pm w = 4R\), (\(R \in \mathbb{Z}\)).</p>
+
+<p>Oddly, it is possible to have a HOLZ containing only SL
+reflections, which is the FOLZ if \(N = {1 / 2}\). For example, the \({\textstyle{1
+\over 2}}\left( {\bar 3\bar 71} \right)\) resides on the \(\left[ {2\bar 10}
+\right]\) FOLZ having \(N = {1 / 2}\).</p>
+
+<p class=subsec>Zincblende semiconductor AC</p>
+
+<p>The structure factors of the zincblende semiconductor using the
+(1,0) unit cell (\(v = {{{a^3}} / 4}\) ) are</p>
+
+<p class=eqn>\({F_{{H_R}}} = {f^{\left( {\rm{A}} \right)}} + {f^{\left( C
+\right)}} \cdot {{\rm{e}}^{{{\pi i\left( {{h_R} + {k_R} + {\ell _R}} \right)} /
+2}}}\)</p>
+
+<p>As for the fcc metal, the cubic indices are</p>
+
+<p class=eqn>\(H = \left( {\begin{array}{r}{ - 1}& 1& 1\\1& { -
+1}& 1\\1& 1& { - 1}\end{array}} \right) \cdot {H_R}\)</p>
+
+<p>We find that \({h_R} + {k_R} + {\ell _R} = h + k + \ell \). As
+for the fcc metal, any integer set of rhombohedral indices generate
+corresponding cubic indices that are either all even or all odd. </p>
+
+<p class=eqn>\({U_H} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{
+\begin{array}{l}
+{f^{\left( {\rm{A}} \right)}} \pm i \cdot {f^{\left( {\rm{C}}
+\right)}}, & \left( {hk\ell } \right)\;{\text{all even or all odd}}\\
+0, & \left( {hk\ell } \right)\;{\text{mixed}}\end{array} \right.\)</p>
+
+<p>The systematic absences arise simply from the choice of a smaller
+unit cell.</p>
+
+<p class=subsec>CuPt-ordered semiconductor ABC<sub>2</sub></p>
+
+<p>Although rhombohedral distortion due to ordering does not change
+the form of the structure factors, atomic displacements do. Defining \(\bar s =
+{{\left( {{s_1} + {s_2}} \right)} / 2}\) and \({\delta _s} = {{\left( {{s_2} -
+{s_1}} \right)} / 2}\), with respect to the rhombohedral unit cell, the CuPt-A
+([111] subvariant) structure factors are (using \({N_R} = {h_R} + {k_R} + {\ell
+_R}\))</p>
+
+<p class=eqn>\({F_{{H_R}}} = {f^{\left( {\rm{A}} \right)}} + {f^{\left( B
+\right)}} \cdot {{\rm{e}}^{\pi i{N_R}}} + 2{f^{\left( C \right)}} \cdot \cos
+\left[ {{{\left( {2 + {\delta _s}} \right) \cdot {N_R}\pi } / 4}} \right] \cdot
+{{\rm{e}}^{{{\pi i\bar s{N_R}} / 4}}} \cdot {{\rm{e}}^{3\pi i{{{N_R}} / 4}}}\)</p>
+
+<p>Analysis of the atomic displacements shows that \({s_2} \approx
+- {s_1}\), giving \(\bar s \approx 0\). The Miller indices again only appear in
+the sum \({N_R}\). We refer to a pseudo-cubic, reduced (4,0) unit cell, which
+gives \({N_R} = 2\left( {h + k + \ell } \right) = 2N\). In terms of the
+pseudo-cubic indices, the structure factors are</p>
+
+<p class=eqn>\({F_H} = {f^{\left( {\rm{A}} \right)}} + {f^{\left( B \right)}}
+\cdot {{\rm{e}}^{2\pi iN}} + 2{f^{\left( C \right)}} \cdot \cos \left[ {\left(
+{2 + {\delta _s}} \right) \cdot {{N\pi } / 2}} \right] \cdot {{\rm{e}}^{3\pi
+i{N / 2}}}\)</p>
+
+<p>We can again identify two types of reflections: 1) fundamental,
+zincblende reflections with \(\left( {hk\ell } \right)\) all even or all odd
+and 2) superlattice reflections offset from the fundamental reflections by \({\textstyle{1
+\over 2}}\left( {111} \right)\). Element C occupying the second fcc sublattice
+may contribute to both if \({\delta _s} \ne 0\). For matrix reflections with
+all even or all odd cubic indices \(\left( {hk\ell } \right)\), the structure
+factors are \(2\left\{ {{{\bar f}^{\left( {{\rm{A,B}}} \right)}} +
+{\rm{e}^{i\phi }} \cdot {f^{\left( {\rm{C}} \right)}} \cdot \cos \left[
+{{{\left( {h + k + \ell } \right)\pi {\delta _s}} / 2}} \right]} \right\}\),
+where \(\phi = {{\pi \left( {h + k + \ell } \right)} / 2}\). The superstructure
+spots, which occur at \(\left( {hk\ell } \right) = \left( {{h_0}{k_0}{\ell _0}}
+\right) + {\textstyle{1 \over 2}}\left( {111} \right)\), where \(\left( {{h_0}{k_0}{\ell
+_0}} \right)\) are all even or all odd, have structure factor\(2\left\{ {\delta
+{f^{\left( {{\rm{A,B}}} \right)}} - i{\rm{e}^{i\phi }} \cdot {f^{\left(
+{\rm{C}} \right)}} \cdot \sin \left[ {{{\left( {h + k + \ell } \right)\pi
+{\delta _s}} / 2}} \right]} \right\}\). Finally, using \(v = {{{a^3}} / 2}\)</p>
+
+<p class=eqn>\({U_H} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{
+\begin{array}{l}{{\bar f}^{\left( {{\rm{A,B}}} \right)}} + {\rm{e}^{i\phi }}
+\cdot {f^{\left( {\rm{C}} \right)}} \cdot \cos \left[ {{{\left( {h + k + \ell }
+\right)\pi {\delta _s}} / 2}} \right], &\left( {hk\ell } \right) \;{\text{all even or all odd}}\\
+\delta {f^{\left( {{\rm{A,B}}} \right)}} + {\rm{e}^{i\phi
+}} \cdot {f^{\left( {\rm{C}} \right)}} \cdot \sin \left[ {{{\left( {h + k +
+\ell } \right)\pi {\delta _s}} / 2}} \right], &\left( {hk\ell } \right) \;
+{\text{all even or all odd}} + {1 \over 2}\left( {111} \right)\end{array}
+\right.\)</p>
+
+<p>The displacement contribution is often ignored. If \({\delta _s}
+= 0\), the above reduces to</p>
+
+<p class=eqn>\({U_H} = \cfrac{4}{{\pi {a^3}}} \cdot \left\{
+\begin{array}{l}
+    {{\bar f}^{\left( {{\rm{A,B}}} \right)}} + {\rm{e}^{{{\pi
+        i\left( {h + k + \ell } \right)} / 2}}} \cdot {f^{\left( {\rm{C}} \right)}},
+        &\left( {hk\ell } \right)\;{\text{all even or all odd}}\\
+    \delta {f^{\left(
+        {{\rm{A,B}}} \right)}}, &\left( {hk\ell } \right)\;{\text{all even or
+all odd + }}{1 \over 2}\left( {111} \right)\end{array} \right.\)</p>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+ 
+</html>

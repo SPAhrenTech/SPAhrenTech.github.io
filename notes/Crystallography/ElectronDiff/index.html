@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "ElectronDiff");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<!--sec-->
+<li class=sec><span class=sec>Scattering geometry</span></li>
+
+<p>Consider electron diffraction from a thin, crystalline foil.
+A reciprocal-space construction shows the Ewald sphere with radius <i>k</i>
+centered at the excitation point \({M^{\left(
++ \right)}}\). The incident-beam wave vector \({\bf{k}}\) extends from \({M^{\left( + \right)}}\) to the reciprocal
+space origin <i>0</i> on the surface of the sphere. A diffracted wave vector \({\bf{k'}}\) extends from \({M^{\left( + \right)}}\) towards the
+reciprocal lattice point \({\bf{g}}\)
+for the corresponding lattice planes. At the Bragg condition, \({\bf{g}}\) is on the sphere. Otherwise, the
+gap is a measured by the excitation error \({{\bf{s}}_{\bf{g}}}\)
+(or \({\bf{s}}\), if we are only
+discussing one beam), which points <i>from</i> \({\bf{g}}\)
+<i>to</i> the Ewald sphere. By convention &mdash; and for practical reasons &mdash; the
+vector \({{\bf{s}}_{\bf{g}}}\) is oriented
+from <i>g</i> to the sphere, in a direction normal to the plane of the thin
+foil, which is normally vertical. The scattered wave vector can then be written
+\({\bf{k'}} = {\bf{k}} + {\bf{g}} +
+{{\bf{s}}_{\bf{g}}}\). </p>
+
+<p>We will call the wave vector of the downward-oriented
+incident beam \({{\bf{k}}^{\left( +
+\right)}}\), and that of the scattered wave vector \({{\bf{k'}}^{\left( + \right)}}\). The
+incident wave vector can be decomposed into vertical and tangential components
+as \({{\bf{k}}^{\left( + \right)}} = {\bf{k}}_z^{\left(
++ \right)} + {\bf{k}}_t^{\left( + \right)}\), and the scattered wave
+vector as \({{\bf{k'}}^{\left( + \right)}} =
+{{\bf{k'}}_z} + {\bf{k'}}_t^{\left( + \right)}\). The components are
+related by \({\bf{k'}}_z^{\left( + \right)} =
+{\bf{k}}_z^{\left( + \right)} + {{\bf{s}}_{\bf{g}}}\) and \({\bf{k'}}_t^{\left( + \right)} =
+{\bf{k}}_t^{\left( + \right)} + {\bf{g}}\).</p>
+
+<img class=fig src="images/image001.png">
+
+<p>The theorem of reciprocity builds on the time-reversal
+symmetry in the equations for elastic scattering. That is, exchanging the
+orientations of the incident and diffracted beams with each other, and
+reversing their directions, should produce the the same diffracted amplitude.
+We should consider a different Ewald sphere in this case, which has its excitation
+point below <i>0</i>. We will call the upward pointing incident wave vector of
+the reciprocal experiment \({{\bf{k}}^{\left(
+- \right)}} = {\bf{k}}_z^{\left( - \right)} + {\bf{k}}_t^{\left( -
+\right)}\); the scattered wave vector in this case is \({{\bf{k'}}^{\left( - \right)}} =
+{\bf{k'}}_z^{\left( - \right)} + {\bf{k'}}_t^{\left( - \right)}\).
+The reciprocal experiment is performed when \({\bf{k}}_{}^{\left(
+- \right)} = - {{\bf{k'}}^{\left( + \right)}}\) and \({\bf{k'}}_{}^{\left( - \right)} = -
+{{\bf{k}}^{\left( + \right)}}\). Solving for \({\bf{k'}}_{}^{\left( - \right)}\), we find</p>
+
+<p class=eqn>\(\begin{array}{c}{\bf{k'}}_{}^{\left(
+- \right)} = - {{\bf{k}}^{\left( + \right)}} = - \left(
+{{{{\bf{k'}}}^{\left( + \right)}} - {\bf{g}} - {{\bf{s}}_{\bf{g}}}} \right)\\
+= - \left( { - {{\bf{k}}^{\left( - \right)}} - {\bf{g}} -
+{{\bf{s}}_{\bf{g}}}} \right)\\{{{\bf{k'}}}^{\left( - \right)}} =
+{\bf{k}}_{}^{\left( - \right)} + {\bf{g}} + {{\bf{s}}_{\bf{g}}}\end{array}\)</p>
+
+<p>The scattered wave vector components for the reciprocal
+experiment are \({\bf{k'}}_z^{\left( -
+\right)} = {\bf{k}}_z^{\left( - \right)} + {{\bf{s}}_{\bf{g}}}\) and \({\bf{k'}}_t^{\left( - \right)} =
+{\bf{k}}_t^{\left( - \right)} + {\bf{g}}\).</p>
+
+<p>We are interested in the symmetry of diffraction from a
+zero-order Laue zone (ZOLZ) that we assume to be horizontal. Bragg diffraction
+from <i>g</i> can occur even when the diffraction plane containing \({{\bf{k}}^{\left( + \right)}}\) and \({{\bf{k'}}^{\left( + \right)}}\) is not
+perpendicular to the ZOLZ. A top view, with \({M^{\left(
++ \right)}}\) projected onto the ZOLZ, shows that \({M^{\left( + \right)}}\) lies on a line
+normal to \({\bf{g}}\) that bisects the
+line segment \(\mathit{0} - g\). Defining
+a vector \({\bf{r}}\) that points from \({M^{\left( + \right)}}\) to the midpoint
+of \(\mathit{0} - g\), we can write \({\bf{k}}_t^{\left( + \right)} = {{ - {\bf{g}}} /
+2} + {\bf{r}}\).</p>
+
+<img class=fig src="images/image002.png">
+
+<p>A projection onto a horizontal plane more clearly reveals
+the connection to 2-D electron diffraction patterns. The diffracted amplitude \(\Psi _g^{\left( + \right)}\) in the actual
+experiment, with the beam directed downward from excitation point \({M^{\left( + \right)}}\), can be expressed
+as a function \({\bf{k}}_t^{\left( +
+\right)}\), i.e., \(\Psi _g^{\left( +
+\right)}\left( {{\bf{k}}_t^{\left( + \right)}} \right)\) In the
+reciprocal experiment, with the beam directed upward from \({M^{\left( - \right)}}\), the diffracted
+amplitude \(\Psi _g^{\left( - \right)}\)
+varies with \({\bf{k}}_t^{\left( - \right)}\).
+For a particular setting, with \({\bf{k}}_t^{\left(
++ \right)} = {{ - {\bf{g}}} / 2} + {\bf{r}}\), and the reciprocal
+experiment, with, \({\bf{k}}_t^{\left( -
+\right)} = {{ - {\bf{g}}} / 2} - {\bf{r}}\), would result in the same diffracted
+amplitude. Thus</p>
+
+<p class=eqn>\(\Psi _g^{\left( + \right)}\left(
+{{{ - {\bf{g}}} / 2} + {\bf{r}}} \right) = \Psi _g^{\left( - \right)}\left(
+{{{ - {\bf{g}}} / 2} - {\bf{r}}} \right)\)</p>
+
+<p>We may not actually perform the reciprocal experiment, but
+we can use this relationship to deduce features in diffraction patterns from
+samples with certain types of symmetry. </p>
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction groups</span></li>
+
+<p>Consider a stereographic projection along the zone axis of a
+crystal. The direction \({\bf{\hat g}}\)
+of an in-plane lattice vector \({\bf{g}}\)
+is positioned along the equitorial great circle. The loci of points in the
+cones containing all incident \({\bf{\hat k}}\)
+and scattered \({\bf{\hat k'}}\) beam
+directions satisfying the Bragg condition for \({\bf{g}}\)
+appear on curves separated by \(2{\theta _B}\).</p>
+
+<img class=fig src="images/image003.png">
+
+<p>In high-energy electron diffraction, we are primarily
+interested in low-angle diffraction features for reflections near the Bragg
+condition. We now focus on a small angular portion of the stereographic
+projection near the zone center. For scattering at the Bragg condition, with
+the zone axis direction in the plane of diffraction, the incident and scattered
+directions are displaced by \({\theta _B}\)
+on opposite sides of the zone axis. These points are indicated below for
+reference. Scattering away from the Bragg condition will occur within a region
+of points around these points, indicated by larger disks.</p>
+
+<img class=fig src="images/image004.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction group 1</span></li>
+
+<p>Finally, we disregard the incident beam direction and only
+show that scattered-beam direction. The Bragg condition is indicated by a tick
+through the disk in the vertical direction, normal to \({\bf{g}}\). In the absence of any symmetry,
+the incident-beam disk and other annotations are omitted. The resulting diagram
+shows the symmetry of diffraction group 1.</p>
+
+<img class=fig src="images/image005.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction group 1<i><sub>R</sub></i></span></li>
+
+<p>In the reciprocal experiment, the direction of the incident
+beam from below projects onto a point opposite the intersection of the
+scattering vector and the tick mark indicated the exact Bragg position.
+Likewise, the corresponding scattering direction is opposite the exact Bragg
+position within the scattering disk. We indicate these points by filled
+circles, because they are upward pointing directions, rather than downward. </p>
+
+<img class=fig src="images/image006.png">
+
+<p>If the crystal point group has a horizontal mirror plane \({m_h}\) through its center, we can infer
+that, for an RLV \({\bf{g}}\) parallel
+to the mirror plane, a beam incident from \({M^{\left(
+- \right)}}\) below the sample, with \({\bf{k}}_t^{\left(
+- \right)} = {{ - {\bf{g}}} / 2} - {\bf{r}}\), should give rise to the
+the same diffracted amplitude as would a beam incident from \({M^{\left( + \right)}}\) above the sample,
+with \({\bf{k}}_t^{\left( + \right)} = {{ -
+{\bf{g}}} / 2} - {\bf{r}}\).</p>
+
+<img class=fig src="images/image007.png">
+
+<p>But, by reciprocity, the former will equal the amplitude
+from \({M^{\left( + \right)}}\) with \({\bf{k}}_t^{\left( + \right)} = {{ - {\bf{g}}} /
+2} + {\bf{r}}\). Thus, there is symmetry in the diffracted amplitude of
+the <i>g</i>-CBED disk, such that</p>
+
+<p class=eqn>\(\Psi _g^{\left( +
+\right)}\left( {{{ - {\bf{g}}} / 2} + {\bf{r}}} \right) = \Psi _g^{\left( +
+\right)}\left( {{{ - {\bf{g}}} / 2} - {\bf{r}}} \right)\) // with
+horizontal mirror</p>
+
+<p>The symmetry related points, indicated by small circles
+within the CBED disk, are located opposite from each other about the symmetry
+center of the disk. The disk will therefore have twofold rotational symmetry
+about this point, which is indicated by the subscript <i>R</i>.</p>
+
+<img class=fig src="images/image008.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction group 2<i><sub>R</sub></i></span></li>
+
+<p>Similarly, if the foil has an inversion point at its center
+that preserves the symmetry of the crystal, then excitation from \({M^{\left( +
+\right)}}\)by \(g\) with \({\bf{k}}_t^{\left( + \right)} = {{\bf{g}} / 2} +
+{\bf{r}}\) should give rise to the same diffracted amplitude with \( - g\) when \({M^{\left(
++ \right)}}\)satisfies \({\bf{k}}_t^{\left(
++ \right)} = {{ - {\bf{g}}} / 2} + {\bf{r}}\). Thus</p>
+
+<p class=eqn>\(\Psi _g^{\left( +
+\right)}\left( {{{ - {\bf{g}}} / 2} + {\bf{r}}} \right) = \Psi _{ - g}^{\left(
++ \right)}\left( {{{\bf{g}} / 2} + {\bf{r}}} \right)\) //with inversion
+center</p>
+
+<p>The reciprocal-space construction is shown below </p>
+
+<img class=fig src="images/image009.png">
+
+<p>In the stereographic projection, we see that a symmetry
+equivalent excitation point has its reciprocal across the symmetry center of
+the <i>g</i> disk from the corresponding scattering direction. Scattering from
+the incident beam in the original scattering direction, then produces Bragg
+diffraction by \( - {\bf{g}}\) into the
+direction of the initial incident beam. If this is the only symmetry present, the
+corresponding diffraction group is \({2_R}\).The
+\( \pm g\) disks are symmetric under a
+twofold rotation about the zone axis, combined with twofold rotations of each
+disk about the symmetry center of the disk.</p>
+
+<img class=fig src="images/image010.png">
+
+<!--sec-->
+<li class=sec><span class=sec>Diffraction group 2</span></li>
+
+<p>Some of the diffraction symmetries can be identified without
+invoking reciprocity. For example, if the crystal has a 2 axis parallel to the zone
+axis, the ZOLZ pattern will have the same symmetry.</p>
+
+<img class=fig src="images/image011.png">
+
+<p>This gives rise to a corresponding twofold rotational
+symmetry about the zone center between \( \pm
+g\) disks. In this case, the dark-field disks do not have the <i>R</i>
+symmetry, because there are no symmetry features that arise from reciprocity.</p>
+
+<img class=fig src="images/image012.png">
+
+<p>We can continue to apply this reasoning to all 32
+crystallographic point groups, classifying the symmetry of the ZOLZ pattern
+along every possible zone axis. It has been shown that this results in 31
+distinct diffraction groups. Further, the collection of possible diffraction
+groups that can be identified for any of the point groups is unique. Thus, one
+can uniquely identify the point group, from which the space group is derived,
+based on convergent-beam electron diffraction (CBED) zone-axis pattern ZAP
+symmetries. We can determine the lattice type from other aspects of the
+diffraction patterns, such as systematic and periodic absences. Thus, the
+combined information allows determination of many (if not all) of the 230 crystallographic
+space groups. [B. F. Buxton, et al., <i>Philos.
+Trans. R. Soc. A</i>, <b>281</b>, 171 (1975)].</p>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+    <li class=prob1>Electron diffraction patterns from different zone
+		axes of a crystal are classified by the following diffraction groups:</li>
+  	<p class=eqn>\({2_R}\) , \({2_R}m{m_R}\), \(2mm{1_R}\),\(4mm{1_R}\)</p>
+   	<p class=prob1>Determine the crystallographic point group.</p>
+</ol>
+
+</ol><!--tbl.caption--->
+</ol><!--fig.caption--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+<div id="grad_bottom" class=heading></div>
+
+</html>

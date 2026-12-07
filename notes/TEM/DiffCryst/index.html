@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+<link rel="stylesheet" href="../../style.css">
+
+<script src="../../../labels.js"></script>
+<script src="../../../tables.js"></script>
+
+
+<script>
+    MathJax = {
+    tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+    svg: {fontCache: 'global'},
+    startup: {
+        ready: async function () {
+            
+            await addChapLabels("../labels.json", "DiffCryst");
+            MathJax.startup.defaultReady();
+        }}
+    }
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
+
+</head>
+
+<div id="grad_top" class=heading></div>
+
+<div class="nav chap"></div>
+
+<body>
+
+<ul class=chap>
+<li class=chap><span class=chap>Chapter</span></li>
+
+<ol class=sec>
+<ol class="fig caption">
+<ol class="tbl caption">
+
+<li class=sec><span class=sec>Structure factor</span></li>
+<p>The structure factors are proportional to the Fourier
+coefficients of the crystal potential. We assumed discrete, spherically
+symmetric atoms. The position of atom \(m\)
+can be specified by a short vector \({{\bf{d}}_m}\)
+that points to a location in the unit cell:</p>
+
+<p class=eqn>\({F_{\bf{g}}} =
+\sum\limits_{m{\text{ atoms}}} {{f_m} \cdot {\rm{e}^{2\pi i{\bf{g}} \cdot
+{{\bf{d}}_m}}}} \)</p>
+
+<p>The factor \({f_m}\)
+is an abbreviation for the function that we previously called \({f^{\left( m \right)}}\left( s \right)\),
+where \(s = g/2 \) (which is how the form factors are usually tabulated). The simplest
+way to specify the vectors \({{\bf{d}}_m}\)
+is in terms of the direct-lattice basis vectors</p>
+
+<p class=eqn>\({{\bf{d}}_m} =
+{x_m}{{\bf{a}}_1} + {y_m}{{\bf{a}}_2} + {z_m}{{\bf{a}}_3} = \left(
+{{x_m},{y_m},{z_m}} \right)\) </p>
+
+<p>in which case we just need the atomic coordinates \(\left( {{x_m},{y_m},{z_m}} \right)\). These
+are typically dimensionless fractions in the range 0 to 1, indicating any
+position in the unit cell.</p>
+
+<p>We know that any RLV is just \({\bf{g}} = h{{\bf{b}}_1} + k{{\bf{b}}_2} + \ell
+{{\bf{b}}_3}\), so the dot product in the exponent has a simple form:</p>
+
+<p class=eqn>\({\bf{g}} \cdot
+{{\bf{d}}_m} = h{x_m} + k{y_m} + \ell {z_m}\) </p>
+
+<p>Fortunately, all of the cross terms vanish. Now we can write
+the structure factors in a form that is still very general using Miller
+indices, instead of vectors:</p>
+
+<p class=eqn>\({F_{hkl}} =
+\sum\limits_{m{\text{ atoms}}} {{f_m}\cdot{{\rm{e}}^{2\pi i\left( {h{x_m} + h{y_m} + l{z_m}}
+\right)}}} \)</p>
+
+<p>If you have been tracking signs carefully up this point, you
+may notice that the exponents used in the structure factor should actually have
+the opposite sign to that shown above. In other words, our \({F_{hk\ell }}\) is really \({\left( {{F_{hk\ell }}} \right)^*}\),
+depending on who you ask, but it looks a little simpler this way.</p>
+
+<li class=sec><span class=sec>Example: Simple cubic lattice with two-atom basis</span></li>
+
+<p>Here is an example that is somewhat general, but also easy.
+For a simple cubic (sc) crystal (simple implying there are lattice points only
+at the cube corners), we might as well align the direct lattice along the
+Cartesian coordinates:</p>
+
+<p class=eqn>\({{\bf{a}}_1} =
+a{\bf{\hat x}},{\rm{ }}{{\bf{a}}_2} = a{\bf{\hat y}},{\rm{ }}{{\bf{a}}_3} =
+a{\bf{\hat z}}\)</p>
+
+<p>where \(a\) is the
+cubic lattice parameter. A word we used before has another meaning here: The
+quot;basis&quot; of the crystal sometimes refers to all of the atoms in the
+unit cell and their arrangement. Let's say atom 1 is particularly heavy (large \(Z\)),
+ so we put it at the corner site: \({{\bf{d}}_1} = \left( {0,0,0} \right)\). A
+second atom may be at some arbitrary location \({{\bf{d}}_2}
+= \left( {x,y,z} \right)\). If atom 1 is of type <q>A</q> and atom
+2 is of type <q>B</q>, the structure factor in this example is then</p>
+
+<p class=eqn>\({F_{hkl}} =
+{f_A}\cdot{{\rm{e}}^{i0}} + {f_B}\cdot{{\rm{e}}^{2\pi i\left( {hx + ky + lz} \right)}} =
+{f_A} + {f_B}\cdot{{\rm{e}}^{2\pi i\left( {hx + ky + lz} \right)}}\)</p>
+
+<li class=sec><span class=sec>Example: Body-centered-cubic lattice</span></li>
+
+<p>The sc lattice is not the only one with cubic symmetry.
+Sometimes extra lattice points can be identified within the unit cell that have
+the same symmetry as those at the corners. These lattices are called “centered”.
+The body-centered-cubic (<it>bcc</it>) lattice occurs when there is an extra lattice
+point at the cube center (<a class="fig link" href="#Fig_BCC"></a>). This often occurs when there is just one type of atom
+that prefers to have eight nearest neighbors of its one kind. </p>
+
+<img class=fig id="Fig_BCC" src="images/image001.jpg" alt="Fig_BCC">
+<li class="fig caption" id_ref="Fig_BCC">Body-centered-cubic unit cell.</li>
+
+<p>To describe the crystal, we just need a cubic unit cell with
+atom 1 at the corner position and atom 2 at the body center (<a class="tbl link" href="#TableBCC"></a>).</p>
+
+<li class="tbl caption" id_ref="TableBCC">Body-centered-cubic atomic configuration.</li>
+<table class=tbl id="TableBCC">
+<tr class=tbl>
+  <th>atom</th>
+  <th>form factor</th>
+  <th>site</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td>\(f\)</td>
+  <td>\(\left( {0,0,0} \right)\)</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>\(f\)</td>
+  <td>\(\left( \frac{1}{2},\frac{1}{2},\frac{1}{2} \right)\)</td>
+</tr>
+</table>
+
+<p>The structure factor is:</p>
+
+<p class=eqn>\({F_{hkl}} = f \cdot
+\left[ {1 + {{\rm{e}}^{\pi i\left( {h + k + l} \right)}}} \right]\)</p>
+
+<p>Interesting things happen in the sum of phase factors.
+Notice that </p>
+
+<p class=eqn>\({{\rm{e}}^{\pi i\left({h + k + l} \right)}} = 
+\left\{ \begin{array}{l}
+&1,&{\rm{ }}h + k + \ell= {\text{even}}\\
+&\llap{-}1,&{\rm{ }}h + k + \ell = {\text{odd}}
+\end{array} \right.\)
+</p>
+
+<p>Because of the centering, there is constructive interference
+between the corner and centered atom when \(h +
+k + \ell = {\rm{even}}\) and destructive interference when \(h + k + \ell = {\rm{odd}}\). So</p>
+
+<p class=eqn>\({F_{hk\ell }} =
+\left\{ \begin{array}{l}
+2f,&h + k + \ell ={\text{even}}\\
+0,&h + k + \ell = {\text{odd}}
+\end{array} \right.\)
+</p>
+
+<p>The Miller indices with non-zero structure factor correspond
+to “allowed reflections”. The rest are called &quot;periodic absences&quot;. A
+list of these by Miller indices would be infinitely long, but we can write out
+a partial list of the first few:</p>
+
+<p class=eqn>
+\(
+{\begin{array}{c}
+\{110\}\\
+\{200\}\\
+\{202\}\\
+\{222\}\\
+\{400\}\\
+.\\
+.\\
+.\\
+\end{array}}\)
+</p>
+
+<li class=sec><span class=sec>Example: Face-centered-cubic lattice</span></li>
+
+<p>The face-centered-cubic (<it>fcc</it>) lattice is very common in
+metals, for reasons we will examine later. An fcc crystal with only one atom
+per lattice site has four atoms in the cubic unit cell, with one on the corner
+and one on each face (<a class="fig link" href="#Fig_FCC"></a>): </p>
+
+<img class=fig id="Fig_FCC" src="images/image002.jpg" alt="Fig_FCC"">
+<li class="fig caption" id_ref="Fig_FCC">Face-centered-cubic unit cell.</li>
+
+<p>The three extra atoms (atoms 2 through 4) have coordinates that are two half integers
+ and one whole integer (<a class="tbl link" href="#TableFCC"></a>).</p>
+
+<li class="tbl caption" id_ref="TableFCC">Face-centered-cubic atomic configuration.</li>
+<table class=tbl id="TableFCC">
+<tr class=tbl>
+  <th>atom</th>
+  <th>form factor</th>
+  <th>site</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td>\(f\)</td>
+  <td>\(\left( {0,0,0} \right)\)</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>\(f\)</td>
+  <td>\(\left( 0,\frac{1}{2},\frac{1}{2} \right)\)</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>\(f\)</td>
+  <td>\(\left( \frac{1}{2},0,\frac{1}{2} \right)\)</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>\(f\)</td>
+  <td>\(\left( \frac{1}{2},\frac{1}{2},0 \right)\)</td>
+</tr>
+</table>
+
+<p>The structure factors for fcc are:</p>
+
+<p class=eqn>\({F_{hk\ell }} = f
+\cdot \left[ {1 + {{\rm{e}}^{\pi i\left( {k + \ell } \right)}} + {{\rm{e}}^{\pi
+i\left( {h + \ell } \right)}} + {{\rm{e}}^{\pi i\left( {h + k} \right)}}}
+\right]\) </p>
+
+<p>We can again divide this into allowed reflections and periodic absences.</p>
+
+<p class=eqn>\({F_{hk\ell }} =
+\left\{ \begin{array}{l}
+4f,&h,k,\ell \text{ all even or all odd}\\
+0,&h,k,\ell \text{ mixed even/odd}\end{array} \right.\)
+</p>
+
+<p>A partial list of allowed indices begins as follows:</p>
+
+<p class=eqn>
+\(
+{\begin{array}{c}
+\{200\}\\
+\{111\}\\
+\{220\}\\
+\{311\}\\
+\{400\}\\
+.\\
+.\\
+.\\
+\end{array}}\)
+</p>
+
+<li class=sec><span class=sec>Crystal potential and structure factors</span></li>
+<p>The choice of unit cell is not unique, so that means we may
+get different value for \({F_{\bf{g}}}\)
+if we pick a different unit cell. Say we picked a unit cell that was twice as
+big, with twice as many atoms. I'm claiming that, when you calculate the
+diffracted amplitude (and intensity), you will get the same number. Let's see
+how that works.</p>
+
+<p>The crystal potential is the Fourier series:</p>
+
+<p class=eqn>\(\Phi \left( {\bf{r}}
+\right) = \sum\nolimits_{\bf{g}} {{\Phi _{\bf{g}}}\cdot{\rm{e}^{ - 2\pi i{\bf{g}}
+\cdot {\bf{r}}}}} \) </p>
+
+<p>The Fourier components are \({\Phi _{\bf{g}}} = \phi \left( {\bf{g}} \right) \cdot {X_{\bf{g}}}\).
+ We saw that \(X_{\bf{g}} = 1/v\) is an
+RLV. The unit-cell potential is</p>
+
+<p class=eqn>\(\phi \left( {\bf{g}}
+\right) = \sum\limits_{m{\text{ atoms}}} {{\phi _m}\cdot{{\rm{e}}^{2\pi i{\bf{g}}
+\cdot {{\bf{d}}_m}}}} \)</p>
+
+<p>which is linked to the atomic form factors by</p>
+
+<p class=eqn>\({f_m} = \cfrac{{2\pi
+me}}{{{h^2}}}\cdot{\phi _m}\)</p>
+
+<p>We were just looking at the structure factors:</p>
+
+<p class=eqn>\({F_{\bf{g}}} =
+\sum\limits_{m{\text{ atoms}}} {{f_m}\cdot{\rm{e}^{2\pi i{\bf{g}} \cdot {{\bf{d}}_m}}}} \)
+</p>
+
+<p>But what really showed up in dynamical-diffraction theory are
+the extinction distances, which involve the Fourier components of the structure
+function:</p>
+
+<p class=eqn>\({U_{\bf{g}}} =
+\cfrac{{2me}}{{{h^2}}}\cdot{\Phi _{\bf{g}}} = \cfrac{{{F_{\bf{g}}}}}{{\pi v}}\)</p>
+
+<p>The whole point of this discussion was to show that if we change
+the unit-cell volume, we will be summing over more atoms, but then we will need
+to divide by a bigger volume, so the \({U_{\bf{g}}}\)
+stay the same, and all is well.</p>
+
+<li class=sec><span class=sec>Diamond structure</span></li>
+<p>We are systematically going through some common, simple
+crystal structures. The next one up is diamond, which is built on the fcc
+structure, but instead of just one <i>fcc</i> lattice, we have two identical fcc
+lattices, with one offset from the other by \(\frac{1}{4}[111]\) (<a class="fig link" href="#Diamond"></a>).</p>
+
+<img class=fig id="Diamond" src="images/image003.jpg" alt="Diamond>"</p>
+<li class="fig caption" id_ref="Diamond">Diamond structure.</li>
+
+<p>The structure factor can be found
+by summing the two. Say the first lattice is just the fcc lattice we discussed
+before, with a lattice point at the cube corner.</p>
+
+<p class=eqn>\(F_{hk\ell }^{\left( 1
+\right)} = f \cdot \left[ {1 + {{\rm{e}}^{\pi i\left( {k + \ell } \right)}} +
+{{\rm{e}}^{\pi i\left( {h + \ell } \right)}} + {{\rm{e}}^{\pi i\left( {h + k}
+\right)}}} \right]\)</p>
+
+<p>The second is offset by </p>
+
+<p class=eqn>\({\bf{d}} = a\cdot\left({\bf{\hat x}} + {\bf{\hat y}} + {\bf{\hat z}} \right)/4
+ = a\cdot(\frac{1}{4},\frac{1}{4},\frac{1}{4})\)</p>
+
+<p>This amounts to just multiplying by an extra phase factor:</p>
+
+<p class=eqn>\(F_{hk\ell }^{\left( 2
+\right)} = f \cdot \left[ {1 + {{\rm{e}}^{\pi i\left( {k + \ell } \right)}} +
+{{\rm{e}}^{\pi i\left( {h + \ell } \right)}} + {{\rm{e}}^{\pi i\left( {h + k}
+\right)}}} \right] \cdot {{\rm{e}}^{{{\pi i\left( {h + k + \ell } \right)}
+\mathord{\left/{\vphantom {{\pi
+i\left( {h + k + \ell } \right)} 2}} \right.}2}}}\)</p>
+
+<p>We have to add them together:</p>
+
+<p class=eqn>\(F_{hkl}^{} =
+F_{hkl}^{\left( 1 \right)} + F_{hkl}^{\left( 2 \right)} = f \cdot \left[ {1 +
+{{\rm{e}}^{\pi i\left( {k + l} \right)}} + {{\rm{e}}^{\pi i\left( {h + l}
+\right)}} + {{\rm{e}}^{\pi i\left( {h + k} \right)}}} \right] \cdot \left[ {1 +
+{{\rm{e}}^{{{\pi i\left( {h + k + l} \right)} \mathord{\left/{\vphantom {{\pi
+i\left( {h + k + l} \right)} 2}} \right.}2}}}} \right]\)</p>
+
+<p>As before, the first factor in square brackets is either 4
+or 0. The second factor can be 2, \(1 \pm i\),
+or 0. From the first factor, we again know that \(hk\ell \) for allowed reflections must be
+all even or all odd. (The rest are periodic absences.) Among that subset of allowed
+reflections, we have:</p>
+
+<p class=eqn>\(F_{hk\ell } =
+\left\{ \begin{array}{l}
+8f,&h + k + \ell = 4N\\
+4\left( {1 \pm i} \right)f,&{\rm{ }}h + k + \ell = 2N + 1\\
+0,&h + k + \ell = 4N + 2\end{array}
+\right.\) </p>
+
+<p>Reflections in the last category, with zero structure
+factor, are called &quot;kinematically forbidden&quot;. It is not that we never
+see them, just that they only appear when dynamical effects are strong. </p>
+
+<li class=sec><span class=sec>Zincblende structure</span></li>
+
+<p>Zincblende is a variation on the diamond structure. Instead
+of two identical <i>fcc</i> sublattices, one contains a different element than the
+other (ZnS, for example) (<a class="fig link" href="#Zincblende"></a>)</p>
+
+<img class=fig id="Zincblende" src="images/image004.jpg" alt="Zincblende">
+<li class="fig caption" id_ref="Zincblende">Zincblende structure.</li>
+
+<p>We still know that allowed reflections have \(hk\ell \) all even or all odd. But within
+that set, we now get</p>
+
+<p class=eqn>\(F_{hk\ell }^{} =
+F_{hk\ell }^{\left( 1 \right)} + F_{hk\ell }^{\left( 2 \right)} = 
+\left\{ \begin{array}{l}
+4\left({{f_A} + {f_B}} \right),&h + k + \ell =4N\\
+4\left( {{f_A} \pm i{f_B}} \right),&{\rm{}}h + k + \ell = 2N + 1\\
+4\left( {{f_A} - {f_B}} \right),&h + k + \ell =4N + 2
+\end{array} \right.\) </p>
+
+<p>We no longer have kinematically forbidden reflections, but
+there may be very weak reflections if dynamical effects are not present and \(h + k + \ell = 4N + 2\) , such, as for
+example {200} and {420}.</p>
+
+<li class=sec><span class=sec>Superlattices</span></li>
+
+<p>One way we can start with simple crystals and build up more
+complex, periodic (or quasi-periodic) crystals is by forming superlattices.
+Sometimes these occur spontaneously; other times they are synthesized by nanofabrication
+techniques in the lab. A common type of synthetic superlattice consists of
+alternating layers of two compatible materials, such as GaAs and InAs
+semiconductors (<a class="fig link" href="#Superlattice"></a>). TEM is a great tool to characterize these, because the length
+scale is easily accessible at typical TEM resolutions. To be a superlattice,
+there must be some quantity that is being alternated periodically; in this case
+it is a periodic substitution of In for Ga.</p>
+
+<img class=fig id="Superlattice" src="images/image005.png">
+<li class="fig caption" id_ref="Superlattice">Semiconductor superlattice: (left) TEM image; 
+(middle) FFT and diffraction data; (right) diagram showing supercell.</li>
+
+<p>The volume for this extra periodicity is called the
+&quot;supercell&quot;. Ideally, it matches with an integer number of the basis,
+or &quot;matrix&quot;, unit cell from which it was built (i.e., it is commensurate),
+but that is not always true. We still expect to see diffraction from the matrix
+crystal structure, and the conventional Miller indices can be assigned to those
+reflections. But the superlattice also generates reflections, and these can be
+associated with either fractional Miller indices or, sometimes, periodic
+absences or kinematically forbidden reflections. For a long-period
+superlattice, these so-called &quot;superlattice reflections&quot; may appear
+very close to the matrix reflections. Often, there is a close correspondence
+between the reflections observed in an actual selected-area pattern and the
+Fourier components that appear in an FFT of an image taken in the same
+orientation. This is not a coincidence, but the FFT should not be mistaken for
+a diffraction pattern, nor vice versa.</p>
+
+<p>In short, we can say that a superlattice is a large unit
+cell built by ordering a smaller unit cell.</p>
+
+<li class=sec><span class=sec>Atomic ordering in metal alloys</span></li>
+<p>Alloys can be thought of as crystals with random
+substitutions of the different alloy components on the lattice sites. Atomic
+ordering usually refers to very short-period superlattice formation in these
+alloys, and it usually implies that the superlattice formed spontaneously. For
+the common crystal structures, there are a few types of ordered arrangements
+that show up often. Most of these were observed in metallurgical work of the
+early 20<sup>th</sup> century, so we just refer to the ordered structures by
+the names of the metal alloys they are known to occur in. Here are some
+examples (<a class="fig link" href="#OrderingMetals"></a>):</p>
+
+<p>Near 1:1 atomic ratio of Cu/Au, the CuAu alloy orders with
+Cu and Au occupying alternating (002) planes of its fcc lattice. This generates
+a (001) periodicity that would otherwise be absent. (Normally, the structure
+factors for an fcc lattice require \(hk\ell \)
+all even/all odd.) The corresponding superlattice spots appear in the
+diffraction pattern.</p>
+
+<p>Under some conditions, the CuPt alloy orders with Cu and Pt
+occupying alternating {111} planes of its fcc lattice. When the lattice spacing
+is doubled in direct space, diffraction spots appear at ½ positions in the
+diffraction pattern.</p>
+
+<img class=fig id="OrderingMetals" src="images/image006.png">
+<li class="fig caption" id_ref="OrderingMetals">Atomic ordering in metals.</li>
+
+<li class=sec><span class=sec>Atomic ordering in semiconductors</span></li>
+<p>Ordering can show up in either sublattice of zincblende
+crystals. There are four possible {111} directions w.r.t. the surface. Ordering
+along two of these are called the CuPt-A “variants”; the other two are CuPt-B
+variants.</p>
+
+<p>Under some conditions, CuAu-I ordering shows up on the Cu-In
+sublattice of CuInSe<sub>2</sub>. Chalcopyrite is another type of ordering
+observed in CuInSe<sub>2</sub>. The name comes from the CuFeSe<sub>2</sub>
+mineral, which shows the same structure (<a class="fig link" href="#OrderingSemicon"></a>).</p>
+
+<img class=fig id="OrderingSemicon" src="images/image007.jpg" alt="OrderingSemicon">
+<li class="fig caption" id_ref="OrderingSemicon">Atomic ordering in semiconductors: The names are derived from
+related structures in metals and minerals.</li>
+
+<li class=sec><span class=sec>CuPt-ordered GaInP<sub>2</sub></span></li>
+<p>The extra periodicity associated with ordering leads to many
+possibilities. For one thing, ordering can occur along different
+symmetry-equivalent directions. The CuPt-B ordered phase occurs in two possible
+subvariants (sometimes just called variants). Slight differences in surface
+orientation will allow one variant to dominate over the other. A single-variant
+film can show large domains, usually separated by antiphase boundaries
+(discussed later). Double-variant films show tiny lamellar domains that also
+form a quasi-periodic superlattice. The 1/2(111) planes are easily resolved in
+TEM lattice images, if we know where to look (<a class="fig link" href="#CuPtGaInP"></a>). The best place is along the
+[110]A zone axis, which is perpendicular to both {111}B directions. In this
+orientation, we see not only the ordered periodicity, but the underlying
+zincblende structure, as well. The type of ordering present is clearly evident
+from the superstructure intensity in selected-area diffraction patterns. These
+tiny domains in double-variant samples cause broadening of the ordered
+diffraction patterns.</p>
+
+<img class=fig id="CuPtGaInP" src="images/image008.png" alt="CuPtGaInP">
+<li class="fig caption" id_ref="CuPtGaInP">CuPt-ordering in GaInP<sub>2</sub> can occur with only a
+ single, dominant variant, or with two variants in roughly equal proportions.</li>
+
+<li class=sec><span class=sec>Ordering in CuInSe<sub>2</sub></span></li>
+<p>CuInSe<sub>2</sub> is considered a useful material for
+photovoltaics. Unlike Ga and In in GaInP<sub>2</sub>, Cu and In are not not
+from the same columns on the periodic table, so the substitution of one for
+another is more unusual. But at the 1:1:2 composition ratio, they can assume
+various structural arrangements, depending on the synthesis method. The CuAu-I
+and chalcopyrite structures are two possible outcomes (<a class="fig link" href="#OrderCuInSe2"></a>).</p>
+
+<img class=fig id="OrderCuInSe2" src="images/image009.jpg" alt="OrderCuInSe2">
+<li class="fig caption" id_ref="OrderCuInSe2">Although CuInSe<sub>2</sub> is a compound, rather than an alloy, 
+ it can form with different crystal structures, which can be construed as types of ordering.</li>
+
+<p>It is usually more convenient to index the patterns based on
+the “sphalerite” structure, in which Cu and In are randomly distributed. The is
+equivalent to a disordered zincblende structure. By picking this reference
+structure, it makes it easier to convey alterations, such as ordering, and the
+orientations of domains of these ordered phases with respect to one another.</p>
+
+<li class=sec><span class=sec>Example: Hexagonal close-packed structure</span></li>
+<p>Another important crystal structure is hexagonal close
+packed (<i>hcp</i>). Hexagonal refers to the type of lattice, with lattice points
+arranged in 2-D sheets of regular hexagons (or triangles, if you prefer), which
+are stacked in a layered structure (<a class="fig link" href="#HCP_Struct"></a>). We need two lattice parameters, \(a\) and \(c\),
+to specify the unit cell. \(a\) is the
+nearest neighbor distance; \(c/2\) is the interlayer spacing. The unit-cell volume is \(v = {{\sqrt 3 {a^2}c} /2}\).
+ We can define a unit cell as:</p>
+
+<p class=eqn>\({{\bf{a}}_1} =a{\bf{\hat x}}\), \({{\bf{a}}_2} = -
+\cfrac{a}{2}{\bf{\hat x}} + \cfrac{{\sqrt 3 }}{2}a{\bf{\hat y}}\), and \({\bf{c}} = c{\bf{\hat z}}\)</p>
+
+<img class=fig id="HCP_Struct" src="images/image010.png" alt="HCP_Struct">
+<li class="fig caption" id_ref="HCP_Struct"><i>hcp</i> structure.</li>
+
+<p>The <i>hcp</i> structure usually refers to a compound containing
+only one element. We need two atoms of this element to generate the unit cell
+(<a class="tbl link" href="#TableHCP"></a>). </p>
+
+<li class="tbl caption" id_ref="TableHCP"><i>hcp</i> atomic configuration.</li>
+<table class=tbl id="TableHCP">
+<tr class=tbl>
+  <th>atom</th>
+  <th>form factor</th>
+  <th>site</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td>\(f\)</td>
+  <td>\(\left( 0,0,0 \right)\)</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>\(f\)</td>
+  <td>\(\left(\frac{1}{3},\frac{2}{3},\frac{1}{2}\right)\)</td>
+</tr>
+</table>
+
+<p>The structure factors turn out to be</p>
+
+<p class=eqn>\(F_{hk\ell }^{} = f
+\cdot \left[ {1 + {{\rm{e}}^{2\pi i\left( {\cfrac{h}{3} + \cfrac{{2k}}{3} +
+\cfrac{\ell }{2}} \right)}}} \right]\)</p>
+
+<p>Notice that the extra layer of atoms at \({c \mathord{\left/{\vphantom {c 2}} \right.} 2}\)
+causes \(F_{00\ell }^{} = 0\) for \(\ell \) odd.</p>
+
+<li class=sec><span class=sec>Indexing hexagonal crystals (I)</span></li>
+<p>We made a choice when defining the hexagonal unit cell that \({{\bf{a}}_2}\) would be oriented 120°
+clockwise about \({{\bf{a}}_3}\) from \({{\bf{a}}_1}\) (<a class="fig link" href="#HexIndex"></a>).
+ A direct-lattice vector could be written:</p>
+
+<p class=eqn>\({{\bf{r}}_{UVW}} =
+{\rm{ }}U \cdot {{\bf{a}}_1} + V \cdot {{\bf{a}}_2} + W \cdot {{\bf{a}}_3}\)</p>
+
+<p>There is a symmetry-equivalent direction at 120°
+counter-clockwise about \({{\bf{a}}_3}\)
+from \({{\bf{a}}_1}\):</p>
+
+<p class=eqn>\({{\bf{a}}_{12}} = -
+\left( {{{\bf{a}}_1} + {{\bf{a}}_2}} \right)\)</p>
+
+<img class=fig id="HexIndex" src="images/image011.png" alt="HexIndex">
+<li class="fig caption" id_ref="HexIndex">Indexing an hexagonal crystal.</li>
+
+<li class=sec><span class=sec>Indexing hexagonal crystals (II)</span></li>
+<p>Let's rewrite the direct-lattice vector as</p>
+
+<p class=eqn>\(\begin{array}{l}{{\bf{r}}_{uvtw}}
+&= &u \cdot {{\bf{a}}_1} + v \cdot {{\bf{a}}_2} + t \cdot {{\bf{a}}_{12}}
++ w \cdot {{\bf{a}}_3}\\ 
+&= &u \cdot {{\bf{a}}_1} + v \cdot {{\bf{a}}_2} - t
+\cdot \left( {{{\bf{a}}_1} + {{\bf{a}}_2}} \right) + w \cdot
+{{\bf{a}}_3}\\{{\bf{r}}_{uvtw}} 
+&= &\left( {u - t} \right) \cdot {{\bf{a}}_1} +
+\left( {v - t} \right) \cdot {{\bf{a}}_2} + w \cdot {{\bf{a}}_3} =
+{{\bf{r}}_{UVW}}\end{array}\)</p>
+
+<p>We can relate the indices by:</p>
+
+<p class=eqn>\(\begin{array}{l}
+U &=& u- t\\
+V &=& v - t\\
+W &=& w
+\end{array}\)</p>
+
+<p>There is an extra degree of freedom here. Let's pick \(t = - \left( {u + v} \right)\). Now we can
+specify:</p>
+
+<p class=eqn>\(\begin{array}{l}
+u &= &{\left( {2U - V} \right)}/3\\
+v &= &{\left( {2V - U} \right)}/3\\
+t &= &\llap{-}{\left( {U + V} \right)}/3\\
+w &= &W
+\end{array}\)</p>
+
+<p>The four indices \(\left[
+{uvtw} \right]\) highlight the hexagonal symmetry of the crystal. For
+example, with three indices, it is obvious that [100] and [010] are symmetry
+equivalent: these are \({{\bf{a}}_1}\)
+and \({{\bf{a}}_2}\). But \(\left[ {\bar 1\bar 10} \right]\),
+corresponding to \({{\bf{a}}_{12}}\), is
+symmetry equivalent to both of these. In our new basis, the equivalence is
+obvious:</p>
+
+<p class=eqn>\(\left[ {100} \right]
+\to \cfrac{1}{3}\left[ {2\bar 1\bar 10} \right]\), 
+\(\left[ {010} \right] \to \cfrac{1}{3}\left[ {\bar
+12\bar 10} \right]\), \(\left[ {\bar 1\bar
+10} \right] \to \cfrac{1}{3}\left[ {\bar 1\bar 120} \right]\)</p>
+
+<li class=sec><span class=sec>Comparing close-packed structures: <i>fcc</i> and <i>hcp</i></span></li>
+
+<p>There is a reason we call <i>hcp</i> “<i>hcp</i>”. First, we can think of
+atoms as hard spheres in this context. The closest they can be packed together
+in a 2-D layer is like the hexagonal sheets (called the basal planes) in the
+hcp structure. Another sheet can be stacked on the first in one of two
+equivalent positions, with each atom of the top layer touching three atoms in
+the layer below. </p>
+
+<p>So what about the next (third) sheet? It could either be
+aligned with the first sheet, or placed in alignment with the position we
+didn’t use for the second sheet. Say the first sheet is in position A and the
+second is in position B. If we put the third sheet in position A, and keep repeating
+this sequence, we get an hcp structure, following the sequence AB/AB/AB... If
+we put the third sheet in the unused position - position C - we get an fcc
+structure, also called a “cubic close-packed” structure, following the sequence
+ABC/ABC/ABC…</p>
+
+<p>We can make the connection even more precise by relating the
+interlayer spacing to the nearest-neighbor distance \({d_{{\rm{n - n}}}}\).
+ Consider <i>hcp</i>, with \({d_{{\rm{n - n}}}} = {a^{\left( {hcp} \right)}}\).
+In general, for an hcp structure, the interlayer spacing is</p>
+
+<p class=eqn>\({d_{0002}} = c/2 \).</p>
+
+<p>Now consider <i>fcc</i>, with \(d_{\rm{n- n}} = 
+a^{\left( {fcc} \right)} /{\sqrt 2 }\).
+ The layers here extend along [111], and have spacing </p>
+
+<p class=eqn>\({d_{111}} =
+{a^{\left( {fcc} \right)}/{\sqrt 3 }} = \sqrt {\cfrac{2}{3}} {d_{{\rm{n - n}}}}\)</p>
+
+<p>In the “ideal” hcp structure, the interlayer spacing is also
+related to the nearest-neighbor spacing. We would have </p>
+
+<p class=eqn>\({{{c^{\left( {ideal}
+\right)}}} \mathord{\left/{\vphantom {{{c^{\left(
+{ideal} \right)}}} 2}} \right.}
+2} = \sqrt {\cfrac{2}{3}} {d_{{\rm{n - n}}}}\)</p>
+
+<p>So the ideal hcp structure has a c lattice parameter of</p>
+
+<p class=eqn>\({c^{\left( {ideal}
+\right)}} = 2\sqrt {\cfrac{2}{3}} {d_{{\rm{n - n}}}} = \sqrt {\cfrac{8}{3}}
+{a^{\left( {hcp} \right)}}\)</p>
+
+<p>To summarize, the hcp and fcc structures are both
+close-packed structures. They differ only the sequence by which we stack the
+hexagonal 2-D close-packed sheets (<a class="fig link" href="#HCP_v_FCC"></a>). This is at least one reason the <i>fcc</i> is such
+a common crystal structure among single element materials.</p>
+
+<img class=fig id="HCP_v_FCC" src="images/image012.png" alt="HCP_v_FCC">
+<li class="fig caption" id_ref="HCP_v_FCC">Comparison of <it>hcp</it> and <it>fcc</it> structures.</li>
+
+<li class=sec><span class=sec>Example: CdSe on (111) GaAs</span></li>
+<p>There is often only a small energy difference between fcc
+and hcp structures in materials with a particular composition. For example,
+CdSe can form either the fcc, zincblende phase, or the hcp, wurtzite phase,
+depending on slight differences in synthesis procedure. If we start with a
+cubic GaAs substrate in an (001) orientation, epitaxial CdSe crystal likely to
+maintain the zincblende structure, because the planes have an oblique
+orientation with respect to the surface. But when grown on a (111) GaAs substrate,
+the difference is practically negligible, because each 2-D sheet can pick one
+of the two available close-packed alignments freely. So we may get patches of
+hcp in one area, and patches of fcc in another. these look different in TEM
+lattice images, and we can confirm the structures with FFTs of the images 
+(<a class="fig link" href="#CdSe_on_GaAs"></a>).
+(Double diffraction in hcp CdSe gives rise to 0001 spots, but no equivalent
+spot is observed for fcc.)</p>
+
+<img class=fig id="CdSe_on_GaAs" src="images/image013.png" alt="CdSe_on_GaAs">
+<li class="fig caption" id_ref="CdSe_on_GaAs">CdSe on (111) GaAs: TEM image and FFT.</li>
+
+<!--sec-->
+<p class=sec>Problems</p>
+<div class=probs>
+<ol class=prob1>
+<li class=prob1>Pure Cr has the bcc structure,
+with a lattice constant of \( a = 0.291\rm{\;nm} \).</li>
+
+<p class=prob1 cont>The electron-scattering amplitude (form
+factor) at energy \(E\) and scattering parameter \(s
+= {g \mathord{\left/{\vphantom {g/2}}\right.}
+2}\) is approximately</p>
+
+<p class=eqn prob1>\(f\left( s \right) =
+\left( {1 + \cfrac{E}{{{m_0}{c^2}}}} \right) \cdot A \cdot {{\rm{e}}^{ - B
+\cdot s}}\)</p>
+
+<p class=prob1 cont>The parameters for this element are \( A = 0.675\rm{\;nm} \), \( B = 0.341\rm{\;nm} \).</p>
+
+<p class=prob1 cont>The Fourier components of the structure
+function are \({U_{hkl}} = {F_{hkl}}/{\left( {\pi v} \right)}\).
+</p>
+
+<p class=prob1 cont>Create a table as shown below containing values at \(E = 200{\rm{\;KeV}}\) for each reflection listed
+in the first column:</p>
+
+<table class=prob1a>
+<ol class=prob1a>
+<tr class=prob1a>
+  <ol class=prob1ai>
+    <th style="border-right:1px solid black">\(hk\ell \)</th>
+    <th><li class=prob1ai>\({g_{hkl}}\) (\({\rm{n}}{{\rm{m}}^{ - 1}}\))</li></th>
+    <th><li class=prob1ai>\(f\left( s \right)\) (nm)</li></th>
+    <th><li class=prob1ai>\(\left| {{U_{hkl}}}\right|\) (\({\rm{n}}{{\rm{m}}^{-2}}\))</li></th>
+    <th><li class=prob1ai>\(\left| {{\xi_{hkl}}} \right|\) (nm)</li></th>
+  </ol><!--prob1ai--->
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black"><li class=prob1a>110</li></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black"><li class=prob1a>200</li></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+ </tr>
+ <tr>
+    <td style="border-right:1px solid black"><li class=prob1a>222</li></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+</tr>
+</ol><!--"prob1a"--->
+</table>
+</ol><!--prob1--->
+</div><!--notesprobs--->
+
+</ol><!--"tbl caption"--->
+</ol><!--"fig caption"--->
+</ol><!--sec--->
+</ul><!--chap--->
+
+</body>
+
+<div class="nav chap"></div>
+
+</html>
